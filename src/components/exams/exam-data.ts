@@ -23,6 +23,21 @@ export type LiveExamItem = InCourse & {
   } | null;
 };
 
+/** "দেওয়া পরীক্ষা" tab-এর সারি (D-205): কখন, বিষয়, নম্বর, খাতার button */
+export type TakenExamItem = InCourse & {
+  id: string;
+  /** "১৩ ডিসেম্বর, রাত ৯:৪২" */
+  when: string;
+  subject: string;
+  title: string;
+  /** "১৭/২০"; রেজাল্টের আগে "MCQ ২০/২৫" বা null */
+  score: string | null;
+  /** "খাতা দেখা চলছে" — রেজাল্টের আগে */
+  note: string | null;
+  /** CQ থাকলে: আগে জমা দেওয়া খাতা, প্রকাশের পর দাগানো খাতা; শুধু MCQ হলে null */
+  script: { href: string; label: string; marked: boolean } | null;
+};
+
 export type PracticeItem = InCourse & {
   id: string;
   href: string;

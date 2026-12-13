@@ -167,7 +167,8 @@ export const exams: MockExam[] = [
         score: 24,
         totalMarks: 30,
         teacherComment: null,
-        hasAnnotatedScript: false,
+        // CQ প্রকাশিত হলে শিক্ষকের দেখা খাতা সবসময় থাকে (developer, D-206)
+        hasAnnotatedScript: true,
       },
     },
   },

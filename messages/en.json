@@ -496,7 +496,13 @@
     "noUpcoming": "No upcoming classes",
     "seePast": "See earlier classes",
     "recordedOnly": "Your courses are recorded, so there is no routine",
-    "goToCourses": "Go to my courses"
+    "goToCourses": "Go to my courses",
+    "chooseCourse": "Which course's routine?",
+    "status": {
+      "classOver": "Class is over",
+      "examTaken": "Exam taken",
+      "examMissed": "Missed the exam"
+    }
   },
   "Results": {
     "pageTitle": "Results",
@@ -619,7 +625,8 @@
     "tab": {
       "practice": "Practice",
       "live": "Live",
-      "upcoming": "Upcoming"
+      "upcoming": "Upcoming",
+      "taken": "Taken"
     },
     "filter": {
       "course": "Course",
@@ -645,7 +652,6 @@
     "tomorrow": "Tomorrow · {date}",
     "routine": "Full exam routine",
     "more": "Show more",
-    "startsNote": "\"Take exam\" appears when it starts",
     "noLive": "No exam is running right now",
     "seeUpcoming": "See upcoming exams",
     "noUpcoming": "No upcoming exams",
@@ -706,6 +712,20 @@
         "medium": "Medium",
         "hard": "Hard"
       }
+    },
+    "noTaken": "You haven't taken any live exam yet.",
+    "taken": {
+      "table": "Live exams you took",
+      "columns": {
+        "when": "Taken on",
+        "subject": "Subject",
+        "score": "Marks",
+        "script": "Script"
+      },
+      "mcqScore": "MCQ {score}/{total}",
+      "reviewing": "Being checked",
+      "submittedScript": "View submitted CQ script",
+      "markedScript": "View teacher-checked script"
     }
   },
   "Homework": {
@@ -1427,7 +1447,8 @@
     "goneTitle": "This script is no longer kept",
     "goneText": "Old scripts are deleted after {years, plural, one {# year} other {# years}}. Your marks and marksheet are still here.",
     "goneExamCta": "See marksheet",
-    "goneHomeworkCta": "Back to homework"
+    "goneHomeworkCta": "Back to homework",
+    "submittedMetaTitle": "Submitted script"
   },
   "Review": {
     "askTitle": "How is the course going?",

@@ -97,6 +97,15 @@ async function RoutineContent({ searchParams }: Props) {
         ? { href: routes.courseLearn(entry.courseSlug), label: t("joinClass") }
         : { href: routes.liveExams, label: t("takeExam") }
       : null,
+    // সময় পার বা পরীক্ষা দেওয়া হয়ে গেছে: দেখেই যেন বোঝে (D-202)। ক্লাসে কে ছিল সেই তথ্য এখনো নেই, তাই ক্লাসে শুধু "হয়ে গেছে"
+    status:
+      entry.kind === "live-exam" && entry.submittedAt
+        ? { label: t("status.examTaken"), tone: "done" }
+        : isPast(routineEntryEnd(entry))
+          ? entry.kind === "live-class"
+            ? { label: t("status.classOver"), tone: "done" }
+            : { label: t("status.examMissed"), tone: "missed" }
+          : null,
     past,
   });
   const groupByDay = (entries: RoutineEntry[], past: boolean): Day[] => {
@@ -209,7 +218,8 @@ async function RoutineContent({ searchParams }: Props) {
       key={`${courseParam}/${subjectFilter?.subjectId ?? ""}`}
       initialSlug={courseParam || undefined}
       title={t("pageTitle")}
-      groupLabel={t("coursesGroup")}
+      groupLabel={t("chooseCourse")}
+      picker="select"
       courses={courses.map((course) => course.tab)}
     />
   );

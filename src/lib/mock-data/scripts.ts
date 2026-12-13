@@ -4,9 +4,10 @@
 // Mock panel: "খাতা মুছে গেছে" (CR-03-এর [১ বছর]), "খাতার পাতা আসছে না" (পাতা ২)।
 
 import type { LocalizedText, MarkedScript, ScriptComment, ScriptMark, ScriptPage } from "@/lib/types";
+import { getMockLiveExams } from "./exams";
 import { getMockHomework } from "./homework";
 import { getMockPageSettings } from "./pages";
-import { getMockMarksheet } from "./results";
+import { getMockMarksheet, getMockResults } from "./results";
 
 const SAMPLE_PDF = "/mock/ebooks/sample.pdf";
 const IMAGE_COUNT = 5;
@@ -92,6 +93,37 @@ export async function getMockExamScript(examId: string): Promise<MarkedScript | 
     teacherName: teacherByCourse[sheet.courseSlug] ?? null,
     pages: flags.scriptGone ? [] : buildPages(Math.min(cq.questions.length, IMAGE_COUNT), cq.questions, true),
     pdfUrl: flags.scriptGone ? null : SAMPLE_PDF,
+  };
+}
+
+/** জমা দেওয়া CQ খাতা, দাগ ছাড়া — রেজাল্ট প্রকাশের আগে (D-205): জমা দেওয়া চলমান লাইভ পরীক্ষা বা "খাতা দেখা চলছে"।
+ *  প্রকাশ হয়ে গেলে, CQ না থাকলে বা জমা না দিলে null (তখন দাগানো খাতা `getMockExamScript`)। Backend এলে
+ *  `/me/scripts/exam/:examId/submitted` */
+export async function getMockSubmittedExamScript(examId: string): Promise<MarkedScript | null> {
+  const live = (await getMockLiveExams()).find((exam) => exam.examId === examId);
+  const result = (await getMockResults()).flatMap((course) => course.results).find((item) => item.examId === examId);
+  const source =
+    live?.submission && live.setup.cqCount > 0
+      ? { courseSlug: live.courseSlug, title: live.title, submittedAt: live.submission.submittedAt, pageCount: live.setup.cqCount }
+      : result?.status === "reviewing" && result.format !== "mcq"
+        ? { courseSlug: result.courseSlug, title: result.title, submittedAt: result.examDate, pageCount: 3 }
+        : null;
+  if (!source) return null;
+  return {
+    kind: "exam",
+    id: examId,
+    courseSlug: source.courseSlug,
+    title: source.title,
+    status: "pending",
+    submittedAt: source.submittedAt,
+    reviewedAt: null,
+    score: null,
+    totalMarks: 0,
+    questions: null,
+    teacherComment: null,
+    teacherName: null,
+    pages: buildPages(Math.min(source.pageCount, IMAGE_COUNT), null, false),
+    pdfUrl: null,
   };
 }
 

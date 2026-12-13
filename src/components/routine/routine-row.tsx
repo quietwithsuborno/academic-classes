@@ -13,8 +13,11 @@ export type RoutineRowData = {
   /** "৯০ মিনিট" */
   duration: string;
   mentor: string;
-  /** এখন চলছে: মোটা pink border আর button (RT-B04); নইলে null */
+  /** এখন চলছে: "ক্লাসে ঢোকো" / "পরীক্ষা দাও" (RT-B04); নইলে null */
   action: { href: string; label: string } | null;
+  /** সময় পার (বা পরীক্ষা দেওয়া হয়ে গেছে): চাপা যায় না এমন লেখা — "ক্লাস হয়ে গেছে", "পরীক্ষা দিয়েছ", "পরীক্ষা মিস করেছ"
+   *  (developer, D-202); সময় না হলে null, কিছুই দেখায় না */
+  status: { label: string; tone: "done" | "missed" } | null;
   past: boolean;
 };
 
@@ -28,8 +31,10 @@ export const routineGridClass =
 // রুটিনের একটা সারি (RT-B03): desktop-এ সময় | বিষয় (নিচে ধরনের tag) | অধ্যায় | টপিক | সময়কাল | মেন্টর | button;
 // mobile-এ card — বামে সময়, ডানে বিষয় ও tag, "অধ্যায় · টপিক", "সময়কাল · মেন্টর"; tablet-এ button ডানে।
 // একই HTML (role="row"/"cell"), রূপ শুধু CSS-এ: mobile-এ লাইনের wrapper `flex`, xl-এ `contents` হয়ে কলাম।
+// গোলাপি দাগ আগে চলমান সারিতে স্থির ছিল; এখন যে সারির উপর mouse বা keyboard focus, শুধু সেটায় (developer, D-202)।
+// মোটা দেখাতে `ring` — border মোটা করলে সারির মাপ বদলে নিচের সব নড়ে যেত।
 export function RoutineRow({ row }: { row: RoutineRowData }) {
-  const isNow = row.action !== null;
+  const lastCell = row.action ?? row.status;
   return (
     <div
       role="row"
@@ -38,8 +43,8 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
         "md:grid-cols-[88px_minmax(0,1fr)_170px] md:items-center md:px-4",
         routineGridClass,
         "xl:py-3 xl:text-[15px]",
-        isNow ? "border-2 border-primary" : "border",
-        row.past && "opacity-70"
+        "border transition-[border-color,box-shadow] hover:border-primary hover:ring-1 hover:ring-primary focus-within:border-primary focus-within:ring-1 focus-within:ring-primary motion-reduce:transition-none",
+        row.past && "opacity-70 hover:opacity-100"
       )}
     >
       <span role="cell" className="text-sm leading-[1.35] font-bold xl:text-[15px]">
@@ -63,8 +68,20 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
           </span>
         </span>
       </span>
-      {/* শেষ কলাম: button শুধু এখন যা চলছে তার সারিতে (RT-B04); খালি হলে mobile/tablet-এ জায়গা নেয় না */}
-      <span role="cell" className={cn("col-span-2 md:col-span-1", !row.action && "hidden xl:block")}>
+      {/* শেষ কলাম: চলছে = button, শেষ = লেখা, সামনে = কিছু না; খালি হলে mobile/tablet-এ জায়গা নেয় না */}
+      <span role="cell" className={cn("col-span-2 md:col-span-1", !lastCell && "hidden xl:block")}>
+        {row.status && (
+          <span
+            className={cn(
+              "flex min-h-[46px] w-full items-center justify-center rounded-lg border px-3 text-center text-sm leading-tight font-semibold",
+              row.status.tone === "missed"
+                ? "border-destructive/40 bg-destructive/10 text-destructive"
+                : "border-border bg-muted text-muted-foreground"
+            )}
+          >
+            {row.status.label}
+          </span>
+        )}
         {row.action && (
           <Link
             href={row.action.href}

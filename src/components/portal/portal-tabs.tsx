@@ -32,7 +32,7 @@ export function PortalTabs<Id extends string>({
 
   return (
     <div className="flex items-end border-b">
-      <div ref={listRef} role="tablist" aria-label={label} className="flex min-w-0 flex-1 gap-1">
+      <div ref={listRef} role="tablist" aria-label={label} className="flex min-w-0 flex-1 md:gap-1">
         {tabs.map((tab, index) => {
           const active = tab.id === selected;
           return (
@@ -47,7 +47,8 @@ export function PortalTabs<Id extends string>({
               onClick={() => onSelect(tab.id)}
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
-                "-mb-px flex min-h-12 flex-1 items-center justify-center gap-1.5 border-b-[3px] px-1 text-[15px] whitespace-nowrap transition-colors md:flex-none md:px-[18px] md:text-base",
+                // Mobile-এ ফাঁক আর লেখা একটু ছোট: পরীক্ষা page-এর ৪টা tab ৩৬০px-এ ধরে (D-205)
+                "-mb-px flex min-h-12 flex-1 items-center justify-center gap-1 border-b-[3px] px-0.5 text-sm whitespace-nowrap transition-colors min-[390px]:text-[15px] md:flex-none md:gap-1.5 md:px-[18px] md:text-base",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
                 active
                   ? "border-primary font-bold text-foreground"

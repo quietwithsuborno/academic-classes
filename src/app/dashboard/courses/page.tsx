@@ -94,13 +94,10 @@ export default async function MyCoursesPage() {
 
   return (
     <div className="flex flex-col gap-2 md:gap-5">
-      <div>
-        <h1 className="text-[22px] font-bold lg:text-[28px]">{t("pageTitle")}</h1>
-        {/* Mobile-এ এই লাইন নেই, tab একটু উপরে (MC-B01) */}
-        <p className="mt-0.5 hidden text-sm text-muted-foreground md:block">
-          {t("total", { count: cards.length, countText: formatNumber(cards.length, locale) })}
-        </p>
-      </div>
+      {/* "আমার কোর্স" শিরোনাম বাদ, তার জায়গায় মোট কোর্সের লাইনটাই শিরোনামের মাপে, সব screen-এ (developer, D-201) */}
+      <h1 className="text-[22px] font-bold lg:text-[28px]">
+        {t("total", { count: cards.length, countText: formatNumber(cards.length, locale) })}
+      </h1>
       <MyCoursesTabs
         label={t("tabsLabel")}
         tabs={[

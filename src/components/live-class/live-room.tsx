@@ -67,6 +67,8 @@ function Countdown({
 
 // D-15-এর মূল অংশ: ভিডিও/বার্তা, নিচে ক্লাসের নাম, পাশে (mobile-এ নিচে) চ্যাট বা "এরপর কী"।
 // পুরো screen (LC-B13): একই অংশ পুরো জানালা জুড়ে, পাশে চ্যাট (লুকানো যায়); phone আড়াআড়ি করলেও বামে ভিডিও, ডানে চ্যাট।
+// ভিডিও চলার সময় desktop-এ চ্যাট শুরুতে লুকানো, ভিডিও পুরো চওড়া; "চ্যাট" button চাপলে ডান থেকে চ্যাট সরে আসে আর ভিডিও
+// একটু ছোট হয় (developer, D-201)। পুরো screen-এও শুরুতে লুকানো। Mobile-এর page-এ চ্যাট আগের মতো ভিডিওর নিচে।
 export function LiveRoom({
   initialPhase,
   startsAtMs,
@@ -111,7 +113,7 @@ export function LiveRoom({
   const [videoError, setVideoError] = useState(false);
   const [videoKey, setVideoKey] = useState(0);
   const [full, setFull] = useState(false);
-  const [chatOpen, setChatOpen] = useState(true);
+  const [chatOpen, setChatOpen] = useState(false);
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   // Effect-এর dependency-তে যায়, তাই একবারই বানানো (প্রতি render-এ নতুন function না)
   const [startLive] = useState(() => () => setPhase("live"));
@@ -159,6 +161,8 @@ export function LiveRoom({
   const live = phase === "live";
   const isFull = full && live;
   const failed = offline || videoError;
+  // ভিডিও চলছে: চ্যাট লুকানো যায়; শুরুর আগে, দেরি, পিছিয়েছে বা ভিডিও না এলে চ্যাট (বা তার বার্তা) সবসময় পাশে
+  const watching = live && !failed;
   const chatMode: LiveChatMode =
     phase === "live"
       ? chatClosed
@@ -253,7 +257,13 @@ export function LiveRoom({
                   "w-[min(360px,45%)] shrink-0 border-l",
                   !chatOpen && "hidden",
                 )
-              : "flex-1 border-t max-lg:[@media(max-height:560px)]:h-[85dvh] max-lg:[@media(max-height:560px)]:flex-none lg:w-[400px] lg:flex-none lg:border-t-0 lg:border-l",
+              : cn(
+                  "flex-1 border-t max-lg:[@media(max-height:560px)]:h-[85dvh] max-lg:[@media(max-height:560px)]:flex-none lg:w-[400px] lg:flex-none lg:border-t-0 lg:border-l",
+                  watching && !chatOpen && "lg:hidden",
+                ),
+            // ডান থেকে সরে আসা (শুধু transform, D-39)
+            chatOpen &&
+              "animate-in duration-200 slide-in-from-right-8 fade-in-0 motion-reduce:animate-none",
           )}
         >
           <LiveChat
@@ -265,6 +275,7 @@ export function LiveRoom({
             locale={locale}
             labels={chat.labels}
             full={isFull}
+            hideable={watching}
             portalContainer={isFull ? root : null}
             onHide={() => setChatOpen(false)}
           />

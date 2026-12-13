@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { LiveExamItem, PracticeItem, SelfPracticeItem } from "@/components/exams/exam-data";
+import type { LiveExamItem, PracticeItem, SelfPracticeItem, TakenExamItem } from "@/components/exams/exam-data";
 import { ExamsView, type ExamTab } from "@/components/exams/exams-view";
 import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
@@ -12,6 +12,7 @@ import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockQuestionBank } from "@/lib/mock-data/course-subjects";
 import { getMockLiveExams, getMockPracticeExams, getMockSelfPractices } from "@/lib/mock-data/exams";
 import { getMockFilterCourses } from "@/lib/mock-data/filter-courses";
+import { getMockMarksheet, getMockResults } from "@/lib/mock-data/results";
 import { getMockStudentRoutines } from "@/lib/mock-data/routine";
 import {
   currentTime,
@@ -19,10 +20,11 @@ import {
   daysFromToday,
   formatClock,
   formatClockRange,
+  formatDateTime,
   formatDayMonth,
   formatWeekdayDate,
 } from "@/lib/schedule-format";
-import type { Difficulty, ExamSetup, LiveExam, PracticeExam, QuestionKind, SelfPractice } from "@/lib/types";
+import type { Difficulty, ExamSetup, LiveExam, LiveExamResult, PracticeExam, QuestionKind, SelfPractice } from "@/lib/types";
 
 type Props = { searchParams: Promise<{ tab?: string | string[]; course?: string | string[]; subject?: string | string[] }> };
 
@@ -57,12 +59,13 @@ async function ExamsContent({ searchParams }: Props) {
   const n = (value: number) => formatNumber(value, locale);
   const now = currentTime();
 
-  const [courses, exams, practiceExams, selfPractices, routines] = await Promise.all([
+  const [courses, exams, practiceExams, selfPractices, routines, resultsByCourse] = await Promise.all([
     getMockFilterCourses(locale),
     getMockLiveExams(),
     getMockPracticeExams(),
     getMockSelfPractices(),
     getMockStudentRoutines(),
+    getMockResults(),
   ]);
   const bank = getMockQuestionBank(courses.map((course) => course.slug));
   const subjectNames = new Map(bank.map((subject) => [subject.id, subject.name]));
@@ -71,7 +74,7 @@ async function ExamsContent({ searchParams }: Props) {
   const isRunning = (exam: LiveExam) => Date.parse(exam.startsAt) <= now;
   const running = exams.filter(isRunning);
   const tab: ExamTab =
-    params.tab === "practice" || params.tab === "live" || params.tab === "upcoming"
+    params.tab === "practice" || params.tab === "live" || params.tab === "upcoming" || params.tab === "taken"
       ? params.tab
       : running.length > 0
         ? "live"
@@ -81,6 +84,9 @@ async function ExamsContent({ searchParams }: Props) {
     live: (running.find((exam) => !exam.submission) ?? running[0])?.courseSlug,
     practice: practiceExams.find((exam) => exam.bestScore === null)?.courseSlug,
     upcoming: exams.find((exam) => !isRunning(exam))?.courseSlug,
+    taken:
+      running.find((exam) => exam.submission)?.courseSlug ??
+      resultsByCourse.find((course) => course.results.some((result) => result.status !== "absent"))?.summary.courseSlug,
   }[tab];
   const initialCourse =
     courses.find((course) => course.slug === params.course)?.slug ?? firstWithContent ?? courses[0]?.slug ?? "";
@@ -127,6 +133,72 @@ async function ExamsContent({ searchParams }: Props) {
       },
     };
   };
+
+  // ---------- দেওয়া পরীক্ষা (D-205) ----------
+  // জমা দেওয়া চলমান লাইভ পরীক্ষা (লাইভ tab থেকে এখানে) + রেজাল্টের যেগুলোতে অংশ নিয়েছে; নতুনটা আগে।
+  // খাতার button: রেজাল্টের আগে নিজের জমা দেওয়া খাতা, প্রকাশের পর শিক্ষকের দাগানো খাতা; শুধু MCQ হলে নেই।
+  const subjectName = (id: string) => {
+    const name = subjectNames.get(id);
+    return name ? localize(name, locale) : "";
+  };
+  const submittedScript = (examId: string) => ({ href: routes.submittedScript(examId), label: t("taken.submittedScript"), marked: false });
+  const fromRunning = running.flatMap((exam): (TakenExamItem & { at: string })[] => {
+    const { submission } = exam;
+    if (!submission) return [];
+    return [
+      {
+        id: exam.examId,
+        courseSlug: exam.courseSlug,
+        subjectId: exam.subjectId,
+        at: submission.submittedAt,
+        when: formatDateTime(submission.submittedAt, locale),
+        subject: subjectName(exam.subjectId),
+        title: localize(exam.title, locale),
+        score: submission.mcqScore && t("taken.mcqScore", { score: n(submission.mcqScore.score), total: n(submission.mcqScore.total) }),
+        note: submission.cqResultInDays ? t("taken.reviewing") : null,
+        script: exam.setup.cqCount > 0 ? submittedScript(exam.examId) : null,
+      },
+    ];
+  });
+  const fromResult = async (result: LiveExamResult): Promise<(TakenExamItem & { at: string })[]> => {
+    if (result.status === "absent") return [];
+    const hasCq = result.format !== "mcq";
+    const base = {
+      id: result.examId,
+      courseSlug: result.courseSlug,
+      subjectId: result.subjectId,
+      at: result.examDate,
+      when: formatDateTime(result.examDate, locale),
+      subject: subjectName(result.subjectId),
+      title: localize(result.title, locale),
+    };
+    if (result.status === "reviewing") {
+      return [
+        {
+          ...base,
+          score: result.mcqScore && t("taken.mcqScore", { score: n(result.mcqScore.score), total: n(result.mcqScore.total) }),
+          note: t("taken.reviewing"),
+          script: hasCq ? submittedScript(result.examId) : null,
+        },
+      ];
+    }
+    const marked = hasCq && (await getMockMarksheet(result.examId))?.cq?.hasAnnotatedScript;
+    return [
+      {
+        ...base,
+        score: `${n(result.score)}/${n(result.totalMarks)}`,
+        note: null,
+        script: marked ? { href: routes.answerScript(result.examId), label: t("taken.markedScript"), marked: true } : null,
+      },
+    ];
+  };
+  const runningIds = new Set(fromRunning.map((item) => item.id));
+  const fromResults = (
+    await Promise.all(resultsByCourse.flatMap((course) => course.results).map(fromResult))
+  ).flat();
+  const takenExams: TakenExamItem[] = [...fromRunning, ...fromResults.filter((item) => !runningIds.has(item.id))].sort(
+    (a, b) => b.at.localeCompare(a.at)
+  );
 
   // ---------- প্র্যাকটিস ----------
   const toPracticeItem = (exam: PracticeExam): PracticeItem => {
@@ -197,6 +269,7 @@ async function ExamsContent({ searchParams }: Props) {
       }
       initialTab={tab}
       liveExams={exams.map(toLiveItem)}
+      takenExams={takenExams}
       practiceExams={practiceExams.map(toPracticeItem)}
       selfPractices={selfPractices.map(toSelfItem)}
       bank={bank.map((subject) => ({
@@ -218,7 +291,7 @@ async function ExamsContent({ searchParams }: Props) {
       labels={{
         title: t("pageTitle"),
         tabs: t("tabs"),
-        tab: { practice: t("tab.practice"), live: t("tab.live"), upcoming: t("tab.upcoming") },
+        tab: { practice: t("tab.practice"), live: t("tab.live"), upcoming: t("tab.upcoming"), taken: t("tab.taken") },
         filter: { course: t("filter.course"), subject: t("filter.subject"), allSubjects: t("filter.allSubjects") },
         routine: t("routine"),
         noLive: t("noLive"),
@@ -233,7 +306,9 @@ async function ExamsContent({ searchParams }: Props) {
           mcqResult: t("live.mcqResult"),
           seeResult: t("live.seeResult"),
         },
-        upcoming: { startsNote: t("startsNote"), more: t("more") },
+        upcoming: { more: t("more") },
+        noTaken: t("noTaken"),
+        taken: { table: t("taken.table"), columns: t.raw("taken.columns") },
         practice: {
           pending: t("practice.pending"),
           start: t("practice.start"),

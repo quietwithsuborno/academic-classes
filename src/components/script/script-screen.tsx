@@ -17,7 +17,8 @@ import { ScriptView, type ScriptViewData } from "./script-view";
  * D-16 দাগানো খাতার পুরো screen (server): উপরের বার (ফেরা, নাম, মোট নম্বর, PDF) আর অবস্থা অনুযায়ী ভেতর —
  * দেখা হয়েছে / এখনো দেখা হয়নি (শুধু নিজের খাতা) / মুছে গেছে। মনোযোগের page, menu নেই (SC-B01)।
  */
-export async function ScriptScreen({ script }: { script: MarkedScript }) {
+/** `backHref`: না দিলে পরীক্ষায় মার্কশিট, হোমওয়ার্কে হোমওয়ার্ক page */
+export async function ScriptScreen({ script, backHref: back }: { script: MarkedScript; backHref?: string }) {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Script");
   const n = (value: number) => formatNumber(value, locale);
@@ -26,7 +27,7 @@ export async function ScriptScreen({ script }: { script: MarkedScript }) {
   const course = getMockCourses().find((item) => item.slug === script.courseSlug);
   const courseName = course ? localize(course.title, locale) : "";
   const title = localize(script.title, locale);
-  const backHref = script.kind === "exam" ? routes.marksheet(script.id) : routes.homework;
+  const backHref = back ?? (script.kind === "exam" ? routes.marksheet(script.id) : routes.homework);
   const subtitle =
     script.status === "pending"
       ? t("pendingSubtitle", { course: courseName, date: formatDayMonth(script.submittedAt, locale) })

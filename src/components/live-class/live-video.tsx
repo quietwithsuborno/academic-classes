@@ -167,14 +167,16 @@ export function LiveVideo({
   const silent = muted || volume === 0;
 
   return (
-    <div className={cn("flex flex-col bg-black text-white", full ? "min-h-0 flex-1" : "lg:overflow-hidden lg:rounded-[10px]")}>
+    <div className={cn("flex flex-col bg-black text-white", full ? "min-h-0 flex-1" : "shrink-0 lg:overflow-hidden lg:rounded-[10px]")}>
       <div
         ref={hostRef}
         role="region"
         aria-label={labels.video}
         className={cn(
           "relative bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:size-full",
-          full ? "min-h-0 flex-1" : "aspect-video"
+          // Desktop-এ চ্যাট লুকানো থাকলে ভিডিও পুরো চওড়া; উঁচু হয়ে নিচের control যেন screen-এর বাইরে না যায় (D-201) —
+          // উপরের বার + ফাঁক + control বাদে যতটুকু; চওড়া বেশি হলে দুই পাশে কালো
+          full ? "min-h-0 flex-1" : "aspect-video lg:max-h-[calc(100dvh-172px)]"
         )}
       />
       <div role="group" aria-label={labels.controls} className="flex h-12 shrink-0 items-center gap-1 bg-neutral-900 px-1.5 lg:px-3">
@@ -221,21 +223,21 @@ export function LiveVideo({
           </span>
         )}
         <span className="flex-1" />
-        {full && (
-          <button
-            type="button"
-            onClick={onToggleChat}
-            aria-pressed={chatOpen}
-            className={cn(
-              "mr-1 inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-bold",
-              chatOpen ? "bg-white text-black" : "border border-white/70 hover:bg-white/10",
-              focusRing
-            )}
-          >
-            <MessageSquareIcon aria-hidden="true" className="size-4" />
-            {labels.chat}
-          </button>
-        )}
+        {/* চ্যাট খোলা/লুকানো: পুরো screen-এ সব মাপে, page-এ শুধু desktop-এ (নিচে mobile-এ চ্যাট সবসময় ভিডিওর নিচে; D-201) */}
+        <button
+          type="button"
+          onClick={onToggleChat}
+          aria-pressed={chatOpen}
+          className={cn(
+            "mr-1 inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-bold",
+            !full && "max-lg:hidden",
+            chatOpen ? "bg-white text-black" : "border border-white/70 hover:bg-white/10",
+            focusRing
+          )}
+        >
+          <MessageSquareIcon aria-hidden="true" className="size-4" />
+          {labels.chat}
+        </button>
         <button
           type="button"
           onClick={onToggleFull}

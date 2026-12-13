@@ -4,18 +4,19 @@ import { useState } from "react";
 import { DownloadIcon } from "lucide-react";
 import { CourseSubjectFilter, type FilterCourse, type FilterLabels } from "@/components/portal/course-subject-filter";
 import { EmptyNote } from "@/components/portal/load-more-button";
-import { outlineButton } from "@/components/portal/portal-buttons";
+import { filledButton } from "@/components/portal/portal-buttons";
 import { PortalTabPanel, PortalTabs } from "@/components/portal/portal-tabs";
 import { examSettings } from "@/config/site";
 import { formatNumber } from "@/lib/format";
 import type { Locale } from "@/lib/types";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
-import type { BankSubject, LiveExamItem, PracticeItem, SelfPracticeItem } from "./exam-data";
+import type { BankSubject, LiveExamItem, PracticeItem, SelfPracticeItem, TakenExamItem } from "./exam-data";
 import { LiveExamCard, UpcomingExams, type LiveExamLabels, type UpcomingLabels } from "./live-exams";
+import { TakenExams, type TakenExamLabels } from "./taken-exams";
 import { PracticePanel, type PracticeLabels } from "./practice-panel";
 
-export type ExamTab = "practice" | "live" | "upcoming";
+export type ExamTab = "practice" | "live" | "upcoming" | "taken";
 
 export type ExamsLabels = {
   title: string;
@@ -26,8 +27,10 @@ export type ExamsLabels = {
   noLive: string;
   seeUpcoming: string;
   noUpcoming: string;
+  noTaken: string;
   live: LiveExamLabels;
   upcoming: UpcomingLabels;
+  taken: TakenExamLabels;
   practice: PracticeLabels;
 };
 
@@ -40,6 +43,7 @@ export function ExamsView({
   initialTab,
   serverNow,
   liveExams,
+  takenExams,
   practiceExams,
   selfPractices,
   bank,
@@ -54,6 +58,8 @@ export function ExamsView({
   initialTab: ExamTab;
   serverNow: number;
   liveExams: LiveExamItem[];
+  /** দেওয়া পরীক্ষা (D-205), নতুনটা আগে */
+  takenExams: TakenExamItem[];
   practiceExams: PracticeItem[];
   selfPractices: SelfPracticeItem[];
   bank: BankSubject[];
@@ -71,10 +77,9 @@ export function ExamsView({
   const inFilter = (item: { courseSlug: string; subjectId: string }) =>
     item.courseSlug === course && (!subject || item.subjectId === subject);
   const exams = liveExams.filter(inFilter);
-  // যেটা এখনো দেওয়া বাকি সেটা আগে
-  const live = exams
-    .filter((exam) => exam.startsAt <= now && exam.endsAt > now)
-    .sort((a, b) => Number(a.submitted !== null) - Number(b.submitted !== null));
+  // লাইভ = এখন চলছে আর এখনো দেওয়া হয়নি; জমা দিলে "দেওয়া পরীক্ষা" tab-এ (developer, D-205)
+  const live = exams.filter((exam) => exam.startsAt <= now && exam.endsAt > now && exam.submitted === null);
+  const taken = takenExams.filter(inFilter);
   const upcoming = exams.filter((exam) => exam.startsAt > now);
   const practice = practiceExams.filter(inFilter);
   const n = (value: number) => formatNumber(value, locale);
@@ -83,7 +88,8 @@ export function ExamsView({
   const routineLink = (className: string) =>
     pdf &&
     upcoming.length > 0 && (
-      <a href={pdf} download className={cn(outlineButton, className)}>
+      // গোলাপি ভরা, সাদা লেখা (developer, D-203)
+      <a href={pdf} download className={cn(filledButton, className)}>
         <DownloadIcon aria-hidden="true" className="size-[18px]" />
         {labels.routine}
       </a>
@@ -91,18 +97,21 @@ export function ExamsView({
 
   return (
     <div className="flex flex-col gap-3 lg:gap-[18px]">
-      <h1 className="text-[22px] font-bold lg:text-[28px]">{labels.title}</h1>
-      <CourseSubjectFilter
-        courses={courses}
-        course={course}
-        subject={subject}
-        onChange={(nextCourse, nextSubject) => {
-          setCourse(nextCourse);
-          setSubject(nextSubject);
-          setUpcomingDays(examSettings.upcomingDays);
-        }}
-        labels={labels.filter}
-      />
+      {/* শিরোনাম বামে, কোর্স-বিষয়ের dropdown একই সারিতে ডানে (developer, D-203); mobile-এ নিচে */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-4">
+        <h1 className="text-[22px] font-bold md:pb-1.5 lg:text-[28px]">{labels.title}</h1>
+        <CourseSubjectFilter
+          courses={courses}
+          course={course}
+          subject={subject}
+          onChange={(nextCourse, nextSubject) => {
+            setCourse(nextCourse);
+            setSubject(nextSubject);
+            setUpcomingDays(examSettings.upcomingDays);
+          }}
+          labels={labels.filter}
+        />
+      </div>
       <PortalTabs<ExamTab>
         label={labels.tabs}
         selected={tab}
@@ -115,6 +124,7 @@ export function ExamsView({
           },
           { id: "live", label: labels.tab.live, countText: n(live.length), dot: live.length > 0 },
           { id: "upcoming", label: labels.tab.upcoming, countText: n(upcoming.length) },
+          { id: "taken", label: labels.tab.taken, countText: n(taken.length) },
         ]}
         trailing={tab === "upcoming" && routineLink("mb-1 hidden h-11 lg:flex")}
       />
@@ -170,6 +180,10 @@ export function ExamsView({
         ) : (
           <EmptyNote>{labels.noUpcoming}</EmptyNote>
         )}
+      </PortalTabPanel>
+
+      <PortalTabPanel id="taken" selected={tab}>
+        {taken.length > 0 ? <TakenExams exams={taken} labels={labels.taken} /> : <EmptyNote>{labels.noTaken}</EmptyNote>}
       </PortalTabPanel>
     </div>
   );

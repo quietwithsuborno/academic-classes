@@ -12,9 +12,12 @@ export function PortalSelect({
   value,
   onChange,
   className,
+  hideLabel = false,
   children,
 }: {
   label: string;
+  /** label শুধু screen reader-এ (যেখানে আশেপাশে থেকেই বোঝা যায়) */
+  hideLabel?: boolean;
   value: string;
   onChange: (value: string) => void;
   className?: string;
@@ -22,7 +25,7 @@ export function PortalSelect({
 }) {
   return (
     <label className={cn("flex min-w-0 flex-col gap-1", className)}>
-      <span className="text-[13px] font-semibold">{label}</span>
+      <span className={cn("text-[13px] font-semibold", hideLabel && "sr-only")}>{label}</span>
       <span className="relative">
         <select
           value={value}

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { PortalSelect } from "./course-subject-filter";
 
 export type CourseSwitcherItem = {
   slug: string;
@@ -15,16 +16,20 @@ export type CourseSwitcherItem = {
 // Portal-এর "কোর্স ধরে আলাদা" page-এর উপরের অংশ (রুটিন RT-B02, রেজাল্ট RS-B01; পরে পরীক্ষা): শিরোনাম (ডানে বাছাই করা
 // কোর্সের action), নিচে কোর্সের chip (`aria-pressed`; একটাই কোর্স হলে chip নেই; mobile-এ পাশে scroll), তারপর
 // সেই কোর্সের panel। সব panel HTML-এ আছে, না-বাছাগুলো `hidden` — chip বদলাতে server-এ যেতে হয় না। প্রথম কোর্স
-// শুরুতে বাছাই করা; ক্রম page ঠিক করে।
+// শুরুতে বাছাই করা; ক্রম page ঠিক করে। `picker="select"` (রুটিন, developer D-201): chip-এর বদলে শিরোনামের সারিতে action-এর
+// বামে কোর্সের dropdown; mobile-এ শিরোনামের নিচে পুরো চওড়া।
 export function CourseSwitcher({
   title,
   groupLabel,
   courses,
   initialSlug,
+  picker = "chips",
 }: {
   title: string;
+  /** chip-এর group-এর নাম, dropdown-এ তার label (চোখে দেখা যায় না) */
   groupLabel: string;
   courses: CourseSwitcherItem[];
+  picker?: "chips" | "select";
   /** শুরুতে বাছাই করা কোর্স; না দিলে প্রথমটা */
   initialSlug?: string;
 }) {
@@ -33,12 +38,27 @@ export function CourseSwitcher({
 
   return (
     <div className="flex flex-col gap-3 lg:gap-[18px]">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-[22px] font-bold lg:text-[28px]">{title}</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="mr-auto text-[22px] font-bold lg:text-[28px]">{title}</h1>
+        {picker === "select" && courses.length > 1 && (
+          <PortalSelect
+            label={groupLabel}
+            hideLabel
+            value={current.slug}
+            onChange={setSelected}
+            className="order-last w-full md:order-none md:w-[300px]"
+          >
+            {courses.map((course) => (
+              <option key={course.slug} value={course.slug}>
+                {course.name}
+              </option>
+            ))}
+          </PortalSelect>
+        )}
         {current.action}
       </div>
 
-      {courses.length > 1 && (
+      {picker === "chips" && courses.length > 1 && (
         <div
           role="group"
           aria-label={groupLabel}

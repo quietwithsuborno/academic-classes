@@ -38,6 +38,7 @@ export const routes = {
   marksheet: (examId: string) => `/dashboard/results/${examId}`, // D-06 মার্কশিট
   solution: (examId: string) => `/dashboard/results/${examId}/solution`, // সমাধান (RS-B07, D-08-এর সাথে পরে design)
   answerScript: (examId: string) => `/dashboard/results/${examId}/script`, // দাগানো খাতা (design পরে)
+  submittedScript: (examId: string) => `/dashboard/exams/${examId}/script`, // জমা দেওয়া CQ খাতা, দাগ ছাড়া (D-205)
   leaderboard: "/dashboard/leaderboard", //      D-07
   examLeaderboard: (examId: string) => `/dashboard/leaderboard?exam=${examId}`, // D-07, সেই পরীক্ষা বাছাই করা
   // নোটিশ এখন নোটিফিকেশনের ভেতরে (spec 11 Dec): "সব নোটিশ" = নোটিফিকেশনের তালিকা, একটা নোটিশ = তার পুরো পাতা

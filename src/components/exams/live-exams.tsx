@@ -111,9 +111,10 @@ export function LiveExamCard({
   );
 }
 
-export type UpcomingLabels = { startsNote: string; more: string };
+export type UpcomingLabels = { more: string };
 
-// আসন্ন tab (EX-B04): দিন ধরে, প্রথমে `dayLimit` দিন। Button নেই; window শুরু হলে পরীক্ষা নিজে থেকে লাইভ tab-এ যায়।
+// আসন্ন tab (EX-B04): দিন ধরে, প্রথমে `dayLimit` দিন। Button বা "শুরু হলে…" লেখা নেই (developer, D-203); window শুরু
+// হলে পরীক্ষা নিজে থেকে আসন্ন থেকে সরে লাইভ tab-এ যায় (`useNow`, ১০ সেকেন্ড পরপর), সেখানে "পরীক্ষা দাও"।
 export function UpcomingExams({
   exams,
   dayLimit,
@@ -139,7 +140,7 @@ export function UpcomingExams({
               {dayExams.map((exam) => (
                 <li
                   key={exam.id}
-                  className="grid gap-1.5 rounded-xl border bg-card p-4 md:grid-cols-[160px_minmax(0,1fr)] md:items-center md:gap-x-5 xl:grid-cols-[170px_minmax(0,1fr)_auto]"
+                  className="grid gap-1.5 rounded-xl border bg-card p-4 md:grid-cols-[160px_minmax(0,1fr)] md:items-center md:gap-x-5 xl:grid-cols-[170px_minmax(0,1fr)]"
                 >
                   <span className="text-[15px] font-semibold">{exam.windowText}</span>
                   <div className="flex min-w-0 flex-col gap-1.5">
@@ -149,7 +150,6 @@ export function UpcomingExams({
                     </h3>
                     <Facts facts={exam.facts} />
                   </div>
-                  <span className="text-sm text-muted-foreground md:col-start-2 xl:col-start-3">{labels.startsNote}</span>
                 </li>
               ))}
             </ul>

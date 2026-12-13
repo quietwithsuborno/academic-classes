@@ -496,7 +496,13 @@
     "noUpcoming": "সামনে কোনো ক্লাস নেই",
     "seePast": "আগের ক্লাসগুলো দেখো",
     "recordedOnly": "তোমার কোর্সগুলো রেকর্ডেড, তাই রুটিন নেই",
-    "goToCourses": "আমার কোর্সে যাও"
+    "goToCourses": "আমার কোর্সে যাও",
+    "chooseCourse": "কোন কোর্সের রুটিন দেখবে?",
+    "status": {
+      "classOver": "ক্লাস হয়ে গেছে",
+      "examTaken": "পরীক্ষা দিয়েছ",
+      "examMissed": "পরীক্ষা মিস করেছ"
+    }
   },
   "Results": {
     "pageTitle": "রেজাল্ট",
@@ -619,7 +625,8 @@
     "tab": {
       "practice": "প্র্যাকটিস",
       "live": "লাইভ",
-      "upcoming": "আসন্ন"
+      "upcoming": "আসন্ন",
+      "taken": "দেওয়া পরীক্ষা"
     },
     "filter": {
       "course": "কোর্স",
@@ -645,7 +652,6 @@
     "tomorrow": "আগামীকাল · {date}",
     "routine": "সম্পূর্ণ রুটিন দেখো",
     "more": "আরো দেখো",
-    "startsNote": "শুরু হলে \"পরীক্ষা দাও\" আসবে",
     "noLive": "এখন কোনো পরীক্ষা চলছে না",
     "seeUpcoming": "আসন্ন পরীক্ষা দেখো",
     "noUpcoming": "সামনে কোনো পরীক্ষা নেই",
@@ -706,6 +712,20 @@
         "medium": "মধ্যম",
         "hard": "কঠিন"
       }
+    },
+    "noTaken": "এখনো কোনো লাইভ পরীক্ষা দাওনি।",
+    "taken": {
+      "table": "দেওয়া লাইভ পরীক্ষা",
+      "columns": {
+        "when": "কখন দিয়েছ",
+        "subject": "বিষয়",
+        "score": "নম্বর",
+        "script": "খাতা"
+      },
+      "mcqScore": "MCQ {score}/{total}",
+      "reviewing": "খাতা দেখা চলছে",
+      "submittedScript": "জমা দেওয়া CQ খাতা দেখো",
+      "markedScript": "শিক্ষকের দেখা খাতা দেখো"
     }
   },
   "Homework": {
@@ -1427,7 +1447,8 @@
     "goneTitle": "খাতাটা আর রাখা নেই",
     "goneText": "পুরোনো খাতা {years, plural, other {# বছর}} পর মুছে যায়। তোমার নম্বর ও মার্কশিট ঠিকই আছে।",
     "goneExamCta": "মার্কশিট দেখো",
-    "goneHomeworkCta": "হোমওয়ার্কে ফেরো"
+    "goneHomeworkCta": "হোমওয়ার্কে ফেরো",
+    "submittedMetaTitle": "জমা দেওয়া খাতা"
   },
   "Review": {
     "askTitle": "কোর্সটা কেমন লাগছে?",

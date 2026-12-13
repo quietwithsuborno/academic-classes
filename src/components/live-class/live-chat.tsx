@@ -66,6 +66,7 @@ export function LiveChat({
   locale,
   labels,
   full,
+  hideable = false,
   portalContainer,
   onHide,
 }: {
@@ -78,6 +79,8 @@ export function LiveChat({
   labels: LiveChatLabels;
   /** পুরো screen-এ পাশের চ্যাট: উপরে লুকানোর button */
   full: boolean;
+  /** Page-এ (পুরো screen না) desktop-এ লুকানো যায় — ভিডিও চলার সময় (D-201) */
+  hideable?: boolean;
   /** পুরো screen-এ menu-কে ওই element-এর ভেতরে রাখতে হয়, নইলে দেখা যায় না */
   portalContainer: HTMLElement | null;
   onHide: () => void;
@@ -142,12 +145,16 @@ export function LiveChat({
     <section aria-label={labels.title} className="flex min-h-0 flex-1 flex-col bg-background">
       <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b px-4">
         <h2 className="text-base font-bold">{labels.title}</h2>
-        {full && (
+        {(full || hideable) && (
           <button
             type="button"
             onClick={onHide}
             aria-label={labels.hide}
-            className={cn("-mr-2 grid size-11 place-items-center rounded-full hover:bg-muted", focusRing)}
+            className={cn(
+              "-mr-2 grid size-11 place-items-center rounded-full hover:bg-muted",
+              !full && "max-lg:hidden",
+              focusRing
+            )}
           >
             <XIcon aria-hidden="true" className="size-5" />
           </button>
