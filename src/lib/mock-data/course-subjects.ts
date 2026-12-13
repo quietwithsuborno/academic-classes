@@ -51,7 +51,7 @@ export function getMockQuestionBank(courseSlugs: string[]): QuestionBankSubject[
         title: chapter.title,
         topics: chapter.lectures.map((lecture) => ({ id: `${subject.id}-${lecture.id}`, title: lecture.title })),
       })),
-      boardQuestionCount: 36,
+      boardCounts: { creative: 8, short: 3, mcq: 25 },
     }));
   });
 }

@@ -1,5 +1,7 @@
 // পরীক্ষা page-এর server → client data: সব লেখা server-এ চালু ভাষায় তৈরি (D-32)
 
+import type { BoardQuestionKind } from "@/lib/types";
+
 type InCourse = { courseSlug: string; subjectId: string };
 
 export type LiveExamItem = InCourse & {
@@ -66,6 +68,6 @@ export type BankSubject = {
   id: string;
   name: string;
   courseSlug: string;
-  boardQuestionCount: number;
+  boardCounts: Record<BoardQuestionKind, number>;
   chapters: (Option & { short: string; topics: Option[] })[];
 };

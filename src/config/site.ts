@@ -1,7 +1,7 @@
 // Site-এর সব setting এক জায়গায়: route, logo, link, খোলা প্রশ্নের অস্থায়ী মান।
 // কোনো link বা নম্বর বদলাতে হলে শুধু এই file বদলালেই হবে।
 
-import type { AuthStatus, CourseDetailDisplay, LocalizedText, NavItem, PortalNavKey, QuickAction } from "@/lib/types";
+import type { AuthStatus, CourseDetailDisplay, LocalizedText, NavItem, PortalNavKey, QuestionKind, QuickAction } from "@/lib/types";
 
 // ---------- Route (Screen Inventory-র ID সহ) ----------
 // এই page-গুলো এখনো বানানো হয়নি; click করলে আপাতত 404 আসবে, এটা স্বাভাবিক।
@@ -239,6 +239,19 @@ export const examSettings = {
   /** দেওয়া প্র্যাকটিস আর নিজে করা প্র্যাকটিস (EX-B05) */
   practiceRows: 2,
 } as const;
+
+// D-04 "নিজে প্র্যাকটিস করো" (D-207): প্রশ্নের ধরনের "কয়টি" ঘরের বাঁয়ে তিনটা সাজেশন। Admin বদলাতে/বন্ধ করতে পারবেন।
+export const selfPracticeSettings = {
+  showCountSuggestions: true,
+  countSuggestions: {
+    creative: [3, 5, 7],
+    mcq: [20, 25, 30],
+    short: [7, 10, 15],
+    knowledge: [5, 10, 15],
+    comprehension: [5, 8, 10],
+    math: [3, 5, 7],
+  },
+} as const satisfies { showCountSuggestions: boolean; countSuggestions: Record<QuestionKind, readonly number[]> };
 export const HOMEWORK_PAGE_SIZE = 3;
 
 // Home-এ কোর্সসমূহ section-এ কয়টা card (Spec 2.3): mobile-এ ২, desktop-এ ৪

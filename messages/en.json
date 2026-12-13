@@ -692,11 +692,11 @@
       "choose": "Choose",
       "chapterFirst": "Choose a chapter first",
       "kinds": "Question types and count",
-      "kindsHint": "Tick the types you want and write how many questions",
+      "kindsHint": "Tick the types you want, then pick a suggestion or type how many questions",
       "countPlaceholder": "No.",
       "countLabel": "{kind}: how many questions",
       "board": "Board exam format",
-      "boardHint": "All question types in the numbers used in board exams. You don't need to fill in the numbers above.",
+      "boardHint": "Questions come in the same numbers as the board exam. Untick creative, short or multiple choice if you don't want them.",
       "total": "{count} questions in total",
       "start": "Start practice",
       "kind": {
@@ -711,6 +711,15 @@
         "easy": "Easy",
         "medium": "Medium",
         "hard": "Hard"
+      },
+      "suggestion": "{count}",
+      "suggestionLabel": "{kind}: {count} questions",
+      "increase": "increase",
+      "decrease": "decrease",
+      "select": {
+        "selectAll": "Select all",
+        "clear": "Clear all",
+        "selectedCount": "{count} selected"
       }
     },
     "noTaken": "You haven't taken any live exam yet.",

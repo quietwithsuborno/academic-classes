@@ -724,9 +724,12 @@ export type QuestionKind = "creative" | "mcq" | "short" | "knowledge" | "compreh
 export interface QuestionBankSubject extends CourseSubject {
   courseSlug: string;
   chapters: { id: string; number: number; title: LocalizedText; topics: { id: string; title: LocalizedText }[] }[];
-  /** "বোর্ড পরীক্ষার কাঠামো"-য় মোট কয়টি প্রশ্ন; Admin প্রতি বিষয়ে ঠিক করেন */
-  boardQuestionCount: number;
+  /** "বোর্ড পরীক্ষার কাঠামো"-য় কোন ধরনের কয়টি প্রশ্ন; Admin প্রতি বিষয়ে ঠিক করেন (D-207) */
+  boardCounts: Record<BoardQuestionKind, number>;
 }
+
+/** বোর্ড কাঠামোয় যে ধরনগুলো student চাইলে বাদ দিতে পারে (D-207) */
+export type BoardQuestionKind = "creative" | "short" | "mcq";
 
 /** Student নিজে বেছে যে প্র্যাকটিস দিয়েছে (EX-B05 #৪) */
 export interface SelfPractice {

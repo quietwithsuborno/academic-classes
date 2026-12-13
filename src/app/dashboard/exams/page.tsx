@@ -276,7 +276,7 @@ async function ExamsContent({ searchParams }: Props) {
         id: subject.id,
         name: localize(subject.name, locale),
         courseSlug: subject.courseSlug,
-        boardQuestionCount: subject.boardQuestionCount,
+        boardCounts: subject.boardCounts,
         chapters: subject.chapters.map((chapter) => {
           const short = t("practice.chapter", { number: n(chapter.number) });
           return {
@@ -337,6 +337,15 @@ async function ExamsContent({ searchParams }: Props) {
             boardHint: t("form.boardHint"),
             total: t.raw("form.total"),
             start: t("form.start"),
+            suggestion: t.raw("form.suggestion"),
+            suggestionLabel: t.raw("form.suggestionLabel"),
+            increase: t("form.increase"),
+            decrease: t("form.decrease"),
+            select: {
+              selectAll: t("form.select.selectAll"),
+              clear: t("form.select.clear"),
+              selectedCount: t.raw("form.select.selectedCount"),
+            },
             kind: kindLabels,
             level: levelLabels,
           },
