@@ -24,7 +24,7 @@ export const routes = {
   courseSubjects: (slug: string) => `/dashboard/courses/${slug}/subjects`, // D-11 বিষয়ের তালিকা
   lecture: (slug: string, lectureId: string, startAt = 0) =>
     `/dashboard/courses/${slug}/lectures/${lectureId}${startAt > 0 ? `?t=${startAt}` : ""}`, // D-10 (এখনো বানানো হয়নি, D-140)
-  liveClass: (slug: string, lectureId: string) => `/dashboard/courses/${slug}/live/${lectureId}`, // লাইভ ক্লাসের screen (design পরে)
+  liveClass: (slug: string, lectureId: string) => `/dashboard/courses/${slug}/live/${lectureId}`, // D-15 লাইভ ক্লাসের screen
   routine: "/dashboard/routine", //              D-03
   exams: "/dashboard/exams", //                  D-04
   practiceExams: "/dashboard/exams?tab=practice", // D-04-এর প্র্যাকটিস tab (D-B22)
@@ -34,11 +34,11 @@ export const routes = {
   newPractice: (query: string) => `/dashboard/exams/practice/new?${query}`, // D-08, নিজে বাছা প্র্যাকটিস
   practiceSolution: (practiceId: string) => `/dashboard/exams/practice/${practiceId}/solution`, // D-08 প্র্যাকটিসের সমাধান (XM-7)
   homework: "/dashboard/homework", //            D-05
-  homeworkScript: (id: string) => `/dashboard/homework/${id}/script`, // D-16 দাগানো খাতা (এখনো বানানো হয়নি)
+  homeworkScript: (id: string) => `/dashboard/homework/${id}/script`, // D-16 দাগানো খাতা
   results: "/dashboard/results", //              D-06
   marksheet: (examId: string) => `/dashboard/results/${examId}`, // D-06 মার্কশিট
   solution: (examId: string) => `/dashboard/results/${examId}/solution`, // D-08 সমাধান (RS-B07, XM-B16)
-  answerScript: (examId: string) => `/dashboard/results/${examId}/script`, // দাগানো খাতা (design পরে)
+  answerScript: (examId: string) => `/dashboard/results/${examId}/script`, // D-16 দাগানো খাতা
   submittedScript: (examId: string) => `/dashboard/exams/${examId}/script`, // জমা দেওয়া CQ খাতা, দাগ ছাড়া (D-205)
   leaderboard: "/dashboard/leaderboard", //      D-07
   examLeaderboard: (examId: string) => `/dashboard/leaderboard?exam=${examId}`, // D-07, সেই পরীক্ষা বাছাই করা
