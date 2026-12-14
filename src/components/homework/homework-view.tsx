@@ -89,19 +89,22 @@ export function HomeworkView({
 
   return (
     <div className="flex flex-col gap-3 lg:gap-[18px]">
-      <h1 className="text-[22px] font-bold lg:text-[28px]">{labels.title}</h1>
-      <CourseSubjectFilter
-        courses={courses}
-        course={course}
-        subject={subject}
-        onChange={(nextCourse, nextSubject) => {
-          setCourse(nextCourse);
-          setSubject(nextSubject);
-          setLimits(START_LIMITS);
-        }}
-        labels={labels.filter}
-        allCourses={labels.allCourses}
-      />
+      {/* শিরোনাম বামে, কোর্স-বিষয়ের dropdown একই সারিতে ডানে (developer, D-210; পরীক্ষা page-এর মতো); mobile-এ নিচে */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-4">
+        <h1 className="text-[22px] font-bold md:pb-1.5 lg:text-[28px]">{labels.title}</h1>
+        <CourseSubjectFilter
+          courses={courses}
+          course={course}
+          subject={subject}
+          onChange={(nextCourse, nextSubject) => {
+            setCourse(nextCourse);
+            setSubject(nextSubject);
+            setLimits(START_LIMITS);
+          }}
+          labels={labels.filter}
+          allCourses={labels.allCourses}
+        />
+      </div>
       <PortalTabs<HomeworkTab>
         label={labels.tabs}
         selected={tab}

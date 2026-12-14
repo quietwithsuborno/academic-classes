@@ -274,3 +274,15 @@
     }
   }
 }
+
+/* ---------- রেজাল্টের সারাংশ card (D-211) ---------- */
+/* গড় নম্বরের দাগ বাঁ থেকে ভরে ওঠে: শুধু transform (scaleX), D-39। Reduce motion-এ class-এ animation বন্ধ। */
+@theme inline {
+  --animate-bar-grow: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

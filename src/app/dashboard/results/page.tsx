@@ -4,15 +4,16 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ClipboardXIcon } from "lucide-react";
-import { CourseSwitcher, type CourseSwitcherItem } from "@/components/portal/course-switcher";
-import { readSubjectFilter, SubjectFilterChip } from "@/components/portal/subject-filter";
-import { ResultList, type ResultRowData } from "@/components/results/result-list";
-import { ResultSummary } from "@/components/results/result-summary";
+import type { FilterCourse } from "@/components/portal/course-subject-filter";
+import { readSubjectFilter } from "@/components/portal/subject-filter";
+import type { ResultRowData } from "@/components/results/result-list";
+import { ResultsView, type ResultItem } from "@/components/results/results-view";
 import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { requireStudent } from "@/lib/mock-data/auth";
+import { getMockCourseSubjects } from "@/lib/mock-data/course-subjects";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockResults } from "@/lib/mock-data/results";
 import { formatDayMonth } from "@/lib/schedule-format";
@@ -39,7 +40,8 @@ export default function ResultsPage({ searchParams }: Props) {
   );
 }
 
-// D-06 রেজাল্ট (spec 11, wireframe 01/03): শুধু লাইভ পরীক্ষা (RS-B02), কোর্স ধরে আলাদা (chip), উপরে ৩টি সারাংশ,
+// D-06 রেজাল্ট (spec 11, wireframe 01/03): শুধু লাইভ পরীক্ষা (RS-B02), কোর্স আর বিষয়ের dropdown শিরোনামের ডানে
+// (D-210; আগে কোর্সের chip আর বিষয়ের "✕" chip), উপরে ৩টি সারাংশ,
 // নিচে রেজাল্টের তালিকা নতুনটা আগে। প্রকাশিত / খাতা দেখা চলছে / অংশ নাওনি — অবস্থা ধরে নম্বর, মেধাক্রম আর button
 // (RS-B03); সব লেখা এখানে, server-এ।
 async function ResultsContent({ searchParams }: Props) {
@@ -133,57 +135,68 @@ async function ResultsContent({ searchParams }: Props) {
     };
   };
 
-  const listLabels = (course: string) => ({
-    table: t("tableLabel", { course }),
-    columns: {
-      date: t("columns.date"),
-      exam: t("columns.exam"),
-      score: t("columns.score"),
-      rank: t("columns.rank"),
-      action: t("columns.action"),
-    },
-    rankLabel: t("rankLabel"),
-    dash: "—",
-    dashLabel: t("noValue"),
-  });
+  const items: ResultItem[] = courses.flatMap(({ results }) =>
+    results.map((result) => ({
+      courseSlug: result.courseSlug,
+      subjectId: result.subjectId,
+      status: result.status,
+      percent: result.status === "published" ? (result.score / result.totalMarks) * 100 : null,
+      row: toRow(result),
+    }))
+  );
+  const filterCourses: FilterCourse[] = courses.map(({ summary }) => ({
+    slug: summary.courseSlug,
+    name: courseNames.get(summary.courseSlug) ?? summary.courseSlug,
+    subjects: getMockCourseSubjects(summary.courseSlug).map((subject) => ({
+      id: subject.id,
+      name: localize(subject.name, locale),
+    })),
+  }));
+  const leaderboard = Object.fromEntries(
+    courses.map(({ summary }) => [
+      summary.courseSlug,
+      {
+        value: summary.leaderboardRank === null ? "—" : t("summary.rank", { rankText: n(summary.leaderboardRank) }),
+        href: routes.leaderboard,
+      },
+    ])
+  );
+  const initialCourse = filterCourses.some((course) => course.slug === courseParam) ? courseParam : filterCourses[0].slug;
+  const initialSubject = subjectFilter?.courseSlug === initialCourse ? subjectFilter.subjectId : "";
 
-  const items: CourseSwitcherItem[] = courses.map(({ summary, results: allResults }) => {
-    const name = courseNames.get(summary.courseSlug) ?? summary.courseSlug;
-    const filter = subjectFilter?.courseSlug === summary.courseSlug ? subjectFilter : null;
-    const results = filter ? allResults.filter((result) => result.subjectId === filter.subjectId) : allResults;
-    const published = results.filter((result) => result.status === "published");
-    // গড়: প্রকাশিত পরীক্ষার % এর গড়; "দিয়েছ": অংশ নেওয়া সব (খাতা দেখা চলছে-সহ)
-    const average =
-      published.length > 0
-        ? Math.round(published.reduce((sum, result) => sum + (result.score / result.totalMarks) * 100, 0) / published.length)
-        : null;
-    const attempted = results.filter((result) => result.status !== "absent").length;
-    return {
-      slug: summary.courseSlug,
-      name,
-      panel: (
-        <div className="flex flex-col gap-3 lg:gap-[18px]">
-          {filter && <SubjectFilterChip filter={filter} clearHref={`${routes.results}?course=${summary.courseSlug}`} />}
-          <ResultSummary
-            data={{
-              attempted: { value: n(attempted), label: t("summary.attempted") },
-              average: { value: average === null ? "—" : formatPercent(average, locale), label: t("summary.average") },
-              leaderboard: {
-                value: summary.leaderboardRank === null ? "—" : t("summary.rank", { rankText: n(summary.leaderboardRank) }),
-                label: t("summary.leaderboard"),
-                href: routes.leaderboard,
-              },
-            }}
-          />
-          {results.length > 0 ? (
-            <ResultList rows={results.map(toRow)} labels={listLabels(name)} />
-          ) : (
-            <p className="rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">{t("empty")}</p>
-          )}
-        </div>
-      ),
-    };
-  });
-
-  return <CourseSwitcher key={`${courseParam}/${subjectFilter?.subjectId ?? ""}`} initialSlug={courseParam || undefined} title={t("pageTitle")} groupLabel={t("coursesGroup")} courses={items} />;
+  return (
+    <ResultsView
+      // D-09-এর "এই কোর্সের/বিষয়ের" link থেকে এলে বাছাই নতুন করে
+      key={`${initialCourse}/${initialSubject}`}
+      courses={filterCourses}
+      leaderboard={leaderboard}
+      items={items}
+      initialCourse={initialCourse}
+      initialSubject={initialSubject}
+      locale={locale}
+      labels={{
+        title: t("pageTitle"),
+        filter: { course: t("filter.course"), subject: t("filter.subject"), allSubjects: t("filter.allSubjects") },
+        summary: {
+          attempted: t("summary.attempted"),
+          average: t("summary.average"),
+          leaderboard: t("summary.leaderboard"),
+        },
+        empty: t("empty"),
+        table: t.raw("tableLabel"),
+        list: {
+          columns: {
+            date: t("columns.date"),
+            exam: t("columns.exam"),
+            score: t("columns.score"),
+            rank: t("columns.rank"),
+            action: t("columns.action"),
+          },
+          rankLabel: t("rankLabel"),
+          dash: "—",
+          dashLabel: t("noValue"),
+        },
+      }}
+    />
+  );
 }

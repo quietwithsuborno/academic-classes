@@ -544,7 +544,12 @@
     "empty": "You haven't taken a live exam in this course yet",
     "noCourses": "Your courses have no live exams, so there are no results",
     "goToExams": "Go to exams",
-    "noValue": "None"
+    "noValue": "None",
+    "filter": {
+      "course": "Course",
+      "subject": "Subject",
+      "allSubjects": "All subjects"
+    }
   },
   "Marksheet": {
     "pageTitle": "Marksheet",

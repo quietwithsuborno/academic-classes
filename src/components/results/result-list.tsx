@@ -26,7 +26,8 @@ export type ResultRowData = {
   secondary: Action;
 };
 
-type Labels = { table: string; columns: { date: string; exam: string; score: string; rank: string; action: string }; rankLabel: string; dash: string; dashLabel: string };
+export type ResultListLabels = { table: string; columns: { date: string; exam: string; score: string; rank: string; action: string }; rankLabel: string; dash: string; dashLabel: string };
+type Labels = ResultListLabels;
 
 const buttonBase =
   "flex h-11 items-center justify-center rounded-lg px-3.5 text-[15px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -83,13 +84,14 @@ function Dash({ labels }: { labels: Labels }) {
   );
 }
 
+// সাধারণ পাতলা border; mouse নিলে (বা ভেতরে focus) গোলাপি border, হালকা ছায়া আর সারিটা একটু উপরে ওঠে (D-212)।
+// আগে "নতুন" সারিতে সবসময় গোলাপি border ছিল — এখন "নতুন" tag-ই যথেষ্ট।
 const rowFrame = (row: ResultRowData) =>
   cn(
-    "rounded-xl bg-card",
-    row.badge?.tone === "new"
-      ? "border-[1.5px] border-primary shadow-[0_6px_18px_rgb(0_0_0/0.10)] dark:shadow-[0_6px_18px_rgb(0_0_0/0.45)]"
-      : "border",
-    row.badge?.tone === "absent" && "opacity-85"
+    "rounded-xl border bg-card transition-[transform,border-color,box-shadow,opacity] duration-200",
+    "hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_8px_20px_rgb(0_0_0/0.08)] dark:hover:shadow-[0_8px_20px_rgb(0_0_0/0.45)]",
+    "focus-within:border-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+    row.badge?.tone === "absent" && "opacity-85 hover:opacity-100"
   );
 
 const desktopGrid = "grid grid-cols-[100px_minmax(0,1fr)_120px_100px_300px] items-center gap-4";
