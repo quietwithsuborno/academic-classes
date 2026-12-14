@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { PortalSelect } from "@/components/portal/course-subject-filter";
-import { filledButton } from "@/components/portal/portal-buttons";
+import { filledButtonLg } from "@/components/common/buttons";
 import { routes, selfPracticeSettings } from "@/config/site";
 import { fillText } from "@/lib/fill-text";
 import { formatNumber } from "@/lib/format";
@@ -132,7 +132,7 @@ export function SelfPracticeForm({
   }).toString();
 
   return (
-    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3 rounded-[10px] border bg-card p-4">
       <h2 id={`${id}-title`} className="text-[17px] font-bold">
         {labels.title}
       </h2>
@@ -315,7 +315,7 @@ export function SelfPracticeForm({
             {fillText(labels.total, { count: n(total) })}
           </p>
           {ready && (
-            <Link href={routes.newPractice(query)} prefetch={false} className={cn(filledButton, "w-full md:w-[220px]")}>
+            <Link href={routes.newPractice(query)} prefetch={false} className={cn(filledButtonLg, "w-full md:w-[220px]")}>
               {labels.start}
             </Link>
           )}

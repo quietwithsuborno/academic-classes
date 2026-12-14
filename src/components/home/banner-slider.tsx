@@ -107,7 +107,8 @@ export function BannerSlider({
             <span
               key={banner.id}
               className={cn(
-                "h-1.5 rounded-full transition-all motion-reduce:transition-none",
+                // চওড়া হঠাৎ বদলায়, শুধু রং ধীরে (D-39: width animate না)
+                "h-1.5 rounded-full transition-colors motion-reduce:transition-none",
                 index === selected ? "w-[22px] bg-primary" : "w-1.5 bg-foreground/25"
               )}
             />

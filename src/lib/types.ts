@@ -697,9 +697,33 @@ export interface LiveExam {
   /** জমা দিলে; MCQ-এর নম্বর সাথে সাথে, CQ থাকলে বাকিটা `cqResultInDays`-এর মধ্যে */
   submission: {
     submittedAt: string;
+    /** সময় শেষে নিজে জমা হয়েছে (XM-B11) */
+    autoSubmitted: boolean;
     mcqScore: { score: number; total: number } | null;
+    /** সঠিক/ভুল/দাওনি (XM-B12); পুরোনো জমায় না থাকতে পারে */
+    mcqBreakdown: { correct: number; wrong: number; skipped: number; markPerCorrect: number; negativePerWrong: number } | null;
     cqResultInDays: { min: number; max: number } | null;
+    /** CQ থাকলে খাতার কয়টি পাতা জমা (০ = খাতা দেয়নি); অজানা হলে null */
+    cqPages: number | null;
   } | null;
+}
+
+/** পরীক্ষার একটা CQ (D-08, XM-B06): উদ্দীপক আর ক–ঘ, প্রতিটির নম্বর। Student খাতায় লিখে ছবি দেয়। */
+export interface CqQuestion {
+  id: string;
+  stem: LocalizedText;
+  parts: { text: LocalizedText; marks: number }[];
+}
+
+/** পরীক্ষার একটা MCQ (D-08, XM-B03)। সঠিক উত্তর এখানে নেই — জমার আগে student-এর কাছে যায় না, server-এ মেলানো হয়। */
+export interface McqQuestion {
+  id: string;
+  text: LocalizedText;
+  /** ৪টা option, ক–ঘ ক্রমে */
+  options: LocalizedText[];
+  marks: number;
+  /** প্রশ্নের ছবি/চিত্র (mock-এ শুধু বর্ণনা, আসলে ছবির URL) */
+  figure?: LocalizedText;
 }
 
 /** কোর্স থেকে দেওয়া প্র্যাকটিস পরীক্ষা, লেকচার ধরে (EX-B05); `bestScore` null = এখনো দেয়নি */

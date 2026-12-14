@@ -11,6 +11,8 @@ import { formatNumber } from "@/lib/format";
 import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockNotifications } from "@/lib/mock-data/notifications";
 import { getMockPageSettings } from "@/lib/mock-data/pages";
+import { cn } from "@/lib/utils";
+import { filledButton } from "@/components/common/buttons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Notifications");
@@ -35,7 +37,7 @@ export default async function NotificationsPage() {
       <StateBox title={t("pageTitle")} icon={<WifiOffIcon aria-hidden="true" className="size-8 text-muted-foreground" />}>
         <p className="text-base font-semibold text-foreground">{t("errorTitle")}</p>
         <p>{t("errorText")}</p>
-        <RetryButton className="mt-2 flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-70">
+        <RetryButton className={cn(filledButton, "mt-2 px-5 text-sm disabled:opacity-70")}>
           {t("retry")}
         </RetryButton>
       </StateBox>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BellIcon } from "lucide-react";
 import { mockMarkAllNotificationsRead } from "@/lib/mock-data/notifications-actions";
 import { cn } from "@/lib/utils";
+import { filledButton } from "@/components/common/buttons";
 import { NotificationIcon, useOpenNotification } from "./notification-item";
 import type { NotificationRow } from "./notification-rows";
 
@@ -134,7 +135,7 @@ export function NotificationBell({
                       <Link
                         href={row.joinHref}
                         onClick={close}
-                        className="relative z-10 mt-1.5 flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className={cn(filledButton, "relative z-10 mt-1.5 text-sm")}
                       >
                         {labels.joinClass}
                       </Link>

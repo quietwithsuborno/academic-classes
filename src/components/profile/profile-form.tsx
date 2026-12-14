@@ -11,7 +11,7 @@ import {
   type ProfileGradeOption,
   type ProfileGroupOption,
 } from "@/components/auth/profile-prompt";
-import { filledButton, outlineButton } from "@/components/portal/portal-buttons";
+import { filledButton, filledButtonLg, outlineButton, outlineButtonLg } from "@/components/common/buttons";
 import { fillText } from "@/lib/fill-text";
 import { mockSaveProfile } from "@/lib/mock-data/profile-actions";
 import {
@@ -239,7 +239,7 @@ export function ProfileForm({
           event.preventDefault();
           save();
         }}
-        className="flex flex-col gap-4 rounded-xl border bg-card p-4 lg:p-6"
+        className="flex flex-col gap-4 rounded-[10px] border bg-card p-4 lg:p-6"
       >
         <h2 id="profile-form-title" tabIndex={-1} className="text-lg font-bold outline-none">
           {labels.title}
@@ -325,10 +325,10 @@ export function ProfileForm({
           </p>
         </div>
         <div className="flex gap-3">
-          <button type="button" onClick={onCancel} className={cn(outlineButton, "flex-1 md:flex-none md:px-6")}>
+          <button type="button" onClick={onCancel} className={cn(outlineButtonLg, "flex-1 md:flex-none md:px-6")}>
             {labels.cancel}
           </button>
-          <button type="submit" disabled={isSaving} aria-busy={isSaving} className={cn(filledButton, "flex-1 md:flex-none md:px-8")}>
+          <button type="submit" disabled={isSaving} aria-busy={isSaving} className={cn(filledButtonLg, "flex-1 md:flex-none md:px-8")}>
             {isSaving ? labels.saving : labels.save}
           </button>
         </div>

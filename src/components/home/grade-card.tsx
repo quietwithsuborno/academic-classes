@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronRightIcon, GraduationCapIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGradeFilter } from "./grade-filter-context";
+import { cardHover } from "@/components/common/card";
 
 // একটা শ্রেণির card (wireframe 01, 02)।
 // এটা "#courses"-এর link। Click-এ বাছা শ্রেণি context-এ জমা হয় (D-29), আর
@@ -42,10 +43,10 @@ export function GradeCard({ grade }: { grade: GradeCardData }) {
       href="#courses"
       onClick={handleClick}
       className={cn(
-        "group flex min-h-[140px] flex-col gap-2.5 rounded-xl border-[1.5px] bg-card p-4 text-card-foreground",
-        "transition-[translate,border-color,background-color,box-shadow] duration-200 ease-out",
-        "hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_10px_24px_rgb(0_0_0/0.08)]",
-        "focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
+        "group flex min-h-[140px] flex-col gap-2.5 rounded-[10px] border-[1.5px] bg-card p-4 text-card-foreground",
+        cardHover,
+        "transition-[translate,border-color,background-color,box-shadow]",
+        "focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         "lg:min-h-[120px] lg:flex-row lg:items-center lg:gap-[18px] lg:rounded-[10px] lg:p-6",
         isSelected ? "border-primary bg-secondary" : "border-input"

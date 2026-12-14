@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cardHover } from "@/components/common/card";
+import { cn } from "@/lib/utils";
 
 export type MoreCourseItem = { slug: string; href: string; name: string; imageUrl: string; priceText: string };
 
@@ -39,7 +41,10 @@ export function MoreCourses({
           <li key={course.slug} className="w-[230px] shrink-0 snap-start md:w-auto md:min-w-0">
             <Link
               href={course.href}
-              className="flex items-center gap-2.5 rounded-[10px] border bg-card p-2 transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className={cn(
+                "flex items-center gap-2.5 rounded-[10px] border bg-card p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                cardHover
+              )}
             >
               <span className="relative aspect-video w-[72px] shrink-0 overflow-hidden rounded-md bg-muted">
                 <Image src={course.imageUrl} alt="" fill sizes="72px" className="object-cover" />

@@ -8,6 +8,7 @@ import type { LearningSubject } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { LectureRow } from "./lecture-row";
 import type { LoadedCourse } from "./load-course";
+import { EmptyNote } from "@/components/common/empty-state";
 
 // অধ্যায়ের box (CC-B02): শুরুতে শুধু চলতি অধ্যায় খোলা, একাধিক একসাথে খোলা যায়। খোলা-বন্ধ browser-এর নিজের
 // `<details>`, তাই JavaScript লাগে না।
@@ -27,7 +28,7 @@ export async function ChapterList({ data, subject }: { data: LoadedCourse; subje
         {t("lectureList")}
       </h2>
       {subject.chapters.length === 0 && (
-        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">{t("noChapters")}</p>
+        <EmptyNote>{t("noChapters")}</EmptyNote>
       )}
       {subject.chapters.map((chapter) => {
         const statuses = chapter.lectures.map((lecture) => lectureStatus(learning, subject, lecture, now));
@@ -42,11 +43,11 @@ export async function ChapterList({ data, subject }: { data: LoadedCourse; subje
             key={chapter.id}
             open={isCurrent}
             className={cn(
-              "group rounded-xl border bg-card",
+              "group rounded-[10px] border bg-card",
               isCurrent && "border-primary/60 shadow-[0_4px_14px_rgb(0_0_0/0.10)] dark:shadow-[0_4px_14px_rgb(0_0_0/0.45)]"
             )}
           >
-            <summary className="flex min-h-[70px] cursor-pointer list-none items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-4 [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-[70px] cursor-pointer list-none items-center gap-2.5 rounded-[10px] px-3 py-2.5 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-4 [&::-webkit-details-marker]:hidden">
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] text-muted-foreground">{t("chapter", { number: n(chapter.number) })}</p>
                 <h3 className="text-base leading-snug font-bold lg:text-[17px]">{localize(chapter.title, locale)}</h3>

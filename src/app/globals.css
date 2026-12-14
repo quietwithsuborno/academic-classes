@@ -43,6 +43,8 @@
   --color-brand-bright: var(--brand-bright);
   --color-brand-deep: var(--brand-deep);
   --color-whatsapp: var(--whatsapp);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -70,6 +72,8 @@
   --accent: #fdeef5;                /* hover-এর হালকা pink */
   --accent-foreground: #b6005b;
   --destructive: oklch(0.577 0.245 27.325);
+  --success: #047857;               /* সফল/সঠিক/ফ্রি — এক সবুজ (আগের emerald-700); 5.48:1 সাদার উপর */
+  --success-foreground: #ffffff;
 
   --border: #dcdcdc;
   --input: #b0b0b0;
@@ -114,6 +118,8 @@
   --accent: #3a1a2a;
   --accent-foreground: #ffd1e3;
   --destructive: oklch(0.704 0.191 22.216);
+  --success: #34d399;               /* আগের emerald-400 */
+  --success-foreground: #121212;    /* সবুজের উপর গাঢ় লেখা, primary-র মতো */
 
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 20%);

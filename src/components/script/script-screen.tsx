@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ArchiveXIcon, ChevronLeftIcon, DownloadIcon } from "lucide-react";
-import { focusRing, outlineButton } from "@/components/purchase/purchase-parts";
+import { ArchiveXIcon, DownloadIcon } from "lucide-react";
+import { focusRing } from "@/components/purchase/purchase-parts";
+import { FocusHeader } from "@/components/common/focus-header";
+import { outlineButtonLg } from "@/components/common/buttons";
 import { openQuestionConfig, routes, whatsappUrl } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatNumber } from "@/lib/format";
@@ -36,21 +38,7 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
         : t("homeworkSubtitle", { course: courseName, date: formatDayMonth(script.reviewedAt ?? script.submittedAt, locale) });
 
   const header = (
-    <header className="flex items-center gap-3 border-b bg-background px-3 py-2.5 md:px-5">
-      <Link
-        href={backHref}
-        aria-label={t("back")}
-        className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card transition-colors hover:border-primary hover:text-primary",
-          focusRing
-        )}
-      >
-        <ChevronLeftIcon aria-hidden="true" className="size-5" />
-      </Link>
-      <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[15px] font-bold lg:text-lg">{title}</h1>
-        <p className="truncate text-xs text-muted-foreground lg:text-sm">{subtitle}</p>
-      </div>
+    <FocusHeader title={title} subtitle={subtitle} backHref={backHref} backLabel={t("back")} titleAs="h1">
       {script.score !== null && (
         <p
           aria-label={t("scoreLabel", { score: n(script.score), total: n(script.totalMarks) })}
@@ -78,7 +66,7 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
           <span className="hidden lg:inline">{t("download")}</span>
         </a>
       )}
-    </header>
+    </FocusHeader>
   );
 
   if (script.status === "gone") {
@@ -90,7 +78,7 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
             <ArchiveXIcon aria-hidden="true" className="size-8 text-muted-foreground" />
             <h2 className="text-lg font-bold">{t("goneTitle")}</h2>
             <p className="text-[15px] text-muted-foreground">{t("goneText", { years: openQuestionConfig.scriptKeepYears })}</p>
-            <Link href={backHref} className={cn(outlineButton, "mt-2 min-h-11")}>
+            <Link href={backHref} className={cn(outlineButtonLg, "mt-2 min-h-11")}>
               {script.kind === "exam" ? t("goneExamCta") : t("goneHomeworkCta")}
             </Link>
           </div>

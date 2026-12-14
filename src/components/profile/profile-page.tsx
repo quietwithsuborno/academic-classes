@@ -22,7 +22,7 @@ import { ProfileShell, type ProfileRow } from "./profile-shell";
 /** ছবি: সর্বোচ্চ কত MB (PF-B07; অস্থায়ী মান, spec-এ [৫]) */
 const PHOTO_MAX_MB = 5;
 
-const card = "rounded-xl border bg-card";
+const card = "rounded-[10px] border bg-card";
 const rowLink =
   "flex min-h-[54px] w-full items-center gap-3 border-b px-1 text-[15px] font-semibold transition-colors last:border-b-0 hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 

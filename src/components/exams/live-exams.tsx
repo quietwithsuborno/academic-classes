@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ClockIcon, TimerIcon } from "lucide-react";
 import { LoadMoreButton } from "@/components/portal/load-more-button";
-import { disabledButton, filledButton, outlineButton } from "@/components/portal/portal-buttons";
+import { disabledButton, filledButton, outlineButton } from "@/components/common/buttons";
 import { fillText } from "@/lib/fill-text";
 import { formatNumber } from "@/lib/format";
 import type { Locale } from "@/lib/types";
@@ -62,7 +62,7 @@ export function LiveExamCard({
 }) {
   const { submitted } = exam;
   return (
-    <article className={cn("flex flex-col gap-2.5 rounded-xl bg-card p-4", submitted ? "border" : "border-2 border-primary")}>
+    <article className={cn("flex flex-col gap-2.5 rounded-[10px] bg-card p-4", submitted ? "border" : "border-2 border-primary")}>
       <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
         <span className="flex items-center gap-1.5 rounded bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
@@ -140,7 +140,7 @@ export function UpcomingExams({
               {dayExams.map((exam) => (
                 <li
                   key={exam.id}
-                  className="grid gap-1.5 rounded-xl border bg-card p-4 md:grid-cols-[160px_minmax(0,1fr)] md:items-center md:gap-x-5 xl:grid-cols-[170px_minmax(0,1fr)]"
+                  className="grid gap-1.5 rounded-[10px] border bg-card p-4 md:grid-cols-[160px_minmax(0,1fr)] md:items-center md:gap-x-5 xl:grid-cols-[170px_minmax(0,1fr)]"
                 >
                   <span className="text-[15px] font-semibold">{exam.windowText}</span>
                   <div className="flex min-w-0 flex-col gap-1.5">

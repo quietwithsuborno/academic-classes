@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CalendarCheckIcon, ClockIcon, LockIcon } from "lucide-react";
 import { ProgressBar } from "@/components/common/progress-bar";
 import { cn } from "@/lib/utils";
+import { cardHover } from "@/components/common/card";
+import { EmptyNote } from "@/components/common/empty-state";
 
 export type EnrolledCourseCard = {
   slug: string;
@@ -38,7 +40,7 @@ type Labels = {
 export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCourseCard[]; labels: Labels }) {
   if (courses.length === 0) {
     // একটা tab খালি হলে ছোট লেখা (MC-B06)
-    return <p className="rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">{labels.empty}</p>;
+    return <EmptyNote>{labels.empty}</EmptyNote>;
   }
 
   return (
@@ -47,7 +49,8 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
         <li key={course.slug} className="w-[142px] shrink-0 snap-start md:w-auto">
           <article
             className={cn(
-              "flex h-full flex-col gap-2 rounded-xl border-[1.5px] border-primary/45 bg-card p-2 shadow-[0_4px_14px_rgb(0_0_0/0.10)] transition-colors hover:border-primary",
+              "flex h-full flex-col gap-2 rounded-[10px] border-[1.5px] border-primary/45 bg-card p-2 shadow-[0_4px_14px_rgb(0_0_0/0.10)]",
+              cardHover,
               "md:gap-3 md:p-3 xl:flex-row xl:items-center xl:gap-[18px] xl:p-3.5",
               "dark:shadow-[0_4px_14px_rgb(0_0_0/0.45)]"
             )}

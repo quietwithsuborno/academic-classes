@@ -12,6 +12,7 @@ import { fillTemplate, maskPhones } from "@/lib/live-chat";
 import { currentTime } from "@/lib/schedule-format";
 import type { LiveChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { focusRing } from "@/components/common/buttons";
 
 export type LiveChatLabels = {
   title: string;
@@ -53,7 +54,6 @@ export type LiveChatMode = "open" | "teacherClosed" | "notStarted" | "closedUnti
 
 type ChatMessage = LiveChatMessage & { pending?: boolean };
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 // D-15-এর চ্যাট (LC-B07–B12): আমাদের নিজের চ্যাট, YouTube-এর না। Mock: মেসেজ শুধু এই browser-এ থাকে।
 // নিচে নতুন মেসেজ; মেসেজে চাপলে উত্তর/রিপোর্ট (নিজের হলে মোছা)। সংযোগ না থাকলে লেখা জমে থাকে, সংযোগ এলে যায়।

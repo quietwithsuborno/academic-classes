@@ -18,7 +18,7 @@ export function RoutineNotices({
   if (notices.length === 0) return null;
 
   return (
-    <section aria-labelledby={id} className="rounded-xl border bg-card px-4 pt-3 pb-1.5">
+    <section aria-labelledby={id} className="rounded-[10px] border bg-card px-4 pt-3 pb-1.5">
       <h2 id={id} className="mb-1 flex items-center gap-2 text-base font-bold">
         <MegaphoneIcon aria-hidden="true" className="size-[18px] text-primary" />
         {title}

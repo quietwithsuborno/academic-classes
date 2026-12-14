@@ -17,6 +17,7 @@ import {
 import { mockMarkNotificationRead } from "@/lib/mock-data/notifications-actions";
 import type { NotificationKind } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { filledButton } from "@/components/common/buttons";
 import type { NotificationRow } from "./notification-rows";
 
 const icons: Record<NotificationKind, typeof RadioIcon> = {
@@ -104,7 +105,7 @@ export function NotificationItem({ row, labels }: { row: NotificationRow; labels
           {row.joinHref && (
             <Link
               href={row.joinHref}
-              className="relative z-10 mt-1.5 flex h-11 w-fit items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
+              className={cn(filledButton, "relative z-10 mt-1.5 w-fit text-sm md:hidden")}
             >
               {labels.joinClass}
             </Link>
@@ -113,7 +114,7 @@ export function NotificationItem({ row, labels }: { row: NotificationRow; labels
         {row.joinHref && (
           <Link
             href={row.joinHref}
-            className="relative z-10 hidden h-10 shrink-0 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex"
+            className={cn(filledButton, "relative z-10 hidden shrink-0 text-sm md:flex")}
           >
             {labels.joinClass}
           </Link>

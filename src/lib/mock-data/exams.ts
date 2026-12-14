@@ -2,8 +2,11 @@
 // প্র্যাকটিস কোর্সের লেকচার থেকে। সময় এখনকার থেকে বানানো, তাই `await connection()`-এর পরে ডাকতে হবে (D-96)।
 
 import type { CourseLecture, ExamSetup, LiveExam, LocalizedText, PracticeExam, SelfPractice } from "@/lib/types";
+import { cookies } from "next/headers";
 import { getMockAccount } from "./auth";
 import { getMockCourseSubjects, getMockSubjectChapters } from "./course-subjects";
+import { SUBMIT_GRACE_MS, mockSubmissionFromCookies, readAttemptStart } from "./exam-submission";
+import { bestWithDevice, getMockDeviceSelfPractices } from "./practice";
 import { getMockStudentRoutines, routineEntryEnd } from "./routine";
 
 const DAY = 24 * 60 * 60_000;
@@ -14,6 +17,7 @@ const mcqCq = (cqCount: number, totalMarks: number): MockSetup => ({ format: "mc
 
 /** রুটিনের entry-র id ধরে exam setting; না থাকলে শুধু MCQ, প্রতি প্রশ্নে ১ নম্বর */
 const setups: Record<string, MockSetup> = {
+  live_exam_cq_now: mcqCq(4, 65),
   live_exam_submitted: mcqCq(4, 100),
   rt_math_hm_quiz: mcq(15, 0),
   rt_math_model: mcqCq(4, 100),
@@ -23,11 +27,15 @@ const setups: Record<string, MockSetup> = {
 
 export async function getMockLiveExams(): Promise<LiveExam[]> {
   const now = Date.now();
+  const store = await cookies();
   return (await getMockStudentRoutines())
     .flatMap((routine) => routine.entries)
     .flatMap((entry): LiveExam[] => {
       const endsAt = routineEntryEnd(entry);
-      if (entry.kind !== "live-exam" || Date.parse(endsAt) <= now) return [];
+      if (entry.kind !== "live-exam") return [];
+      // শেষ মুহূর্তে শুরু করা পরীক্ষা window শেষের পরেও একটু থাকে, যাতে জমা দেওয়া যায় (D-08 XM-B10)
+      const grace = readAttemptStart(store, entry.id) === null ? 0 : SUBMIT_GRACE_MS;
+      if (Date.parse(endsAt) + grace <= now) return [];
       const subjects = getMockCourseSubjects(entry.courseSlug);
       const setup = setups[entry.id] ?? mcq(entry.questionCount);
       const title: LocalizedText = {
@@ -35,24 +43,29 @@ export async function getMockLiveExams(): Promise<LiveExam[]> {
         en: `${entry.chapter.en ?? entry.chapter.bn} ${entry.topic.en ?? entry.topic.bn}`,
       };
       const mcqCount = entry.questionCount - setup.cqCount;
-      return [
-        {
-          examId: entry.id,
-          courseSlug: entry.courseSlug,
-          subjectId: subjects.find((subject) => subject.name.bn === entry.subject.bn)?.id ?? subjects[0]?.id ?? "",
-          title,
-          startsAt: entry.startsAt,
-          endsAt,
-          setup: { ...setup, mcqCount, durationMinutes: entry.durationMinutes },
-          submission: entry.submittedAt
-            ? {
-                submittedAt: entry.submittedAt,
-                mcqScore: mcqCount > 0 ? { score: Math.round(mcqCount * 0.8), total: mcqCount } : null,
-                cqResultInDays: setup.cqCount > 0 ? { min: 1, max: 2 } : null,
-              }
-            : null,
-        },
-      ];
+      const exam: Omit<LiveExam, "submission"> = {
+        examId: entry.id,
+        courseSlug: entry.courseSlug,
+        subjectId: subjects.find((subject) => subject.name.bn === entry.subject.bn)?.id ?? subjects[0]?.id ?? "",
+        title,
+        startsAt: entry.startsAt,
+        endsAt,
+        setup: { ...setup, mcqCount, durationMinutes: entry.durationMinutes },
+      };
+      // এই device-এ দেওয়া পরীক্ষা (D-08) আগে, না হলে রুটিনের নমুনা
+      const submission =
+        mockSubmissionFromCookies(store, exam, now) ??
+        (entry.submittedAt
+          ? {
+              submittedAt: entry.submittedAt,
+              autoSubmitted: false,
+              mcqScore: mcqCount > 0 ? { score: Math.round(mcqCount * 0.8), total: mcqCount } : null,
+              mcqBreakdown: null,
+              cqResultInDays: setup.cqCount > 0 ? { min: 1, max: 2 } : null,
+              cqPages: setup.cqCount > 0 ? 3 : null,
+            }
+          : null);
+      return [{ ...exam, submission }];
     })
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 }
@@ -71,6 +84,11 @@ const practiceByLecture: Record<string, { questionCount: number; bestScore: numb
   "ssc-bangla-1st-paper-l3": { questionCount: 10, bestScore: 6 },
 };
 
+/** D-08: লেকচারের প্র্যাকটিসের প্রশ্নসংখ্যা আর নমুনা সেরা নম্বর (D-04-এর তালিকা বা D-09-এর সারি যেটায় আছে) */
+export function getMockLecturePracticeSeed(lecture: CourseLecture) {
+  return practiceByLecture[lecture.id] ?? getMockLecturePractice(lecture);
+}
+
 /** D-09-এর প্র্যাকটিসের সারি: লেকচারে প্র্যাকটিস থাকলে তার প্রশ্নসংখ্যা আর সেরা নম্বর */
 export function getMockLecturePractice(lecture: CourseLecture) {
   if (!lecture.hasPracticeExam) return null;
@@ -83,6 +101,7 @@ async function seedEnrolled(): Promise<string[]> {
 }
 
 export async function getMockPracticeExams(): Promise<PracticeExam[]> {
+  const store = await cookies();
   return (await seedEnrolled()).flatMap((courseSlug) =>
     getMockSubjectChapters(courseSlug).flatMap((subject) => subject.chapters.flatMap((chapter, chapterIndex) =>
       chapter.lectures.flatMap((lecture, lectureIndex): PracticeExam[] => {
@@ -97,7 +116,9 @@ export async function getMockPracticeExams(): Promise<PracticeExam[]> {
             chapterTitle: chapter.title,
             lectureNumber: lectureIndex + 1,
             lectureTitle: lecture.title,
-            ...practice,
+            questionCount: practice.questionCount,
+            // এই device-এ দেওয়া প্র্যাকটিস (D-08) মিলিয়ে
+            bestScore: bestWithDevice(store, lecture.id, practice.bestScore),
           },
         ];
       })
@@ -115,5 +136,9 @@ export async function getMockSelfPractices(): Promise<SelfPractice[]> {
     { id: "sp_3", courseSlug: "ssc-physics-full-course", subjectId: "physics", chapterNumbers: [1], questions: [{ kind: "creative", count: 2 }, { kind: "knowledge", count: 5 }], difficulties: ["easy"], takenAt: at(6), score: null },
     { id: "sp_4", courseSlug: "ssc-general-math", subjectId: "higher-math", chapterNumbers: [1], questions: [{ kind: "mcq", count: 10 }], difficulties: ["easy", "medium"], takenAt: at(4), score: { score: 7, total: 10 } },
   ];
-  return items.filter((item) => enrolled.includes(item.courseSlug));
+  // এই device-এ জমা দেওয়া নিজে বাছা প্র্যাকটিস (D-08) আগে
+  const fromDevice = await getMockDeviceSelfPractices();
+  return [...fromDevice, ...items]
+    .filter((item) => enrolled.includes(item.courseSlug))
+    .sort((a, b) => b.takenAt.localeCompare(a.takenAt));
 }

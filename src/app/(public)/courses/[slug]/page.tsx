@@ -83,7 +83,7 @@ function CourseDetailSkeleton() {
     <main aria-busy="true" className="pb-12 lg:pb-16">
       <div className="mx-auto max-w-page px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10 lg:px-6 lg:pt-0">
         <div className="hidden h-[200px] bg-muted [clip-path:inset(0_-100vmax)] [box-shadow:0_0_0_100vmax_var(--muted)] lg:block" />
-        <div className="h-[560px] animate-pulse rounded-xl border bg-card motion-reduce:animate-none lg:mt-10" />
+        <div className="h-[560px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none lg:mt-10" />
       </div>
     </main>
   );
@@ -347,7 +347,7 @@ async function CourseDetailContent({ params }: Props) {
   const breakdownTotal = Object.values(ratingBreakdown).reduce((sum, value) => sum + value, 0);
   const tr = await getTranslations("Review");
   const myReviewNode = myReview && (
-    <article aria-label={tr("mineTitle")} className="flex flex-col gap-2 rounded-xl border-[1.5px] border-primary bg-card p-3.5">
+    <article aria-label={tr("mineTitle")} className="flex flex-col gap-2 rounded-[10px] border-[1.5px] border-primary bg-card p-3.5">
       <div className="flex items-center gap-2.5">
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-[15px] font-semibold">{tr("mineTitle")}</span>

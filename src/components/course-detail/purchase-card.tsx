@@ -57,7 +57,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
     <aside
       aria-label={data.labels.region}
       className={cn(
-        "overflow-hidden rounded-xl border bg-card text-card-foreground",
+        "overflow-hidden rounded-[10px] border bg-card text-card-foreground",
         cardShadow,
         className
       )}
@@ -96,7 +96,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
               <span
                 className={cn(
                   "rounded-full px-2 py-px text-[13px] font-semibold whitespace-nowrap",
-                  data.isFree ? "bg-emerald-700 text-white" : "bg-primary text-primary-foreground"
+                  data.isFree ? "bg-success text-success-foreground" : "bg-primary text-primary-foreground"
                 )}
               >
                 {data.badgeText}
@@ -126,7 +126,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
             <span
               className={cn(
                 "text-[28px] leading-tight font-bold lg:text-[32px]",
-                data.isFree && "text-emerald-700 dark:text-emerald-400"
+                data.isFree && "text-success"
               )}
             >
               {data.priceText}

@@ -7,6 +7,7 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, MessageSquareTextIcon, Mi
 import { RetryButton } from "@/components/ebook/retry-button";
 import type { ScriptMark } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { focusRing } from "@/components/common/buttons";
 
 export type ScriptViewComment = { number: number; numberText: string; x: number; y: number; text: string; markerLabel: string };
 
@@ -63,7 +64,6 @@ export type ScriptViewData = {
   };
 };
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const iconButton = cn(
   "flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card transition-colors hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40",
   focusRing

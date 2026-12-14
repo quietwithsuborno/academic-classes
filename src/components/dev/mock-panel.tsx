@@ -20,6 +20,7 @@ import {
 } from "@/lib/mock-data/mock-panel-actions";
 import type { AuthStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { focusRing } from "@/components/common/buttons";
 
 type MockPanelLabels = {
   trigger: string;
@@ -57,7 +58,6 @@ type MockPanelLabels = {
   close: string;
 };
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /** বাছাইয়ের button (filter-এর মতো `aria-pressed`; বাছা = pink ভরাট) */
 function Choice({

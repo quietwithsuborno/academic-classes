@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { outlineButton } from "@/components/common/buttons";
+import { cardHover } from "@/components/common/card";
 
 /** Card দেখানোর জন্য সব লেখা server-এ আগেই চালু ভাষায় তৈরি (D-32) */
 export type CourseCardData = {
@@ -36,8 +38,7 @@ export function CourseCard({
     <article
       className={cn(
         "flex flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground",
-        "transition-[translate,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_rgb(0_0_0/0.10)]",
-        "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        cardHover,
         className
       )}
     >
@@ -53,7 +54,7 @@ export function CourseCard({
           className={cn(
             "absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold",
             course.isFree
-              ? "bg-emerald-700 text-white"
+              ? "bg-success text-success-foreground"
               : "bg-primary text-primary-foreground"
           )}
         >
@@ -77,14 +78,14 @@ export function CourseCard({
           <span
             className={cn(
               "text-[19px] font-bold lg:text-xl",
-              course.isFree && "text-emerald-700 dark:text-emerald-400"
+              course.isFree && "text-success"
             )}
           >
             {course.priceText}
           </span>
           <Link
             href={course.href}
-            className="flex h-11 shrink-0 items-center rounded-md border border-primary px-3.5 text-[15px] font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={cn(outlineButton, "shrink-0 px-3.5")}
           >
             {detailsLabel}
           </Link>

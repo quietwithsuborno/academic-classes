@@ -1,9 +1,9 @@
 import type { PaymentStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/** অবস্থার রং: সফল সবুজ (ফ্রি কোর্সের মতো emerald, P-03); যাচাই চলছে secondary; মেলেনি/হয়নি destructive */
+/** অবস্থার রং: সফল সবুজ (`success`, ফ্রি কোর্সের মতো, P-03); যাচাই চলছে secondary; মেলেনি/হয়নি destructive */
 const tone: Record<PaymentStatus, string> = {
-  paid: "bg-emerald-700/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400",
+  paid: "bg-success/10 text-success dark:bg-success/15",
   checking: "bg-secondary text-secondary-foreground",
   reviewing: "bg-secondary text-secondary-foreground",
   rejected: "bg-destructive/10 text-destructive",

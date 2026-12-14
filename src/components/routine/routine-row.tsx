@@ -39,7 +39,7 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
     <div
       role="row"
       className={cn(
-        "grid grid-cols-[64px_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 rounded-xl bg-card p-3",
+        "grid grid-cols-[64px_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 rounded-[10px] bg-card p-3",
         "md:grid-cols-[88px_minmax(0,1fr)_170px] md:items-center md:px-4",
         routineGridClass,
         "xl:py-3 xl:text-[15px]",

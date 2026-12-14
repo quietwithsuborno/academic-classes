@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { filledButton } from "@/components/common/buttons";
 import { SectionHeading } from "./section-heading";
 
 export type LiveSessionCard = {
@@ -45,7 +46,7 @@ export function LiveSessions({
           <li key={session.id} className={cn("min-w-0", sessions.length === 1 && "col-span-2")}>
             <article
               className={cn(
-                "flex h-full flex-col gap-1 rounded-xl bg-card p-2.5 md:p-4 lg:gap-1.5",
+                "flex h-full flex-col gap-1 rounded-[10px] bg-card p-2.5 md:p-4 lg:gap-1.5",
                 isNow ? "border-2 border-primary" : "border"
               )}
             >
@@ -77,7 +78,7 @@ export function LiveSessions({
               {session.action && (
                 <Link
                   href={session.action.href}
-                  className="mt-auto flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:mt-1.5 md:h-11 md:self-start md:text-base"
+                  className={cn(filledButton, "mt-auto px-5 text-sm md:mt-1.5 md:self-start md:text-base")}
                 >
                   {session.action.label}
                 </Link>

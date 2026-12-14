@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ClockIcon, LockIcon } from "lucide-react";
 import { Dialog } from "radix-ui";
-import { filledButton, outlineButton } from "@/components/portal/portal-buttons";
+import { filledButton, outlineButton } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 
 export type LectureNotice = {

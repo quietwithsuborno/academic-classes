@@ -3,20 +3,14 @@ import Image from "next/image";
 import { CheckIcon, LogInIcon } from "lucide-react";
 import { LoginButton } from "@/components/auth/login-dialog";
 import { cn } from "@/lib/utils";
+import { filledButtonLg, focusRing } from "@/components/common/buttons";
 
 // C-01–C-04-এর সাধারণ অংশ (server): উপরের ধাপ, কোর্সের ছবি, page-এর কাঠামো, login না থাকলে কী দেখায়।
 
 export const purchaseMain = "mx-auto w-full max-w-page px-4 pt-5 pb-32 lg:px-6 lg:pt-8 lg:pb-16";
 export const purchaseCard = "rounded-[10px] border bg-card";
-export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-export const primaryButton = cn(
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground motion-reduce:transition-none",
-  focusRing
-);
-export const outlineButton = cn(
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border bg-card px-5 text-base font-semibold transition-colors hover:border-primary hover:text-primary motion-reduce:transition-none",
-  focusRing
-);
+// button আর focusRing এখন common/buttons-এ (D-225); পুরোনো import ভাঙবে না বলে focusRing এখান থেকেও পাওয়া যায়
+export { focusRing };
 export const textLink = cn("font-semibold underline underline-offset-4 hover:text-primary", focusRing);
 
 /** উপরের ধাপ (PU-B01): ১ কার্ট, ২ পেমেন্ট, ৩ শেষ; আগের ধাপে ✓ (৪ = সব শেষ, সফল পেমেন্ট) */
@@ -96,7 +90,7 @@ export function PurchaseLoginGate({ title, text, login }: { title: string; text:
         <LogInIcon aria-hidden="true" className="size-7 text-primary" />
         <h1 className="text-[22px] font-bold">{title}</h1>
         <p className="text-muted-foreground">{text}</p>
-        <LoginButton afterLoginHref={null} className={cn(primaryButton, "mt-3 h-12 w-full")}>
+        <LoginButton afterLoginHref={null} className={cn(filledButtonLg, "mt-3 h-12 w-full")}>
           {login}
         </LoginButton>
       </div>

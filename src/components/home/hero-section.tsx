@@ -74,7 +74,7 @@ export async function HeroSection() {
               href={routes.courses}
               className={cn(
                 floatingBase,
-                "col-span-2 flex h-[52px] items-center justify-center gap-2 rounded-md bg-primary px-5 text-[17px] font-semibold text-primary-foreground shadow-[0_8px_20px_rgb(204_0_102/0.28)] md:col-span-1 lg:col-span-2 lg:h-14"
+                "col-span-2 flex h-[52px] items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-[17px] font-semibold text-primary-foreground shadow-[0_8px_20px_rgb(204_0_102/0.28)] md:col-span-1 lg:col-span-2 lg:h-14"
               )}
             >
               <PlayIcon aria-hidden="true" className="size-5 fill-current" />

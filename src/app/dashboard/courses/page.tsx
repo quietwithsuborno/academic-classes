@@ -95,7 +95,7 @@ export default async function MyCoursesPage() {
   return (
     <div className="flex flex-col gap-2 md:gap-5">
       {/* "আমার কোর্স" শিরোনাম বাদ, তার জায়গায় মোট কোর্সের লাইনটাই শিরোনামের মাপে, সব screen-এ (developer, D-201) */}
-      <h1 className="text-[22px] font-bold lg:text-[28px]">
+      <h1 className="text-[22px] font-bold lg:text-[30px]">
         {t("total", { count: cards.length, countText: formatNumber(cards.length, locale) })}
       </h1>
       <MyCoursesTabs

@@ -7,7 +7,8 @@ import { normalizeManualProof } from "@/lib/payment-validation";
 import { mockSubmitManual } from "@/lib/mock-data/orders-actions";
 import type { ManualProofKind } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { MobileBar, focusRing, primaryButton, purchaseCard } from "./purchase-parts";
+import { MobileBar, focusRing, purchaseCard } from "./purchase-parts";
+import { filledButtonLg } from "@/components/common/buttons";
 
 type KindLabels = { tab: string; label: string; placeholder: string; hint: string; error: string; inputMode: "text" | "numeric" | "tel" };
 
@@ -90,7 +91,7 @@ export function ManualForm({
       type="submit"
       form="manual-form"
       disabled={value.trim() === "" || isPending}
-      className={cn(primaryButton, className)}
+      className={cn(filledButtonLg, className)}
     >
       {isPending && <Loader2Icon aria-hidden="true" className="size-5 motion-safe:animate-spin" />}
       {isPending ? labels.submitting : labels.submit}

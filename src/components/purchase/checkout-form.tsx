@@ -7,7 +7,8 @@ import { AlertTriangleIcon, Loader2Icon } from "lucide-react";
 import { mockStartBkash } from "@/lib/mock-data/orders-actions";
 import type { PaymentMethod } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { MobileBar, primaryButton, purchaseCard, textLink } from "./purchase-parts";
+import { MobileBar, purchaseCard, textLink } from "./purchase-parts";
+import { filledButtonLg } from "@/components/common/buttons";
 
 /** "bKash-এ নিয়ে যাচ্ছি" কতক্ষণ দেখায়, তারপর (mock-এ) ফলের page */
 const REDIRECT_MS = 1200;
@@ -78,12 +79,12 @@ export function CheckoutForm({
 
   const mainAction = (className?: string) =>
     method === "bkash" ? (
-      <button type="button" onClick={payWithBkash} disabled={redirecting} className={cn(primaryButton, className)}>
+      <button type="button" onClick={payWithBkash} disabled={redirecting} className={cn(filledButtonLg, className)}>
         {redirecting && <Loader2Icon aria-hidden="true" className="size-5 motion-safe:animate-spin" />}
         {labels.payBkash}
       </button>
     ) : (
-      <Link href={manualHref} className={cn(primaryButton, className)}>
+      <Link href={manualHref} className={cn(filledButtonLg, className)}>
         {labels.goManual}
       </Link>
     );

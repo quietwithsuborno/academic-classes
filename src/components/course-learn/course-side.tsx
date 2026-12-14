@@ -10,7 +10,7 @@ import type { LearningSubject } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import type { LoadedCourse } from "./load-course";
 
-const box = "rounded-xl border bg-card px-4 pt-3.5 pb-1.5";
+const box = "rounded-[10px] border bg-card px-4 pt-3.5 pb-1.5";
 const heading = "pb-2.5 text-base font-bold";
 
 /** এই কোর্স আর বিষয় বাছাই করা অবস্থায় খোলে (D-198): সেই page-এ শুধু এই বিষয়ের জিনিস */

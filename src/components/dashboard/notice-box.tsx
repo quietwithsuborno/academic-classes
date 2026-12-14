@@ -25,7 +25,7 @@ export function NoticeBox({
   className?: string;
 }) {
   return (
-    <section aria-labelledby="notice-title" className={cn("overflow-hidden rounded-xl border bg-card", className)}>
+    <section aria-labelledby="notice-title" className={cn("overflow-hidden rounded-[10px] border bg-card", className)}>
       <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
         <h2 id="notice-title" className="flex items-center gap-2 text-base font-bold">
           <MegaphoneIcon aria-hidden="true" className="size-[18px] text-primary" />

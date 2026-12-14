@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { CircleCheckIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { CourseSubjectFilter, type FilterCourse, type FilterLabels } from "@/components/portal/course-subject-filter";
-import { EmptyNote, LoadMoreButton } from "@/components/portal/load-more-button";
-import { outlineButton } from "@/components/portal/portal-buttons";
+import { EmptyNote } from "@/components/common/empty-state";
+import { LoadMoreButton } from "@/components/portal/load-more-button";
+import { outlineButton } from "@/components/common/buttons";
 import { PortalTabPanel, PortalTabs } from "@/components/portal/portal-tabs";
 import { HOMEWORK_PAGE_SIZE } from "@/config/site";
 import { formatNumber } from "@/lib/format";
@@ -91,7 +92,7 @@ export function HomeworkView({
     <div className="flex flex-col gap-3 lg:gap-[18px]">
       {/* শিরোনাম বামে, কোর্স-বিষয়ের dropdown একই সারিতে ডানে (developer, D-210; পরীক্ষা page-এর মতো); mobile-এ নিচে */}
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-4">
-        <h1 className="text-[22px] font-bold md:pb-1.5 lg:text-[28px]">{labels.title}</h1>
+        <h1 className="text-[22px] font-bold md:pb-1.5 lg:text-[30px]">{labels.title}</h1>
         <CourseSubjectFilter
           courses={courses}
           course={course}

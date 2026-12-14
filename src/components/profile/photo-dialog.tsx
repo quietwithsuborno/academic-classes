@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import Image from "next/image";
 import { Dialog } from "radix-ui";
 import { CircleAlertIcon, XIcon } from "lucide-react";
-import { filledButton, outlineButton } from "@/components/portal/portal-buttons";
+import { filledButton, outlineButton } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 import { setMockAvatar, useMockAvatar } from "./mock-avatar";
 

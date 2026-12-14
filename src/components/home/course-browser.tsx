@@ -8,8 +8,10 @@ import {
   type PriceFilter,
 } from "@/lib/course-filters";
 import { cn } from "@/lib/utils";
+import { outlineButtonLg } from "@/components/common/buttons";
 import { CourseCard, type CourseCardData } from "@/components/course/course-card";
 import { useGradeFilter } from "./grade-filter-context";
+import { EmptyState } from "@/components/common/empty-state";
 
 type Labels = {
   filterGroup: string;
@@ -106,9 +108,9 @@ export function CourseBrowser({ courses, gradeNames, limit, labels }: Props) {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-[10px] border border-dashed px-4 py-10 text-center">
-          <p className="text-muted-foreground">{labels.empty}</p>
-          {selectedGrade && (
+        <EmptyState
+          action={
+            selectedGrade && (
             <button
               type="button"
               onClick={() => setSelectedGrade(null)}
@@ -116,15 +118,18 @@ export function CourseBrowser({ courses, gradeNames, limit, labels }: Props) {
             >
               {labels.showAllGrades}
             </button>
-          )}
-        </div>
+            )
+          }
+        >
+          {labels.empty}
+        </EmptyState>
       )}
 
       {/* Mobile-এ নিচে পুরো চওড়া button; desktop-এ link শিরোনামের পাশে (section-এ) */}
       {/* বাছাইসহ P-02-তে (L-B04), যেমন /courses?grade=ssc&price=free */}
       <Link
         href={courseListHref(selectedGrade, priceFilter)}
-        className="mt-4 flex h-12 items-center justify-center rounded-md border-[1.5px] border-primary font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground lg:hidden"
+        className={cn(outlineButtonLg, "mt-4 lg:hidden")}
       >
         {labels.viewAll}
       </Link>

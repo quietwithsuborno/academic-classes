@@ -5,14 +5,8 @@ import { AlertCircleIcon, CheckCircle2Icon, ClockIcon, HourglassIcon, TimerOffIc
 import { getTranslations } from "next-intl/server";
 import { OrderChecker } from "@/components/purchase/order-checker";
 import { getPurchaseContext } from "@/components/purchase/purchase-context";
-import {
-  PurchaseLoginGate,
-  PurchaseSteps,
-  outlineButton,
-  primaryButton,
-  purchaseCard,
-  purchaseMain,
-} from "@/components/purchase/purchase-parts";
+import { PurchaseLoginGate, PurchaseSteps, purchaseCard, purchaseMain } from "@/components/purchase/purchase-parts";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { StatusBadge } from "@/components/purchase/status-badge";
 import { openQuestionConfig, routes, siteConfig } from "@/config/site";
 import { formatDigits, formatNumber } from "@/lib/format";
@@ -43,7 +37,7 @@ const icons = {
 } satisfies Record<PaymentStatus, unknown>;
 
 const iconTone: Record<PaymentStatus, string> = {
-  paid: "bg-emerald-700/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400",
+  paid: "bg-success/10 text-success dark:bg-success/15",
   checking: "bg-secondary text-primary",
   reviewing: "bg-secondary text-primary",
   rejected: "bg-destructive/10 text-destructive",
@@ -148,7 +142,7 @@ export default async function PaymentResultPage({ params }: Props) {
             <span className={cn("grid size-16 place-items-center rounded-full", iconTone[status])}>
               <Icon aria-hidden="true" className={cn("size-8", status === "checking" && "motion-safe:animate-pulse")} />
             </span>
-            <h1 className="mt-3 text-[22px] font-bold lg:text-[28px]">{t(`result.${status}Title`)}</h1>
+            <h1 className="mt-3 text-[22px] font-bold lg:text-[30px]">{t(`result.${status}Title`)}</h1>
             <p className="mt-1 max-w-[460px] text-muted-foreground">{text[status]}</p>
           </div>
 
@@ -175,10 +169,10 @@ export default async function PaymentResultPage({ params }: Props) {
           </dl>
 
           <div className="mt-6 grid gap-3 md:grid-cols-2">
-            <Link href={actions[0].href} className={primaryButton}>
+            <Link href={actions[0].href} className={filledButtonLg}>
               {actions[0].label}
             </Link>
-            <Link href={actions[1].href} className={outlineButton}>
+            <Link href={actions[1].href} className={outlineButtonLg}>
               {actions[1].label}
             </Link>
           </div>

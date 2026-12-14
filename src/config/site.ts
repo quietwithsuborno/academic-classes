@@ -29,14 +29,15 @@ export const routes = {
   exams: "/dashboard/exams", //                  D-04
   practiceExams: "/dashboard/exams?tab=practice", // D-04-এর প্র্যাকটিস tab (D-B22)
   liveExams: "/dashboard/exams?tab=live", //     D-04-এর লাইভ tab ("পরীক্ষা দাও", D-B06)
-  takeExam: (examId: string) => `/dashboard/exams/${examId}`, // D-08 পরীক্ষা দেওয়া (এখনো বানানো হয়নি)
+  takeExam: (examId: string) => `/dashboard/exams/${examId}`, // D-08 পরীক্ষা দেওয়া
   takePractice: (practiceId: string) => `/dashboard/exams/practice/${practiceId}`, // D-08, প্র্যাকটিস
   newPractice: (query: string) => `/dashboard/exams/practice/new?${query}`, // D-08, নিজে বাছা প্র্যাকটিস
+  practiceSolution: (practiceId: string) => `/dashboard/exams/practice/${practiceId}/solution`, // D-08 প্র্যাকটিসের সমাধান (XM-7)
   homework: "/dashboard/homework", //            D-05
   homeworkScript: (id: string) => `/dashboard/homework/${id}/script`, // D-16 দাগানো খাতা (এখনো বানানো হয়নি)
   results: "/dashboard/results", //              D-06
   marksheet: (examId: string) => `/dashboard/results/${examId}`, // D-06 মার্কশিট
-  solution: (examId: string) => `/dashboard/results/${examId}/solution`, // সমাধান (RS-B07, D-08-এর সাথে পরে design)
+  solution: (examId: string) => `/dashboard/results/${examId}/solution`, // D-08 সমাধান (RS-B07, XM-B16)
   answerScript: (examId: string) => `/dashboard/results/${examId}/script`, // দাগানো খাতা (design পরে)
   submittedScript: (examId: string) => `/dashboard/exams/${examId}/script`, // জমা দেওয়া CQ খাতা, দাগ ছাড়া (D-205)
   leaderboard: "/dashboard/leaderboard", //      D-07
@@ -112,6 +113,8 @@ export const mainNav: NavItem[] = [
 
 // ---------- খোলা প্রশ্নের অস্থায়ী মান (D-06) ----------
 export const openQuestionConfig = {
+  /** D-08: CQ থাকলে শেষ কত মিনিটে "খাতার ছবি তোলা শুরু করো" (XM-B07, spec-এ [১০]) */
+  examCqPhotoWarningMinutes: 10,
   // UI-20: "এক্সাম ও লিডারবোর্ড" কোথায় যাবে এখনো ঠিক হয়নি
   examLeaderboardHref: "#",
   // P-03 (spec 3.4): ম্যানুয়াল পেমেন্ট কত ঘণ্টায় যাচাই হয় — client জানাবেন
@@ -121,6 +124,9 @@ export const openQuestionConfig = {
   // UI-69: হোমওয়ার্কে কয়টা file আর প্রতিটা কত MB পর্যন্ত
   homeworkMaxFiles: 20,
   homeworkMaxFileMb: 20,
+  // D-08 XM-B06: পরীক্ষার CQ খাতায় সর্বোচ্চ কয়টি পাতা/file, প্রতিটি কত MB (spec-এ নেই)
+  examScriptMaxPages: 20,
+  examScriptMaxFileMb: 10,
   // UI-84: ম্যানুয়াল পেমেন্ট কোন নম্বরে, কোন app-এ, Send Money না Payment — client জানাবেন (Admin panel থেকে বদলাবে)
   manualPaymentNumber: "01700000000",
   manualPaymentApps: "bKash / Nagad",
@@ -238,6 +244,69 @@ export const examSettings = {
   upcomingDays: 3,
   /** দেওয়া প্র্যাকটিস আর নিজে করা প্র্যাকটিস (EX-B05) */
   practiceRows: 2,
+} as const;
+
+// D-08 পরীক্ষা দেওয়ার "শুরুর আগে" page (XM-B02, D-204): পরীক্ষার নাম, দেরির বার্তা আর "পরীক্ষা শুরু করো" স্থির;
+// বাকিগুলো admin চাইলে বন্ধ করবেন।
+export const examStartSettings = {
+  /** "● লাইভ" আর MCQ / CQ tag */
+  showTags: true,
+  /** পরীক্ষার সময়সীমা, যেমন "সকাল ৮:০০ – ৯:০০" */
+  showWindow: true,
+  /** বিষয় · কোর্সের নাম */
+  showSubject: true,
+  /** প্রশ্ন, মোট নম্বর, সময়ের ঘর */
+  showFacts: true,
+  /** "প্রতি ভুলে" ঘর (নেগেটিভ মার্ক) */
+  showNegative: true,
+  /** "শুরুর আগে পড়ে নাও" নিয়মের তালিকা */
+  showRules: true,
+} as const;
+
+// D-08 পরীক্ষা চলার সময় (D-204): প্রশ্ন, option, "পরে দেখব", প্রশ্নের তালিকা, সময়, "জমা দাও" স্থির।
+export const examTakeSettings = {
+  /** প্রতিটি প্রশ্নের পাশে "[১] নম্বর" */
+  showQuestionMarks: true,
+  /** "উত্তর সেভ হয়েছে" লেখা */
+  showSaveStatus: true,
+} as const;
+
+/** D-08 জমার পরের page (XM-B12, B13): "জমা হয়েছে", সময় আর ফেরার পথ স্থির; বাকি admin-এর (D-204) */
+export const examSubmittedSettings = {
+  /** MCQ-এর নম্বর সাথে সাথে */
+  showScore: true,
+  /** সঠিক/ভুল/উত্তর দাওনি */
+  showBreakdown: true,
+  /** CQ-র নম্বর কত দিনে */
+  showCqDays: true,
+  /** "সমাধান … পরে দেখা যাবে" / "notification পাবে" */
+  showResultNote: true,
+} as const;
+
+// D-08 সমাধান (XM-B16)। প্রশ্ন, সঠিক উত্তর, নিজের উত্তর স্থির।
+export const solutionSettings = {
+  /** উপরে "১৭/২৫ পেয়েছ" */
+  showScore: true,
+  /** সব/সঠিক/ভুল/উত্তর দাওনি */
+  showFilter: true,
+  /** প্রশ্নের উপরের চিহ্নে "+১" / "−০.২৫" */
+  showMarks: true,
+  /** শিক্ষকের লেখা ব্যাখ্যা */
+  showExplanation: true,
+} as const;
+
+// D-08 প্র্যাকটিসের ফল (XM-B14) আর নিজে প্র্যাকটিস (XM-B15)। নম্বর, "আবার দাও", ফেরা স্থির।
+export const practiceResultSettings = {
+  /** "নতুন সর্বোচ্চ! আগের সর্বোচ্চ ছিল …" */
+  showBestCompare: true,
+  /** সঠিক/ভুল/উত্তর দাওনি */
+  showBreakdown: true,
+  /** "সমাধান দেখো" (সাথে সাথে খোলে) */
+  showSolution: true,
+  /** নিজে প্র্যাকটিসে "নমুনা উত্তর দেখো" */
+  showSampleAnswers: true,
+  /** প্রশ্নের উপরে "সময়ের বাধা নেই…" / "খাতায় লিখে নিজে মিলিয়ে নাও…" */
+  showNotice: true,
 } as const;
 
 // D-04 "নিজে প্র্যাকটিস করো" (D-207): প্রশ্নের ধরনের "কয়টি" ঘরের বাঁয়ে তিনটা সাজেশন। Admin বদলাতে/বন্ধ করতে পারবেন।

@@ -11,6 +11,9 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockMentors } from "@/lib/mock-data/mentors";
+import { cn } from "@/lib/utils";
+import { filledButton } from "@/components/common/buttons";
+import { EmptyState } from "@/components/common/empty-state";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Mentors");
@@ -41,17 +44,18 @@ export default async function MentorsPage() {
       <main className="mx-auto max-w-page px-4 pt-6 pb-10 lg:px-6 lg:pt-10 lg:pb-16">
         <h1 className="text-[22px] font-bold lg:text-[30px]">{t("title")}</h1>
         {mentors.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center gap-3 rounded-[10px] border bg-card px-6 py-12 text-center">
-            <UsersRoundIcon aria-hidden="true" className="size-10 text-primary" />
-            <h2 className="text-lg font-bold">{t("empty.title")}</h2>
-            <p className="text-muted-foreground">{t("empty.text")}</p>
-            <Link
-              href={routes.courses}
-              className="mt-1 flex h-11 items-center rounded-md bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {t("empty.action")}
-            </Link>
-          </div>
+          <EmptyState
+            className="mt-6"
+            icon={<UsersRoundIcon aria-hidden="true" />}
+            title={t("empty.title")}
+            action={
+              <Link href={routes.courses} className={cn(filledButton, "px-5")}>
+                {t("empty.action")}
+              </Link>
+            }
+          >
+            {t("empty.text")}
+          </EmptyState>
         ) : (
           // URL পড়ে (useSearchParams), তাই Suspense-এর ভেতরে; page প্রতি request-এ render (D-09)
           <Suspense>

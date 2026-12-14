@@ -3,7 +3,8 @@
 import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { AlertCircleIcon, CheckCircle2Icon, LoaderCircleIcon } from "lucide-react";
-import { focusRing, outlineButton, primaryButton } from "@/components/purchase/purchase-parts";
+import { focusRing } from "@/components/purchase/purchase-parts";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { CONTACT_TOPICS, validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact-validation";
 import { mockSendContact } from "@/lib/mock-data/contact-actions";
 import type { ContactTopic } from "@/lib/types";
@@ -127,12 +128,12 @@ export function ContactForm({ initialName, initialMobile, labels }: Props) {
 
       {status.type === "sent" ? (
         <div ref={resultRef} tabIndex={-1} role="status" className="flex scroll-mt-24 flex-col items-center gap-2 py-8 text-center outline-none">
-          <span className="mb-1 flex size-14 items-center justify-center rounded-full bg-emerald-700/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-400">
+          <span className="mb-1 flex size-14 items-center justify-center rounded-full bg-success/10 text-success dark:bg-success/15">
             <CheckCircle2Icon aria-hidden="true" className="size-7" />
           </span>
           <p className="text-lg font-bold">{labels.sentTitle}</p>
           <p className="text-muted-foreground">{status.text}</p>
-          <button type="button" onClick={writeAnother} className={cn(outlineButton, "mt-3")}>
+          <button type="button" onClick={writeAnother} className={cn(outlineButtonLg, "mt-3")}>
             {labels.another}
           </button>
         </div>
@@ -254,7 +255,7 @@ export function ContactForm({ initialName, initialMobile, labels }: Props) {
             {errorText("message")}
           </div>
 
-          <button type="submit" disabled={isPending} className={cn(primaryButton, "w-full")}>
+          <button type="submit" disabled={isPending} className={cn(filledButtonLg, "w-full")}>
             {isPending && <LoaderCircleIcon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />}
             {isPending ? labels.sending : status.type === "failed" ? labels.resend : labels.send}
           </button>

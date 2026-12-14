@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { cardHover } from "@/components/common/card";
 
 type Action = { label: string; href: string | null };
 
@@ -88,9 +89,9 @@ function Dash({ labels }: { labels: Labels }) {
 // আগে "নতুন" সারিতে সবসময় গোলাপি border ছিল — এখন "নতুন" tag-ই যথেষ্ট।
 const rowFrame = (row: ResultRowData) =>
   cn(
-    "rounded-xl border bg-card transition-[transform,border-color,box-shadow,opacity] duration-200",
-    "hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_8px_20px_rgb(0_0_0/0.08)] dark:hover:shadow-[0_8px_20px_rgb(0_0_0/0.45)]",
-    "focus-within:border-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+    "rounded-[10px] border bg-card",
+    cardHover,
+    "transition-[translate,border-color,box-shadow,opacity] focus-within:border-primary motion-reduce:transition-none",
     row.badge?.tone === "absent" && "opacity-85 hover:opacity-100"
   );
 

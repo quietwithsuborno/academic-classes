@@ -110,7 +110,7 @@ export function LectureRow({
 
   return (
     <li
-      className={cn("flex gap-3 py-2", highlighted && "-mx-1.5 rounded-xl border-2 border-primary px-2 lg:mx-0 lg:px-2.5")}
+      className={cn("flex gap-3 py-2", highlighted && "-mx-1.5 rounded-[10px] border-2 border-primary px-2 lg:mx-0 lg:px-2.5")}
     >
       <span
         role="img"

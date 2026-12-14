@@ -16,9 +16,3 @@ export function LoadMoreButton({ label, onClick }: { label: string; onClick: () 
   );
 }
 
-/** খালি তালিকার বার্তা */
-export function EmptyNote({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="rounded-xl border border-dashed px-4 py-8 text-center text-[15px] text-muted-foreground">{children}</p>
-  );
-}

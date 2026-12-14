@@ -26,7 +26,7 @@ export function PhotoCard({
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <section aria-label={person.name} className={cn("rounded-xl border bg-card p-4 lg:p-5", className)}>
+    <section aria-label={person.name} className={cn("rounded-[10px] border bg-card p-4 lg:p-5", className)}>
       <div className="flex items-center gap-4">
         <div className="relative shrink-0">
           <UserAvatar userId={person.userId} name={person.name} className="size-[84px] text-3xl lg:size-[88px]" />

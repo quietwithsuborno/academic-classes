@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { PortalIcon } from "@/components/portal/portal-icon";
 import type { PortalNavKey } from "@/lib/types";
+import { cardHover } from "@/components/common/card";
 
 export type SummaryCard = {
   key: string;
@@ -69,7 +70,7 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
   );
 
   const inner =
-    "flex h-full min-w-0 flex-col items-center gap-0.5 rounded-xl px-1.5 py-2 text-center md:items-start md:gap-1 md:px-3.5 md:py-3 md:text-left lg:justify-center lg:gap-1.5 lg:px-4 lg:py-4";
+    "flex h-full min-w-0 flex-col items-center gap-0.5 rounded-[10px] px-1.5 py-2 text-center md:items-start md:gap-1 md:px-3.5 md:py-3 md:text-left lg:justify-center lg:gap-1.5 lg:px-4 lg:py-4";
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   if (card.pending) {
@@ -78,7 +79,7 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
       <Link
         href={card.href}
         className={cn(
-          "group relative isolate block h-full overflow-hidden rounded-xl bg-primary p-[2px] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none",
+          "group relative isolate block h-full overflow-hidden rounded-[10px] bg-primary p-[2px] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none",
           focus
         )}
       >
@@ -86,7 +87,7 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[160%] -translate-1/2 animate-border-spin bg-[conic-gradient(var(--primary)_0deg_70deg,var(--border)_70deg_360deg)] motion-reduce:hidden"
         />
-        <span className={cn(inner, "rounded-[10px] bg-card")}>{content}</span>
+        <span className={cn(inner, "rounded-[8px] bg-card")}>{content}</span>
       </Link>
     );
   }
@@ -96,7 +97,8 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
       href={card.href}
       className={cn(
         inner,
-        "border transition-[translate,border-color] hover:-translate-y-0.5 hover:border-primary/60 motion-reduce:transition-none",
+        "border",
+        cardHover,
         card.highlight
           ? "border-2 border-primary bg-secondary shadow-[0_3px_10px_rgb(0_0_0/0.10)]"
           : "bg-card",

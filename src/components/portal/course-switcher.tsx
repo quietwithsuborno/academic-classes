@@ -39,7 +39,7 @@ export function CourseSwitcher({
   return (
     <div className="flex flex-col gap-3 lg:gap-[18px]">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="mr-auto text-[22px] font-bold lg:text-[28px]">{title}</h1>
+        <h1 className="mr-auto text-[22px] font-bold lg:text-[30px]">{title}</h1>
         {picker === "select" && courses.length > 1 && (
           <PortalSelect
             label={groupLabel}

@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition, type ChangeEvent, type DragEvent, type ReactNode } from "react";
 import { CameraIcon, FileIcon, SmartphoneIcon, UploadIcon, XIcon } from "lucide-react";
-import { filledButton, outlineButton } from "@/components/portal/portal-buttons";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { openQuestionConfig } from "@/config/site";
 import { fillText } from "@/lib/fill-text";
 import { formatFileSize, formatNumber } from "@/lib/format";
@@ -41,7 +41,7 @@ type Picked = HomeworkFile & { key: number };
 const EXTENSION: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png" };
 
 const pickerBox =
-  "relative flex cursor-pointer flex-col items-center gap-1.5 rounded-xl px-4 text-center hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary";
+  "relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] px-4 text-center hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary";
 
 const toFiles = (list: FileList | null): HomeworkFile[] =>
   Array.from(list ?? [], (file) => ({ name: file.name, sizeBytes: file.size }));
@@ -238,7 +238,7 @@ export function SubmitHomework({
       </div>
 
       <div className="flex justify-end gap-2.5 border-t px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:border-t-0 lg:px-6 lg:pb-5">
-        <button type="button" disabled={pending} onClick={onCancel} className={cn(outlineButton, "hidden lg:flex")}>
+        <button type="button" disabled={pending} onClick={onCancel} className={cn(outlineButtonLg, "hidden lg:flex")}>
           {labels.cancel}
         </button>
         <button
@@ -246,7 +246,7 @@ export function SubmitHomework({
           disabled={files.length === 0 || pending}
           aria-busy={pending}
           onClick={submit}
-          className={cn(filledButton, "w-full lg:w-auto lg:px-6")}
+          className={cn(filledButtonLg, "w-full lg:w-auto lg:px-6")}
         >
           <span className="lg:hidden">
             {files.length > 0 ? fillText(labels.submitCount, { count: n(files.length) }) : labels.submit}

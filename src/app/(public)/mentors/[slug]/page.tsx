@@ -24,6 +24,7 @@ import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockGrades } from "@/lib/mock-data/grades";
 import { getMockMentor, getMockMentors } from "@/lib/mock-data/mentors";
 import { getYouTubeId } from "@/lib/youtube";
+import { outlineButton } from "@/components/common/buttons";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -131,7 +132,7 @@ async function MentorDetailContent({ params }: Props) {
               {t("allMentors")}
             </Link>
             <div className="mt-2 flex flex-col items-center gap-5 md:flex-row md:items-start md:gap-8 lg:gap-10">
-              <div className="relative aspect-square w-[180px] shrink-0 overflow-hidden rounded-xl border bg-card md:w-[240px] lg:w-[300px]">
+              <div className="relative aspect-square w-[180px] shrink-0 overflow-hidden rounded-[10px] border bg-card md:w-[240px] lg:w-[300px]">
                 <Image src={mentor.photoUrl} alt="" fill priority sizes="(min-width: 1024px) 300px, (min-width: 768px) 240px, 180px" className="object-cover" />
               </div>
               <div className="flex w-full min-w-0 flex-col items-center gap-3 text-center md:items-start md:text-left">
@@ -219,7 +220,7 @@ async function MentorDetailContent({ params }: Props) {
                 <p className="text-[15px] text-muted-foreground">{t("noCourses")}</p>
                 <Link
                   href={routes.courses}
-                  className="flex h-11 items-center rounded-md border-[1.5px] border-primary px-4 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className={outlineButton}
                 >
                   {t("allCourses")}
                 </Link>

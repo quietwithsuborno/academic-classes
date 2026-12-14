@@ -20,6 +20,8 @@ import { dayKey, daysFromToday, formatClock, formatWeekdayDate, isPast } from "@
 import { formatRelativeShort } from "@/lib/time-ago";
 import type { RoutineEntry } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/common/empty-state";
+import { outlineButton } from "@/components/common/buttons";
 
 type Props = { searchParams: Promise<{ course?: string | string[]; subject?: string | string[] }> };
 
@@ -35,7 +37,7 @@ export const instant = false;
 export default function RoutinePage({ searchParams }: Props) {
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-xl border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
     >
       <RoutineContent searchParams={searchParams} />
     </Suspense>
@@ -66,17 +68,17 @@ async function RoutineContent({ searchParams }: Props) {
   if (routines.length === 0) {
     return (
       <div className="flex flex-col gap-3 lg:gap-[18px]">
-        <h1 className="text-[22px] font-bold lg:text-[28px]">{t("pageTitle")}</h1>
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-10 text-center">
-          <CalendarXIcon aria-hidden="true" className="size-8 text-muted-foreground" />
-          <p className="text-muted-foreground">{t("recordedOnly")}</p>
-          <Link
-            href={routes.enrolledCourses}
-            className="flex min-h-11 items-center rounded-lg border-[1.5px] border-primary px-4 text-sm font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {t("goToCourses")}
-          </Link>
-        </div>
+        <h1 className="text-[22px] font-bold lg:text-[30px]">{t("pageTitle")}</h1>
+        <EmptyState
+          icon={<CalendarXIcon aria-hidden="true" />}
+          action={
+            <Link href={routes.enrolledCourses} className={outlineButton}>
+              {t("goToCourses")}
+            </Link>
+          }
+        >
+          {t("recordedOnly")}
+        </EmptyState>
       </div>
     );
   }

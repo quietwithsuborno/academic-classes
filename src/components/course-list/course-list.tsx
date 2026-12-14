@@ -14,6 +14,8 @@ import {
   type PriceFilter,
 } from "@/lib/course-filters";
 import { cn } from "@/lib/utils";
+import { outlineButton, outlineButtonLg } from "@/components/common/buttons";
+import { EmptyState } from "@/components/common/empty-state";
 
 type Labels = {
   gradeGroup: string;
@@ -185,7 +187,7 @@ export function CourseList({ courses, grades, pageSize, labels }: Props) {
               <button
                 type="button"
                 onClick={loadMore}
-                className="flex min-h-12 w-full items-center justify-center rounded-md border-[1.5px] border-primary bg-card px-7 text-base font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground sm:w-auto"
+                className={cn(outlineButtonLg, "w-full px-7 sm:w-auto")}
               >
                 {labels.loadMore}
               </button>
@@ -194,16 +196,15 @@ export function CourseList({ courses, grades, pageSize, labels }: Props) {
         </>
       ) : (
         // কোনো course না মিললে (L-B06)
-        <div className="flex flex-col items-center gap-3 rounded-[10px] border border-dashed px-4 py-12 text-center">
-          <p className="text-muted-foreground">{labels.empty}</p>
-          <button
-            type="button"
-            onClick={() => setFilters(null, "all")}
-            className="flex h-11 items-center rounded-md border-[1.5px] border-primary px-5 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-          >
-            {labels.reset}
-          </button>
-        </div>
+        <EmptyState
+          action={
+            <button type="button" onClick={() => setFilters(null, "all")} className={cn(outlineButton, "px-5")}>
+              {labels.reset}
+            </button>
+          }
+        >
+          {labels.empty}
+        </EmptyState>
       )}
     </>
   );

@@ -6,6 +6,7 @@ import { formatNumber, formatPercent } from "@/lib/format";
 import type { Locale } from "@/lib/types";
 import { ResultList, type ResultListLabels, type ResultRowData } from "./result-list";
 import { ResultSummary } from "./result-summary";
+import { EmptyNote } from "@/components/common/empty-state";
 
 /** একটা রেজাল্টের সারি + filter আর গড়ের হিসাবের জন্য কাঁচা তথ্য */
 export type ResultItem = {
@@ -64,7 +65,7 @@ export function ResultsView({
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-4">
-        <h1 className="text-[22px] font-bold md:pb-1.5 lg:text-[28px]">{labels.title}</h1>
+        <h1 className="text-[22px] font-bold md:pb-1.5 lg:text-[30px]">{labels.title}</h1>
         <CourseSubjectFilter
           courses={courses}
           course={course}
@@ -97,7 +98,7 @@ export function ResultsView({
           labels={{ ...labels.list, table: labels.table.replace("{course}", courseName) }}
         />
       ) : (
-        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">{labels.empty}</p>
+        <EmptyNote>{labels.empty}</EmptyNote>
       )}
     </div>
   );

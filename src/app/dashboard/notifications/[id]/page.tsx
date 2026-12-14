@@ -5,7 +5,8 @@ import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { ArrowRightIcon, ChevronLeftIcon, FileTextIcon, MegaphoneIcon, SearchXIcon } from "lucide-react";
 import { MarkReadOnView } from "@/components/notifications/mark-read-on-view";
-import { focusRing, outlineButton, primaryButton } from "@/components/purchase/purchase-parts";
+import { focusRing } from "@/components/purchase/purchase-parts";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatFileSize } from "@/lib/format";
@@ -59,7 +60,7 @@ export default async function NoticePage({ params }: Props) {
           <SearchXIcon aria-hidden="true" className="size-8" />
           <h1 className="text-lg font-bold text-foreground">{t("notice.goneTitle")}</h1>
           <p>{t("notice.goneText")}</p>
-          <Link href={routes.notifications} className={cn(outlineButton, "mt-2 px-5")}>
+          <Link href={routes.notifications} className={cn(outlineButtonLg, "mt-2 px-5")}>
             {t("notice.goneCta")}
           </Link>
         </div>
@@ -140,7 +141,7 @@ export default async function NoticePage({ params }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("notice.openFile", { name: notice.file.name })}
-              className={cn(primaryButton, "min-h-11 shrink-0 px-5 text-sm")}
+              className={cn(filledButtonLg, "min-h-11 shrink-0 px-5 text-sm")}
             >
               {t("notice.open")}
             </a>

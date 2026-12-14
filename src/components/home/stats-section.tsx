@@ -36,7 +36,7 @@ export async function StatsSection() {
       aria-label={t("sectionLabel")}
       className="relative z-10 mx-auto max-w-page px-4 pt-5 lg:-mt-7 lg:px-6 lg:pt-0"
     >
-      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-0 lg:rounded-xl lg:border lg:bg-card lg:shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
+      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-0 lg:rounded-[10px] lg:border lg:bg-card lg:shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
         {stats.map((stat) => {
           const Icon = icons[stat.key];
           return (

@@ -5,6 +5,7 @@ import { ArrowDownIcon, TrophyIcon } from "lucide-react";
 import { RankingList, type RankingLabels, type RankingRow } from "@/components/leaderboard/ranking-list";
 import { PortalSelect } from "@/components/portal/course-subject-filter";
 import { cn } from "@/lib/utils";
+import { EmptyNote } from "@/components/common/empty-state";
 
 /** "তোমার অবস্থান" (LB-B05); student তালিকায় না থাকলে শুধু একটা বার্তা */
 export type PositionData =
@@ -60,7 +61,7 @@ function findMe() {
 function Position({ data, label, findMeLabel }: { data: PositionData; label: string; findMeLabel: string }) {
   if ("message" in data) {
     return (
-      <section aria-label={label} className="rounded-2xl border-[1.5px] border-primary bg-card p-4 lg:p-5">
+      <section aria-label={label} className="rounded-[10px] border-[1.5px] border-primary bg-card p-4 lg:p-5">
         <p className="text-[15px] font-medium">{data.message}</p>
       </section>
     );
@@ -68,7 +69,7 @@ function Position({ data, label, findMeLabel }: { data: PositionData; label: str
   return (
     <section
       aria-label={label}
-      className="relative flex flex-col gap-2.5 overflow-hidden rounded-2xl bg-linear-to-br from-brand-bright via-brand-deep to-primary p-4 text-white shadow-lg shadow-primary/25 md:flex-row md:items-center md:gap-6 lg:gap-10 lg:px-6 lg:py-5"
+      className="relative flex flex-col gap-2.5 overflow-hidden rounded-[10px] bg-linear-to-br from-brand-bright via-brand-deep to-primary p-4 text-white shadow-lg shadow-primary/25 md:flex-row md:items-center md:gap-6 lg:gap-10 lg:px-6 lg:py-5"
     >
       <span
         aria-hidden="true"
@@ -154,7 +155,7 @@ export function LeaderboardView({
     <div className="flex flex-col gap-3 lg:gap-[18px]">
       {/* xl থেকে এক সারিতে; তার নিচে (tablet, ১০২৪px) শিরোনামের নিচে: কোর্স + switch পাশাপাশি, পরীক্ষা বাছো নিচে পুরো চওড়া */}
       <div className="flex flex-col gap-3 xl:flex-row xl:items-end xl:gap-3">
-        <h1 className="text-[22px] font-bold lg:text-[28px] xl:mr-auto xl:pb-1.5">{labels.title}</h1>
+        <h1 className="text-[22px] font-bold lg:text-[30px] xl:mr-auto xl:pb-1.5">{labels.title}</h1>
         <div className="flex flex-col gap-2.5 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-3 xl:flex xl:flex-row">
           {hasExams && mode === "exam" && exam && (
             <PortalSelect
@@ -171,7 +172,7 @@ export function LeaderboardView({
             </PortalSelect>
           )}
           {hasExams && (
-            <div role="tablist" aria-label={labels.basis} className="order-2 flex gap-1 rounded-xl border-[1.5px] p-1">
+            <div role="tablist" aria-label={labels.basis} className="order-2 flex gap-1 rounded-[10px] border-[1.5px] p-1">
               {tabs.map((tab) => {
                 const active = tab.mode === mode;
                 return (
@@ -232,7 +233,7 @@ export function LeaderboardView({
           />
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">{labels.empty}</p>
+        <EmptyNote>{labels.empty}</EmptyNote>
       )}
     </div>
   );

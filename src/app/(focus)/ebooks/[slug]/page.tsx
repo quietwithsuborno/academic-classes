@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertCircleIcon, ChevronLeftIcon, LockIcon } from "lucide-react";
+import { AlertCircleIcon, LockIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LoginButton } from "@/components/auth/login-dialog";
 import { buildEbookCards, getEbookLockedLabels } from "@/components/ebook/ebook-data";
+import { FocusHeader } from "@/components/common/focus-header";
 import { EbookReader } from "@/components/ebook/ebook-reader";
 import { EBOOK_ZOOM_STEPS } from "@/components/ebook/ebook-zoom";
 import { RetryButton } from "@/components/ebook/retry-button";
-import { CourseThumb, focusRing, outlineButton, primaryButton } from "@/components/purchase/purchase-parts";
+import { CourseThumb } from "@/components/purchase/purchase-parts";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { routes, siteConfig } from "@/config/site";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { getCurrentLocale } from "@/lib/current-locale";
@@ -44,31 +46,19 @@ export default async function EbookReaderPage({ params }: Props) {
   const [auth, mockPages, [card]] = await Promise.all([getMockAuth(), getMockPageSettings(), buildEbookCards([ebook])]);
   const isVisitor = auth.status === "visitor";
 
-  const header = (
-    <>
-      <Link
-        href={routes.ebooks}
-        aria-label={tr("back")}
-        className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card transition-colors hover:border-primary hover:text-primary",
-          focusRing
-        )}
-      >
-        <ChevronLeftIcon aria-hidden="true" className="size-5" />
-      </Link>
-      <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[15px] font-bold lg:text-lg">{card.title}</h1>
-        <p className="truncate text-[13px] text-muted-foreground lg:text-sm">{card.meta}</p>
-      </div>
-    </>
-  );
+  const header = {
+    title: card.title,
+    subtitle: card.meta,
+    backHref: routes.ebooks,
+    backLabel: tr("back"),
+  };
 
   // কোর্স কেনা নেই (সরাসরি link-এ এলে): তালিকার popup-এর মতো তথ্য
   if (card.readHref === null) {
     const locked = await getEbookLockedLabels();
     return (
       <div className="flex min-h-dvh flex-col bg-muted">
-        <header className="flex items-center gap-3 border-b bg-background px-3 py-2.5 lg:px-5">{header}</header>
+        <FocusHeader {...header} titleAs="h1" />
         <main className="flex flex-1 items-start justify-center px-3 py-8 lg:items-center">
           <section className="flex w-full max-w-[460px] flex-col gap-3 rounded-2xl border bg-card p-5 sm:p-6">
             <span className="inline-flex w-fit items-center gap-1 rounded-md bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
@@ -88,7 +78,7 @@ export default async function EbookReaderPage({ params }: Props) {
                   <Link
                     href={course.href}
                     aria-label={t("viewCourseLabel", { title: course.title })}
-                    className={cn(outlineButton, "min-h-11 shrink-0 px-4")}
+                    className={cn(outlineButtonLg, "min-h-11 shrink-0 px-4")}
                   >
                     {locked.viewCourse}
                   </Link>
@@ -117,7 +107,7 @@ export default async function EbookReaderPage({ params }: Props) {
   if (mockPages.ebookError) {
     return (
       <div className="flex min-h-dvh flex-col bg-muted">
-        <header className="flex items-center gap-3 border-b bg-background px-3 py-2.5 lg:px-5">{header}</header>
+        <FocusHeader {...header} titleAs="h1" />
         <main className="flex flex-1 items-center justify-center px-4 py-10">
           <div role="alert" className="flex max-w-[400px] flex-col items-center gap-2 text-center">
             <span className="mb-1 flex size-14 items-center justify-center rounded-full bg-destructive/10 text-destructive">
@@ -125,7 +115,7 @@ export default async function EbookReaderPage({ params }: Props) {
             </span>
             <h2 className="text-lg font-bold">{tr("errorTitle")}</h2>
             <p className="text-muted-foreground">{tr("errorText")}</p>
-            <RetryButton className={cn(primaryButton, "mt-3")}>{tr("retry")}</RetryButton>
+            <RetryButton className={cn(filledButtonLg, "mt-3")}>{tr("retry")}</RetryButton>
           </div>
         </main>
       </div>

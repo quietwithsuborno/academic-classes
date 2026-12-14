@@ -7,7 +7,8 @@ import { ShoppingCartIcon, Trash2Icon, Undo2Icon } from "lucide-react";
 import { mockAddToCart } from "@/lib/mock-data/auth-actions";
 import { mockRemoveFromCart } from "@/lib/mock-data/orders-actions";
 import { cn } from "@/lib/utils";
-import { CourseThumb, MobileBar, focusRing, primaryButton, purchaseCard, textLink } from "./purchase-parts";
+import { CourseThumb, MobileBar, focusRing, purchaseCard, textLink } from "./purchase-parts";
+import { filledButtonLg } from "@/components/common/buttons";
 
 export type CartLineView = {
   slug: string;
@@ -109,7 +110,7 @@ export function CartList({
           <ShoppingCartIcon aria-hidden="true" className="size-9 text-muted-foreground" />
           <h2 className="text-xl font-bold">{labels.emptyTitle}</h2>
           <p className="text-muted-foreground">{labels.emptyText}</p>
-          <Link href={labels.moreHref} className={cn(primaryButton, "mt-3")}>
+          <Link href={labels.moreHref} className={cn(filledButtonLg, "mt-3")}>
             {labels.browse}
           </Link>
         </div>
@@ -195,13 +196,13 @@ export function CartList({
 function CheckoutLink({ href, enabled, label, className }: { href: string; enabled: boolean; label: string; className?: string }) {
   if (!enabled) {
     return (
-      <button type="button" disabled className={cn(primaryButton, className)}>
+      <button type="button" disabled className={cn(filledButtonLg, className)}>
         {label}
       </button>
     );
   }
   return (
-    <Link href={href} className={cn(primaryButton, className)}>
+    <Link href={href} className={cn(filledButtonLg, className)}>
       {label}
     </Link>
   );

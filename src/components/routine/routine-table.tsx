@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { EmptyNote } from "@/components/common/empty-state";
 
 // রুটিনের টেবিল আর "পুরো রুটিন দেখো ↓" (RT-B07)। সারিগুলো server-এ তৈরি (children/past); এখানে শুধু আগের
 // ক্লাস খোলা/বন্ধ। চাপলে নতুন page না, একই টেবিলে নিচে আগের (শেষ হওয়া) ক্লাস, নতুনটা আগে; তারপর লেখা "কম দেখো ↑"।
@@ -29,7 +30,7 @@ export function RoutineTable({
   return (
     <div className="flex flex-col gap-4">
       {!hasUpcoming && (
-        <p className="rounded-xl border border-dashed px-4 py-6 text-center text-muted-foreground">{labels.noUpcoming}</p>
+        <EmptyNote>{labels.noUpcoming}</EmptyNote>
       )}
       <div role="table" aria-label={label} className="flex flex-col gap-2.5">
         {hasUpcoming && header}

@@ -4,6 +4,7 @@ import { CirclePlayIcon } from "lucide-react";
 import { ProgressBar } from "@/components/common/progress-bar";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
+import { cardHover } from "@/components/common/card";
 
 export type ContinueCard = {
   courseSlug: string;
@@ -52,7 +53,10 @@ export function ContinueWatching({
             <Link
               href={item.href}
               aria-label={item.actionLabel}
-              className="flex h-full flex-col gap-1.5 rounded-xl border bg-card p-2.5 transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className={cn(
+                "flex h-full flex-col gap-1.5 rounded-[10px] border bg-card p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                cardHover
+              )}
             >
               <Thumbnail src={item.imageUrl} sizes="45vw" />
               <span className="truncate text-xs text-muted-foreground">{item.courseName}</span>
@@ -70,7 +74,7 @@ export function ContinueWatching({
       <ul className="hidden flex-col gap-2.5 md:flex">
         {items.map((item) => (
           <li key={item.courseSlug}>
-            <article className="flex items-center gap-4 rounded-xl border bg-card px-4 py-3.5">
+            <article className="flex items-center gap-4 rounded-[10px] border bg-card px-4 py-3.5">
               <Link href={item.href} tabIndex={-1} aria-hidden="true" className="w-32 shrink-0">
                 <Thumbnail src={item.imageUrl} sizes="128px" />
               </Link>

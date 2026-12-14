@@ -39,7 +39,7 @@ export function RecentActivity({
   return (
     <section aria-labelledby="activity-title" className={cn("flex flex-col gap-2 lg:gap-3", className)}>
       <SectionHeading id="activity-title" title={title} />
-      <ul className="overflow-hidden rounded-xl border bg-card">
+      <ul className="overflow-hidden rounded-[10px] border bg-card">
         {items.map((item) => {
           const Icon = icons[item.kind];
           return (

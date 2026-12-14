@@ -6,6 +6,8 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
 import { getMockMentors } from "@/lib/mock-data/mentors";
 import { MentorCard } from "@/components/mentor/mentor-card";
+import { cn } from "@/lib/utils";
+import { outlineButtonLg } from "@/components/common/buttons";
 
 // "আমাদের মেন্টর" (Spec 2.3 #8; wireframe 01, 02)।
 // পুরোটা server component: click-এ কোনো state বদলায় না, card-গুলো শুধু link।
@@ -53,7 +55,7 @@ export async function MentorsSection() {
         {/* Mobile-এ নিচে পুরো চওড়া button; desktop-এ link শিরোনামের পাশে */}
         <Link
           href={routes.mentors}
-          className="mt-3.5 flex h-12 items-center justify-center rounded-md border-[1.5px] border-primary bg-card font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground lg:hidden"
+          className={cn(outlineButtonLg, "mt-3.5 lg:hidden")}
         >
           {t("viewAll")}
         </Link>

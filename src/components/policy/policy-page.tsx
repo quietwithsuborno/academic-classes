@@ -2,7 +2,8 @@ import Link from "next/link";
 import { FileClockIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FloatingActions } from "@/components/layout/floating-actions";
-import { focusRing, primaryButton, textLink } from "@/components/purchase/purchase-parts";
+import { focusRing, textLink } from "@/components/purchase/purchase-parts";
+import { filledButtonLg } from "@/components/common/buttons";
 import { routes } from "@/config/site";
 import { formatNumber } from "@/lib/format";
 import { getCurrentLocale } from "@/lib/current-locale";
@@ -38,7 +39,7 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
   }));
 
   const contactButton = (
-    <Link href={routes.contact} className={cn(primaryButton, "shrink-0")}>
+    <Link href={routes.contact} className={cn(filledButtonLg, "shrink-0")}>
       {t("contact")}
     </Link>
   );

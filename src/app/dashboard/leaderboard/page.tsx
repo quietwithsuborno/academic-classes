@@ -14,6 +14,8 @@ import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockLeaderboards } from "@/lib/mock-data/leaderboard";
 import { formatDayMonth } from "@/lib/schedule-format";
 import type { CourseLeaderboard, ExamLeaderboard, LeaderboardEntry } from "@/lib/types";
+import { EmptyState } from "@/components/common/empty-state";
+import { outlineButton } from "@/components/common/buttons";
 
 type Props = { searchParams: Promise<{ exam?: string | string[] }> };
 
@@ -29,7 +31,7 @@ export const instant = false;
 export default function LeaderboardPage({ searchParams }: Props) {
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-xl border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
     >
       <LeaderboardContent searchParams={searchParams} />
     </Suspense>
@@ -55,17 +57,17 @@ async function LeaderboardContent({ searchParams }: Props) {
   if (boards.length === 0) {
     return (
       <div className="flex flex-col gap-3 lg:gap-[18px]">
-        <h1 className="text-[22px] font-bold lg:text-[28px]">{t("pageTitle")}</h1>
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-10 text-center">
-          <TrophyIcon aria-hidden="true" className="size-8 text-muted-foreground" />
-          <p className="text-muted-foreground">{t("noCourses")}</p>
-          <Link
-            href={routes.exams}
-            className="flex min-h-11 items-center rounded-lg border-[1.5px] border-primary px-4 text-sm font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {t("goToExams")}
-          </Link>
-        </div>
+        <h1 className="text-[22px] font-bold lg:text-[30px]">{t("pageTitle")}</h1>
+        <EmptyState
+          icon={<TrophyIcon aria-hidden="true" />}
+          action={
+            <Link href={routes.exams} className={outlineButton}>
+              {t("goToExams")}
+            </Link>
+          }
+        >
+          {t("noCourses")}
+        </EmptyState>
       </div>
     );
   }

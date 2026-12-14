@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { cardHover } from "@/components/common/card";
 
 /** Card দেখানোর জন্য সব লেখা server-এ আগেই চালু ভাষায় বাছা (D-30) */
 export type MentorCardData = {
@@ -21,7 +22,11 @@ export function MentorCard({ mentor, compact = false }: { mentor: MentorCardData
   return (
     <Link
       href={mentor.href}
-      className="group flex h-full flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground transition-[translate,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-primary hover:shadow-[0_14px_30px_rgb(0_0_0/0.10)] focus-visible:-translate-y-1 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0"
+      className={cn(
+        "group flex h-full flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground",
+        cardHover,
+        "focus-visible:-translate-y-0.5 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:focus-visible:translate-y-0"
+      )}
     >
       {/* overflow-hidden: zoom-এর সময় বড় হওয়া ছবি এই বর্গের বাইরে যায় না, নিচের লেখা ঢাকে না */}
       <div className="relative aspect-square overflow-hidden bg-muted">

@@ -40,7 +40,7 @@ export const instant = false;
 export default function ExamsPage({ searchParams }: Props) {
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-xl border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
     >
       <ExamsContent searchParams={searchParams} />
     </Suspense>

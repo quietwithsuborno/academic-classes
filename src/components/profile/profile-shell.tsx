@@ -31,7 +31,7 @@ type Labels = {
   photoMaxBytes: number;
 };
 
-const card = "rounded-xl border bg-card";
+const card = "rounded-[10px] border bg-card";
 
 /** বসার সাথে focus (module-এ, তাই প্রতি render-এ নতুন function না — নাহলে বারবার focus) */
 const focusElement = (element: HTMLElement | null) => element?.focus();
@@ -110,7 +110,7 @@ export function ProfileShell({
           ref={focusElement}
           tabIndex={-1}
           role="status"
-          className="flex items-center gap-2 rounded-xl border border-primary/40 bg-accent px-4 py-3 font-semibold text-accent-foreground outline-none"
+          className="flex items-center gap-2 rounded-[10px] border border-primary/40 bg-accent px-4 py-3 font-semibold text-accent-foreground outline-none"
         >
           <CircleCheckIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
           {labels.saved}

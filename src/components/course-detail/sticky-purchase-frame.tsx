@@ -67,7 +67,7 @@ export function StickyPurchaseFrame({ children }: { children: ReactNode }) {
             (WhatsApp-এর ঢেউয়ের মতো, D-87)। Mobile-এও। Reduce motion-এ নেই। */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 animate-card-pulse rounded-xl bg-primary opacity-0 motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 -z-10 animate-card-pulse rounded-[10px] bg-primary opacity-0 motion-reduce:hidden"
         />
         {children}
       </div>

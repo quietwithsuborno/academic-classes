@@ -31,7 +31,7 @@ export function TakenExams({ exams, labels }: { exams: TakenExamItem[]; labels: 
         <div
           key={exam.id}
           role="row"
-          className={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 rounded-xl border bg-card px-4 py-3", grid)}
+          className={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 rounded-[10px] border bg-card px-4 py-3", grid)}
         >
           <span role="cell" className="col-span-2 text-sm text-muted-foreground md:col-span-1 md:text-[15px] md:text-foreground">
             {exam.when}

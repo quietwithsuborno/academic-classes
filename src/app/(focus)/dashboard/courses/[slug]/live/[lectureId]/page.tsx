@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { CalendarIcon, CheckIcon, ChevronLeftIcon, HourglassIcon } from "lucide-react";
+import { CalendarIcon, CheckIcon, HourglassIcon } from "lucide-react";
 import { loadCourse } from "@/components/course-learn/load-course";
 import { RefreshAt } from "@/components/course-learn/refresh-at";
 import { LiveRoom, type LivePhase } from "@/components/live-class/live-room";
@@ -23,7 +23,9 @@ import {
 } from "@/lib/mock-data/live-class";
 import { formatClock, formatClockRange, formatSessionDay } from "@/lib/schedule-format";
 import { cn } from "@/lib/utils";
+import { filledButton, outlineButton } from "@/components/common/buttons";
 import { getYouTubeId } from "@/lib/youtube";
+import { FocusHeader } from "@/components/common/focus-header";
 
 type Props = { params: Promise<{ slug: string; lectureId: string }> };
 
@@ -43,10 +45,6 @@ export default function LiveClassPage({ params }: Props) {
 }
 
 const DAY = 86_400_000;
-const buttonBase =
-  "inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const primaryButton = cn(buttonBase, "bg-primary text-primary-foreground hover:bg-primary/90");
-const outlineButton = cn(buttonBase, "border bg-card hover:border-primary hover:text-primary");
 
 async function LiveClassContent({ params }: Props) {
   const { lectureId } = await params;
@@ -101,7 +99,7 @@ async function LiveClassContent({ params }: Props) {
         <span className="hidden md:inline"> · {formatClockRange(lecture.startsAt, lecture.endsAt, locale)}</span>
       </p>
       {phase === "postponed" && (
-        <Link href={routes.routine} className={cn(primaryButton, "mt-3")}>
+        <Link href={routes.routine} className={cn(filledButton, "mt-3")}>
           {t("routine")}
         </Link>
       )}
@@ -170,7 +168,7 @@ async function LiveClassContent({ params }: Props) {
               <p className="mt-0.5 text-[13px] text-muted-foreground">
                 {t("next.practiceMeta", { count: n(lecture.practice.questionCount) })}
               </p>
-              <Link href={routes.takePractice(lecture.id)} className={cn(primaryButton, "mt-3 w-full")}>
+              <Link href={routes.takePractice(lecture.id)} className={cn(filledButton, "mt-3 w-full")}>
                 {t("next.practice")}
               </Link>
             </div>
@@ -185,23 +183,15 @@ async function LiveClassContent({ params }: Props) {
 
   return (
     <div className="flex h-dvh flex-col max-lg:[@media(max-height:560px)]:h-auto">
-      <header className="flex h-14 shrink-0 items-center gap-1 border-b px-1.5 lg:h-16 lg:gap-2 lg:px-4">
-        <Link
-          href={back}
-          aria-label={t("back")}
-          className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
-        >
-          <ChevronLeftIcon aria-hidden="true" className="size-6" />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] leading-tight font-bold lg:text-base">{courseTitle}</p>
-          <p className="truncate text-[13px] text-muted-foreground">
-            <span className="lg:hidden">{phase === "live" ? t("viewersShort", { count: viewers }) : t("liveClass")}</span>
+      <FocusHeader
+        title={courseTitle}
+        backHref={back}
+        backLabel={t("back")}
+        subtitle={<><span className="lg:hidden">{phase === "live" ? t("viewersShort", { count: viewers }) : t("liveClass")}</span>
             <Link href={back} className="hidden hover:text-primary hover:underline lg:inline">
               {t("back")}
-            </Link>
-          </p>
-        </div>
+            </Link></>}
+      >
         {phase === "live" && (
           <>
             <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[13px] font-bold text-primary-foreground">
@@ -213,7 +203,7 @@ async function LiveClassContent({ params }: Props) {
             </span>
           </>
         )}
-      </header>
+      </FocusHeader>
 
       <LiveRoom
         key={phase}

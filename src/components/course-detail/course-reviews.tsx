@@ -68,7 +68,7 @@ export function CourseReviews({ data, mine }: { data: CourseReviewsData; mine?: 
       <div
         role="group"
         aria-label={data.labels.summary}
-        className="flex items-center gap-4 rounded-xl border bg-card p-3.5 lg:gap-6 lg:p-5"
+        className="flex items-center gap-4 rounded-[10px] border bg-card p-3.5 lg:gap-6 lg:p-5"
       >
         <div className="flex shrink-0 flex-col items-center gap-0.5">
           <span className="text-4xl leading-tight font-bold">{data.average}</span>
@@ -109,7 +109,7 @@ export function CourseReviews({ data, mine }: { data: CourseReviewsData; mine?: 
         <ul className="grid gap-2.5 lg:grid-cols-2 lg:gap-3">
           {data.reviews.map((review, index) => (
             <li key={review.id} className={showMoreItemClass(index, preview)}>
-              <article className="flex h-full flex-col gap-2 rounded-xl border bg-card p-3.5">
+              <article className="flex h-full flex-col gap-2 rounded-[10px] border bg-card p-3.5">
                 <div className="flex items-center gap-2.5">
                   {review.avatarUrl ? (
                     <Image

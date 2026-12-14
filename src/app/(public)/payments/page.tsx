@@ -3,14 +3,8 @@ import Link from "next/link";
 import { ReceiptIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getPurchaseContext } from "@/components/purchase/purchase-context";
-import {
-  PurchaseLoginGate,
-  focusRing,
-  outlineButton,
-  primaryButton,
-  purchaseCard,
-  purchaseMain,
-} from "@/components/purchase/purchase-parts";
+import { PurchaseLoginGate, focusRing, purchaseCard, purchaseMain } from "@/components/purchase/purchase-parts";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { StatusBadge } from "@/components/purchase/status-badge";
 import { routes, siteConfig } from "@/config/site";
 import { formatDigits } from "@/lib/format";
@@ -52,7 +46,7 @@ export default async function PaymentsPage() {
             <ReceiptIcon aria-hidden="true" className="size-9 text-muted-foreground" />
             <h2 className="text-xl font-bold">{t("payments.emptyTitle")}</h2>
             <p className="text-muted-foreground">{t("payments.emptyText")}</p>
-            <Link href={routes.courses} className={cn(primaryButton, "mt-3")}>
+            <Link href={routes.courses} className={cn(filledButtonLg, "mt-3")}>
               {t("payments.browse")}
             </Link>
           </div>
@@ -81,7 +75,7 @@ export default async function PaymentsPage() {
                   <Link
                     href={action.href}
                     className={cn(
-                      order.status === "rejected" ? primaryButton : outlineButton,
+                      order.status === "rejected" ? filledButtonLg : outlineButtonLg,
                       "min-h-11 justify-self-end px-4 text-sm"
                     )}
                   >

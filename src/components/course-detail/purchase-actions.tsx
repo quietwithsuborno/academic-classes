@@ -22,9 +22,9 @@ export type PurchaseActionsData =
   | { kind: "enrolled"; note: string; startLabel: string; startHref: string };
 
 const primaryButton =
-  "flex h-[52px] w-full items-center justify-center gap-2 rounded-md bg-primary text-[17px] font-semibold text-primary-foreground shadow-[0_6px_16px_rgb(204_0_102/0.22)] transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "flex h-[52px] w-full items-center justify-center gap-2 rounded-[10px] bg-primary text-[17px] font-semibold text-primary-foreground shadow-[0_6px_16px_rgb(204_0_102/0.22)] transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const outlineButton =
-  "flex h-[52px] w-full items-center justify-center gap-2 rounded-md border-[1.5px] border-primary bg-card text-[17px] font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "flex h-[52px] w-full items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-primary bg-card text-[17px] font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function PurchaseActions({ data }: { data: PurchaseActionsData }) {
   return (
@@ -85,7 +85,7 @@ function EnrolledActions({ data }: { data: Extract<PurchaseActionsData, { kind: 
     <>
       <p
         role="status"
-        className="flex items-center justify-center gap-2 text-[16px] font-semibold text-emerald-700 dark:text-emerald-400"
+        className="flex items-center justify-center gap-2 text-[16px] font-semibold text-success"
       >
         <CheckIcon aria-hidden="true" className="size-5" strokeWidth={2.5} />
         {data.note}

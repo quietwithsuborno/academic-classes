@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { CheckIcon, ClockIcon, FileTextIcon, UploadIcon } from "lucide-react";
-import { disabledButton, filledButton, outlineButton } from "@/components/portal/portal-buttons";
+import { disabledButton, filledButton, outlineButton } from "@/components/common/buttons";
 import { fillText } from "@/lib/fill-text";
 import { formatNumber } from "@/lib/format";
 import type { Locale } from "@/lib/types";
@@ -51,7 +51,7 @@ function Shell({
   faded?: boolean;
 }) {
   return (
-    <article className={cn("rounded-xl border bg-card p-4", urgent && "border-2 border-primary")}>
+    <article className={cn("rounded-[10px] border bg-card p-4", urgent && "border-2 border-primary")}>
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
         <div className={cn("flex min-w-0 flex-1 flex-col items-start gap-2", faded && "opacity-70")}>
           {top}

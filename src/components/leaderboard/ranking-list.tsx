@@ -58,7 +58,7 @@ function Avatar({ row, className }: { row: RankingRow; className: string }) {
 
 // নিজের সারি: গোলাপি border, হালকা গোলাপি পটভূমি, বাঁ দিকে মোটা গোলাপি দাগ (D-215)
 const meClass =
-  "relative rounded-xl border-[1.5px] border-primary bg-accent shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.45)]";
+  "relative rounded-[10px] border-[1.5px] border-primary bg-accent shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.45)]";
 
 /** "তালিকায় নিজেকে দেখো" চাপলে এই দাগ জ্বলে-নেভে (`findMe`, opacity-র animation) */
 function MeFlash() {
@@ -66,7 +66,7 @@ function MeFlash() {
     <span
       aria-hidden="true"
       data-me-flash=""
-      className="pointer-events-none absolute -inset-[3px] rounded-[14px] opacity-0 ring-[3px] ring-primary/60"
+      className="pointer-events-none absolute -inset-[3px] rounded-[13px] opacity-0 ring-[3px] ring-primary/60"
     />
   );
 }

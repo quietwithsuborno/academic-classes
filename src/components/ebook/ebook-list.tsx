@@ -7,7 +7,8 @@ import { useSearchParams } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { ChevronDownIcon, LockIcon, XIcon } from "lucide-react";
 import { useLoginDialog } from "@/components/auth/login-dialog";
-import { CourseThumb, focusRing, outlineButton, primaryButton, textLink } from "@/components/purchase/purchase-parts";
+import { CourseThumb, focusRing, textLink } from "@/components/purchase/purchase-parts";
+import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 import { EbookCover } from "./ebook-cover";
 
@@ -190,7 +191,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
                     <p className="text-[13px] text-muted-foreground lg:text-sm">{ebook.pagesText}</p>
                     <div className="mt-auto pt-3">
                       {ebook.readHref ? (
-                        <Link href={ebook.readHref} className={cn(primaryButton, "min-h-11 w-full px-3")}>
+                        <Link href={ebook.readHref} className={cn(filledButtonLg, "min-h-11 w-full px-3")}>
                           {labels.read}
                         </Link>
                       ) : (
@@ -198,7 +199,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
                           type="button"
                           aria-haspopup="dialog"
                           onClick={() => setLockedId(ebook.id)}
-                          className={cn(outlineButton, "min-h-11 w-full px-3")}
+                          className={cn(outlineButtonLg, "min-h-11 w-full px-3")}
                         >
                           {labels.details}
                         </button>
@@ -211,7 +212,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
           </ul>
           {remaining > 0 && (
             <div className="mt-6 flex justify-center lg:mt-7">
-              <button type="button" onClick={loadMore} className={cn(outlineButton, "w-full sm:w-auto")}>
+              <button type="button" onClick={loadMore} className={cn(outlineButtonLg, "w-full sm:w-auto")}>
                 {labels.loadMore[Math.min(remaining, labels.loadMore.length - 1)]}
               </button>
             </div>
@@ -222,7 +223,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
         <div className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-14 text-center">
           <p className="text-lg font-bold">{labels.emptyTitle}</p>
           <p className="text-muted-foreground">{labels.emptyText}</p>
-          <Link href={coursesHref} className={cn(primaryButton, "mt-3")}>
+          <Link href={coursesHref} className={cn(filledButtonLg, "mt-3")}>
             {labels.emptyCta}
           </Link>
         </div>
@@ -265,7 +266,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
                     <Link
                       href={course.href}
                       aria-label={labels.viewCourseLabel.replace("{title}", course.title)}
-                      className={cn(outlineButton, "min-h-11 shrink-0 px-4")}
+                      className={cn(outlineButtonLg, "min-h-11 shrink-0 px-4")}
                     >
                       {labels.viewCourse}
                     </Link>

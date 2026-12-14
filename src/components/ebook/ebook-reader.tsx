@@ -6,6 +6,7 @@ import { useLoginDialog } from "@/components/auth/login-dialog";
 import { focusRing } from "@/components/purchase/purchase-parts";
 import { cn } from "@/lib/utils";
 import { EBOOK_START_ZOOM_INDEX, EBOOK_ZOOM_STEPS } from "./ebook-zoom";
+import { FocusHeader } from "@/components/common/focus-header";
 
 
 type Labels = {
@@ -34,7 +35,8 @@ type Props = {
   downloadName: string;
   /** Visitor ডাউনলোড চাপলে login popup (spec "লগইন ছাড়া ডাউনলোড") */
   isVisitor: boolean;
-  header: React.ReactNode;
+  /** উপরের বার-এর লেখা (server-এ বানানো) */
+  header: { title: string; subtitle: string; backHref: string; backLabel: string };
   labels: Labels;
 };
 
@@ -107,10 +109,9 @@ export function EbookReader({ totalPages, downloadHref, downloadName, isVisitor,
 
   return (
     <div ref={rootRef} className="flex h-dvh flex-col bg-background">
-      <header className="flex items-center gap-3 border-b px-3 py-2.5 lg:px-5">
-        {header}
+      <FocusHeader {...header} titleAs="h1">
         {download}
-      </header>
+      </FocusHeader>
 
       {/* পৃষ্ঠা: zoom বাড়ালে পাশে-নিচে scroll */}
       <div ref={viewerRef} className="flex-1 overflow-auto bg-muted px-3 py-6 lg:py-8">

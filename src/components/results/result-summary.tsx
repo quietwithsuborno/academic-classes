@@ -12,7 +12,7 @@ export type ResultSummaryData = {
 
 // card-গুলো একটু নিচ থেকে ভেসে ওঠে, একটার পর একটা (শুধু transform/opacity, D-39)
 const enter = "animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both motion-reduce:animate-none";
-const cardClass = "flex min-w-0 flex-col gap-2 rounded-2xl border p-3 md:gap-3 md:p-5";
+const cardClass = "flex min-w-0 flex-col gap-2 rounded-[10px] border p-3 md:gap-3 md:p-5";
 const valueClass = "text-[26px] leading-none font-bold tracking-tight md:text-[36px] lg:text-[40px]";
 const labelClass = "text-[13px] leading-snug font-medium md:text-[15px]";
 

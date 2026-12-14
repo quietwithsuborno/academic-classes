@@ -34,7 +34,7 @@ export const instant = false;
 export default function CourseLearnPage(props: Props) {
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-xl border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
     >
       <CourseLearnContent {...props} />
     </Suspense>

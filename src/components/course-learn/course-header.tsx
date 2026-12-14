@@ -10,7 +10,7 @@ import type { LoadedCourse } from "./load-course";
 export function CourseHeader({ data, children }: { data: LoadedCourse; children?: ReactNode }) {
   const { course, locale } = data;
   return (
-    <section aria-labelledby="course-title" className="flex flex-col gap-3 rounded-xl border bg-card p-3.5 lg:p-5">
+    <section aria-labelledby="course-title" className="flex flex-col gap-3 rounded-[10px] border bg-card p-3.5 lg:p-5">
       <h1 id="course-title" className="sr-only">
         {localize(course.title, locale)}
       </h1>
@@ -33,7 +33,7 @@ export async function CourseBanner({ data }: { data: LoadedCourse }) {
         : learning.watchUntil && t("watchUntil", { date: formatMonthYear(learning.watchUntil, locale) });
   const Icon = learning.access === "expired" ? LockIcon : ClockIcon;
   return (
-    <p className="flex items-start gap-2.5 rounded-xl bg-muted px-4 py-3 text-[15px] font-semibold">
+    <p className="flex items-start gap-2.5 rounded-[10px] bg-muted px-4 py-3 text-[15px] font-semibold">
       <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
       <span>{[ended, rest].filter(Boolean).join(" ")}</span>
     </p>

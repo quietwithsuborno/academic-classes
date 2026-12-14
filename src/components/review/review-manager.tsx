@@ -6,6 +6,7 @@ import { Dialog } from "radix-ui";
 import { CircleAlertIcon, CircleCheckIcon, LoaderCircleIcon, StarIcon, XIcon } from "lucide-react";
 import { mockDeleteReview, mockSaveReview } from "@/lib/mock-data/reviews-actions";
 import { cn } from "@/lib/utils";
+import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
 
 export type ReviewLabels = {
   askTitle: string;
@@ -61,15 +62,6 @@ type Props = {
   labels: ReviewLabels;
 };
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const primaryButton = cn(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",
-  focusRing
-);
-const outlineButton = cn(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border bg-card px-4 text-[15px] font-semibold transition-colors hover:border-primary hover:text-primary",
-  focusRing
-);
 
 type Mode = "form" | "done" | "delete" | null;
 
@@ -156,7 +148,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
       {variant === "actions" ? (
         mineActions
       ) : mine ? (
-        <section aria-labelledby={`${textId}-mine`} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+        <section aria-labelledby={`${textId}-mine`} className="flex flex-col gap-3 rounded-[10px] border bg-card p-4">
           <h2 id={`${textId}-mine`} className="sr-only">
             {labels.mineTitle}
           </h2>
@@ -164,7 +156,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
           {mineActions}
         </section>
       ) : (
-        <section aria-labelledby={`${textId}-ask`} className="flex flex-col gap-2.5 rounded-xl border bg-card p-4">
+        <section aria-labelledby={`${textId}-ask`} className="flex flex-col gap-2.5 rounded-[10px] border bg-card p-4">
           <h2 id={`${textId}-ask`} className="text-base font-bold">
             {labels.askTitle}
           </h2>
@@ -189,7 +181,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
               </button>
             ))}
           </div>
-          <button type="button" disabled={disabled} onClick={() => openForm(null)} className={cn(primaryButton, "w-full")}>
+          <button type="button" disabled={disabled} onClick={() => openForm(null)} className={cn(filledButton, "w-full")}>
             {labels.give}
           </button>
         </section>
@@ -300,7 +292,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
                   </label>
                 </div>
                 <div className="border-t px-5 py-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
-                  <button type="submit" disabled={isPending} className={cn(primaryButton, "w-full")}>
+                  <button type="submit" disabled={isPending} className={cn(filledButton, "w-full")}>
                     {isPending && <LoaderCircleIcon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />}
                     {failed ? labels.retry : editing ? labels.save : labels.send}
                   </button>
@@ -317,7 +309,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
                   <Link href={viewHref} className={cn(outlineButton, "flex-1")}>
                     {labels.viewReview}
                   </Link>
-                  <Dialog.Close className={cn(primaryButton, "flex-1")}>{labels.backToClass}</Dialog.Close>
+                  <Dialog.Close className={cn(filledButton, "flex-1")}>{labels.backToClass}</Dialog.Close>
                 </div>
               </div>
             )}
@@ -337,7 +329,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
                     type="button"
                     disabled={isPending}
                     onClick={remove}
-                    className={cn(primaryButton, "bg-destructive hover:bg-destructive/90")}
+                    className={cn(filledButton, "bg-destructive hover:bg-destructive/90")}
                   >
                     {isPending && <LoaderCircleIcon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />}
                     {labels.delete}
