@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export type RankingRow = {
@@ -56,8 +56,20 @@ function Avatar({ row, className }: { row: RankingRow; className: string }) {
   );
 }
 
+// নিজের সারি: গোলাপি border, হালকা গোলাপি পটভূমি, বাঁ দিকে মোটা গোলাপি দাগ (D-215)
 const meClass =
-  "rounded-xl border-[1.5px] border-primary bg-accent shadow-[0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[0_6px_18px_rgb(0_0_0/0.45)]";
+  "relative rounded-xl border-[1.5px] border-primary bg-accent shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.45)]";
+
+/** "তালিকায় নিজেকে দেখো" চাপলে এই দাগ জ্বলে-নেভে (`findMe`, opacity-র animation) */
+function MeFlash() {
+  return (
+    <span
+      aria-hidden="true"
+      data-me-flash=""
+      className="pointer-events-none absolute -inset-[3px] rounded-[14px] opacity-0 ring-[3px] ring-primary/60"
+    />
+  );
+}
 
 const gridClass = (cellCount: number) =>
   cn(
@@ -69,7 +81,19 @@ const gridClass = (cellCount: number) =>
 
 // মেধাক্রমের তালিকা (LB-B06): প্রথম কয়েকজন, "⋯", নিজের সারি ও তার পরের জন; "আরো দেখো" উপরের অংশে পরের ২০ জন যোগ
 // করে, নিজের সারিতে পৌঁছালে একটানা। Tablet/desktop-এ টেবিল, mobile-এ তালিকা — দুটো আলাদা, CSS-এ একটা দেখানো (D-149)।
-export function RankingList({ rows, columns, labels }: { rows: RankingRow[]; columns: string[]; labels: RankingLabels }) {
+// `pinned` ("তোমার অবস্থান") আর টেবিলের শিরোনামের সারি scroll করলে উপরে আটকে থাকে, নিচের সারিগুলো scroll হয় (developer,
+// D-216)। আটকে থাকা শিরোনাম চোখের জন্য (aria-hidden); screen reader-এর জন্য টেবিলের ভেতরে আসল শিরোনাম, sr-only।
+export function RankingList({
+  rows,
+  columns,
+  labels,
+  pinned,
+}: {
+  rows: RankingRow[];
+  columns: string[];
+  labels: RankingLabels;
+  pinned: ReactNode;
+}) {
   const [extra, setExtra] = useState(0);
 
   const meIndex = rows.findIndex((row) => row.isMe);
@@ -86,8 +110,10 @@ export function RankingList({ rows, columns, labels }: { rows: RankingRow[]; col
       key={row.id}
       role="row"
       aria-current={row.isMe || undefined}
+      data-me-row={row.isMe ? "" : undefined}
       className={cn(gridClass(cellCount), "items-center py-2.5", row.isMe ? meClass : "border-b border-border/60")}
     >
+      {row.isMe && <MeFlash />}
       <span role="cell">
         <Circle row={row} className="size-[38px]" />
       </span>
@@ -107,8 +133,10 @@ export function RankingList({ rows, columns, labels }: { rows: RankingRow[]; col
     <li
       key={row.id}
       aria-current={row.isMe || undefined}
+      data-me-row={row.isMe ? "" : undefined}
       className={cn("flex items-center gap-2.5 px-2.5 py-2", row.isMe ? meClass : "border-b border-border/60")}
     >
+      {row.isMe && <MeFlash />}
       <Circle row={row} className="size-[34px]" />
       <Avatar row={row} className="size-8" />
       <span className="flex min-w-0 flex-1 flex-col">
@@ -123,8 +151,20 @@ export function RankingList({ rows, columns, labels }: { rows: RankingRow[]; col
 
   return (
     <div className="flex flex-col gap-3 lg:gap-[18px]">
+      {/* উপরের portal bar-এর ঠিক নিচে আটকে থাকে (bar: mobile/tablet ৬৫px, desktop ৭৪px) */}
+      <div className="sticky top-[65px] z-20 -mt-2 flex flex-col gap-3 bg-background pt-2 lg:top-[74px] lg:gap-[18px]">
+        {pinned}
+        <div
+          aria-hidden="true"
+          className={cn(gridClass(cellCount), "hidden border-b pb-2 text-[13px] font-semibold text-muted-foreground md:grid")}
+        >
+          {columns.map((column) => (
+            <span key={column}>{column}</span>
+          ))}
+        </div>
+      </div>
       <div role="table" aria-label={labels.table} className="hidden flex-col gap-1 md:flex">
-        <div role="row" className={cn(gridClass(cellCount), "border-b pb-2 text-[13px] font-semibold text-muted-foreground")}>
+        <div role="row" className="sr-only">
           {columns.map((column) => (
             <span key={column} role="columnheader">
               {column}

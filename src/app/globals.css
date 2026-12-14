@@ -286,3 +286,18 @@
     }
   }
 }
+
+/* ---------- লিডারবোর্ডের "তোমার অবস্থান" card (D-214) ---------- */
+/* Card-এর উপর দিয়ে একবার আলোর ঝলক বাঁ থেকে ডানে: শুধু transform (translateX), D-39। Reduce motion-এ বন্ধ। */
+@theme inline {
+  --animate-shine: shine 1.4s ease-out 0.35s both;
+
+  @keyframes shine {
+    from {
+      transform: translateX(-150%) skewX(-12deg);
+    }
+    to {
+      transform: translateX(450%) skewX(-12deg);
+    }
+  }
+}

@@ -622,7 +622,9 @@
     "more": "Show more",
     "empty": "No exam results have been published in this course yet",
     "noCourses": "Your courses have no live exams, so there is no leaderboard",
-    "goToExams": "Go to exams"
+    "goToExams": "Go to exams",
+    "course": "Course",
+    "findMe": "Find me in the list"
   },
   "Exams": {
     "pageTitle": "Exams",

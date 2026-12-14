@@ -4,8 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TrophyIcon } from "lucide-react";
-import { LeaderboardPanel, type LeaderboardViewData } from "@/components/leaderboard/leaderboard-panel";
-import { CourseSwitcher, type CourseSwitcherItem } from "@/components/portal/course-switcher";
+import { LeaderboardView, type LeaderboardBoard, type LeaderboardViewData } from "@/components/leaderboard/leaderboard-panel";
 import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
@@ -37,7 +36,8 @@ export default function LeaderboardPage({ searchParams }: Props) {
   );
 }
 
-// D-07 লিডারবোর্ড (spec 12, wireframe 01–04): কোর্সের chip, "পুরো কোর্স / পরীক্ষা অনুযায়ী", "তোমার অবস্থান", মেধাক্রম।
+// D-07 লিডারবোর্ড (spec 12, wireframe 01–04): কোর্সের dropdown, "পুরো কোর্স / পরীক্ষা অনুযায়ী" আর পরীক্ষা বাছো —
+// তিনটাই শিরোনামের সারিতে ডানে (D-213; আগে কোর্সের chip), "তোমার অবস্থান", মেধাক্রম।
 // `?exam=<id>` (রেজাল্ট page-এর মেধাক্রম) এলে সেই কোর্স ও পরীক্ষা বাছাই করে খোলে (LB-B03)। সব লেখা এখানে, server-এ।
 async function LeaderboardContent({ searchParams }: Props) {
   await requireStudent();
@@ -137,44 +137,37 @@ async function LeaderboardContent({ searchParams }: Props) {
     };
   };
 
-  const labels = {
-    basis: t("basis"),
-    course: t("wholeCourse"),
-    exam: t("byExam"),
-    chooseExam: t("chooseExam"),
-    position: t("position"),
-    table: t("table"),
-    more: t("more"),
-  };
-
-  const items: CourseSwitcherItem[] = boards.map((board) => ({
+  const items: LeaderboardBoard[] = boards.map((board) => ({
     slug: board.courseSlug,
     name: courseNames.get(board.courseSlug) ?? board.courseSlug,
-    panel:
-      board.exams.length > 0 ? (
-        <LeaderboardPanel
-          course={courseView(board)}
-          exams={board.exams.map((exam) => ({
-            id: exam.examId,
-            label: t("examOption", { exam: localize(exam.title, locale), date: formatDayMonth(exam.examDate, locale) }),
-            view: examView(exam, board.studentId),
-          }))}
-          initialExamId={board === selectedBoard ? selectedExamId : undefined}
-          labels={labels}
-        />
-      ) : (
-        <p className="rounded-xl border border-dashed px-4 py-8 text-center text-muted-foreground">{t("empty")}</p>
-      ),
+    course: courseView(board),
+    exams: board.exams.map((exam) => ({
+      id: exam.examId,
+      label: t("examOption", { exam: localize(exam.title, locale), date: formatDayMonth(exam.examDate, locale) }),
+      view: examView(exam, board.studentId),
+    })),
   }));
 
   return (
-    <CourseSwitcher
+    <LeaderboardView
       // অন্য `?exam=` এলে বাছাই নতুন করে
       key={selectedExamId ?? "all"}
-      title={t("pageTitle")}
-      groupLabel={t("coursesGroup")}
-      courses={items}
+      boards={items}
       initialSlug={selectedBoard?.courseSlug}
+      initialExamId={selectedExamId}
+      labels={{
+        title: t("pageTitle"),
+        courseLabel: t("course"),
+        basis: t("basis"),
+        course: t("wholeCourse"),
+        exam: t("byExam"),
+        chooseExam: t("chooseExam"),
+        position: t("position"),
+        findMe: t("findMe"),
+        empty: t("empty"),
+        table: t("table"),
+        more: t("more"),
+      }}
     />
   );
 }
