@@ -741,7 +741,8 @@
       "mcqScore": "MCQ {score}/{total}",
       "reviewing": "Being checked",
       "submittedScript": "View submitted CQ script",
-      "markedScript": "View teacher-checked script"
+      "markedScript": "View teacher-checked script",
+      "noScript": "No script submitted"
     }
   },
   "Homework": {

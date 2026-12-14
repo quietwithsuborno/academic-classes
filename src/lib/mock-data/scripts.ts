@@ -103,8 +103,14 @@ export async function getMockSubmittedExamScript(examId: string): Promise<Marked
   const live = (await getMockLiveExams()).find((exam) => exam.examId === examId);
   const result = (await getMockResults()).flatMap((course) => course.results).find((item) => item.examId === examId);
   const source =
-    live?.submission && live.setup.cqCount > 0
-      ? { courseSlug: live.courseSlug, title: live.title, submittedAt: live.submission.submittedAt, pageCount: live.setup.cqCount }
+    // D-08-এ যত পাতা জমা দিয়েছে ততগুলো (cookie-তে শুধু সংখ্যা; ছবি সেই tab-এই থাকে, তাই নমুনা পাতা); ০ = খাতা দেয়নি → 404
+    live?.submission && live.setup.cqCount > 0 && live.submission.cqPages !== 0
+      ? {
+          courseSlug: live.courseSlug,
+          title: live.title,
+          submittedAt: live.submission.submittedAt,
+          pageCount: live.submission.cqPages ?? live.setup.cqCount,
+        }
       : result?.status === "reviewing" && result.format !== "mcq"
         ? { courseSlug: result.courseSlug, title: result.title, submittedAt: result.examDate, pageCount: 3 }
         : null;
@@ -122,7 +128,8 @@ export async function getMockSubmittedExamScript(examId: string): Promise<Marked
     questions: null,
     teacherComment: null,
     teacherName: null,
-    pages: buildPages(Math.min(source.pageCount, IMAGE_COUNT), null, false),
+    // ৫টার বেশি পাতা হলে নমুনা ছবি ঘুরে আসে (buildPages-এর `%`)
+    pages: buildPages(source.pageCount, null, false),
     pdfUrl: null,
   };
 }

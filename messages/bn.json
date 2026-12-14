@@ -741,7 +741,8 @@
       "mcqScore": "MCQ {score}/{total}",
       "reviewing": "খাতা দেখা চলছে",
       "submittedScript": "জমা দেওয়া CQ খাতা দেখো",
-      "markedScript": "শিক্ষকের দেখা খাতা দেখো"
+      "markedScript": "শিক্ষকের দেখা খাতা দেখো",
+      "noScript": "খাতা দাওনি"
     }
   },
   "Homework": {

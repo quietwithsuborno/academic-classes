@@ -155,8 +155,9 @@ async function ExamsContent({ searchParams }: Props) {
         subject: subjectName(exam.subjectId),
         title: localize(exam.title, locale),
         score: submission.mcqScore && t("taken.mcqScore", { score: n(submission.mcqScore.score), total: n(submission.mcqScore.total) }),
-        note: submission.cqResultInDays ? t("taken.reviewing") : null,
-        script: exam.setup.cqCount > 0 ? submittedScript(exam.examId) : null,
+        // খাতা না দিলে (০ পাতা) দেখার কিছু নেই — button না, লেখা "খাতা দাওনি"
+        note: submission.cqPages === 0 ? t("taken.noScript") : submission.cqResultInDays ? t("taken.reviewing") : null,
+        script: exam.setup.cqCount > 0 && submission.cqPages !== 0 ? submittedScript(exam.examId) : null,
       },
     ];
   });
