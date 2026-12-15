@@ -1,11 +1,11 @@
 // P-13–P-17 আর D-13-এর Mock অবস্থা (Mock panel-এর client অংশও পড়ে, তাই এখানে `next/headers` নেই)।
 //   mock_pages = চালু flag, কমা দিয়ে: ই-বুক নেই, ই-বুক খুলছে না, রিফান্ড নীতি প্রকাশ হয়নি, বার্তা পাঠানো যাচ্ছে না,
 //   নোটিফিকেশন আনা যায়নি (D-13), খাতা মুছে গেছে, খাতার পাতা আসছে না (D-16),
-//   রিভিউ পাঠানো যাচ্ছে না (D-17)
+//   রিভিউ পাঠানো যাচ্ছে না (D-17), লেকচারের মন্তব্য যাচ্ছে না (D-10)
 
 export const MOCK_PAGES_COOKIE = "mock_pages";
 
-export const MOCK_PAGE_FLAGS = ["ebooksEmpty", "ebookError", "refundDraft", "contactFail", "notificationsError", "scriptGone", "scriptPageError", "reviewFail"] as const;
+export const MOCK_PAGE_FLAGS = ["ebooksEmpty", "ebookError", "refundDraft", "contactFail", "notificationsError", "scriptGone", "scriptPageError", "reviewFail", "commentFail"] as const;
 export type MockPageFlag = (typeof MOCK_PAGE_FLAGS)[number];
 export type MockPageSettings = Record<MockPageFlag, boolean>;
 

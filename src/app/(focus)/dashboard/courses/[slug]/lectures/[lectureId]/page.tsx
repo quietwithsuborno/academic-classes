@@ -1,0 +1,264 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { FocusHeader } from "@/components/common/focus-header";
+import { lectureNotice, lectureTitle } from "@/components/course-learn/lecture-text";
+import { loadCourse } from "@/components/course-learn/load-course";
+import { LectureChapters } from "@/components/lecture/lecture-chapters";
+import { LectureComments } from "@/components/lecture/lecture-comments";
+import { LectureFiles, type LectureFileItem } from "@/components/lecture/lecture-files";
+import { LectureLayout } from "@/components/lecture/lecture-layout";
+import type { PlayerNav } from "@/components/lecture/lecture-player";
+import { LectureSession } from "@/components/lecture/lecture-session";
+import { PortalBell } from "@/components/notifications/portal-bell";
+import { lectureSettings, routes, siteConfig } from "@/config/site";
+import { allLectures, lecturesOf, lectureStatus, progressOf } from "@/lib/course-learning";
+import { formatNumber } from "@/lib/format";
+import { localize } from "@/lib/localized";
+import { getMockLectureWatch } from "@/lib/mock-data/lecture-watch";
+import { formatDateTime } from "@/lib/schedule-format";
+import type { LearningLecture } from "@/lib/types";
+import { getYouTubeId } from "@/lib/youtube";
+
+type Props = {
+  params: Promise<{ slug: string; lectureId: string }>;
+  searchParams: Promise<{ t?: string }>;
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Lecture");
+  return { title: `${t("metaTitle")} | ${siteConfig.name}` };
+}
+
+// D-10 লেকচার দেখা (spec ও wireframe 14 Dec)। মনোযোগের page: portal-এর menu নেই, `(focus)` group-এ (D-173)।
+// URL-এর অংশ পড়া Suspense-এ (cacheComponents, D-78)।
+export default function LecturePage({ params, searchParams }: Props) {
+  return (
+    <Suspense fallback={<main aria-busy="true" className="h-dvh bg-background" />}>
+      <LectureContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function LectureContent({ params, searchParams }: Props) {
+  const { lectureId } = await params;
+  const data = await loadCourse(params);
+  const { course, learning, locale, now } = data;
+  const back = routes.courseLearn(course.slug);
+
+  const found = learning.subjects
+    .flatMap((subject) => lecturesOf(subject).map((position) => ({ ...position, subject })))
+    .find(({ lecture }) => lecture.id === lectureId);
+  if (!found) notFound();
+  const { subject, lecture } = found;
+  const status = lectureStatus(learning, subject, lecture, now);
+  // চলমান লাইভ ক্লাস → D-15; বন্ধ, প্রকাশ না হওয়া বা দেখার সময় শেষ → কোর্সের page (সেখানে কারণ লেখা)
+  if (status === "live") redirect(routes.liveClass(course.slug, lecture.id));
+  if (status === "locked" || status === "scheduled" || learning.access === "expired") redirect(back);
+
+  const [t, tc] = await Promise.all([getTranslations("Lecture"), getTranslations("CourseLearn")]);
+  const n = (value: number) => formatNumber(value, locale);
+  const teacher = localize(lecture.mentorName ?? learning.mentorNames[0] ?? { bn: "" }, locale);
+  const watch = await getMockLectureWatch(course.slug, subject, lecture, teacher, now);
+  const { t: startParam } = await searchParams;
+  // Save হওয়া অবস্থান link-এর `t`-এর চেয়ে নতুন (একই link আবার খুললে বা reload-এ), তাই আগে সেটা
+  const startAt = lecture.resumeAtSeconds || Math.max(0, Math.floor(Number(startParam) || 0));
+  const videoId = getYouTubeId(watch.videoUrl);
+  const progress = progressOf(allLectures(learning));
+  const title = lectureTitle(tc, data, found);
+  // আগের/পরের ভিডিও = একই অধ্যায়ের আগের/পরের লেকচার (spec); বন্ধ বা প্রকাশ না হলে button নিষ্ক্রিয়
+  const inChapter = found.chapter.lectures;
+  const here = inChapter.findIndex((item) => item.id === lecture.id);
+  const neighbour = (step: -1 | 1): PlayerNav => {
+    const item = inChapter[here + step];
+    if (!item) return null;
+    const itemStatus = lectureStatus(learning, subject, item, now);
+    if (itemStatus === "locked" || itemStatus === "scheduled" || itemStatus === "live") return null;
+    return {
+      href: routes.lecture(course.slug, item.id, itemStatus === "completed" ? 0 : item.resumeAtSeconds),
+      title: lectureTitle(tc, data, { chapter: found.chapter, lecture: item, lectureNumber: here + step + 1 }),
+    };
+  };
+
+  // পরের লেকচার প্রকাশ না হলে ভিডিও শেষে popup (বিষয়ের পরেরটা, অধ্যায় পার হলেও); "পরের ভিডিও" চাপলে একই অধ্যায়ের বন্ধ লেকচারের কারণ
+  const inSubject = lecturesOf(subject);
+  const afterThis = inSubject[inSubject.findIndex((item) => item.lecture.id === lecture.id) + 1];
+  const isScheduled = (item: LearningLecture) => lectureStatus(learning, subject, item, now) === "scheduled";
+  const endNotice =
+    afterThis && isScheduled(afterThis.lecture) ? lectureNotice(tc, data, subject, afterThis, { action: null }) : null;
+  const nextInChapter = afterThis?.chapter.id === found.chapter.id ? afterThis : undefined;
+  const nextNotice =
+    nextInChapter && neighbour(1) === null
+      ? isScheduled(nextInChapter.lecture)
+        ? endNotice
+        : lectureStatus(learning, subject, nextInChapter.lecture, now) === "locked"
+          ? lectureNotice(tc, data, subject, nextInChapter)
+          : null
+      : null;
+
+  // পাঁচ button: যা আছে শুধু সেগুলো (spec-এর ক্রমে)
+  const fileMeta = (pageCount: number) => (lectureSettings.showFileMeta ? t("files.pdf", { count: n(pageCount) }) : null);
+  const items: LectureFileItem[] = [];
+  for (const key of ["slides", "classNote", "handNote"] as const) {
+    const file = watch.files[key];
+    if (!file) continue;
+    items.push({
+      key,
+      icon: key,
+      label: t(`files.${key}`),
+      meta: fileMeta(file.pageCount),
+      href: null,
+      preview: {
+        name: t(`files.names.${key}`),
+        lecture: title,
+        pageCount: file.pageCount,
+        landscape: key === "slides",
+        download: lectureSettings.allowFileDownload ? { href: file.fileUrl, fileName: `${lecture.id}-${key}.pdf` } : null,
+      },
+    });
+  }
+  if (lecture.practice) {
+    const { questionCount, bestScore } = lecture.practice;
+    items.push({
+      key: "practice",
+      icon: "practice",
+      label: t("files.practice"),
+      meta: lectureSettings.showFileMeta
+        ? [
+            t("files.questions", { count: n(questionCount) }),
+            bestScore === null ? t("files.notTaken") : t("files.best", { score: n(bestScore), total: n(questionCount) }),
+          ].join(" · ")
+        : null,
+      href: routes.takePractice(lecture.id),
+      preview: null,
+    });
+  }
+  if (watch.homework) {
+    items.push({
+      key: "homework",
+      icon: "homework",
+      label: t("files.homework"),
+      meta: lectureSettings.showFileMeta ? t("files.due", { time: formatDateTime(watch.homework.dueAt, locale) }) : null,
+      href: routes.homework,
+      preview: null,
+    });
+  }
+
+  return (
+    <div className="min-h-dvh bg-background">
+      <FocusHeader
+        title={localize(course.title, locale)}
+        backHref={back}
+        backLabel={t("back")}
+        subtitle={
+          <>
+            <span className="lg:hidden">{localize(subject.name, locale)}</span>
+            <Link href={back} className="hidden hover:text-primary hover:underline lg:inline">
+              {t("back")}
+            </Link>
+          </>
+        }
+      >
+        {lectureSettings.showCourseProgress && (
+          <span className="hidden shrink-0 items-center gap-2.5 lg:flex">
+            <span
+              role="progressbar"
+              aria-label={t("progress")}
+              aria-valuenow={progress.percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="relative h-[7px] w-[205px] overflow-hidden rounded-full bg-muted"
+            >
+              <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${progress.percent}%` }} />
+            </span>
+            <span className="text-[13px] font-semibold whitespace-nowrap">
+              {t("progressDone", { completed: n(progress.completed), total: n(progress.total) })}
+            </span>
+          </span>
+        )}
+        <span className="hidden lg:block">
+          <PortalBell locale={locale} />
+        </span>
+      </FocusHeader>
+
+      <LectureLayout
+        labels={{
+          group: t("tabs.label"),
+          chapters: t("tabs.chapters"),
+          comments: t("tabs.comments", { count: n(watch.commentCount) }),
+          files: t("tabs.files", { count: n(items.length) }),
+        }}
+        video={
+          videoId ? (
+            <LectureSession
+              key={lecture.id}
+              courseSlug={course.slug}
+              lectureId={lecture.id}
+              endNotice={endNotice}
+              nextNotice={nextNotice}
+              saveEvery={lectureSettings.saveEverySeconds}
+              videoId={videoId}
+              startAt={startAt}
+              durationSeconds={watch.durationSeconds}
+              locale={locale}
+              prev={neighbour(-1)}
+              next={neighbour(1)}
+              labels={{
+                video: t("video"),
+                controls: t("player.controls"),
+                play: t("player.play"),
+                pause: t("player.pause"),
+                prev: t("player.prev"),
+                next: t("player.next"),
+                mute: t("player.mute"),
+                unmute: t("player.unmute"),
+                volume: t("player.volume"),
+                seek: t("player.seek"),
+                settings: t("player.settings"),
+                speed: t("player.speed"),
+                quality: t("player.quality"),
+                qualityAuto: t("player.qualityAuto"),
+                qualityNote: t("player.qualityNote"),
+                closeSettings: t("player.closeSettings"),
+                mini: t("player.mini"),
+                miniExit: t("player.miniExit"),
+                miniPlaying: t("player.miniPlaying"),
+                theater: t("player.theater"),
+                theaterExit: t("player.theaterExit"),
+                fullscreen: t("player.fullscreen"),
+                exitFullscreen: t("player.exitFullscreen"),
+                error: t("player.error"),
+                errorText: t("player.errorText"),
+                retry: t("player.retry"),
+                replay: t("player.replay"),
+              }}
+            />
+          ) : (
+            <div className="aspect-video w-full bg-black lg:rounded-xl" />
+          )
+        }
+        title={<h1 className="text-[19px] leading-snug font-semibold lg:text-[22px]">{title}</h1>}
+        chapters={<LectureChapters data={data} subject={subject} currentId={lecture.id} t={t} tc={tc} />}
+        comments={lectureSettings.showComments ? <LectureComments watch={watch} locale={locale} t={t} /> : null}
+        files={
+          <LectureFiles
+            items={items}
+            label={t("files.label")}
+            locale={locale}
+            previewLabels={{
+              page: t("preview.page"),
+              pages: t("preview.pages"),
+              zoomOut: t("preview.zoomOut"),
+              zoomIn: t("preview.zoomIn"),
+              download: t("preview.download"),
+              close: t("preview.close"),
+              sampleNote: t("preview.sampleNote"),
+            }}
+          />
+        }
+      />
+    </div>
+  );
+}

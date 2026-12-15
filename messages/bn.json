@@ -335,7 +335,8 @@
       "notificationsError": "নোটিফিকেশন আসছে না",
       "scriptGone": "খাতা মুছে গেছে",
       "scriptPageError": "খাতার পাতা আসছে না",
-      "reviewFail": "রিভিউ যাচ্ছে না"
+      "reviewFail": "রিভিউ যাচ্ছে না",
+      "commentFail": "মন্তব্য যাচ্ছে না"
     }
   },
   "NotFound": {
@@ -1685,6 +1686,112 @@
       "backToMarksheet": "মার্কশিটে ফিরে যাও",
       "backToResults": "রেজাল্টে ফিরে যাও",
       "backToResult": "ফলাফলে ফিরে যাও"
+    }
+  },
+  "Lecture": {
+    "metaTitle": "লেকচার",
+    "back": "কোর্সে ফিরে যাও",
+    "progress": "কোর্সের অগ্রগতি",
+    "progressDone": "{completed}/{total} শেষ",
+    "video": "লেকচারের ভিডিও",
+    "tabs": {
+      "label": "লেকচারের অংশ",
+      "chapters": "অধ্যায়",
+      "comments": "মন্তব্য ({count})",
+      "files": "নোট ও পরীক্ষা ({count})"
+    },
+    "chapters": {
+      "title": "অধ্যায়সমূহ",
+      "label": "কোর্সের অধ্যায়",
+      "lecturesOf": "অধ্যায় {number}-এর লেকচার",
+      "allDone": "{completed}/{total} ✓",
+      "done": "{completed}/{total} শেষ",
+      "count": "{completed}/{total}",
+      "watching": "এখন দেখছ",
+      "practice": "প্র্যাকটিস {score}/{total}",
+      "status": {
+        "completed": "শেষ",
+        "current": "এখন চলছে",
+        "open": "খোলা",
+        "locked": "বন্ধ",
+        "scheduled": "এখনো প্রকাশ হয়নি"
+      },
+      "justDone": "এইমাত্র শেষ"
+    },
+    "files": {
+      "label": "এই লেকচারের জিনিস",
+      "slides": "ক্লাস লেকচার দেখো",
+      "classNote": "ক্লাস নোট দেখো",
+      "handNote": "হ্যান্ড রিটেন নোট দেখো",
+      "practice": "প্র্যাকটিস পরীক্ষা দাও",
+      "homework": "তোমার হোমওয়ার্ক",
+      "pdf": "PDF · {count} পাতা",
+      "questions": "{count}টি প্রশ্ন",
+      "notTaken": "এখনো দাওনি",
+      "best": "সেরা {score}/{total}",
+      "due": "শেষ সময় {time}",
+      "names": {
+        "slides": "ক্লাস লেকচার",
+        "classNote": "ক্লাস নোট",
+        "handNote": "হ্যান্ড রিটেন নোট"
+      }
+    },
+    "comments": {
+      "title": "মন্তব্য",
+      "count": "({count})",
+      "inputLabel": "মন্তব্য লেখো",
+      "placeholder": "এই লেকচার নিয়ে তোমার প্রশ্ন বা মন্তব্য লেখো",
+      "send": "পাঠাও",
+      "reply": "উত্তর দাও",
+      "teacher": "শিক্ষক",
+      "more": "আরো মন্তব্য দেখো",
+      "reactLabel": "লেকচারটা কেমন লাগল",
+      "like": "ভালো লেগেছে",
+      "dislike": "ভালো লাগেনি",
+      "sending": "পাঠানো হচ্ছে",
+      "sent": "মন্তব্য পাঠানো হয়েছে",
+      "failed": "পাঠানো গেল না। ইন্টারনেট দেখে আবার পাঠাও।",
+      "cancel": "বাতিল",
+      "replyLabel": "{name}-এর মন্তব্যে উত্তর লেখো",
+      "replyPlaceholder": "তোমার উত্তর লেখো",
+      "empty": "এখনো কোনো মন্তব্য নেই। প্রথমটা তুমিই লেখো।"
+    },
+    "player": {
+      "controls": "ভিডিও control",
+      "play": "চালাও",
+      "pause": "থামাও",
+      "prev": "আগের ভিডিও",
+      "next": "পরের ভিডিও",
+      "mute": "শব্দ বন্ধ করো",
+      "unmute": "শব্দ চালু করো",
+      "volume": "শব্দের মাত্রা",
+      "seek": "ভিডিওর অবস্থান",
+      "settings": "সেটিংস (গতি, quality)",
+      "speed": "গতি",
+      "quality": "Quality",
+      "qualityAuto": "অটো",
+      "qualityNote": "ইন্টারনেটের গতি দেখে YouTube নিজে ঠিক করে।",
+      "closeSettings": "সেটিংস বন্ধ করো",
+      "mini": "ছোট window",
+      "miniExit": "আগের জায়গায় ফেরাও",
+      "miniPlaying": "ছোট window-এ চলছে",
+      "theater": "বড় করে দেখো",
+      "theaterExit": "সাধারণ মাপে দেখো",
+      "fullscreen": "পুরো screen",
+      "exitFullscreen": "পুরো screen থেকে বের হও",
+      "error": "ভিডিও চালানো যাচ্ছে না",
+      "errorText": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।",
+      "retry": "আবার চেষ্টা করো",
+      "replay": "আবার দেখো"
+    },
+    "preview": {
+      "page": "পাতা",
+      "pages": "PDF-এর পাতা",
+      "zoomOut": "ছোট করো",
+      "zoomIn": "বড় করো",
+      "download": "PDF ডাউনলোড",
+      "close": "বন্ধ করো",
+      "sampleNote": "নমুনা পাতা। আসল PDF এলে এখানে তার পাতা দেখাবে।"
     }
   }
 }

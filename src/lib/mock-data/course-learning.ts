@@ -28,7 +28,7 @@ export async function getMockCourseLearning(courseSlug: string): Promise<CourseL
         ? "old"
         : "expired";
 
-  const progress = getMockLectureProgress(courseSlug);
+  const progress = await getMockLectureProgress(courseSlug);
   const completed = new Set(progress.completed);
   // পুরোনো কোর্সে সব ক্লাস হয়ে গেছে, তারিখ আর দরকার নেই
   const times = detail.layout >= 3 && access === "active" ? getMockLectureTimes(detail) : new Map<string, string>();

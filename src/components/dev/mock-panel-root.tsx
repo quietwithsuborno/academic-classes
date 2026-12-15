@@ -78,6 +78,7 @@ export async function MockPanelRoot() {
           scriptGone: t("pageFlags.scriptGone"),
           scriptPageError: t("pageFlags.scriptPageError"),
           reviewFail: t("pageFlags.reviewFail"),
+          commentFail: t("pageFlags.commentFail"),
         },
         close: t("close"),
       }}

@@ -35,26 +35,27 @@ export async function getMockEnrolledCourses(): Promise<EnrolledCourse[]> {
   if (!data) return [];
   const now = Date.now();
   // Cookie-র ক্রম = ভর্তির ক্রম; নমুনা না থাকা (নতুন ফ্রি এনরোল) কোর্স সবচেয়ে নতুন ধরা
-  const openedAt = (courseSlug: string) => new Date(now - getMockLectureProgress(courseSlug).hoursAgo * HOUR).toISOString();
-  const active: EnrolledCourse[] = data.enrolled.map((courseSlug) => ({
+  const openedAt = async (courseSlug: string) =>
+    new Date(now - (await getMockLectureProgress(courseSlug)).hoursAgo * HOUR).toISOString();
+  const active = data.enrolled.map(async (courseSlug): Promise<EnrolledCourse> => ({
     courseSlug,
     status: "active",
-    progressPercent: getMockProgressPercent(courseSlug),
-    lastOpenedAt: openedAt(courseSlug),
+    progressPercent: await getMockProgressPercent(courseSlug),
+    lastOpenedAt: await openedAt(courseSlug),
     endedAt: null,
     watchUntil: null,
     canWatch: true,
   }));
-  const old: EnrolledCourse[] =
+  const old =
     data.account === "student"
       ? oldCourses
           // পুরোনো কোর্সটায় আবার ভর্তি হলে শুধু চলমানটা
           .filter((course) => !data.enrolled.includes(course.courseSlug))
-          .map((course) => ({
+          .map(async (course): Promise<EnrolledCourse> => ({
             ...course,
-            progressPercent: getMockProgressPercent(course.courseSlug),
-            lastOpenedAt: openedAt(course.courseSlug),
+            progressPercent: await getMockProgressPercent(course.courseSlug),
+            lastOpenedAt: await openedAt(course.courseSlug),
           }))
       : [];
-  return [...active, ...old].sort((a, b) => b.lastOpenedAt.localeCompare(a.lastOpenedAt));
+  return (await Promise.all([...active, ...old])).sort((a, b) => b.lastOpenedAt.localeCompare(a.lastOpenedAt));
 }

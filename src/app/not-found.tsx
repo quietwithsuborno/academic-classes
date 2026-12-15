@@ -3,7 +3,7 @@ import { NotFoundView } from "@/components/common/not-found-view";
 
 // অচেনা URL (কোনো route group-এর ভেতরে না, তাই header/footer নেই): উপরে শুধু logo, তারপর একই 404 লেখা।
 // Root not-found সব page-এর সাথে পাঠানো হয়, তাই এখানে শুধু server component (Next.js-এর পরামর্শ)।
-// Portal-এর এখনো না-বানানো page (যেমন `/dashboard/routine`)-ও এখানে আসে (D-140)।
+// `/dashboard/`-এর নিচের অচেনা ঠিকানাও এখানে আসে (D-140)।
 export default function NotFound() {
   return (
     <>

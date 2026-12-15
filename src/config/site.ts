@@ -4,7 +4,7 @@
 import type { AuthStatus, CourseDetailDisplay, LocalizedText, NavItem, PortalNavKey, QuestionKind, QuickAction } from "@/lib/types";
 
 // ---------- Route (Screen Inventory-র ID সহ) ----------
-// এই page-গুলো এখনো বানানো হয়নি; click করলে আপাতত 404 আসবে, এটা স্বাভাবিক।
+// নিচের সব route-এর page বানানো আছে (mock data দিয়ে)।
 export const routes = {
   home: "/", //                                  P-01
   courses: "/courses", //                        P-02
@@ -23,7 +23,8 @@ export const routes = {
     `/dashboard/courses/${slug}${subjectId ? `?subject=${subjectId}` : ""}`, // D-09 কোর্সের ভেতরের page
   courseSubjects: (slug: string) => `/dashboard/courses/${slug}/subjects`, // D-11 বিষয়ের তালিকা
   lecture: (slug: string, lectureId: string, startAt = 0) =>
-    `/dashboard/courses/${slug}/lectures/${lectureId}${startAt > 0 ? `?t=${startAt}` : ""}`, // D-10 (এখনো বানানো হয়নি, D-140)
+    `/dashboard/courses/${slug}/lectures/${lectureId}${startAt > 0 ? `?t=${startAt}` : ""}`, // D-10 লেকচার দেখা
+  lectureProgressApi: "/api/mock/lecture-progress", // D-10: দেখার অবস্থান save (mock; backend এলে API-র URL)
   liveClass: (slug: string, lectureId: string) => `/dashboard/courses/${slug}/live/${lectureId}`, // D-15 লাইভ ক্লাসের screen
   routine: "/dashboard/routine", //              D-03
   exams: "/dashboard/exams", //                  D-04
@@ -342,6 +343,30 @@ export const HOME_TESTIMONIAL_LIMIT = 3;
 
 // D-15 লাইভ ক্লাস (spec-এর [ ] মান, প্রস্তাব): ক্লাসের কত মিনিট আগে ঢোকা যায় (LC-B03), চ্যাটে কত অক্ষর আর
 // কত সেকেন্ড পরপর একটা মেসেজ (LC-B10)
+/** D-10 লেকচার দেখা: যা না থাকলেও page চলে, admin চাইলে বন্ধ (D-204) */
+export const lectureSettings = {
+  /** উপরের বারে কোর্সের অগ্রগতি ("১২/৩৪ শেষ") */
+  showCourseProgress: true,
+  /** অধ্যায়ের তালিকায় লেকচারের নিচের লেখা (মিনিট, প্র্যাকটিস নম্বর, কবে খুলবে) */
+  showLectureMeta: true,
+  /** পাঁচ button-এর ডানের ছোট বিবরণ ("PDF · ২৪ পাতা", প্রশ্ন, শেষ সময়) */
+  showFileMeta: true,
+  /** PDF preview-তে ডাউনলোড button */
+  allowFileDownload: true,
+  /** দেখার অবস্থান কত সেকেন্ড পরপর save (থামালে বা page ছাড়লেও হয়) */
+  saveEverySeconds: 10,
+  /** মন্তব্যের পুরো অংশ */
+  showComments: true,
+  /** মন্তব্যের নিচে "উত্তর দাও" */
+  allowReplies: true,
+  /** একটা মন্তব্যে সর্বোচ্চ অক্ষর (প্রস্তাব, রিভিউয়ের সমান) */
+  commentMaxLength: 500,
+  /** শুরুতে আর "আরো মন্তব্য দেখো"-তে কয়টা করে */
+  commentsPerStep: 3,
+  /** মন্তব্যের পাশে like/dislike */
+  showReactions: true,
+} as const;
+
 export const liveClassConfig = {
   earlyEntryMinutes: 15,
   chatMaxLength: 300,

@@ -487,6 +487,41 @@ export interface CourseLearning {
   lastSubjectId: string | null;
 }
 
+// ---------- D-10 লেকচার দেখা ----------
+
+/** লেকচারের সাথের PDF (ক্লাস লেকচার, ক্লাস নোট, হাতে লেখা নোট) — চাপলে page-এর উপরে preview */
+export interface LectureFile {
+  fileUrl: string;
+  pageCount: number;
+}
+
+/** লেকচারের নিচের মন্তব্য; শিক্ষকের উত্তর `replies`-এ (এক ধাপ) */
+export interface LectureComment {
+  id: string;
+  authorName: string;
+  /** নামের পাশে "শিক্ষক" tag */
+  isTeacher: boolean;
+  postedAt: string;
+  text: string;
+  replies: LectureComment[];
+}
+
+/** লেকচার দেখার page-এর data (D-10)। অধ্যায়, অবস্থা, প্র্যাকটিস আসে `CourseLearning` থেকে। Backend এলে `/me/courses/:slug/lectures/:id` */
+export interface LectureWatch {
+  lectureId: string;
+  /** YouTube link (D-101) */
+  videoUrl: string;
+  durationSeconds: number;
+  files: { slides: LectureFile | null; classNote: LectureFile | null; handNote: LectureFile | null };
+  /** এই লেকচারের হোমওয়ার্ক; না থাকলে button নেই */
+  homework: { id: string; dueAt: string } | null;
+  reactions: { likes: number; mine: "like" | "dislike" | null };
+  /** উত্তরসহ মোট */
+  commentCount: number;
+  /** নতুনটা আগে; উত্তর পুরোনোটা আগে। Mock-এ সব একসাথে, backend এলে পাতা ধরে */
+  comments: LectureComment[];
+}
+
 /** Dashboard-এর "চালিয়ে যাও": প্রতি চলমান কোর্সে শেষ দেখা লেকচার (D-B04, FR-LEC-05) */
 export interface ContinueWatchingItem {
   courseSlug: string;

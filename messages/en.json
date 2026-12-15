@@ -335,7 +335,8 @@
       "notificationsError": "Notifications fail",
       "scriptGone": "Script deleted",
       "scriptPageError": "Script page fails",
-      "reviewFail": "Review fails"
+      "reviewFail": "Review fails",
+      "commentFail": "Comment fails"
     }
   },
   "NotFound": {
@@ -1685,6 +1686,112 @@
       "backToMarksheet": "Back to marksheet",
       "backToResults": "Back to results",
       "backToResult": "Back to your score"
+    }
+  },
+  "Lecture": {
+    "metaTitle": "Lecture",
+    "back": "Back to course",
+    "progress": "Course progress",
+    "progressDone": "{completed}/{total} done",
+    "video": "Lecture video",
+    "tabs": {
+      "label": "Lecture sections",
+      "chapters": "Chapters",
+      "comments": "Comments ({count})",
+      "files": "Notes & tests ({count})"
+    },
+    "chapters": {
+      "title": "Chapters",
+      "label": "Course chapters",
+      "lecturesOf": "Lectures of chapter {number}",
+      "allDone": "{completed}/{total} ✓",
+      "done": "{completed}/{total} done",
+      "count": "{completed}/{total}",
+      "watching": "Watching now",
+      "practice": "Practice {score}/{total}",
+      "status": {
+        "completed": "Done",
+        "current": "Playing now",
+        "open": "Open",
+        "locked": "Locked",
+        "scheduled": "Not published yet"
+      },
+      "justDone": "Just finished"
+    },
+    "files": {
+      "label": "Lecture materials",
+      "slides": "View class lecture",
+      "classNote": "View class notes",
+      "handNote": "View handwritten notes",
+      "practice": "Take practice test",
+      "homework": "Your homework",
+      "pdf": "PDF · {count} pages",
+      "questions": "{count} questions",
+      "notTaken": "Not taken yet",
+      "best": "Best {score}/{total}",
+      "due": "Due {time}",
+      "names": {
+        "slides": "Class lecture",
+        "classNote": "Class notes",
+        "handNote": "Handwritten notes"
+      }
+    },
+    "comments": {
+      "title": "Comments",
+      "count": "({count})",
+      "inputLabel": "Write a comment",
+      "placeholder": "Write your question or comment about this lecture",
+      "send": "Send",
+      "reply": "Reply",
+      "teacher": "Teacher",
+      "more": "Show more comments",
+      "reactLabel": "How was this lecture",
+      "like": "Liked it",
+      "dislike": "Didn't like it",
+      "sending": "Sending",
+      "sent": "Comment sent",
+      "failed": "Couldn't send. Check your internet and try again.",
+      "cancel": "Cancel",
+      "replyLabel": "Reply to {name}",
+      "replyPlaceholder": "Write your reply",
+      "empty": "No comments yet. Be the first to write one."
+    },
+    "player": {
+      "controls": "Video controls",
+      "play": "Play",
+      "pause": "Pause",
+      "prev": "Previous video",
+      "next": "Next video",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "volume": "Volume",
+      "seek": "Video position",
+      "settings": "Settings (speed, quality)",
+      "speed": "Speed",
+      "quality": "Quality",
+      "qualityAuto": "Auto",
+      "qualityNote": "YouTube picks it based on your internet speed.",
+      "closeSettings": "Close settings",
+      "mini": "Miniplayer",
+      "miniExit": "Back to the page",
+      "miniPlaying": "Playing in the miniplayer",
+      "theater": "Theater mode",
+      "theaterExit": "Default view",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "error": "The video can't play",
+      "errorText": "Check your internet connection and try again.",
+      "retry": "Try again",
+      "replay": "Watch again"
+    },
+    "preview": {
+      "page": "Page",
+      "pages": "PDF pages",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "download": "Download PDF",
+      "close": "Close",
+      "sampleNote": "Sample page. The real PDF pages will show here."
     }
   }
 }

@@ -13,7 +13,7 @@ export async function getMockCourseAccess(courseSlug: string): Promise<CourseAcc
   const data = await getMockAccount();
   if (!data) return noAccess;
   if (data.enrolled.includes(courseSlug)) {
-    return { ...noAccess, enrolled: true, watchedLectureIds: getMockLectureProgress(courseSlug).completed };
+    return { ...noAccess, enrolled: true, watchedLectureIds: (await getMockLectureProgress(courseSlug)).completed };
   }
   // ম্যানুয়াল পেমেন্ট দিয়েছে, যাচাই বাকি (spec 3.4, PU-B10), বা bKash-এর উত্তর এখনো আসেনি (PU-B12)
   const pending = (await getMockOrders()).some(

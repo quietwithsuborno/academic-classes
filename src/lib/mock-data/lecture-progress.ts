@@ -1,8 +1,10 @@
 // Mock: কোন কোর্সে student কোন লেকচার শেষ করেছে আর কোথায় থেমেছে। কোর্সের অগ্রগতির সব সংখ্যা (D-01, D-02, D-09, D-11,
 // P-03) এখান থেকে গোনা, তাই সব page-এ মেলে (SD-B06)। তালিকায় না থাকলে কিছুই দেখেনি।
-// Backend এলে `/me/courses/:slug/progress`; লেকচার শেষ করার কাজ D-10-এর সাথে আসবে।
+// D-10-এ এই browser-এ যা দেখা হয়েছে (cookie) তা নমুনার উপরে বসে। Backend এলে `/me/courses/:slug/progress`।
 
+import { cookies } from "next/headers";
 import { getMockCourseDetail } from "./course-details";
+import { MOCK_LECTURE_PROGRESS_COOKIE, decodeProgress } from "./lecture-progress-state";
 
 type MockProgress = {
   completed: string[];
@@ -62,12 +64,26 @@ const progressBySlug: Record<string, MockProgress> = {
 
 const noProgress: MockProgress = { completed: [], resumeAt: {}, lastLecture: {}, lastSubjectId: null, hoursAgo: 0.1 };
 
-export function getMockLectureProgress(courseSlug: string): MockProgress {
-  return progressBySlug[courseSlug] ?? noProgress;
+/** শুধু নমুনার শেষ দেখা লেকচার (হোমওয়ার্ক কোন লেকচারে বসবে তা দেখার সাথে সাথে যেন না বদলায়) */
+export function getMockSeedLastLecture(courseSlug: string, subjectId: string): string | null {
+  return progressBySlug[courseSlug]?.lastLecture[subjectId] ?? null;
+}
+
+export async function getMockLectureProgress(courseSlug: string): Promise<MockProgress> {
+  const seed = progressBySlug[courseSlug] ?? noProgress;
+  const mine = decodeProgress((await cookies()).get(MOCK_LECTURE_PROGRESS_COOKIE)?.value)[courseSlug];
+  if (!mine) return seed;
+  return {
+    completed: [...new Set([...seed.completed, ...mine.done])],
+    resumeAt: { ...seed.resumeAt, ...mine.at },
+    lastLecture: { ...seed.lastLecture, ...mine.last },
+    lastSubjectId: mine.subject,
+    hoursAgo: Math.max(0, (Date.now() - mine.seen) / 3_600_000),
+  };
 }
 
 /** পুরো কোর্সের % = শেষ করা লেকচার / মোট লেকচার */
-export function getMockProgressPercent(courseSlug: string): number {
+export async function getMockProgressPercent(courseSlug: string): Promise<number> {
   const total = getMockCourseDetail(courseSlug)?.detail.chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0) ?? 0;
-  return total > 0 ? Math.round((getMockLectureProgress(courseSlug).completed.length / total) * 100) : 0;
+  return total > 0 ? Math.round(((await getMockLectureProgress(courseSlug)).completed.length / total) * 100) : 0;
 }

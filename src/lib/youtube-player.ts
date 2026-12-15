@@ -12,6 +12,12 @@ export type YouTubePlayer = {
   getCurrentTime(): number;
   getDuration(): number;
   destroy(): void;
+  /** D-10: গতি (০.২৫–২) */
+  setPlaybackRate(rate: number): void;
+  /** D-10: কতটা load হয়েছে (০–১) */
+  getVideoLoadedFraction(): number;
+  getPlayerState(): number;
+  isMuted(): boolean;
 };
 
 export type YouTubePlayerOptions = {
@@ -36,7 +42,8 @@ declare global {
   }
 }
 
-/** Player-এর অবস্থা: ১ = চলছে, ২ = থেমে আছে */
+/** Player-এর অবস্থা: ০ = শেষ (D-10), ১ = চলছে, ২ = থেমে আছে */
+export const YT_ENDED = 0;
 export const YT_PLAYING = 1;
 export const YT_PAUSED = 2;
 
