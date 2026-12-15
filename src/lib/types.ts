@@ -453,6 +453,8 @@ export interface LearningLecture extends CourseLecture {
   endsAt: string | null;
   mentorName: LocalizedText | null;
   practice: { questionCount: number; bestScore: number | null } | null;
+  /** শুধু আর্কাইভে (D-243): কোন সালের ক্লাস */
+  recordedYear?: number;
 }
 
 export interface LearningChapter {
@@ -461,6 +463,8 @@ export interface LearningChapter {
   number: number;
   title: LocalizedText;
   lectures: LearningLecture[];
+  /** শুধু আর্কাইভে (D-243): নতুন কোর্সের কোন অধ্যায়ের পুরোনো ক্লাস */
+  forChapterId?: string | null;
 }
 
 export interface LearningSubject extends CourseSubject {
@@ -485,6 +489,8 @@ export interface CourseLearning {
   subjects: LearningSubject[];
   /** শেষবার যে বিষয়ে পড়ছিল; শুরু না করলে null */
   lastSubjectId: string | null;
+  /** আগের বছরের ক্লাস, Admin-এর সাজানো (D-243); যে বিষয়ে আছে শুধু সেগুলো। কোর্সের অগ্রগতিতে গোনা হয় না */
+  archive: LearningSubject[];
 }
 
 // ---------- D-10 লেকচার দেখা ----------

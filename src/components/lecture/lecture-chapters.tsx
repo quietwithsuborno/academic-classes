@@ -24,12 +24,14 @@ export function LectureChapters({
   currentId,
   t,
   tc,
+  title,
 }: {
   data: LoadedCourse;
   subject: LearningSubject;
   currentId: string;
   t: LectureT;
   tc: CourseLearnT;
+  title: string;
 }) {
   const { course, learning, locale, now } = data;
   const n = (value: number) => formatNumber(value, locale);
@@ -38,7 +40,7 @@ export function LectureChapters({
   return (
     <section aria-labelledby="lecture-chapters" className="flex flex-col gap-1 rounded-[10px] border bg-card px-2 pt-3 pb-2">
       <h2 id="lecture-chapters" className="px-3 pb-1 text-base font-bold">
-        {t("chapters.title")}
+        {title}
       </h2>
       <ul className="flex flex-col gap-1">
         {subject.chapters.map((chapter, index) => {

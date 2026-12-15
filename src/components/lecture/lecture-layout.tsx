@@ -27,7 +27,8 @@ export function LectureLayout({
   notes: ReactNode | null;
   /** Admin মন্তব্য বন্ধ রাখলে null → tab-ও নেই */
   comments: ReactNode | null;
-  files: ReactNode;
+  /** সাথে কিছুই না থাকলে (আর্কাইভে হতে পারে, D-243) null → tab-ও নেই */
+  files: ReactNode | null;
   labels: { group: string; chapters: string; notes: string; comments: string; files: string };
 }) {
   // Page খুললে "অধ্যায়" tab খোলা (spec)
@@ -49,7 +50,7 @@ export function LectureLayout({
     { key: "chapters", label: labels.chapters },
     ...(notes ? [{ key: "notes" as const, label: labels.notes }] : []),
     ...(comments ? [{ key: "comments" as const, label: labels.comments }] : []),
-    { key: "files", label: labels.files },
+    ...(files ? [{ key: "files" as const, label: labels.files }] : []),
   ];
   const shown = (key: Section) => section !== key && "max-lg:hidden";
 
@@ -111,7 +112,7 @@ export function LectureLayout({
         )}
       >
         <div className={cn(shown("chapters"))}>{chapters}</div>
-        <div className={cn(shown("files"))}>{files}</div>
+        {files && <div className={cn(shown("files"))}>{files}</div>}
       </aside>
     </main>
     </LectureViewContext>

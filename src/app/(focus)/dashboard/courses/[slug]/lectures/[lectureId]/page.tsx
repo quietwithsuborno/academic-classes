@@ -14,13 +14,13 @@ import { LectureLayout } from "@/components/lecture/lecture-layout";
 import type { PlayerNav } from "@/components/lecture/lecture-player";
 import { LectureSession } from "@/components/lecture/lecture-session";
 import { PortalBell } from "@/components/notifications/portal-bell";
-import { lectureSettings, routes, siteConfig } from "@/config/site";
-import { allLectures, lecturesOf, lectureStatus, progressOf } from "@/lib/course-learning";
-import { formatNumber } from "@/lib/format";
+import { archiveSettings, lectureSettings, routes, siteConfig } from "@/config/site";
+import { allLectures, archiveLearning, lecturesOf, lectureStatus, progressOf } from "@/lib/course-learning";
+import { formatNumber, formatYear } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockLectureWatch } from "@/lib/mock-data/lecture-watch";
 import { formatDateTime } from "@/lib/schedule-format";
-import type { LearningLecture } from "@/lib/types";
+import type { CourseLearning, LearningLecture } from "@/lib/types";
 import { getYouTubeId } from "@/lib/youtube";
 
 type Props = {
@@ -45,15 +45,20 @@ export default function LecturePage({ params, searchParams }: Props) {
 
 async function LectureContent({ params, searchParams }: Props) {
   const { lectureId } = await params;
-  const data = await loadCourse(params);
+  const loaded = await loadCourse(params);
+  const find = (source: CourseLearning) =>
+    source.subjects
+      .flatMap((subject) => lecturesOf(subject).map((position) => ({ ...position, subject })))
+      .find(({ lecture }) => lecture.id === lectureId);
+  // কোর্সের ক্লাস না হলে আগের বছরের (আর্কাইভ, D-243): একই page, শুধু তালিকা আর্কাইভের আর পরীক্ষা, হোমওয়ার্ক নেই
+  const inCourse = find(loaded.learning);
+  const archive = !inCourse;
+  const data = archive ? { ...loaded, learning: archiveLearning(loaded.learning) } : loaded;
   const { course, learning, locale, now } = data;
-  const back = routes.courseLearn(course.slug);
-
-  const found = learning.subjects
-    .flatMap((subject) => lecturesOf(subject).map((position) => ({ ...position, subject })))
-    .find(({ lecture }) => lecture.id === lectureId);
+  const found = inCourse ?? find(learning);
   if (!found) notFound();
   const { subject, lecture } = found;
+  const back = archive ? routes.courseArchive(course.slug, subject.id, found.chapter.id) : routes.courseLearn(course.slug);
   const status = lectureStatus(learning, subject, lecture, now);
   // চলমান লাইভ ক্লাস → D-15; বন্ধ, প্রকাশ না হওয়া বা দেখার সময় শেষ → কোর্সের page (সেখানে কারণ লেখা)
   if (status === "live") redirect(routes.liveClass(course.slug, lecture.id));
@@ -61,6 +66,7 @@ async function LectureContent({ params, searchParams }: Props) {
 
   const [t, tc] = await Promise.all([getTranslations("Lecture"), getTranslations("CourseLearn")]);
   const n = (value: number) => formatNumber(value, locale);
+  const backLabel = t(archive ? "archive.back" : "back");
   const teacher = localize(lecture.mentorName ?? learning.mentorNames[0] ?? { bn: "" }, locale);
   const watch = await getMockLectureWatch(course.slug, subject, lecture, teacher, now);
   const { t: startParam } = await searchParams;
@@ -152,17 +158,19 @@ async function LectureContent({ params, searchParams }: Props) {
       <FocusHeader
         title={localize(course.title, locale)}
         backHref={back}
-        backLabel={t("back")}
+        backLabel={backLabel}
         subtitle={
           <>
-            <span className="lg:hidden">{localize(subject.name, locale)}</span>
+            <span className="lg:hidden">
+              {[archive && t("archive.label"), localize(subject.name, locale)].filter(Boolean).join(" · ")}
+            </span>
             <Link href={back} className="hidden hover:text-primary hover:underline lg:inline">
-              {t("back")}
+              {backLabel}
             </Link>
           </>
         }
       >
-        {lectureSettings.showCourseProgress && (
+        {lectureSettings.showCourseProgress && !archive && (
           <span className="hidden shrink-0 items-center gap-2.5 lg:flex">
             <span
               role="progressbar"
@@ -190,7 +198,7 @@ async function LectureContent({ params, searchParams }: Props) {
           chapters: t("tabs.chapters"),
           notes: t("notes.title"),
           comments: t("tabs.comments", { count: n(watch.commentCount) }),
-          files: t("tabs.files", { count: n(items.length) }),
+          files: t(archive ? "archive.files" : "tabs.files", { count: n(items.length) }),
         }}
         video={
           videoId ? (
@@ -241,8 +249,22 @@ async function LectureContent({ params, searchParams }: Props) {
             <div className="aspect-video w-full bg-black lg:rounded-xl" />
           )
         }
-        title={<h1 className="text-[19px] leading-snug font-semibold lg:text-[22px]">{title}</h1>}
-        chapters={<LectureChapters data={data} subject={subject} currentId={lecture.id} t={t} tc={tc} />}
+        title={
+          <>
+            {archive && (
+              <p className="mb-1.5 w-fit rounded-md bg-accent px-2 py-0.5 text-[13px] font-semibold text-accent-foreground">
+                {[
+                  t("archive.label"),
+                  archiveSettings.showYear && lecture.recordedYear ? formatYear(lecture.recordedYear, locale) : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+            <h1 className="text-[19px] leading-snug font-semibold lg:text-[22px]">{title}</h1>
+          </>
+        }
+        chapters={<LectureChapters data={data} subject={subject} currentId={lecture.id} t={t} tc={tc} title={t(archive ? "archive.chapters" : "chapters.title")} />}
         notes={
           lectureSettings.showNotes ? (
             <LectureNotes
@@ -267,22 +289,28 @@ async function LectureContent({ params, searchParams }: Props) {
             />
           ) : null
         }
-        comments={lectureSettings.showComments ? <LectureComments watch={watch} locale={locale} t={t} /> : null}
+        comments={
+          (archive ? archiveSettings : lectureSettings).showComments ? (
+            <LectureComments watch={watch} locale={locale} t={t} />
+          ) : null
+        }
         files={
-          <LectureFiles
-            items={items}
-            label={t("files.label")}
-            locale={locale}
-            previewLabels={{
-              page: t("preview.page"),
-              pages: t("preview.pages"),
-              zoomOut: t("preview.zoomOut"),
-              zoomIn: t("preview.zoomIn"),
-              download: t("preview.download"),
-              close: t("preview.close"),
-              sampleNote: t("preview.sampleNote"),
-            }}
-          />
+          items.length > 0 ? (
+            <LectureFiles
+              items={items}
+              label={t("files.label")}
+              locale={locale}
+              previewLabels={{
+                page: t("preview.page"),
+                pages: t("preview.pages"),
+                zoomOut: t("preview.zoomOut"),
+                zoomIn: t("preview.zoomIn"),
+                download: t("preview.download"),
+                close: t("preview.close"),
+                sampleNote: t("preview.sampleNote"),
+              }}
+            />
+          ) : null
         }
       />
     </div>

@@ -8,15 +8,19 @@ import { ChapterList } from "@/components/course-learn/chapter-list";
 import { CourseActions } from "@/components/course-learn/course-actions";
 import { CourseBanner, CourseHeader } from "@/components/course-learn/course-header";
 import { CourseLinkChips, CourseSide } from "@/components/course-learn/course-side";
+import { LectureTabs } from "@/components/course-learn/lecture-tabs";
 import { loadCourse } from "@/components/course-learn/load-course";
 import { RefreshAt } from "@/components/course-learn/refresh-at";
 import { siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { nextChangeAt } from "@/lib/course-learning";
+import { archiveLearning, nextChangeAt } from "@/lib/course-learning";
 import { localize } from "@/lib/localized";
 import { getMockCourseDetail } from "@/lib/mock-data/course-details";
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ subject?: string | string[] }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ subject?: string | string[]; view?: string | string[]; chapter?: string | string[] }>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -47,15 +51,18 @@ async function CourseLearnContent({ params, searchParams }: Props) {
   const data = await loadCourse(params);
   const { course, learning, now } = data;
   const t = await getTranslations("CourseLearn");
-  const { subject: wanted } = await searchParams;
+  const { subject: wanted, view, chapter } = await searchParams;
   const subject =
     learning.subjects.find((item) => item.id === wanted) ??
     learning.subjects.find((item) => item.id === learning.lastSubjectId) ??
     learning.subjects[0];
+  // আগের বছরের ক্লাস (D-243): এই বিষয়ে Admin কিছু না দিলে tab-ই নেই
+  const archive = learning.archive.find((item) => item.id === subject.id);
+  const showArchive = view === "archive" && archive !== undefined;
   const changeAt = nextChangeAt(learning, now);
   // Layout-1-এ সব খোলা, তাই নিয়মের লাইন নেই (CC-B06)
   const showRule = learning.access === "active" || learning.access === "old";
-  const rule = showRule && learning.layout !== 1 ? t(`rule.layout${learning.layout}`) : null;
+  const rule = showArchive ? t("archive.note") : showRule && learning.layout !== 1 ? t(`rule.layout${learning.layout}`) : null;
   const [myReview, eligibility] = await Promise.all([getMockMyReview(course.slug), getMockReviewEligibility(course.slug)]);
   const reviewCard = (className: string) => (
     <CourseReviewCard courseSlug={course.slug} locale={data.locale} mine={myReview} eligibility={eligibility} className={className} />
@@ -76,7 +83,13 @@ async function CourseLearnContent({ params, searchParams }: Props) {
           </p>
         )}
         <CourseLinkChips slug={course.slug} subjectId={subject.id} />
-        <ChapterList key={subject.id} data={data} subject={subject} />
+        <ChapterList
+          key={`${subject.id}-${showArchive ? `archive-${chapter}` : "current"}`}
+          data={showArchive ? { ...data, learning: archiveLearning(learning) } : data}
+          subject={showArchive ? archive : subject}
+          tabs={archive && <LectureTabs slug={course.slug} subjectId={subject.id} archive={showArchive} />}
+          openChapterId={showArchive && typeof chapter === "string" ? chapter : undefined}
+        />
         {/* D-17: mobile/tablet-এ লেকচারের তালিকার নিচে (আগে লেকচারের আগে ছিল, D-235), বড় desktop-এ ডানে সবার নিচে (RV-B01, D-199) */}
         {reviewCard("xl:hidden")}
       </div>

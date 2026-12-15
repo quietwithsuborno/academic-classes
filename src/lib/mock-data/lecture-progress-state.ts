@@ -18,6 +18,9 @@ export type StoredCourseProgress = {
 };
 export type StoredProgress = Record<string, StoredCourseProgress>;
 
+/** আর্কাইভের ক্লাস কোথায় থেমেছে তা আলাদা নামে, যাতে কোর্সের অগ্রগতিতে না মেশে (D-243) */
+export const archiveProgressKey = (courseSlug: string) => `archive:${courseSlug}`;
+
 export function decodeProgress(value: string | undefined): StoredProgress {
   if (!value) return {};
   try {

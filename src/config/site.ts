@@ -21,6 +21,8 @@ export const routes = {
   enrolledCourses: "/dashboard/courses", //      D-02
   courseLearn: (slug: string, subjectId?: string) =>
     `/dashboard/courses/${slug}${subjectId ? `?subject=${subjectId}` : ""}`, // D-09 কোর্সের ভেতরের page
+  courseArchive: (slug: string, subjectId: string, chapterId?: string) =>
+    `/dashboard/courses/${slug}?subject=${subjectId}&view=archive${chapterId ? `&chapter=${chapterId}#${chapterId}` : ""}`, // D-09-এর আর্কাইভ tab (D-243)
   courseSubjects: (slug: string) => `/dashboard/courses/${slug}/subjects`, // D-11 বিষয়ের তালিকা
   lecture: (slug: string, lectureId: string, startAt = 0) =>
     `/dashboard/courses/${slug}/lectures/${lectureId}${startAt > 0 ? `?t=${startAt}` : ""}`, // D-10 লেকচার দেখা
@@ -414,6 +416,18 @@ export const HOME_TESTIMONIAL_LIMIT = 3;
 
 // D-15 লাইভ ক্লাস (spec-এর [ ] মান, প্রস্তাব): ক্লাসের কত মিনিট আগে ঢোকা যায় (LC-B03), চ্যাটে কত অক্ষর আর
 // কত সেকেন্ড পরপর একটা মেসেজ (LC-B10)
+/** আর্কাইভ, মানে আগের বছরের ক্লাস (D-243): অধ্যায় আর ক্লাসের নাম স্থির, বাকি admin-এর */
+export const archiveSettings = {
+  /** পুরো আর্কাইভ */
+  enabled: true,
+  /** কোন সালের ক্লাস */
+  showYear: true,
+  /** নতুন কোর্সের শুরু না হওয়া অধ্যায়ের নিচে "আগের বছরের ক্লাস দেখো" */
+  showChapterLink: true,
+  /** আর্কাইভের ক্লাসে মন্তব্য (পুরোনো ক্লাসে শিক্ষক উত্তর দেবেন কিনা ঠিক নেই, তাই শুরুতে বন্ধ) */
+  showComments: false,
+} as const;
+
 /** D-10 লেকচার দেখা: যা না থাকলেও page চলে, admin চাইলে বন্ধ (D-204) */
 export const lectureSettings = {
   /** উপরের বারে কোর্সের অগ্রগতি ("১২/৩৪ শেষ") */

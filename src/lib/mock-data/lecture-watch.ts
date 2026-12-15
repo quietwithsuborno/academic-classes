@@ -121,9 +121,10 @@ export async function getMockLectureWatch(
     durationSeconds: (lecture.durationMinutes ?? 30) * 60,
     files: {
       slides: file(20 + (seed % 3) * 2),
-      classNote: file(10 + (seed % 4)),
+      // আর্কাইভে মূলত ক্লাস লেকচার; নোট Admin দিলে তবেই (D-243)
+      classNote: lecture.recordedYear && seed % 3 !== 1 ? null : file(10 + (seed % 4)),
       // হাতে লেখা নোট সব লেকচারে থাকে না
-      handNote: seed % 3 === 0 ? null : file(6 + (seed % 3)),
+      handNote: lecture.recordedYear || seed % 3 === 0 ? null : file(6 + (seed % 3)),
     },
     homework: homework ? { id: homework.id, dueAt: homework.dueAt } : null,
     reactions: { likes: 100 + seed * 8 + (myReaction === "like" ? 1 : 0), mine: myReaction },

@@ -69,6 +69,14 @@ export function nextLiveClass(learning: CourseLearning, now: number): NextClass 
   return next ? { ...next, live: !isAfter(next.lecture.startsAt, now) } : null;
 }
 
+/**
+ * আর্কাইভকে কোর্সের মতো করে দেখা (D-243), যাতে একই তালিকা আর player চলে। কোর্সের নিয়ম (ক্রম বা তারিখ ধরে খোলা)
+ * এখানে চলে না, সব ক্লাস খোলা; মেয়াদ শেষ বা পেমেন্ট বাকি থাকলে এগুলোও বন্ধ। লাইভ কোর্সে "ক্লাস/রেকর্ডিং" লেখার জন্য ৪ থাকে।
+ */
+export function archiveLearning(learning: CourseLearning): CourseLearning {
+  return { ...learning, layout: learning.layout === 4 ? 4 : 1, subjects: learning.archive };
+}
+
 export function progressOf(lectures: LearningLecture[]) {
   const completed = lectures.filter((lecture) => lecture.completed).length;
   return {

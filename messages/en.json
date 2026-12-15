@@ -963,7 +963,15 @@
     "rewatch": "Watch again",
     "startWatching": "Start watching",
     "lectureList": "Lectures",
-    "watchNext": "Watch {position}"
+    "watchNext": "Watch {position}",
+    "archive": {
+      "tabsLabel": "Which classes to watch",
+      "current": "This year's classes",
+      "archive": "Past classes (archive)",
+      "note": "These are classes from earlier years. If a chapter hasn't been taught in the new course yet, you can watch it here first. Watching these doesn't change your course progress.",
+      "year": "{year} class",
+      "chapterLink": "Watch past classes"
+    }
   },
   "Profile": {
     "title": "My profile",
@@ -1842,6 +1850,12 @@
       "removed": "Note deleted",
       "undo": "Undo",
       "notStored": "No space on this device. The note will be lost when you close the page."
+    },
+    "archive": {
+      "label": "Archive",
+      "back": "Back to archive",
+      "chapters": "Archive chapters",
+      "files": "Class files ({count})"
     }
   },
   "QuestionReport": {

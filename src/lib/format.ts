@@ -25,6 +25,11 @@ export function formatDecimal(value: number, locale: Locale, digits = 1): string
   }).format(value);
 }
 
+/** সাল: ২০২৫ / 2025 (হাজারের কমা ছাড়া) */
+export function formatYear(value: number, locale: Locale): string {
+  return formatDigits(String(value), locale);
+}
+
 /** টাকা: ৳ ১,৫০০ / ৳ 1,500 */
 export function formatPrice(value: number, locale: Locale): string {
   return `৳ ${formatNumber(value, locale)}`;

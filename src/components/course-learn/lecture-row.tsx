@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { CheckIcon, ClipboardListIcon, ClockIcon, LockIcon, PlayIcon, RadioIcon, VideoIcon } from "lucide-react";
-import { routes } from "@/config/site";
+import { archiveSettings, routes } from "@/config/site";
 import { lectureStatus, type LecturePosition, type LectureStatus } from "@/lib/course-learning";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, formatYear } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { daysFromToday, formatClock, formatDayMonth } from "@/lib/schedule-format";
 import type { LearningLecture, LearningSubject } from "@/lib/types";
@@ -59,6 +59,12 @@ export function LectureRow({
       ? t("minutesLeft", { minutes: n(Math.max(1, minutes - Math.floor(lecture.resumeAtSeconds / 60))) })
       : null;
 
+  // শুধু আর্কাইভের ক্লাসে (D-243)
+  const year =
+    archiveSettings.showYear && lecture.recordedYear
+      ? t("archive.year", { year: formatYear(lecture.recordedYear, locale) })
+      : null;
+
   const meta: (string | null)[] = !live
     ? status === "scheduled"
       ? [reason]
@@ -104,7 +110,7 @@ export function LectureRow({
       >
         {title}
       </span>
-      <span className="block text-sm text-muted-foreground">{meta.filter(Boolean).join(" · ")}</span>
+      <span className="block text-sm text-muted-foreground">{[year, ...meta].filter(Boolean).join(" · ")}</span>
     </>
   );
 
