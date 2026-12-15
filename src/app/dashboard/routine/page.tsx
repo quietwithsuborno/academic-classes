@@ -8,20 +8,20 @@ import { CourseSwitcher, type CourseSwitcherItem } from "@/components/portal/cou
 import { readSubjectFilter, SubjectFilterChip } from "@/components/portal/subject-filter";
 import { RoutineNotices } from "@/components/routine/routine-notices";
 import { RoutineRow, routineGridClass, type RoutineRowData } from "@/components/routine/routine-row";
-import { RoutineTable } from "@/components/routine/routine-table";
-import { routes, siteConfig } from "@/config/site";
+import { RoutineTable, type WeekDay } from "@/components/routine/routine-table";
+import { routes, routineSettings, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockStudentRoutines, routineEntryEnd } from "@/lib/mock-data/routine";
-import { dayKey, daysFromToday, formatClock, formatWeekdayDate, isPast } from "@/lib/schedule-format";
+import { currentTime, dayKey, daysFromToday, formatClock, formatDayParts, formatWeekdayDate, isPast } from "@/lib/schedule-format";
 import { formatRelativeShort } from "@/lib/time-ago";
 import type { RoutineEntry } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/common/empty-state";
-import { outlineButton } from "@/components/common/buttons";
+import { filledButton, outlineButton } from "@/components/common/buttons";
 
 type Props = { searchParams: Promise<{ course?: string | string[]; subject?: string | string[] }> };
 
@@ -127,7 +127,7 @@ async function RoutineContent({ searchParams }: Props) {
   const renderDays = (days: Day[]) =>
     days.map((day) => (
       <div key={day.key} role="rowgroup" className="flex flex-col gap-2">
-        <h2 className={cn("mt-2 text-[15px] font-bold lg:text-base", day.rows[0]?.past && "text-muted-foreground")}>
+        <h2 className={cn("mt-2 text-[15px] font-bold lg:text-base", day.rows.every((row) => row.past) && "text-muted-foreground")}>
           {day.heading}
         </h2>
         {day.rows.map((row) => (
@@ -157,7 +157,33 @@ async function RoutineContent({ searchParams }: Props) {
     seePast: t("seePast"),
     noUpcoming: t("noUpcoming"),
     pastTitle: t("pastTitle"),
+    week: t("week.label"),
+    emptyDay: t("week.emptyDay"),
+    allDays: t("week.allDays"),
   };
+
+  // আজ থেকে ৭ দিন (D-240); সেই দিনের সব সারি, শেষ হওয়াগুলোও
+  const today = currentTime();
+  const weekOf = (entries: RoutineEntry[]): WeekDay[] =>
+    Array.from({ length: 7 }, (_, index) => {
+      const iso = new Date(today + index * 86_400_000).toISOString();
+      const key = dayKey(iso);
+      const ofDay = entries.filter((entry) => dayKey(entry.startsAt) === key);
+      const { weekday, day } = formatDayParts(iso, locale);
+      const date = formatWeekdayDate(iso, locale);
+      const heading = index === 0 ? t("today", { date }) : date;
+      return {
+        key,
+        weekday: index === 0 ? t("week.today") : weekday,
+        date: day,
+        label: t("week.dayLabel", { day: heading, countText: formatNumber(ofDay.length, locale) }),
+        count: ofDay.length,
+        rows:
+          ofDay.length > 0
+            ? renderDays([{ key, heading, rows: ofDay.map((entry) => toRow(entry, isPast(routineEntryEnd(entry)))) }])
+            : null,
+      };
+    });
 
   const courses = routines.map((routine) => {
     const name = courseNames.get(routine.courseSlug) ?? routine.courseSlug;
@@ -177,13 +203,13 @@ async function RoutineContent({ searchParams }: Props) {
     const tab: CourseSwitcherItem = {
       slug: routine.courseSlug,
       name,
-      // বাছাই করা কোর্সের রুটিনের PDF (RT-B05, D-144); গাঢ় ভরা, ছায়াসহ
+      // বাছাই করা কোর্সের রুটিনের PDF (RT-B05, D-144); গাঢ় ভরা
       action: (
         <a
           href={routine.pdfUrl}
           download
           aria-label={t("downloadLabel", { course: name })}
-          className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-bold text-primary-foreground shadow-[0_4px_12px_rgb(0_0_0/0.22)] transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className={cn(filledButton, "shrink-0")}
         >
           <DownloadIcon aria-hidden="true" className="size-[18px]" />
           {t("download")}
@@ -203,6 +229,7 @@ async function RoutineContent({ searchParams }: Props) {
             header={header}
             past={past.length > 0 ? renderDays(groupByDay(past, true)) : null}
             hasUpcoming={upcoming.length > 0}
+            week={routineSettings.showWeekStrip ? weekOf(entries) : null}
             labels={tableLabels}
           >
             {renderDays(groupByDay(upcoming, false))}

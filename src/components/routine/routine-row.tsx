@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { filledButton } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 
 export type RoutineRowData = {
@@ -85,7 +86,7 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
         {row.action && (
           <Link
             href={row.action.href}
-            className="flex h-[46px] w-full items-center justify-center rounded-lg bg-primary px-3 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={cn(filledButton, "w-full px-3")}
           >
             {row.action.label}
           </Link>

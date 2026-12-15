@@ -577,8 +577,19 @@ export type DashboardActivity = {
   | { kind: "lecture-complete"; lectureTitle: LocalizedText }
 );
 
+/** "আজকের কাজ"-এর একটা সারি (D-01, D-240) */
+export interface TodayTaskItem {
+  id: string;
+  kind: "class" | "exam" | "homework" | "practice";
+  courseSlug: string;
+  title: LocalizedText;
+  /** ক্লাস/পরীক্ষার শুরু বা হোমওয়ার্কের শেষ সময়; প্র্যাকটিসে null */
+  at: string | null;
+  done: boolean;
+}
+
 /** Student portal-এর menu-র page (D-B02); লেখা `Portal.nav.<key>` */
-export type PortalNavKey = "dashboard" | "courses" | "routine" | "exams" | "homework" | "results" | "leaderboard";
+export type PortalNavKey = "dashboard" | "courses" | "routine" | "exams" | "homework" | "results" | "progress" | "mistakes" | "leaderboard";
 
 /**
  * Student portal-এর রুটিন (D-03, RT-B01): Admin backend-এ লেখেন, প্রতি লাইনে তারিখ-সময়, বিষয়, অধ্যায়, টপিক,
@@ -678,6 +689,8 @@ export interface Marksheet {
   rank: number;
   participants: number;
   highestScore: number;
+  /** যারা দিয়েছে তাদের গড় নম্বর ("সবার গড়", D-238) */
+  averageScore: number;
   mcq: {
     questionCount: number;
     correct: number;
@@ -828,6 +841,44 @@ export interface Homework {
     /** খাতা দেখা শেষ হলে; null = দেখা হচ্ছে। মন্তব্য শিক্ষকের নিজের ভাষায় (D-40) */
     review: { score: number; comment: string | null; hasAnnotatedScript: boolean } | null;
   } | null;
+}
+
+// ---------- D-18 আমার অগ্রগতি, D-19 ভুলের খাতা ----------
+
+/** ভুলের খাতার একটা MCQ। সঠিক উত্তর এখানে নেই, আবার উত্তর দিলে তবেই জানা যায়। Backend এলে `/me/mistakes`। */
+export interface MistakeQuestion {
+  id: string;
+  courseSlug: string;
+  subjectId: string;
+  text: LocalizedText;
+  options: LocalizedText[];
+  figure: LocalizedText | null;
+  /** শেষবার যে ভুল option দিয়েছিল */
+  myAnswer: number;
+  /** কোন কোন পরীক্ষা বা প্র্যাকটিসে ভুল হয়েছে; নিজে বাছা প্র্যাকটিসে `title` null */
+  sources: { id: string; kind: "exam" | "practice"; title: LocalizedText | null }[];
+}
+
+/** প্রশ্নে কী ভুল (FR-QB-19) */
+export type QuestionReportReason = "answer" | "question" | "explanation" | "other";
+
+/** একটা অধ্যায়ে student কেমন: পরীক্ষা আর প্র্যাকটিসের নম্বর মিলিয়ে; কিছুই না দিলে `percent` null */
+export interface ChapterProgress {
+  number: number;
+  title: LocalizedText;
+  percent: number | null;
+  /** কয়টা পরীক্ষা আর প্র্যাকটিসের উপর ভিত্তি করে */
+  testCount: number;
+  /** "এই অধ্যায়টা আবার দেখো": অধ্যায়ের প্রথম লেকচার */
+  firstLectureId: string | null;
+}
+
+/** এক কোর্সের অগ্রগতি (D-18)। Backend এলে `/me/progress?course=`। */
+export interface CourseProgress {
+  courseSlug: string;
+  subjects: (CourseSubject & { chapters: ChapterProgress[] })[];
+  /** প্রকাশিত লাইভ পরীক্ষার নম্বর, পুরোনোটা আগে */
+  trend: { examId: string; title: LocalizedText; examDate: string; percent: number; classAveragePercent: number }[];
 }
 
 // ---------- D-07 লিডারবোর্ড ----------

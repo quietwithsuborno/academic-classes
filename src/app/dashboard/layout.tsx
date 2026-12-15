@@ -54,7 +54,8 @@ export default async function PortalLayout({ children }: { children: React.React
       <PortalTabBar
         label={t("studentMenu")}
         home={{ href: routes.dashboard, label: t("tab.home") }}
-        tabs={pick(portalTabKeys)}
+        // ৩৬০px-এ ৫ ভাগে "তোমার কোর্স" ধরে না, তাই ছোট নাম
+        tabs={pick(portalTabKeys).map((item) => (item.key === "courses" ? { ...item, label: t("tab.courses") } : item))}
         homeworkBadge={
           homework > 0
             ? {

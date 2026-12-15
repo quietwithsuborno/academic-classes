@@ -209,6 +209,17 @@ export function bestWithDevice(store: CookieStore, key: string, seedBest: number
   return seedBest === null ? best : Math.max(best, seedBest);
 }
 
+/** এই device-এ জমা দেওয়া সব প্র্যাকটিস (লেকচারের আর নিজে বাছা) আর কখন: "আজকের কাজ" (D-01) আর ভুলের খাতা (D-19) */
+export async function getMockDevicePracticeResults(): Promise<{ key: string; at: number }[]> {
+  const store = await cookies();
+  return store.getAll().flatMap(({ name }) => {
+    if (!name.startsWith(MOCK_PRACTICE_COOKIE_PREFIX)) return [];
+    const key = name.slice(MOCK_PRACTICE_COOKIE_PREFIX.length);
+    const { result } = readState(store, key);
+    return result ? [{ key, at: result.at }] : [];
+  });
+}
+
 /** D-04-এর "দেওয়া প্র্যাকটিস": এই device-এ নিজে বাছা প্র্যাকটিস যেগুলো জমা হয়েছে */
 export async function getMockDeviceSelfPractices(): Promise<SelfPractice[]> {
   const store = await cookies();

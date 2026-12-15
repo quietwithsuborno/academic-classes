@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TrophyIcon } from "lucide-react";
 import { LeaderboardView, type LeaderboardBoard, type LeaderboardViewData } from "@/components/leaderboard/leaderboard-panel";
-import { routes, siteConfig } from "@/config/site";
+import { leaderboardSettings, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
@@ -85,11 +85,19 @@ async function LeaderboardContent({ searchParams }: Props) {
     isMe: entry.studentId === studentId,
   });
 
-  const position = (entry: LeaderboardEntry, total: number, stats: { label: string; value: string }[]) => ({
+  const position = (entry: LeaderboardEntry, total: number, stats: { label: string; value: string }[], nextText: string | null = null) => ({
     rankText: t("rank", { rankText: n(entry.rank) }),
     amongText: t("among", { totalText: n(total) }),
+    nextText,
     stats,
   });
+  // পরের ধাপ (D-239): ঠিক উপরের নম্বর যার, তার সমান হতে আর কত; সমান নম্বরে একই মেধাক্রম (LB-B04)। শেষ হওয়া পরীক্ষায় নম্বর আর
+  // বাড়ে না, তাই শুধু "পুরো কোর্স"-এ
+  const nextStep = (entries: LeaderboardEntry[], mine: LeaderboardEntry) => {
+    const above = entries.filter((entry) => entry.score > mine.score).at(-1);
+    if (!leaderboardSettings.showNextStep) return null;
+    return above ? t("nextStep", { rankText: n(above.rank), marksText: n(above.score - mine.score) }) : t("onTop");
+  };
 
   const courseView = ({ entries, studentId, publishedExamCount }: CourseLeaderboard): LeaderboardViewData => {
     const mine = entries.find((entry) => entry.studentId === studentId);
@@ -99,7 +107,7 @@ async function LeaderboardContent({ searchParams }: Props) {
             { label: t("stats.total"), value: n(mine.score) },
             { label: t("stats.taken"), value: t("stats.takenValue", { taken: n(mine.examsTaken ?? 0), total: n(publishedExamCount) }) },
             { label: t("stats.average"), value: formatPercent(mine.averagePercent ?? 0, locale) },
-          ])
+          ], nextStep(entries, mine))
         : { message: t("notYet") },
       columns: [t("columns.rank"), t("columns.name"), t("columns.taken"), t("columns.total"), t("columns.average")],
       rows: entries.map((entry) => {
@@ -167,6 +175,7 @@ async function LeaderboardContent({ searchParams }: Props) {
         position: t("position"),
         findMe: t("findMe"),
         empty: t("empty"),
+        podium: leaderboardSettings.showPodium ? t("podium") : null,
         table: t("table"),
         more: t("more"),
       }}

@@ -60,6 +60,15 @@ export function daysFromToday(iso: string): number {
   return Math.round((toUtcDay(dayKey(iso)) - toUtcDay(dayKey(Date.now()))) / 86_400_000);
 }
 
+/** রুটিনের সপ্তাহের সারির ছোট রূপ: "সোম" আর "১৬" (D-240) */
+export function formatDayParts(iso: string, locale: Locale): { weekday: string; day: string } {
+  const parts = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "short", day: "numeric", timeZone: TIME_ZONE }).formatToParts(
+    new Date(iso)
+  );
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? "";
+  return { weekday: get("weekday"), day: get("day") };
+}
+
 /** সময়টা এখন থেকে আগে কিনা */
 export function isPast(iso: string): boolean {
   return new Date(iso).getTime() < Date.now();

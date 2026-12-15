@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { outlineButton } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 
 export type RankingRow = {
@@ -194,7 +195,7 @@ export function RankingList({
         <button
           type="button"
           onClick={() => setExtra(top.length + MORE_COUNT - base)}
-          className="flex h-11 w-full items-center justify-center rounded-lg border-[1.5px] border-primary bg-background px-3.5 text-[15px] font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-[220px] md:self-center"
+          className={cn(outlineButton, "w-full md:w-[220px] md:self-center")}
         >
           {labels.more}
         </button>

@@ -125,6 +125,13 @@ export function mockCoursePosition(courseSlug: string): { rank: number; total: n
   return mine ? { rank: mine.rank, total: entries.length } : null;
 }
 
+/** এক পরীক্ষায় যারা দিয়েছে তাদের গড় নম্বর, এক দশমিক পর্যন্ত (মার্কশিট D-06, অগ্রগতি D-18); লিডারবোর্ডের একই নম্বর থেকে */
+export function mockExamAverage(courseSlug: string, examId: string): number {
+  const attempts = buildCourse(courseSlug).exams.find((exam) => exam.facts.examId === examId)?.attempts ?? [];
+  if (attempts.length === 0) return 0;
+  return Math.round((attempts.reduce((sum, attempt) => sum + attempt.score, 0) / attempts.length) * 10) / 10;
+}
+
 /** Student-এর চলমান লাইভ কোর্সগুলোর লিডারবোর্ড */
 export async function getMockLeaderboards(): Promise<CourseLeaderboard[]> {
   if ((await getMockAccount())?.account !== "student") return [];

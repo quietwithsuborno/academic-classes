@@ -86,6 +86,7 @@ export default async function MyCoursesPage() {
 
   const labels = {
     progress: t("progress"),
+    start: t("start"),
     continue: t("continue"),
     details: t("details"),
     watchLectures: t("watchLectures"),

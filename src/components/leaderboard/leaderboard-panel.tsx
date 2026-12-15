@@ -3,13 +3,20 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowDownIcon, TrophyIcon } from "lucide-react";
 import { RankingList, type RankingLabels, type RankingRow } from "@/components/leaderboard/ranking-list";
+import { Podium } from "@/components/leaderboard/podium";
 import { PortalSelect } from "@/components/portal/course-subject-filter";
 import { cn } from "@/lib/utils";
 import { EmptyNote } from "@/components/common/empty-state";
 
 /** "তোমার অবস্থান" (LB-B05); student তালিকায় না থাকলে শুধু একটা বার্তা */
 export type PositionData =
-  | { rankText: string; amongText: string; stats: { label: string; value: string }[] }
+  | {
+      rankText: string;
+      amongText: string;
+      /** "২৫তম হতে আর ৪ নম্বর" (D-239); পরীক্ষা অনুযায়ী বা সবার উপরে থাকলে null */
+      nextText: string | null;
+      stats: { label: string; value: string }[];
+    }
   | { message: string };
 
 export type LeaderboardViewData = { position: PositionData; columns: string[]; rows: RankingRow[] };
@@ -36,6 +43,8 @@ export type LeaderboardLabels = RankingLabels & {
   /** "তালিকায় নিজেকে দেখো" */
   findMe: string;
   empty: string;
+  /** "সেরা ৩ জন"; admin মঞ্চ বন্ধ রাখলে null */
+  podium: string | null;
 };
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,6 +97,7 @@ function Position({ data, label, findMeLabel }: { data: PositionData; label: str
             </span>
             <span className="text-sm text-white/85 lg:text-base">{data.amongText}</span>
           </span>
+          {data.nextText && <span className="text-sm font-semibold lg:text-base">{data.nextText}</span>}
         </p>
       </div>
       <dl className="grid grid-cols-3 gap-2 md:flex md:flex-1 md:gap-x-6 lg:gap-x-10">
@@ -223,7 +233,8 @@ export function LeaderboardView({
       </div>
 
       {hasExams ? (
-        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${mode}`}>
+        <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${mode}`} className="flex flex-col gap-3 lg:gap-[18px]">
+          {labels.podium && <Podium key={`${board.slug}/${mode}/${exam?.id}`} rows={view.rows} label={labels.podium} />}
           <RankingList
             key={`${board.slug}/${mode === "course" ? "course" : exam?.id}`}
             rows={view.rows}

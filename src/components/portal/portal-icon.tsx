@@ -5,7 +5,9 @@ import {
   ClipboardCheckIcon,
   HouseIcon,
   LayoutDashboardIcon,
+  NotebookPenIcon,
   PencilLineIcon,
+  TrendingUpIcon,
   TrophyIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -22,6 +24,8 @@ export const portalIcons: Record<PortalNavKey | "home", LucideIcon> = {
   exams: ClipboardCheckIcon,
   homework: PencilLineIcon,
   results: ChartColumnIcon,
+  progress: TrendingUpIcon,
+  mistakes: NotebookPenIcon,
   leaderboard: TrophyIcon,
 };
 

@@ -69,8 +69,6 @@ async function CourseLearnContent({ params, searchParams }: Props) {
         <CourseHeader data={data}>
           <CourseActions data={data} subject={subject} />
         </CourseHeader>
-        {/* D-17: mobile/tablet-এ উপরের box-এর নিচে, বড় desktop-এ ডানে সবার নিচে (RV-B01, D-199) */}
-        {reviewCard("xl:hidden")}
         {rule && (
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
@@ -79,6 +77,8 @@ async function CourseLearnContent({ params, searchParams }: Props) {
         )}
         <CourseLinkChips slug={course.slug} subjectId={subject.id} />
         <ChapterList key={subject.id} data={data} subject={subject} />
+        {/* D-17: mobile/tablet-এ লেকচারের তালিকার নিচে (আগে লেকচারের আগে ছিল, D-235), বড় desktop-এ ডানে সবার নিচে (RV-B01, D-199) */}
+        {reviewCard("xl:hidden")}
       </div>
       <CourseSide data={data} subject={subject} bottom={reviewCard("hidden xl:block")} />
     </div>

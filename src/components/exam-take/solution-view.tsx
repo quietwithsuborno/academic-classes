@@ -3,10 +3,13 @@ import { CheckIcon, XIcon } from "lucide-react";
 import { CqQuestions } from "@/components/exam-take/cq-script";
 import { FocusHeader } from "@/components/common/focus-header";
 import { SolutionBody, type SolutionStatus } from "@/components/exam-take/solution-body";
-import { examTakeSettings, solutionSettings } from "@/config/site";
+import { ReportButton } from "@/components/question-report/report-button";
+import { getReportLabels } from "@/components/question-report/report-labels";
+import { examTakeSettings, questionReportSettings, solutionSettings } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
+import { getMockReportedQuestions } from "@/lib/mock-data/mistakes";
 import type { Solution } from "@/lib/mock-data/solution";
 import type { LocalizedText } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -31,6 +34,18 @@ export async function SolutionView({ solution, title, back, locale }: Props) {
   const letters = t("attempt.optionLetters").split(",");
   const partLetters = t("attempt.cq.partLetters").split(",");
   const { mcq, cq } = solution;
+  const [reported, reportLabels] = await Promise.all([getMockReportedQuestions(), getReportLabels()]);
+  // প্রশ্নে ভুল থাকলে জানানো (FR-QB-19, D-237)
+  const reportButton = (questionId: string, questionNumber: string) =>
+    questionReportSettings.enabled ? (
+      <ReportButton
+        questionId={questionId}
+        questionName={t("attempt.cq.title", { number: questionNumber })}
+        reported={reported.has(questionId)}
+        maxLength={questionReportSettings.noteMaxLength}
+        labels={reportLabels}
+      />
+    ) : null;
 
   const items =
     mcq?.questions.map((question, index) => {
@@ -130,6 +145,7 @@ export async function SolutionView({ solution, title, back, locale }: Props) {
               <b>{t("solution.explanation")}</b> {text(mcq.explanations[question.id])}
             </p>
           )}
+          {reportButton(question.id, n(index + 1))}
         </section>
       );
       return { id: question.id, status, node };
@@ -183,7 +199,8 @@ export async function SolutionView({ solution, title, back, locale }: Props) {
                 extra={Object.fromEntries(
                   cq.questions.map((question, index) => [
                     question.id,
-                    <div key={question.id} className="rounded-lg border-[1.5px] border-success/50 bg-success/8 px-3.5 py-3 text-[15px]">
+                    <div key={question.id} className="flex flex-col gap-3">
+                    <div className="rounded-lg border-[1.5px] border-success/50 bg-success/8 px-3.5 py-3 text-[15px]">
                       <b className="mb-1 block">{t("practice.answerTitle")}</b>
                       <ul className="flex flex-col gap-1.5">
                         {(cq.answers[index] ?? []).map((answer, partIndex) => (
@@ -193,6 +210,8 @@ export async function SolutionView({ solution, title, back, locale }: Props) {
                           </li>
                         ))}
                       </ul>
+                    </div>
+                    {reportButton(question.id, n(index + 1))}
                     </div>,
                   ])
                 )}

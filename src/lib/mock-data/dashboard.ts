@@ -5,14 +5,16 @@
 // সময়গুলো এখনকার সময় থেকে বানানো (যাতে "এখন চলছে" সবসময় চলমান দেখায়), তাই শুধু page-এর
 // `await connection()`-এর পরে ডাকতে হবে (D-96)।
 
-import type { DashboardActivity, DashboardSummary, LiveSession, Notice } from "@/lib/types";
+import { daysFromToday } from "@/lib/schedule-format";
+import type { DashboardActivity, DashboardSummary, LiveSession, Notice, TodayTaskItem } from "@/lib/types";
 import { getMockAccount } from "./auth";
 import { getMockEnrolledCourses } from "./enrolled-courses";
 import { getMockPracticeExams } from "./exams";
-import { countPendingHomework } from "./homework";
+import { countPendingHomework, getMockHomework } from "./homework";
 import { mockCoursePosition } from "./leaderboard";
 import { liveCourseSlugs } from "./live-exams";
 import { getMockNoticeList } from "./notifications";
+import { getMockDevicePracticeResults } from "./practice";
 import { getMockStudentRoutines, routineEntryEnd } from "./routine";
 
 const MINUTE = 60_000;
@@ -68,6 +70,44 @@ export async function getMockLiveSessions(): Promise<LiveSession[]> {
           }
         : { ...base, kind: "exam", title: entry.topic, questionCount: entry.questionCount, durationMinutes: entry.durationMinutes };
     });
+}
+
+/**
+ * "আজকের কাজ" (D-240): আজকের ক্লাস ও পরীক্ষা (রুটিন থেকে), আজ বা কালকের মধ্যে জমার হোমওয়ার্ক (আজ জমা দিলে টিকসহ), আর একটা
+ * প্র্যাকটিস (আজ দিলে সেটাই টিকসহ)। ক্লাসে কে ছিল সেই তথ্য এখনো নেই, তাই ক্লাস শেষ হলে টিক। বাকিগুলো আগে, সময়ের ক্রমে।
+ * Backend এলে `/me/today`।
+ */
+export async function getMockTodayTasks(): Promise<TodayTaskItem[]> {
+  if (!(await isSeedStudent())) return [];
+  const now = Date.now();
+  const tasks: TodayTaskItem[] = [];
+  for (const entry of (await getMockStudentRoutines()).flatMap((routine) => routine.entries)) {
+    if (daysFromToday(entry.startsAt) !== 0) continue;
+    const ended = Date.parse(routineEntryEnd(entry)) <= now;
+    tasks.push({
+      id: entry.id,
+      kind: entry.kind === "live-class" ? "class" : "exam",
+      courseSlug: entry.courseSlug,
+      title: { bn: `${entry.subject.bn}: ${entry.topic.bn}`, en: `${entry.subject.en ?? entry.subject.bn}: ${entry.topic.en ?? entry.topic.bn}` },
+      at: entry.startsAt,
+      done: entry.kind === "live-class" ? ended : Boolean(entry.submittedAt),
+    });
+  }
+  for (const homework of await getMockHomework()) {
+    const submittedToday = homework.submission !== null && daysFromToday(homework.submission.submittedAt) === 0;
+    const dueSoon = Date.parse(homework.dueAt) > now && daysFromToday(homework.dueAt) <= 1;
+    if (!submittedToday && !(homework.submission === null && dueSoon)) continue;
+    tasks.push({ id: homework.id, kind: "homework", courseSlug: homework.courseSlug, title: homework.title, at: homework.dueAt, done: submittedToday });
+  }
+  const practices = await getMockPracticeExams();
+  const takenToday = new Set(
+    (await getMockDevicePracticeResults()).filter(({ at }) => daysFromToday(new Date(at).toISOString()) === 0).map(({ key }) => key)
+  );
+  const practice = practices.find((item) => takenToday.has(item.id)) ?? practices.find((item) => item.bestScore === null);
+  if (practice) {
+    tasks.push({ id: practice.id, kind: "practice", courseSlug: practice.courseSlug, title: practice.lectureTitle, at: null, done: takenToday.has(practice.id) });
+  }
+  return tasks.sort((a, b) => Number(a.done) - Number(b.done) || (a.at ?? "9999").localeCompare(b.at ?? "9999"));
 }
 
 /** সাম্প্রতিক কার্যক্রম, নতুন আগে (D-B10) */

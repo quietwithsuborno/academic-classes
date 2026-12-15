@@ -21,15 +21,15 @@ import { useNavPathname } from "./use-nav-pathname";
 type Props = {
   label: string;
   home: { href: string; label: string };
-  /** হোম আর "আরো"-র মাঝের তিনটা tab (হোমওয়ার্ক, পরীক্ষা, রুটিন) */
+  /** হোম আর "আরো"-র মাঝের তিনটা tab (কোর্স, রুটিন, পরীক্ষা; D-236) */
   tabs: PortalNavLink[];
-  /** হোমওয়ার্ক বাকি থাকলে tab-এ সংখ্যা (D-B15); ০ হলে null */
+  /** হোমওয়ার্ক বাকি থাকলে "আরো"-তে আর তার ভেতরে হোমওয়ার্কের সারিতে সংখ্যা (D-B15, D-236); ০ হলে null */
   homeworkBadge: { text: string; label: string } | null;
   more: {
     label: string;
     title: string;
     description: string;
-    /** প্রথম ভাগ: আমার কোর্স, রেজাল্ট, লিডারবোর্ড */
+    /** প্রথম ভাগ: হোমওয়ার্ক, রেজাল্ট, অগ্রগতি, ভুলের খাতা, লিডারবোর্ড */
     pages: PortalNavLink[];
     books: { href: string; label: string; externalLabel: string };
     ebook: { href: string; label: string };
@@ -67,18 +67,18 @@ export function PortalTabBar({ label, home, tabs, homeworkBadge, more }: Props) 
             label={tab.label}
             icon={tab.key}
             active={isPortalLinkActive(pathname, tab.href)}
-            badge={tab.key === "homework" ? homeworkBadge : null}
           />
         ))}
         <Dialog.Trigger className={tabClass(moreActive)} aria-current={moreActive && !moreOpen ? "page" : undefined}>
           <TabPill active={moreActive}>
             <EllipsisIcon aria-hidden="true" className="size-[22px]" />
+            {homeworkBadge && <TabBadge text={homeworkBadge.text} label={homeworkBadge.label} />}
           </TabPill>
           {more.label}
         </Dialog.Trigger>
       </nav>
 
-      <MoreSheet {...more} onClose={() => setMoreOpen(false)} />
+      <MoreSheet {...more} homeworkBadge={homeworkBadge} onClose={() => setMoreOpen(false)} />
     </Dialog.Root>
   );
 }
@@ -109,27 +109,28 @@ function TabLink({
   label,
   icon,
   active,
-  badge = null,
 }: {
   href: string;
   label: string;
   icon: PortalNavLink["key"] | "home";
   active: boolean;
-  badge?: { text: string; label: string } | null;
 }) {
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
       <TabPill active={active}>
         <PortalIcon name={icon} className="size-[22px]" />
-        {badge && (
-          <span className="absolute -top-[3px] right-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-[1.5px] border-background bg-primary px-1 text-[11px] font-bold text-primary-foreground">
-            <span aria-hidden="true">{badge.text}</span>
-            <span className="sr-only">{badge.label}</span>
-          </span>
-        )}
       </TabPill>
       <span className="max-w-full truncate px-0.5">{label}</span>
     </Link>
+  );
+}
+
+function TabBadge({ text, label }: { text: string; label: string }) {
+  return (
+    <span className="absolute -top-[3px] right-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-[1.5px] border-background bg-primary px-1 text-[11px] font-bold text-primary-foreground">
+      <span aria-hidden="true">{text}</span>
+      <span className="sr-only">{label}</span>
+    </span>
   );
 }
 
@@ -145,8 +146,9 @@ function MoreSheet({
   profile,
   darkMode,
   logout: logoutLabel,
+  homeworkBadge,
   onClose,
-}: Props["more"] & { onClose: () => void }) {
+}: Props["more"] & { homeworkBadge: Props["homeworkBadge"]; onClose: () => void }) {
   const { resolvedTheme, setTheme } = useTheme();
   const { logout, isPending } = useMockLogout();
   const contentRef = useRef<HTMLDivElement>(null);
@@ -181,7 +183,7 @@ function MoreSheet({
       <Dialog.Content
         ref={contentRef}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 rounded-t-2xl bg-background px-4 pb-[calc(92px+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none lg:hidden",
+          "fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-16px)] overflow-y-auto rounded-t-2xl bg-background px-4 pb-[calc(92px+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none lg:hidden",
           "md:inset-x-auto md:left-1/2 md:w-[600px] md:-translate-x-1/2",
           "duration-200 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none!"
         )}
@@ -200,13 +202,20 @@ function MoreSheet({
           <span className="h-1 w-10 rounded-full bg-border" />
         </div>
 
-        <ul>
+        {/* ৫টা page দুই কলামে, যাতে ছোট phone-এও পুরো sheet ধরে (D-236) */}
+        <ul className="grid grid-cols-2 gap-x-2">
           {pages.map((page) => (
             <li key={page.key}>
               <Dialog.Close asChild>
                 <Link href={page.href} className={rowClass}>
                   <PortalIcon name={page.key} className={iconClass} />
-                  <span className="flex-1">{page.label}</span>
+                  <span className="min-w-0 flex-1 leading-tight">{page.label}</span>
+                  {page.key === "homework" && homeworkBadge && (
+                    <span className="flex h-[22px] min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-[13px] font-bold text-primary-foreground">
+                      <span aria-hidden="true">{homeworkBadge.text}</span>
+                      <span className="sr-only">{homeworkBadge.label}</span>
+                    </span>
+                  )}
                 </Link>
               </Dialog.Close>
             </li>

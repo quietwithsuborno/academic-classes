@@ -7,6 +7,7 @@ import { LiveSessions, type LiveSessionCard } from "@/components/dashboard/live-
 import { NoticeBox } from "@/components/dashboard/notice-box";
 import { RecentActivity, type ActivityRow } from "@/components/dashboard/recent-activity";
 import { SummaryCards, type SummaryCard } from "@/components/dashboard/summary-cards";
+import { TodayTasks, type TodayTask } from "@/components/dashboard/today-tasks";
 import { dashboardSettings, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent, formatPlaybackTime } from "@/lib/format";
@@ -18,6 +19,7 @@ import {
   getMockDashboardSummary,
   getMockLiveSessions,
   getMockNotices,
+  getMockTodayTasks,
 } from "@/lib/mock-data/dashboard";
 import { getMockContinueWatching } from "@/lib/mock-data/course-learning";
 import { getMockProfile } from "@/lib/mock-data/profile";
@@ -45,7 +47,7 @@ function isProfileIncomplete(profile: StudentProfile | undefined) {
 }
 
 // D-01 Student Dashboard (spec 6, wireframe 01/02)। ক্রম (D-B05, D-B15): স্বাগতম + ৫টা সারাংশ card (desktop-এ ডানে
-// নোটিশ) → এখন চলছে → আসন্ন ক্লাস ও পরীক্ষা → চালিয়ে যাও → সাম্প্রতিক কার্যক্রম। যা এখন চলছে তা আগে;
+// নোটিশ) → এখন চলছে → আজকের কাজ (D-240) → আসন্ন ক্লাস ও পরীক্ষা → চালিয়ে যাও → সাম্প্রতিক কার্যক্রম। যা এখন চলছে তা আগে;
 // ফাঁকা section দেখায় না। Shell (উপরের বার, menu) `dashboard/layout.tsx`-এ।
 // Portal-এর page-এর ভেতরের navigation-ও cookie-নির্ভর আর blocking (D-142)
 export const instant = false;
@@ -59,13 +61,14 @@ export default async function DashboardPage() {
   const t = await getTranslations("Dashboard");
   const n = (value: number) => formatNumber(value, locale);
 
-  const [summary, notices, sessions, continueItems, activities, profile] = await Promise.all([
+  const [summary, notices, sessions, continueItems, activities, profile, todayItems] = await Promise.all([
     getMockDashboardSummary(),
     getMockNotices(dashboardSettings.noticeLimit),
     getMockLiveSessions(),
     getMockContinueWatching(),
     getMockActivities(dashboardSettings.activityLimit),
     getMockProfile(),
+    dashboardSettings.showTodayTasks ? getMockTodayTasks() : [],
   ]);
   const courses = new Map(getMockCourses().map((course) => [course.slug, course]));
   const courseName = (slug: string) => {
@@ -198,10 +201,39 @@ export default async function DashboardPage() {
       };
     });
 
+  // ---------- আজকের কাজ ----------
+  const todayTasks: TodayTask[] = todayItems.map((item) => {
+    const href = {
+      class: routes.courseLearn(item.courseSlug),
+      exam: routes.liveExams,
+      homework: routes.homework,
+      practice: routes.takePractice(item.id),
+    }[item.kind];
+    const clock = item.at ? formatClock(item.at, locale) : "";
+    const when =
+      item.at === null
+        ? null
+        : item.kind === "homework"
+          ? item.done
+            ? t("today.submitted")
+            : t("today.due", { time: `${formatSessionDay(item.at, locale, dayLabels)} ${clock}` })
+          : clock;
+    return {
+      id: item.id,
+      href,
+      title: localize(item.title, locale),
+      meta: [t(`today.kind.${item.kind}`), when].filter(Boolean).join(" · "),
+      done: item.done,
+    };
+  });
+  const todayDone = todayTasks.filter((task) => task.done).length;
+
   // ---------- চালিয়ে যাও ----------
   const continueCards: ContinueCard[] = continueItems.slice(0, dashboardSettings.continueLimit).map((item) => {
     const lecture = `${t("continue.chapter", { numberText: n(item.chapterNumber) })} · ${localize(item.lectureTitle, locale)}`;
     const percentText = formatPercent(item.progressPercent, locale);
+    // কোর্স একটুও দেখা না হলে "দেখা শুরু করো", দেখলে "তোমার সর্বশেষ দেখা লেকচার" (developer, D-235)
+    const buttonLabel = item.progressPercent > 0 || item.resumeAtSeconds > 0 ? t("continue.last") : t("continue.start");
     const from =
       item.resumeAtSeconds > 0
         ? t("continue.resumeFrom", { time: formatPlaybackTime(item.resumeAtSeconds, locale) })
@@ -215,7 +247,8 @@ export default async function DashboardPage() {
       progressPercent: item.progressPercent,
       percentText,
       progressText: `${t("continue.progress", { percent: percentText })} · ${from}`,
-      actionLabel: t("continue.startLabel", { lecture, course: courseName(item.courseSlug) }),
+      buttonLabel,
+      actionLabel: t("continue.buttonLabel", { button: buttonLabel, lecture, course: courseName(item.courseSlug) }),
     };
   });
 
@@ -295,8 +328,20 @@ export default async function DashboardPage() {
       </div>
 
       <LiveSessions className="order-2" id="now-title" title={t("now.title")} sessions={nowSessions} variant="now" />
-      <LiveSessions
+      <TodayTasks
         className="order-4"
+        tasks={todayTasks}
+        progress={todayTasks.length > 0 ? Math.round((todayDone / todayTasks.length) * 100) : 0}
+        labels={{
+          title: t("today.title"),
+          count: t("today.count", { doneText: n(todayDone), totalText: n(todayTasks.length) }),
+          allDone: t("today.allDone"),
+          done: t("today.done"),
+          progress: t("today.progress"),
+        }}
+      />
+      <LiveSessions
+        className="order-5"
         id="upcoming-title"
         title={t("upcoming.title")}
         sessions={upcomingSessions}
@@ -304,10 +349,9 @@ export default async function DashboardPage() {
         link={{ href: routes.routine, label: t("upcoming.fullRoutine") }}
       />
       <ContinueWatching
-        className="order-5"
+        className="order-6"
         title={t("continue.title")}
         items={continueCards}
-        startLabel={t("continue.start")}
         progressLabel={t("continue.progressLabel")}
         more={
           continueItems.length > dashboardSettings.continueLimit
@@ -315,7 +359,7 @@ export default async function DashboardPage() {
             : null
         }
       />
-      <RecentActivity className="order-6" title={t("activity.title")} items={activityRows} viewLabel={t("activity.view")} />
+      <RecentActivity className="order-7" title={t("activity.title")} items={activityRows} viewLabel={t("activity.view")} />
     </div>
   );
 }

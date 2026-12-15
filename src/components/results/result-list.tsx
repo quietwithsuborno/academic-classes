@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { disabledButton, filledButton, outlineButton } from "@/components/common/buttons";
 import { cardHover } from "@/components/common/card";
 
 type Action = { label: string; href: string | null };
@@ -30,13 +31,10 @@ export type ResultRowData = {
 export type ResultListLabels = { table: string; columns: { date: string; exam: string; score: string; rank: string; action: string }; rankLabel: string; dash: string; dashLabel: string };
 type Labels = ResultListLabels;
 
-const buttonBase =
-  "flex h-11 items-center justify-center rounded-lg px-3.5 text-[15px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-
 function ActionButton({ action, tone }: { action: Action; tone: "filled" | "outline" }) {
   if (action.href === null) {
     return (
-      <span aria-disabled="true" className={cn(buttonBase, "bg-muted text-muted-foreground")}>
+      <span aria-disabled="true" className={cn(disabledButton, "px-3")}>
         {action.label}
       </span>
     );
@@ -44,12 +42,7 @@ function ActionButton({ action, tone }: { action: Action; tone: "filled" | "outl
   return (
     <Link
       href={action.href}
-      className={cn(
-        buttonBase,
-        tone === "filled"
-          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-          : "border-[1.5px] border-primary bg-background text-primary hover:bg-accent"
-      )}
+      className={cn(tone === "filled" ? filledButton : outlineButton, "px-3")}
     >
       {action.label}
     </Link>

@@ -1,20 +1,21 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { LectureViewContext } from "./lecture-view";
+import { LectureViewContext, type PlayerControl } from "./lecture-view";
 
-type Section = "chapters" | "comments" | "files";
+type Section = "chapters" | "notes" | "comments" | "files";
 
 /**
- * D-10-এর সাজানো। Desktop (lg): বাঁয়ে ভিডিও, নাম, মন্তব্য; ডানে ৩৮০px-এ অধ্যায় আর পাঁচ button।
- * Mobile/tablet: ভিডিও উপরে আটকে থাকে, নিচে নাম, তারপর ৩টা tab (অধ্যায় · মন্তব্য · নোট ও পরীক্ষা), একবারে একটা।
+ * D-10-এর সাজানো। Desktop (lg): বাঁয়ে ভিডিও, নাম, নিজের নোট, মন্তব্য; ডানে ৩৮০px-এ অধ্যায় আর পাঁচ button।
+ * Mobile/tablet: ভিডিও উপরে আটকে থাকে, নিচে নাম, তারপর tab (অধ্যায় · আমার নোট · মন্তব্য · নোট ও পরীক্ষা), একবারে একটা।
  * প্রতিটা অংশ একবারই DOM-এ; কোনটা দেখাবে তা শুধু CSS-এ (`max-lg:hidden`), তাই desktop-এ সব দেখা যায়।
  */
 export function LectureLayout({
   video,
   title,
   chapters,
+  notes,
   comments,
   files,
   labels,
@@ -22,25 +23,38 @@ export function LectureLayout({
   video: ReactNode;
   title: ReactNode;
   chapters: ReactNode;
+  /** "আমার নোট" (D-240); admin বন্ধ রাখলে null */
+  notes: ReactNode | null;
   /** Admin মন্তব্য বন্ধ রাখলে null → tab-ও নেই */
   comments: ReactNode | null;
   files: ReactNode;
-  labels: { group: string; chapters: string; comments: string; files: string };
+  labels: { group: string; chapters: string; notes: string; comments: string; files: string };
 }) {
   // Page খুললে "অধ্যায়" tab খোলা (spec)
   const [section, setSection] = useState<Section>("chapters");
   // "বড় করে দেখো" (desktop): ভিডিও দুই কলাম জুড়ে, অধ্যায় আর button নামের পাশে নেমে আসে (YouTube-এর theater)
   const [theater, setTheater] = useState(false);
   const [ended, setEnded] = useState(false);
+  const player = useRef<PlayerControl | null>(null);
+  const registerPlayer = useCallback((control: PlayerControl | null) => {
+    player.current = control;
+  }, []);
+  const getTime = useCallback(() => player.current?.getTime() ?? 0, []);
+  const playFrom = useCallback((seconds: number) => player.current?.playFrom(seconds), []);
+  const view = useMemo(
+    () => ({ theater, setTheater, ended, setEnded, registerPlayer, getTime, playFrom }),
+    [theater, ended, registerPlayer, getTime, playFrom]
+  );
   const tabs: { key: Section; label: string }[] = [
     { key: "chapters", label: labels.chapters },
+    ...(notes ? [{ key: "notes" as const, label: labels.notes }] : []),
     ...(comments ? [{ key: "comments" as const, label: labels.comments }] : []),
     { key: "files", label: labels.files },
   ];
   const shown = (key: Section) => section !== key && "max-lg:hidden";
 
   return (
-    <LectureViewContext value={{ theater, setTheater, ended, setEnded }}>
+    <LectureViewContext value={view}>
     <main
       className={cn(
         "mx-auto w-full pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_auto_1fr] lg:gap-x-6 lg:px-6",
@@ -72,7 +86,8 @@ export function LectureLayout({
             aria-pressed={section === tab.key}
             onClick={() => setSection(tab.key)}
             className={cn(
-              "h-12 min-w-0 flex-1 truncate border-b-[3px] px-1 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
+              // ৪টা tab ৩৬০px-এ ধরাতে চওড়া লেখা অনুযায়ী
+              "h-12 min-w-0 flex-auto truncate border-b-[3px] px-1 text-[13px] transition-colors min-[390px]:text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
               section === tab.key
                 ? "border-primary font-bold text-foreground"
                 : "border-transparent font-medium text-muted-foreground hover:text-foreground"
@@ -83,9 +98,10 @@ export function LectureLayout({
         ))}
       </div>
 
-      {comments && (
-        <div className={cn("px-4 pt-3 md:px-6 lg:col-start-1 lg:row-start-3 lg:px-0 lg:pt-4", shown("comments"))}>
-          {comments}
+      {(notes || comments) && (
+        <div className="lg:col-start-1 lg:row-start-3 lg:flex lg:flex-col lg:gap-5 lg:pt-4">
+          {notes && <div className={cn("px-4 pt-3 md:px-6 lg:px-0 lg:pt-0", shown("notes"))}>{notes}</div>}
+          {comments && <div className={cn("px-4 pt-3 md:px-6 lg:px-0 lg:pt-0", shown("comments"))}>{comments}</div>}
         </div>
       )}
       <aside

@@ -20,6 +20,8 @@ export type LiveSessionCard = {
 
 // "এখন চলছে" (D-B06): মোটা pink border, button-সহ; "আসন্ন ক্লাস ও পরীক্ষা" (D-B23): পাতলা border, button নেই,
 // ডানে "পুরো রুটিন →"। দুটোতেই card পাশাপাশি (mobile-এও, D-B21); একটাই থাকলে পুরো চওড়া। ফাঁকা হলে section নেই।
+// সংখ্যা বিজোড় হলে শেষ ঘরে ফাঁকা জায়গা থাকত (D-235): বড় desktop-এ ৩টা হলে এক সারিতে ৩টা; বাকি জায়গায় শেষ card পুরো
+// চওড়া, button তার ডানে।
 export function LiveSessions({
   id,
   title,
@@ -37,16 +39,23 @@ export function LiveSessions({
 }) {
   if (sessions.length === 0) return null;
   const isNow = variant === "now";
+  const threeAcross = sessions.length === 3;
+  const lastIsWide = sessions.length > 1 && sessions.length % 2 === 1;
 
   return (
     <section aria-labelledby={id} className={cn("flex flex-col gap-2 lg:gap-3", className)}>
       <SectionHeading id={id} title={title} link={link} />
-      <ul className="grid grid-cols-2 gap-2 lg:gap-3.5">
-        {sessions.map((session) => (
-          <li key={session.id} className={cn("min-w-0", sessions.length === 1 && "col-span-2")}>
+      <ul className={cn("grid grid-cols-2 gap-2 lg:gap-3.5", threeAcross && "xl:grid-cols-3")}>
+        {sessions.map((session, index) => {
+          const wide = lastIsWide && index === sessions.length - 1;
+          return (
+          <li
+            key={session.id}
+            className={cn("min-w-0", (wide || sessions.length === 1) && "col-span-2", wide && threeAcross && "xl:col-span-1")}
+          >
             <article
               className={cn(
-                "flex h-full flex-col gap-1 rounded-[10px] bg-card p-2.5 md:p-4 lg:gap-1.5",
+                "relative flex h-full flex-col gap-1 rounded-[10px] bg-card p-2.5 md:p-4 lg:gap-1.5",
                 isNow ? "border-2 border-primary" : "border"
               )}
             >
@@ -78,14 +87,20 @@ export function LiveSessions({
               {session.action && (
                 <Link
                   href={session.action.href}
-                  className={cn(filledButton, "mt-auto px-5 text-sm md:mt-1.5 md:self-start md:text-base")}
+                  className={cn(
+                    filledButton,
+                    "mt-auto px-5 text-sm md:mt-1.5 md:self-start md:text-base",
+                    wide && "md:absolute md:right-4 md:bottom-4 md:mt-0",
+                    wide && threeAcross && "xl:static xl:mt-1.5"
+                  )}
                 >
                   {session.action.label}
                 </Link>
               )}
             </article>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

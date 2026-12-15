@@ -355,11 +355,14 @@
       "exams": "Exams",
       "homework": "Homework",
       "results": "Results",
-      "leaderboard": "Leaderboard"
+      "leaderboard": "Leaderboard",
+      "progress": "My Progress",
+      "mistakes": "Mistakes"
     },
     "tab": {
       "home": "Home",
-      "more": "More"
+      "more": "More",
+      "courses": "Courses"
     },
     "homeworkBadge": "{count} pending",
     "notifications": "Notifications",
@@ -426,9 +429,10 @@
       "resumeFrom": "from {time}",
       "fromStart": "from the start",
       "start": "Start watching",
-      "startLabel": "Start watching: {lecture}, {course}",
       "allCourses": "See all courses",
-      "progressLabel": "Course progress"
+      "progressLabel": "Course progress",
+      "last": "Your last watched lecture",
+      "buttonLabel": "{button}: {lecture}, {course}"
     },
     "activity": {
       "title": "Recent activity",
@@ -437,6 +441,21 @@
       "homeworkComment": "Teacher commented on your homework",
       "lectureComplete": "Completed {lecture}",
       "view": "View"
+    },
+    "today": {
+      "title": "Today's tasks",
+      "count": "{doneText}/{totalText} done",
+      "allDone": "All done for today, great work!",
+      "done": "Done",
+      "progress": "Today's progress",
+      "due": "Due {time}",
+      "submitted": "Submitted today",
+      "kind": {
+        "class": "Live class",
+        "exam": "Live exam",
+        "homework": "Homework",
+        "practice": "Practice exam"
+      }
     }
   },
   "MyCourses": {
@@ -463,7 +482,8 @@
       "free": "Free",
       "live": "Live",
       "recorded": "Recorded"
-    }
+    },
+    "start": "Start watching"
   },
   "Routine": {
     "pageTitle": "Routine",
@@ -503,6 +523,13 @@
       "classOver": "Class is over",
       "examTaken": "Exam taken",
       "examMissed": "Missed the exam"
+    },
+    "week": {
+      "label": "Pick a day this week",
+      "today": "Today",
+      "dayLabel": "{day}, classes or exams: {countText}",
+      "emptyDay": "No classes or exams on this day",
+      "allDays": "Show all days"
     }
   },
   "Results": {
@@ -580,7 +607,13 @@
     "rank": "Rank",
     "rankValue": "{rank} / {participants}",
     "highest": "Highest in this exam",
-    "published": "Result published"
+    "published": "Result published",
+    "you": "You got",
+    "average": "Class average",
+    "aboveAverage": "{gap} above the class average",
+    "belowAverage": "{gap} below the class average",
+    "sameAsAverage": "Exactly the class average",
+    "retryMistakes": "Redo your mistakes ({countText})"
   },
   "Leaderboard": {
     "pageTitle": "Leaderboard",
@@ -625,7 +658,10 @@
     "noCourses": "Your courses have no live exams, so there is no leaderboard",
     "goToExams": "Go to exams",
     "course": "Course",
-    "findMe": "Find me in the list"
+    "findMe": "Find me in the list",
+    "nextStep": "Marks to reach #{rankText}: {marksText}",
+    "onTop": "You are at the top!",
+    "podium": "Top 3"
   },
   "Exams": {
     "pageTitle": "Exams",
@@ -1792,6 +1828,95 @@
       "download": "Download PDF",
       "close": "Close",
       "sampleNote": "Sample page. The real PDF pages will show here."
+    },
+    "notes": {
+      "title": "My notes",
+      "onlyYou": "Only you can see these",
+      "input": "Write a note",
+      "placeholder": "Write a note for this moment",
+      "at": "Note at {time}",
+      "save": "Save note",
+      "empty": "The video time is saved when you start typing. Tap the time later to watch from there.",
+      "play": "Watch from {time}",
+      "remove": "Delete the note at {time}",
+      "removed": "Note deleted",
+      "undo": "Undo",
+      "notStored": "No space on this device. The note will be lost when you close the page."
     }
+  },
+  "QuestionReport": {
+    "button": "Report a mistake",
+    "reported": "Reported",
+    "title": "What looks wrong?",
+    "reasonLabel": "Type of mistake",
+    "reasons": {
+      "answer": "The marked answer is wrong",
+      "question": "A mistake in the question or options",
+      "explanation": "The explanation is wrong or unclear",
+      "other": "Something else"
+    },
+    "note": "Anything to add? (optional)",
+    "placeholder": "e.g. I think the answer is B",
+    "cancel": "Cancel",
+    "send": "Send",
+    "sending": "Sending",
+    "failed": "Could not send. Check your internet and try again.",
+    "sentTitle": "Thanks for telling us",
+    "sentText": "A teacher will check the question and fix it if needed.",
+    "ok": "OK"
+  },
+  "Progress": {
+    "pageTitle": "My Progress",
+    "chooseCourse": "Which course?",
+    "empty": "Take an exam or a practice to see your progress here",
+    "goToExams": "Go to exams",
+    "highlight": {
+      "best": "Your best",
+      "weakest": "Needs more study"
+    },
+    "trend": {
+      "title": "Live exam marks",
+      "label": "Marks by exam, oldest first",
+      "mine": "You",
+      "average": "Class average",
+      "tooFew": "The graph appears after two live exam results"
+    },
+    "chapters": "Chapter by chapter",
+    "chaptersOf": "{subject}: chapter by chapter",
+    "chapter": "Chapter {numberText} · {title}",
+    "average": "Average",
+    "basis": "Average of exams and practices: {countText}",
+    "level": {
+      "strong": "Strong",
+      "medium": "Fair",
+      "weak": "Weak",
+      "none": "Not tested yet"
+    },
+    "watchAgain": "Watch this chapter again",
+    "practice": "Practise"
+  },
+  "Mistakes": {
+    "pageTitle": "Mistakes",
+    "intro": "Every MCQ you got wrong in exams and practice. Get it right here and it leaves the list.",
+    "onlyExam": "Only {exam}",
+    "showAll": "Show all mistakes",
+    "filter": "Filter by subject",
+    "all": "All subjects",
+    "left": "{count} left",
+    "options": "Choose an answer",
+    "before": "Last time you chose {letter}",
+    "wrong": "Not this one either. Try another.",
+    "correct": "Correct! It is off your list.",
+    "shown": "Here is the answer. The question stays on your list.",
+    "gone": "This question is already off your list.",
+    "failed": "Could not check the answer. Check your internet and tap again.",
+    "reveal": "Show answer",
+    "retry": "Try again",
+    "dismiss": "OK",
+    "fromPractice": "Practice: {lecture}",
+    "fromSelfPractice": "Self practice",
+    "emptyTitle": "No mistakes left",
+    "empty": "Questions you get wrong will be collected here.",
+    "goToPractice": "Practise"
   }
 }

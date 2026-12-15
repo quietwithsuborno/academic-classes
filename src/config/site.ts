@@ -42,6 +42,9 @@ export const routes = {
   answerScript: (examId: string) => `/dashboard/results/${examId}/script`, // D-16 দাগানো খাতা
   submittedScript: (examId: string) => `/dashboard/exams/${examId}/script`, // জমা দেওয়া CQ খাতা, দাগ ছাড়া (D-205)
   leaderboard: "/dashboard/leaderboard", //      D-07
+  progress: "/dashboard/progress", //            D-18 আমার অগ্রগতি
+  mistakes: "/dashboard/mistakes", //            D-19 ভুলের খাতা
+  examMistakes: (examId: string) => `/dashboard/mistakes?exam=${examId}`, // D-19, শুধু এই পরীক্ষার ভুল
   examLeaderboard: (examId: string) => `/dashboard/leaderboard?exam=${examId}`, // D-07, সেই পরীক্ষা বাছাই করা
   // নোটিশ এখন নোটিফিকেশনের ভেতরে (spec 11 Dec): "সব নোটিশ" = নোটিফিকেশনের তালিকা, একটা নোটিশ = তার পুরো পাতা
   notices: "/dashboard/notifications", //        D-13
@@ -206,7 +209,71 @@ export const courseDetailSettings = {
 } satisfies { display: CourseDetailDisplay } & Record<string, unknown>;
 
 // ---------- Student portal (D-01, D-02) ----------
+/** D-18 আমার অগ্রগতি (D-241): অধ্যায়ের তালিকা স্থির, বাকি admin-এর */
+export const progressSettings = {
+  enabled: true,
+  /** "সবচেয়ে ভালো" আর "আরো পড়া দরকার" দুই card */
+  showHighlights: true,
+  /** নম্বরের গ্রাফ */
+  showTrend: true,
+  /** গ্রাফে সবার গড় */
+  showClassAverage: true,
+  /** "এই অধ্যায়টা আবার দেখো" */
+  showWatchAgain: true,
+  /** "প্র্যাকটিস করো", ১০টা MCQ */
+  showPractice: true,
+  practiceCount: 10,
+  /** এর কম % হলে "দুর্বল", এই বা বেশি হলে "ভালো" (প্রস্তাব) */
+  weakBelow: 60,
+  strongFrom: 80,
+} as const;
+
+/** D-19 ভুলের খাতা (D-242): প্রশ্ন আর আবার উত্তর দেওয়া স্থির */
+export const mistakesSettings = {
+  enabled: true,
+  /** বিষয়ের filter button */
+  showSubjectFilter: true,
+  /** "অধ্যায় ১–২ MCQ পরীক্ষা" — প্রশ্নটা কোথা থেকে */
+  showSource: true,
+  /** সঠিক উত্তরের পরে ব্যাখ্যা */
+  showExplanation: true,
+  /** "উত্তর দেখো" */
+  allowReveal: true,
+} as const;
+
+/** প্রশ্নে ভুল থাকলে student জানাতে পারে (FR-QB-19, D-237): সমাধান আর ভুলের খাতায় */
+export const questionReportSettings = {
+  enabled: true,
+  noteMaxLength: 300,
+} as const;
+
+/** D-06 মার্কশিট (D-238): নম্বর, সঠিক/ভুলের টেবিল স্থির */
+export const marksheetSettings = {
+  /** নম্বরের গোল চাকা */
+  showScoreRing: true,
+  /** সঠিক/ভুল/উত্তর দাওনি-র রঙিন দাগ */
+  showAnswerBar: true,
+  /** "সবার গড়"-এর সাথে তুলনা */
+  showClassAverage: true,
+  /** "ভুল ২টা আবার করো" */
+  showRetryMistakes: true,
+} as const;
+
+/** D-07 লিডারবোর্ড (D-239) */
+export const leaderboardSettings = {
+  /** সেরা ৩ জনের মঞ্চ */
+  showPodium: true,
+  /** "২৫তম হতে আর ৪ নম্বর" */
+  showNextStep: true,
+} as const;
+
+/** D-03 রুটিন (D-240): সপ্তাহের ৭ দিনের সারি */
+export const routineSettings = {
+  showWeekStrip: true,
+} as const;
+
 // Desktop sidebar-এর ক্রম (D-B02); mobile-এর নিচের tab bar আর "আরো" sheet এখান থেকেই বাছাই করে (D-B15)।
+// "আমার অগ্রগতি" আর "ভুলের খাতা" admin বন্ধ রাখতে পারেন (D-204): তখন menu-তেও নেই, page-ও 404।
 export const portalNav: { key: PortalNavKey; href: string }[] = [
   { key: "dashboard", href: routes.dashboard },
   { key: "courses", href: routes.enrolledCourses },
@@ -214,14 +281,18 @@ export const portalNav: { key: PortalNavKey; href: string }[] = [
   { key: "exams", href: routes.exams },
   { key: "homework", href: routes.homework },
   { key: "results", href: routes.results },
+  ...(progressSettings.enabled ? [{ key: "progress" as const, href: routes.progress }] : []),
+  ...(mistakesSettings.enabled ? [{ key: "mistakes" as const, href: routes.mistakes }] : []),
   { key: "leaderboard", href: routes.leaderboard },
 ];
-/** Mobile tab bar-এর মাঝের তিনটা (হোম আর "আরো"-র মাঝে); বাকিগুলো "আরো" sheet-এ (D-B15) */
-export const portalTabKeys: PortalNavKey[] = ["homework", "exams", "routine"];
-export const portalMoreKeys: PortalNavKey[] = ["courses", "results", "leaderboard"];
+/** Mobile tab bar-এর মাঝের তিনটা (হোম আর "আরো"-র মাঝে); বাকিগুলো "আরো" sheet-এ (D-B15)। হোমওয়ার্কের জায়গায় "তোমার কোর্স" (D-236) */
+export const portalTabKeys: PortalNavKey[] = ["courses", "routine", "exams"];
+export const portalMoreKeys: PortalNavKey[] = ["homework", "results", "progress", "mistakes", "leaderboard"];
 
 // Spec-এর সংখ্যাগুলো এক জায়গায়; পরে Admin বদলাতে চাইলে এখান থেকে।
 export const dashboardSettings = {
+  /** "আজকের কাজ" (D-240) */
+  showTodayTasks: true,
   /** নোটিশ box-এ সবচেয়ে নতুন কয়টা (D-B18) */
   noticeLimit: 3,
   /** D-13: নোটিফিকেশনের page-এ প্রথমে কয়টা, "আরো দেখো" চাপলে আরো কয়টা */
@@ -355,6 +426,9 @@ export const lectureSettings = {
   allowFileDownload: true,
   /** দেখার অবস্থান কত সেকেন্ড পরপর save (থামালে বা page ছাড়লেও হয়) */
   saveEverySeconds: 10,
+  /** "আমার নোট": ভিডিওর মুহূর্ত ধরে নিজের নোট (D-240) */
+  showNotes: true,
+  noteMaxLength: 300,
   /** মন্তব্যের পুরো অংশ */
   showComments: true,
   /** মন্তব্যের নিচে "উত্তর দাও" */

@@ -14,7 +14,7 @@ export type EnrolledCourseCard = {
   imageUrl: string;
   progressPercent: number;
   percentText: string;
-  /** কোর্সের ভেতরের page (D-09) — ছবি/নাম আর "চালিয়ে যাও" */
+  /** কোর্সের ভেতরের page (D-09) — ছবি/নাম আর প্রধান button */
   href: string;
 } & (
   | { status: "active"; detailsHref: string }
@@ -24,6 +24,9 @@ export type EnrolledCourseCard = {
 
 type Labels = {
   progress: string;
+  /** ০%-এ */
+  start: string;
+  /** একটু দেখা হলে */
   continue: string;
   details: string;
   watchLectures: string;
@@ -36,7 +39,7 @@ type Labels = {
 // - Mobile: ১৪২px চওড়া খাড়া card, পাশে scroll (তৃতীয়টার অংশ দেখা যায়);
 // - Tablet ও ছোট desktop (১২৮০px-এর নিচে): এক সারিতে ২টা খাড়া card;
 // - বড় desktop: এক সারিতে ২টা চওড়া-চ্যাপ্টা card, বামে বড় ব্যানার (wireframe 01/02)।
-// চলমান: "চালিয়ে যাও" (গাঢ়) + "বিস্তারিত দেখো" (border); পুরোনো: "লেকচার দেখো" বা "দেখার সময় শেষ"।
+// চলমান: "দেখা শুরু করো" (০%) বা "তোমার সর্বশেষ দেখা লেকচার" (গাঢ়, D-235) + "বিস্তারিত দেখো" (border); পুরোনো: "লেকচার দেখো" বা "দেখার সময় শেষ"।
 export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCourseCard[]; labels: Labels }) {
   if (courses.length === 0) {
     // একটা tab খালি হলে ছোট লেখা (MC-B06)
@@ -102,7 +105,7 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
               {course.status === "active" ? (
                 <span className="flex flex-col gap-1.5 md:grid md:max-w-[400px] md:grid-cols-2 md:gap-2.5">
                   <Link href={course.href} className={cn(buttonClass, "bg-primary text-primary-foreground hover:bg-primary/90")}>
-                    {labels.continue}
+                    {course.progressPercent > 0 ? labels.continue : labels.start}
                   </Link>
                   <Link
                     href={course.detailsHref}
@@ -135,4 +138,4 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
 
 // লেখা লম্বা ("তোমার সর্বশেষ দেখা লেকচার", D-198) — সরু card-এ দুই লাইনে ভাঙে, তাই নির্দিষ্ট উচ্চতা না, সর্বনিম্ন
 const buttonClass =
-  "flex min-h-10 w-full items-center justify-center rounded-lg px-2 py-1 text-center text-sm leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:min-h-[46px] md:text-[15px]";
+  "flex min-h-10 w-full items-center justify-center rounded-[10px] px-2 py-1 text-center text-sm leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:min-h-[46px] md:text-[15px]";

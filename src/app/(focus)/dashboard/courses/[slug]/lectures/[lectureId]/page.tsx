@@ -9,6 +9,7 @@ import { loadCourse } from "@/components/course-learn/load-course";
 import { LectureChapters } from "@/components/lecture/lecture-chapters";
 import { LectureComments } from "@/components/lecture/lecture-comments";
 import { LectureFiles, type LectureFileItem } from "@/components/lecture/lecture-files";
+import { LectureNotes } from "@/components/lecture/lecture-notes";
 import { LectureLayout } from "@/components/lecture/lecture-layout";
 import type { PlayerNav } from "@/components/lecture/lecture-player";
 import { LectureSession } from "@/components/lecture/lecture-session";
@@ -187,6 +188,7 @@ async function LectureContent({ params, searchParams }: Props) {
         labels={{
           group: t("tabs.label"),
           chapters: t("tabs.chapters"),
+          notes: t("notes.title"),
           comments: t("tabs.comments", { count: n(watch.commentCount) }),
           files: t("tabs.files", { count: n(items.length) }),
         }}
@@ -241,6 +243,30 @@ async function LectureContent({ params, searchParams }: Props) {
         }
         title={<h1 className="text-[19px] leading-snug font-semibold lg:text-[22px]">{title}</h1>}
         chapters={<LectureChapters data={data} subject={subject} currentId={lecture.id} t={t} tc={tc} />}
+        notes={
+          lectureSettings.showNotes ? (
+            <LectureNotes
+              key={lecture.id}
+              lectureId={lecture.id}
+              maxLength={lectureSettings.noteMaxLength}
+              locale={locale}
+              labels={{
+                title: t("notes.title"),
+                onlyYou: t("notes.onlyYou"),
+                input: t("notes.input"),
+                placeholder: t("notes.placeholder"),
+                at: t.raw("notes.at"),
+                save: t("notes.save"),
+                empty: t("notes.empty"),
+                play: t.raw("notes.play"),
+                remove: t.raw("notes.remove"),
+                removed: t("notes.removed"),
+                undo: t("notes.undo"),
+                notStored: t("notes.notStored"),
+              }}
+            />
+          ) : null
+        }
         comments={lectureSettings.showComments ? <LectureComments watch={watch} locale={locale} t={t} /> : null}
         files={
           <LectureFiles

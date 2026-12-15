@@ -7,7 +7,7 @@
 import type { CourseResultSummary, LiveExamResult, Marksheet } from "@/lib/types";
 import { getMockAccount, getMockAuth } from "./auth";
 import { getMockEnrolledCourses } from "./enrolled-courses";
-import { mockCoursePosition } from "./leaderboard";
+import { mockCoursePosition, mockExamAverage } from "./leaderboard";
 import { dhakaTime, exams, liveCourseSlugs, type MockExam } from "./live-exams";
 
 async function isSeedStudent() {
@@ -80,6 +80,7 @@ export async function getMockMarksheet(examId: string): Promise<Marksheet | null
     studentName: auth.status === "visitor" ? "" : auth.user.name,
     score: (mcq?.score ?? 0) + (cq?.score ?? 0),
     totalMarks: (mcq?.totalMarks ?? 0) + (cq?.totalMarks ?? 0),
+    averageScore: mockExamAverage(exam.courseSlug, examId),
     ...exam.marksheet,
   };
 }

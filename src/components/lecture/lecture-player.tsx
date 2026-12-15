@@ -104,7 +104,7 @@ export function LecturePlayer({
   /** পরের লেকচার আছে কিন্তু বন্ধ: "পরের ভিডিও" চাপলে কারণ */
   onNextBlocked?: () => void;
 }) {
-  const { theater, setTheater, ended, setEnded } = useLectureView();
+  const { theater, setTheater, ended, setEnded, registerPlayer } = useLectureView();
   const rootRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
@@ -317,6 +317,20 @@ export function LecturePlayer({
       .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.("landscape"))
       .catch(() => {});
   };
+
+  // "আমার নোট"-এর জন্য (D-240); `seekTo` প্রতি render-এ নতুন, তাই প্রতিবার জানানো
+  useEffect(() => {
+    registerPlayer({
+      getTime: () => Math.floor(position.current),
+      playFrom: (seconds) => {
+        seekTo(seconds);
+        playerRef.current?.playVideo();
+        // ছোট window বা পুরো screen-এ ভিডিও এমনিতেই সামনে
+        if (!mini && !full) rootRef.current?.scrollIntoView({ block: "nearest" });
+      },
+    });
+    return () => registerPlayer(null);
+  });
 
   // Keyboard: page-এর যেকোনো জায়গা থেকে, শুধু লেখার ঘরে বা button/link-এ Space চাপলে না
   useEffect(() => {

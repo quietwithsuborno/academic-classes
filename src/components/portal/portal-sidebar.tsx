@@ -15,7 +15,7 @@ export function isPortalLinkActive(pathname: string, href: string) {
   return href === routes.dashboard ? pathname === href : isActivePath(pathname, href);
 }
 
-// Desktop-এর বাম sidebar (D-B02, wireframe D-01/D-02): ৭টা page, চালু page pink ভরাট + সাদা লেখা
+// Desktop-এর বাম sidebar (D-B02, wireframe D-01/D-02): ৯টা page, চালু page pink ভরাট + সাদা লেখা
 // (wireframe-এর গাঢ় ধূসরের brand রূপ, D-138), aria-current। Scroll করলে আটকে থাকে (উপরের বারের ঠিক নিচে)।
 // Client component শুধু চালু path-এর জন্য (link চাপার সাথে সাথে বদলায়, D-196); লেখা server থেকে।
 export function PortalSidebar({ items, label }: { items: PortalNavLink[]; label: string }) {

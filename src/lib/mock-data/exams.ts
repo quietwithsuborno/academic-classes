@@ -135,6 +135,8 @@ export async function getMockSelfPractices(): Promise<SelfPractice[]> {
     { id: "sp_2", courseSlug: "ssc-physics-full-course", subjectId: "physics", chapterNumbers: [1, 2, 3], questions: "board", difficulties: ["easy", "medium", "hard"], takenAt: at(3), score: null },
     { id: "sp_3", courseSlug: "ssc-physics-full-course", subjectId: "physics", chapterNumbers: [1], questions: [{ kind: "creative", count: 2 }, { kind: "knowledge", count: 5 }], difficulties: ["easy"], takenAt: at(6), score: null },
     { id: "sp_4", courseSlug: "ssc-general-math", subjectId: "higher-math", chapterNumbers: [1], questions: [{ kind: "mcq", count: 10 }], difficulties: ["easy", "medium"], takenAt: at(4), score: { score: 7, total: 10 } },
+    { id: "sp_5", courseSlug: "ssc-general-math", subjectId: "math", chapterNumbers: [2], questions: [{ kind: "mcq", count: 10 }], difficulties: ["medium"], takenAt: at(8), score: { score: 4, total: 10 } },
+    { id: "sp_6", courseSlug: "ssc-physics-full-course", subjectId: "physics", chapterNumbers: [3], questions: [{ kind: "mcq", count: 20 }], difficulties: ["hard"], takenAt: at(9), score: { score: 6, total: 20 } },
   ];
   // এই device-এ জমা দেওয়া নিজে বাছা প্র্যাকটিস (D-08) আগে
   const fromDevice = await getMockDeviceSelfPractices();

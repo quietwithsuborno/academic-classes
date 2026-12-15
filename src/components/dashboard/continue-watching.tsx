@@ -4,6 +4,7 @@ import { CirclePlayIcon } from "lucide-react";
 import { ProgressBar } from "@/components/common/progress-bar";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
+import { filledButton } from "@/components/common/buttons";
 import { cardHover } from "@/components/common/card";
 
 export type ContinueCard = {
@@ -18,24 +19,24 @@ export type ContinueCard = {
   percentText: string;
   /** "কোর্সের ৩৫% · ১২:৩০ থেকে" */
   progressText: string;
-  /** "দেখা শুরু করো: …" — mobile-এর পুরো card link আর desktop button-এর পড়ার নাম */
+  /** Button-এর লেখা: ০%-এ "দেখা শুরু করো", একটু দেখলেই "তোমার সর্বশেষ দেখা লেকচার" (D-235) */
+  buttonLabel: string;
+  /** "<button-এর লেখা>: …" — mobile-এর পুরো card link আর desktop button-এর পড়ার নাম */
   actionLabel: string;
 };
 
 // "চালিয়ে যাও" (D-B04): প্রতি চলমান কোর্সে একটা, সম্প্রতি দেখা আগে; চাপলে ঠিক সেই লেকচারের সেই মুহূর্ত থেকে।
-// Tablet/desktop: চ্যাপ্টা সারি + "দেখা শুরু করো" button। Mobile: ২টা card পাশাপাশি, পুরো card চাপা যায় (D-B21)।
+// Tablet/desktop: চ্যাপ্টা সারি + button (লেখা অগ্রগতি দেখে, D-235)। Mobile: ২টা card পাশাপাশি, পুরো card চাপা যায় (D-B21)।
 // প্রথম ৩টা; বেশি হলে "সব কোর্স দেখো →" (আমার কোর্স)।
 export function ContinueWatching({
   title,
   items,
-  startLabel,
   progressLabel,
   more,
   className,
 }: {
   title: string;
   items: ContinueCard[];
-  startLabel: string;
   progressLabel: string;
   more: { href: string; label: string } | null;
   className?: string;
@@ -60,6 +61,7 @@ export function ContinueWatching({
             >
               <Thumbnail src={item.imageUrl} sizes="45vw" />
               <span className="truncate text-xs text-muted-foreground">{item.courseName}</span>
+              <span className="text-xs leading-snug font-semibold text-primary">{item.buttonLabel}</span>
               <span className="line-clamp-2 text-sm leading-snug font-bold">{item.lecture}</span>
               <span className="mt-auto flex items-center gap-1.5">
                 <ProgressBar value={item.progressPercent} label={progressLabel} className="h-[5px] flex-1" />
@@ -89,9 +91,9 @@ export function ContinueWatching({
               <Link
                 href={item.href}
                 aria-label={item.actionLabel}
-                className="flex h-11 shrink-0 items-center rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className={cn(filledButton, "shrink-0")}
               >
-                {startLabel}
+                {item.buttonLabel}
               </Link>
             </article>
           </li>

@@ -6,13 +6,16 @@ import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeftIcon } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
+import { filledButton, outlineButton } from "@/components/common/buttons";
 import { PrintButton } from "@/components/results/print-button";
-import { routes, siteConfig } from "@/config/site";
+import { AnswerBar, AverageCompare, ScoreRing } from "@/components/results/score-visuals";
+import { marksheetSettings, mistakesSettings, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
+import { getMockMistakes } from "@/lib/mock-data/mistakes";
 import { getMockMarksheet } from "@/lib/mock-data/results";
 import { formatDayMonth } from "@/lib/schedule-format";
 import { cn } from "@/lib/utils";
@@ -50,7 +53,7 @@ const totalCell = "px-3 py-2.5 text-base font-bold bg-muted";
 
 // D-06 মার্কশিট (spec RS-B05, wireframe 02/04): "← রেজাল্ট", শিরোনাম ও তথ্য, "PDF ডাউনলোড" + "সমাধান দেখো";
 // MCQ অংশ (সঠিক/ভুল/উত্তর দাওনি, ভুলে কাটা), CQ অংশ (প্রশ্ন ধরে, শিক্ষকের মন্তব্য, দাগানো খাতা), আর মোট নম্বরের box —
-// desktop-এ ডানে, mobile-এ সবার উপরে। শুধু MCQ বা শুধু CQ হলে অন্য অংশ নেই। শুধু প্রকাশিত পরীক্ষার; নইলে 404।
+// desktop-এ ডানে, mobile-এ সবার উপরে। গোল চাকা, রঙিন দাগ, সবার গড় আর "ভুল ২টা আবার করো" (D-238) `marksheetSettings`-এ। শুধু MCQ বা শুধু CQ হলে অন্য অংশ নেই। শুধু প্রকাশিত পরীক্ষার; নইলে 404।
 async function MarksheetContent({ params }: Props) {
   await requireStudent();
   const { examId } = await params;
@@ -67,7 +70,15 @@ async function MarksheetContent({ params }: Props) {
   const outOf = (score: number, total: number) => tr("outOf", { score: n(score), total: n(total) });
   const examName = localize(sheet.title, locale);
   const courseName = getMockCourses().find((course) => course.slug === sheet.courseSlug);
-  const percent = formatPercent(Math.round((sheet.score / sheet.totalMarks) * 100), locale);
+  const percentOf = (score: number) => Math.round((score / sheet.totalMarks) * 100);
+  const percent = formatPercent(percentOf(sheet.score), locale);
+  const settings = marksheetSettings;
+  // এই পরীক্ষার যে ভুলগুলো এখনো ভুলের খাতায় (D-19) আছে; সব ঠিক করা হলে button নেই
+  const mistakeCount =
+    settings.showRetryMistakes && mistakesSettings.enabled
+      ? (await getMockMistakes()).filter((item) => item.sources.some((source) => source.id === sheet.examId)).length
+      : 0;
+  const gap = Math.round((sheet.score - sheet.averageScore) * 10) / 10;
 
   const { mcq, cq } = sheet;
   const totalBox = (
@@ -78,14 +89,33 @@ async function MarksheetContent({ params }: Props) {
       <h2 id="marksheet-total" className="text-sm font-normal text-muted-foreground">
         {t("totalTitle")}
       </h2>
-      <p className="text-[36px] leading-[1.1] font-bold">
-        {n(sheet.score)}
-        <span className="text-xl font-semibold text-muted-foreground">/{n(sheet.totalMarks)}</span>
-      </p>
-      <p className="mb-2 text-[15px]">
-        {percent}
-        {mcq && cq && ` · ${t("split", { mcq: n(mcq.score), cq: n(cq.score) })}`}
-      </p>
+      <div className="mb-2 flex items-center gap-4">
+        {settings.showScoreRing && <ScoreRing percent={percentOf(sheet.score)} text={percent} />}
+        <div className="min-w-0">
+          <p className="text-[36px] leading-[1.1] font-bold">
+            {n(sheet.score)}
+            <span className="text-xl font-semibold text-muted-foreground">/{n(sheet.totalMarks)}</span>
+          </p>
+          <p className="text-[15px]">
+            <span className={cn(settings.showScoreRing && "sr-only")}>{percent}</span>
+            {mcq && cq && (
+              <>
+                {!settings.showScoreRing && " · "}
+                {t("split", { mcq: n(mcq.score), cq: n(cq.score) })}
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+      {settings.showClassAverage && (
+        <AverageCompare
+          mine={{ label: t("you"), value: n(sheet.score), percent: percentOf(sheet.score) }}
+          average={{ label: t("average"), value: n(sheet.averageScore), percent: percentOf(sheet.averageScore) }}
+          summary={
+            gap > 0 ? t("aboveAverage", { gap: n(gap) }) : gap < 0 ? t("belowAverage", { gap: n(-gap) }) : t("sameAsAverage")
+          }
+        />
+      )}
       <dl className="flex flex-col text-[15px]">
         <div className="flex justify-between gap-2 border-t py-2">
           <dt className="text-muted-foreground">{t("rank")}</dt>
@@ -137,7 +167,7 @@ async function MarksheetContent({ params }: Props) {
           <PrintButton text={t("pdf")} label={t("pdfLabel")} />
           <Link
             href={routes.solution(sheet.examId)}
-            className="flex h-11 items-center justify-center rounded-lg border-[1.5px] border-primary bg-background px-3.5 text-[15px] font-semibold whitespace-nowrap text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={outlineButton}
           >
             {tr("solution")}
           </Link>
@@ -151,8 +181,18 @@ async function MarksheetContent({ params }: Props) {
         <div className="flex flex-col gap-4 lg:order-1 print:order-1">
           {mcq && (
             <section className={sectionClass}>
+              <h2 className="pb-2 text-[17px] font-bold">{t("mcqTitle")}</h2>
+              {settings.showAnswerBar && (
+                <AnswerBar
+                  parts={(["correct", "wrong", "skipped"] as const).map((key) => ({
+                    key,
+                    count: mcq[key],
+                    label: `${t(key)} ${n(mcq[key])}`,
+                  }))}
+                />
+              )}
               <table className="w-full border-collapse">
-                <caption className="pb-2 text-left text-[17px] font-bold">{t("mcqTitle")}</caption>
+                <caption className="sr-only">{t("mcqTitle")}</caption>
                 <thead>
                   <tr>
                     <td className={thHead} />
@@ -194,6 +234,11 @@ async function MarksheetContent({ params }: Props) {
               <p className="mt-2 text-[13px] text-muted-foreground">
                 {mcq.negativePerWrong > 0 ? t("negative", { value: n(mcq.negativePerWrong) }) : t("noNegative")}
               </p>
+              {mistakeCount > 0 && (
+                <Link href={routes.examMistakes(sheet.examId)} className={cn(filledButton, "mt-3 print:hidden")}>
+                  {t("retryMistakes", { countText: n(mistakeCount) })}
+                </Link>
+              )}
             </section>
           )}
 
@@ -234,7 +279,7 @@ async function MarksheetContent({ params }: Props) {
               {cq.hasAnnotatedScript && (
                 <Link
                   href={routes.answerScript(sheet.examId)}
-                  className="flex h-11 items-center justify-center self-start rounded-lg border-[1.5px] border-primary bg-background px-3.5 text-[15px] font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary print:hidden"
+                  className={cn(outlineButton, "self-start print:hidden")}
                 >
                   {t("annotated")}
                 </Link>

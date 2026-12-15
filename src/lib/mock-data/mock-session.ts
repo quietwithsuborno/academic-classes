@@ -28,6 +28,7 @@ import { MOCK_LIVE_COOKIE } from "./live-class-state";
 import { MOCK_ORDERS_COOKIE, MOCK_PURCHASE_COOKIE } from "./purchase-state";
 import { MOCK_PAGES_COOKIE } from "./pages-state";
 import { MOCK_NOTIF_READ_COOKIE } from "./notifications-state";
+import { MOCK_STUDY_COOKIE_PREFIX } from "./study-state";
 import { MOCK_PROFILE_COOKIE, mockProfileSeed } from "./profile";
 
 export const mockCookieOptions = { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax", httpOnly: true } as const;
@@ -81,7 +82,7 @@ export async function setMockAccountCookies(account: MockAccount, { profilePopup
 export async function clearMockAccountCookies() {
   const store = await cookies();
   for (const name of [MOCK_AUTH_COOKIE, MOCK_ENROLLED_COOKIE, MOCK_CART_COOKIE, MOCK_PROFILE_COOKIE, MOCK_ORDERS_COOKIE, MOCK_NOTIF_READ_COOKIE]) store.delete(name);
-  for (const { name } of store.getAll()) if ([MOCK_HOMEWORK_COOKIE_PREFIX, MOCK_REVIEW_COOKIE_PREFIX, MOCK_EXAM_COOKIE_PREFIX, MOCK_PRACTICE_COOKIE_PREFIX, MOCK_LECTURE_COOKIE_PREFIX].some((prefix) => name.startsWith(prefix))) store.delete(name);
+  for (const { name } of store.getAll()) if ([MOCK_HOMEWORK_COOKIE_PREFIX, MOCK_REVIEW_COOKIE_PREFIX, MOCK_EXAM_COOKIE_PREFIX, MOCK_PRACTICE_COOKIE_PREFIX, MOCK_LECTURE_COOKIE_PREFIX, MOCK_STUDY_COOKIE_PREFIX].some((prefix) => name.startsWith(prefix))) store.delete(name);
 }
 
 /** সব mock data শুরু থেকে: account, device-এর বাকি, setting */

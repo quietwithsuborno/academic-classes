@@ -19,6 +19,8 @@ export type MockExam = {
   courseSlug: string;
   subjectId: string;
   title: LocalizedText;
+  /** কোন কোন অধ্যায়ের (অগ্রগতি D-18) */
+  chapters: number[];
   format: LiveExamResult["format"];
   daysAgo: number;
   clock: string;
@@ -36,6 +38,7 @@ export const exams: MockExam[] = [
     courseSlug: PHYSICS,
     subjectId: "physics",
     title: { bn: "অধ্যায় ১–২ মডেল টেস্ট", en: "Chapters 1–2 model test" },
+    chapters: [1, 2],
     format: "mcq-cq",
     daysAgo: 1,
     clock: "10:00",
@@ -48,6 +51,7 @@ export const exams: MockExam[] = [
     courseSlug: PHYSICS,
     subjectId: "physics",
     title: { bn: "অধ্যায় ১–২ MCQ পরীক্ষা", en: "Chapters 1–2 MCQ exam" },
+    chapters: [1, 2],
     format: "mcq",
     daysAgo: 2,
     clock: "21:00",
@@ -67,6 +71,7 @@ export const exams: MockExam[] = [
     courseSlug: PHYSICS,
     subjectId: "physics",
     title: { bn: "অধ্যায় ১ লিখিত পরীক্ষা", en: "Chapter 1 written exam" },
+    chapters: [1],
     format: "cq",
     daysAgo: 9,
     clock: "21:00",
@@ -92,6 +97,7 @@ export const exams: MockExam[] = [
     courseSlug: PHYSICS,
     subjectId: "physics",
     title: { bn: "অধ্যায় ১ মডেল টেস্ট", en: "Chapter 1 model test" },
+    chapters: [1],
     format: "mcq-cq",
     daysAgo: 12,
     clock: "10:00",
@@ -117,6 +123,7 @@ export const exams: MockExam[] = [
     courseSlug: PHYSICS,
     subjectId: "physics",
     title: { bn: "অধ্যায় ১ সাপ্তাহিক পরীক্ষা", en: "Chapter 1 weekly exam" },
+    chapters: [1],
     format: "mcq",
     daysAgo: 15,
     clock: "21:00",
@@ -132,6 +139,7 @@ export const exams: MockExam[] = [
     courseSlug: MATH,
     subjectId: "math",
     title: { bn: "বাস্তব সংখ্যা MCQ পরীক্ষা", en: "Real numbers MCQ exam" },
+    chapters: [1],
     format: "mcq",
     daysAgo: 3,
     clock: "08:00",
@@ -151,6 +159,7 @@ export const exams: MockExam[] = [
     courseSlug: MATH,
     subjectId: "math",
     title: { bn: "অধ্যায় ১ লিখিত পরীক্ষা", en: "Chapter 1 written exam" },
+    chapters: [1],
     format: "cq",
     daysAgo: 10,
     clock: "19:00",
