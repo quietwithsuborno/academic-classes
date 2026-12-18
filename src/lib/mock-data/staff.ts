@@ -1,0 +1,68 @@
+// প্রশ্নব্যাংকের staff-এর mock login (QB-1): backend আর admin-এর login আসা পর্যন্ত।
+// Student-এর login (`auth.ts`) থেকে আলাদা cookie, তাই একই browser-এ দুটোই চালু রাখা যায়:
+//   mock_staff = কোন role-এ login ("superAdmin" | "subAdmin" | "teacher" | "editor"); না থাকলে staff নেই
+// বদলানো যায় development-এর Mock panel থেকে (A-4)। Backend এলে: session থেকে `/staff/me` (role + permission)।
+
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { routes } from "@/config/site";
+import type { QbPermission, StaffRole, StaffUser } from "@/lib/types";
+
+export const MOCK_STAFF_COOKIE = "mock_staff";
+
+export const STAFF_ROLES: readonly StaffRole[] = ["superAdmin", "subAdmin", "teacher", "editor"];
+
+export function isStaffRole(value: unknown): value is StaffRole {
+  return typeof value === "string" && (STAFF_ROLES as readonly string[]).includes(value);
+}
+
+const ALL_PERMISSIONS: QbPermission[] = ["addQuestion", "aiImport", "approve", "reports", "papers", "topics", "aiUsage"];
+
+/**
+ * প্রতিটা role-এর mock account। Super Admin-এর সব permission; বাকিদেরটা নমুনা — আসলে Super Admin প্রত্যেককে
+ * আলাদা করে দেবেন (FR-ROLE-19–23, D-245)। নাম বানানো (বাস্তব মানুষ না)।
+ */
+export const mockStaffUsers: Record<StaffRole, StaffUser> = {
+  superAdmin: { id: "stf_001", name: "[Super Admin]", avatarUrl: null, role: "superAdmin", permissions: ALL_PERMISSIONS },
+  subAdmin: {
+    id: "stf_002",
+    name: "নাসরিন আক্তার",
+    avatarUrl: null,
+    role: "subAdmin",
+    permissions: ["addQuestion", "aiImport", "approve", "reports"],
+  },
+  teacher: {
+    id: "stf_003",
+    name: "মাহফুজ রহমান",
+    avatarUrl: null,
+    role: "teacher",
+    permissions: ["addQuestion", "aiImport", "reports", "papers"],
+  },
+  editor: { id: "stf_004", name: "তাসলিমা খাতুন", avatarUrl: null, role: "editor", permissions: ["addQuestion", "aiImport"] },
+};
+
+/** Login করা staff (না থাকলে null) */
+export async function getMockStaff(): Promise<StaffUser | null> {
+  const role = (await cookies()).get(MOCK_STAFF_COOKIE)?.value;
+  return isStaffRole(role) ? mockStaffUsers[role] : null;
+}
+
+export function hasQbPermission(user: StaffUser, permission: QbPermission): boolean {
+  return user.permissions.includes(permission);
+}
+
+/** Super Admin-এর সেভ সরাসরি bank-এ; বাকিদের প্রশ্ন অনুমোদনে (Q-04) যায় (D-246, D-249) */
+export function savesDirectly(user: StaffUser): boolean {
+  return user.role === "superAdmin";
+}
+
+/**
+ * প্রশ্নব্যাংকের পাহারা: staff না হলে home-এ। Permission দিলে সেটা না থাকলে প্রশ্নব্যাংকের ড্যাশবোর্ডে।
+ * Student portal-এর `requireStudent()`-এর মতো layout আর প্রতিটা page নিজে ডাকে (layout নতুন page-এ আবার চলে না)।
+ */
+export async function requireStaff(permission?: QbPermission): Promise<StaffUser> {
+  const user = await getMockStaff();
+  if (!user) redirect(routes.home);
+  if (permission && !hasQbPermission(user, permission)) redirect(routes.questionBank);
+  return user;
+}

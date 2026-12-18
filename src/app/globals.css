@@ -307,3 +307,19 @@
     }
   }
 }
+
+/* ---------- প্রশ্নব্যাংকের নিবিড়ের হালকা দোলা (spec ২.৪, QB-6) ---------- */
+/* ৪ সেকেন্ডে একবার ৪px উপরে-নিচে। শুধু transform (D-39); motion কমানো থাকলে component-এ বন্ধ। */
+@theme inline {
+  --animate-nibir-bob: nibir-bob 4s ease-in-out infinite;
+
+  @keyframes nibir-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+}

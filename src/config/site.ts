@@ -60,6 +60,16 @@ export const routes = {
   terms: "/terms", //                            নীতিমালা (footer)
   contact: "/contact", //                        P-17 যোগাযোগ
   faq: "/#faq-heading", //                       Home-এর সাধারণ জিজ্ঞাসা
+  // প্রশ্নব্যাংক (staff; Q-01–Q-08): পরে admin panel-এর বাকি অংশও `/staff/...`-এর নিচে
+  questionBank: "/staff/question-bank", //       Q-01 ড্যাশবোর্ড
+  qbQuestions: "/staff/question-bank/questions", // Q-02 সব প্রশ্ন
+  qbOrder: "/staff/question-bank/questions/order", // Q-02 টপিকের ভেতরে প্রশ্নের ক্রম (?topic=)
+  qbWrite: "/staff/question-bank/write", //      Q-03 হাতে লিখুন
+  qbApprovals: "/staff/question-bank/approvals", // Q-04 অনুমোদন
+  qbReports: "/staff/question-bank/reports", //  Q-05 শিক্ষার্থীদের বলা ভুল প্রশ্ন
+  qbAiImport: "/staff/question-bank/ai-import", // Q-06 AI দিয়ে প্রশ্ন যোগ (Excel-সহ)
+  qbPapers: "/staff/question-bank/papers", //    Q-07 প্রশ্নপত্র
+  qbTopics: "/staff/question-bank/topics", //    Q-08 অধ্যায়, টপিক ও প্রশ্নের ধরন
 } as const;
 
 // ---------- Brand ও যোগাযোগ ----------
@@ -459,4 +469,50 @@ export const liveClassConfig = {
   earlyEntryMinutes: 15,
   chatMaxLength: 300,
   chatGapSeconds: 3,
+} as const;
+
+// Q-01 Super Admin-এর ড্যাশবোর্ড (spec ৩.২, D-204): শিরোনাম আর মূল বোতাম স্থির; প্রতিটা card admin চাইলে বন্ধ করবেন।
+// Backend এলে admin panel-এর settings API থেকে আসবে।
+export const qbOverviewSettings = {
+  /** সংখ্যার ৪টা card */
+  showPending: true,
+  showReports: true,
+  showApproved: true,
+  showAddedThisMonth: true,
+  /** AI সাবস্ক্রিপশনের meter */
+  showAiUsage: true,
+  /** প্রশ্নপত্র ও পরীক্ষা */
+  showPapers: true,
+  /** বিষয় ধরে প্রশ্ন (bar) */
+  showBySubject: true,
+  /** কম প্রশ্ন আছে এমন অধ্যায় */
+  showLowChapters: true,
+  /** নতুন প্রশ্ন যোগ হয়েছে (কে কয়টা) */
+  showContributors: true,
+  /** কীভাবে যোগ হলো */
+  showSources: true,
+  /** কম প্রশ্ন ধরা হবে এর নিচে হলে */
+  lowChapterLimit: 25,
+  /** AI ব্যবহারের এই % পার হলে Super Admin-কে notification (meter-এ দাগ) */
+  aiWarnPercent: 80,
+} as const;
+
+// Q-02 সব প্রশ্ন (spec §৪, D-204): প্রশ্নের লেখা, খোঁজা, filter আর পাতা ভাগ স্থির; সারির বাকি তথ্য admin চাইলে বন্ধ।
+export const qbListSettings = {
+  /** এক পাতায় কয়টা প্রশ্ন */
+  pageSize: 10,
+  /** সারিতে "টপিক · ঢাকা বোর্ড ২০২৩" */
+  showBoardYear: true,
+  showType: true,
+  showDifficulty: true,
+  /** কে যোগ করেছেন */
+  showAddedBy: true,
+  /** অনুমোদিত / অপেক্ষায় / খসড়া … */
+  showStatus: true,
+  /** খোলা সারির তথ্য: কীভাবে যোগ হয়েছে (AI / হাতে / Excel) */
+  showSource: true,
+  /** খোলা সারির তথ্য: কে কবে অনুমোদন করেছেন */
+  showApprovedBy: true,
+  /** খোলা সারির তথ্য: কয়টা পরীক্ষায় ব্যবহার হয়েছে */
+  showUsage: true,
 } as const;

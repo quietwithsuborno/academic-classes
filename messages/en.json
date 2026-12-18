@@ -337,7 +337,11 @@
       "scriptPageError": "Script page fails",
       "reviewFail": "Review fails",
       "commentFail": "Comment fails"
-    }
+    },
+    "staffTitle": "Question bank staff",
+    "staffHint": "Separate from student login",
+    "staffNone": "None",
+    "staffOpen": "Open question bank"
   },
   "NotFound": {
     "title": "Page not found",
@@ -1932,5 +1936,326 @@
     "emptyTitle": "No mistakes left",
     "empty": "Questions you get wrong will be collected here.",
     "goToPractice": "Practise"
+  },
+  "Staff": {
+    "roles": {
+      "superAdmin": "Super Admin",
+      "subAdmin": "Sub Admin",
+      "teacher": "Teacher",
+      "editor": "Editor"
+    }
+  },
+  "QuestionBank": {
+    "title": "Question bank",
+    "menu": "Question bank menu",
+    "openMenu": "Open question bank menu",
+    "accountMenu": "{name}, {role}: account menu",
+    "logout": "Log out",
+    "navCount": "{label}, {countText} pending",
+    "comingSoon": "This part will be built in a later step.",
+    "nav": {
+      "dashboard": "Dashboard",
+      "aiImport": "Add with AI",
+      "questions": "All questions",
+      "write": "Write by hand",
+      "approvals": "Approvals",
+      "reports": "Reported by students",
+      "papers": "Question papers",
+      "topics": "Chapters and topics"
+    },
+    "nibir": {
+      "name": "Nibir",
+      "button": "Nibir: drag anywhere. Press to place it where the problem is.",
+      "pickHint": "Choose the field that needs work",
+      "cancel": "Cancel",
+      "noTarget": "No field on this page to place Nibir on. Open a question and press again.",
+      "close": "Close",
+      "inputLabel": "Write to Nibir",
+      "placeholder": "Tell Nibir what to do",
+      "send": "Send",
+      "thinking": "Nibir is looking…",
+      "empty": "Write what should change in this field. Nibir shows the change right inside it.",
+      "reply": "Got it. Showing the change inside the field: old text struck out, new text marked.",
+      "place": "{field}: place here",
+      "open": "Nibir on {field}: open chat",
+      "dropHere": "Drops here",
+      "chipFix": "Fix it to match the return reason",
+      "chipExplain": "Write the explanation",
+      "chipAnswer": "Write the answer",
+      "chipParts": "Write the missing part",
+      "chipTopic": "Pick the topic"
+    }
+  },
+  "QbDashboard": {
+    "countsLabel": "My questions at a glance",
+    "questions": "{count, plural, one {{countText} question} other {{countText} questions}}",
+    "returned": "returned",
+    "drafts": "in drafts",
+    "pending": "awaiting approval",
+    "reports": "reported as wrong",
+    "aiJobs": {
+      "title": "AI jobs",
+      "file": "{name} · pages {from}–{to}",
+      "reading": "AI is reading, {done} of {total} pages done",
+      "review": "{countText} questions made, review pending",
+      "progress": "Reading progress",
+      "madeSoFar": "{countText} questions made so far.",
+      "keepsRunning": "The job keeps running even if you close this page.",
+      "seeMade": "See the ones made",
+      "ok": "Look fine: {countText}",
+      "check": "Need a check: {countText}",
+      "openStudio": "Open in studio"
+    },
+    "mine": {
+      "returnedTitle": "Returned, please fix",
+      "returnedList": "Returned questions",
+      "draftsTitle": "Not finished",
+      "draftsList": "Draft questions",
+      "types": {
+        "mcq": "MCQ",
+        "short": "Short answer",
+        "cq": "Creative (CQ)",
+        "knowledge": "Knowledge",
+        "comprehension": "Comprehension"
+      },
+      "reason": "Reason: {reason}",
+      "returnedBy": "{name}, {role} · {date}",
+      "question": "Question",
+      "stem": "Stem",
+      "options": "Options, mark the correct one",
+      "opt": {
+        "0": "A",
+        "1": "B",
+        "2": "C",
+        "3": "D"
+      },
+      "correct": "{label} is correct",
+      "explanation": "Explanation",
+      "answer": "Answer",
+      "parts": "Question parts",
+      "notWritten": "Not written yet",
+      "class": "Class",
+      "subject": "Subject",
+      "chapter": "Chapter",
+      "topic": "Topic",
+      "notChosen": "Not chosen",
+      "required": "Fields marked * are required.",
+      "keepDraft": "Keep as draft",
+      "resubmit": "Send again",
+      "submitForApproval": "Send for approval",
+      "save": "Save",
+      "draftKept": "Draft kept",
+      "submitted": "Sent for approval",
+      "saved": "Saved to the question bank",
+      "failed": "That did not work, please try again",
+      "left": "Left: {fields}",
+      "fields": {
+        "text": "question",
+        "options": "options",
+        "answer": "correct answer",
+        "explanation": "explanation",
+        "parts": "parts",
+        "topic": "topic"
+      },
+      "missing": {
+        "text": "Write the question.",
+        "options": "Fill in every option.",
+        "answer": "Mark the correct answer.",
+        "explanation": "Write the explanation or answer.",
+        "parts": "Write every part.",
+        "topic": "Choose a topic."
+      },
+      "optionName": "Option {label}",
+      "partName": "Part {label}"
+    },
+    "overview": {
+      "countsLabel": "Question bank at a glance",
+      "approved": "approved",
+      "addedThisMonth": "added this month",
+      "ai": {
+        "title": "AI subscription",
+        "thisMonth": "This month",
+        "meterLabel": "AI usage this month",
+        "used": "used · new month starts {date}",
+        "warn": "You get a notification once usage passes {percent}."
+      },
+      "papers": {
+        "title": "Papers and exams",
+        "thisMonth": "This month",
+        "papers": "papers made",
+        "exams": "online exams",
+        "students": "students took part",
+        "top": "Most used:"
+      },
+      "bySubject": {
+        "title": "Questions by subject",
+        "total": "{countText} in total"
+      },
+      "low": {
+        "title": "Chapters with few questions",
+        "count": "{countText}",
+        "addWithAi": "Add questions with AI"
+      },
+      "people": {
+        "title": "Who added questions",
+        "who": "Added by",
+        "role": "Role",
+        "thisMonth": "This month",
+        "returned": "Returned",
+        "count": "{countText}"
+      },
+      "sources": {
+        "title": "How questions were added",
+        "thisMonth": "This month",
+        "ai": "with AI",
+        "rest": "Written by hand {manual} · From Excel {excel}",
+        "days": "{count, plural, one {{countText} day} other {{countText} days}}",
+        "avgApproval": "average time to approve",
+        "returned": "returned",
+        "reportsValue": "{countText}",
+        "openReports": "open student reports"
+      }
+    }
+  },
+  "QbList": {
+    "listLabel": "Question list",
+    "search": "Search by question text",
+    "clear": "Clear filters",
+    "all": "All",
+    "toggle": "Filters",
+    "toggleCount": "Filters, {countText} on",
+    "sortLabel": "Sort",
+    "loading": "Searching…",
+    "summary": "{from}–{to} of {totalText} {total, plural, one {question} other {questions}}",
+    "summaryNone": "No questions found",
+    "fields": {
+      "board": "Board",
+      "year": "Year",
+      "difficulty": "Difficulty",
+      "type": "Question type",
+      "status": "Status",
+      "by": "Added by"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "draft": "Draft",
+      "returned": "Returned",
+      "reported": "Reported"
+    },
+    "sort": {
+      "new": "Newest first",
+      "old": "Oldest first",
+      "order": "Topic order"
+    },
+    "notBoard": "Not a board question",
+    "boardYear": "{board} Board {year}",
+    "by": "{name}, {role}",
+    "options": "Options",
+    "correct": "Correct",
+    "empty": {
+      "title": "No questions match these filters",
+      "hint": "Try other words or remove some filters.",
+      "boardHint": "Removing the board or year may show more questions."
+    },
+    "pager": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {count}",
+    "detail": {
+      "class": "Class",
+      "subject": "Subject",
+      "chapterTopic": "Chapter, topic",
+      "boardYear": "Board, year",
+      "addedBy": "Added by",
+      "source": "How",
+      "approvedBy": "Approved by",
+      "used": "Used",
+      "personDate": "{name}, {role} · {date}",
+      "usedCount": "In {countText} {count, plural, one {exam} other {exams}}",
+      "notUsed": "Not in any exam yet"
+    },
+    "source": {
+      "ai": "With AI, from a book page",
+      "manual": "Written by hand",
+      "excel": "From Excel"
+    },
+    "edit": "Edit",
+    "copy": "Write another like this",
+    "reapprovalNote": "When an Editor or Teacher edits an approved question, it needs approval again. Until then the old version stays in use.",
+    "bulk": {
+      "pickOne": "Select:",
+      "pickPage": "Select all on this page",
+      "count": "{countText} {count, plural, one {question} other {questions}} selected",
+      "clear": "Clear selection",
+      "paper": "Make a paper from selected",
+      "move": "Change topic",
+      "mixedSubjects": "To change the topic, select questions from one subject.",
+      "notYours": "You can't edit some of the selected questions, so the topic can't be changed.",
+      "moveTitle": "Change topic",
+      "newTopic": "New topic",
+      "choose": "Choose a topic",
+      "moveNote": "The questions go to the end of the new topic. Exams that already used them stay the same.",
+      "cancel": "No, keep",
+      "moveSubmit": "Change topic",
+      "saving": "Changing…",
+      "pickTopic": "Choose a topic.",
+      "moved": "Topic changed for {countText} {count, plural, one {question} other {questions}}.",
+      "errors": {
+        "invalid": "Something doesn't match. Reload the page and try again.",
+        "subject": "Questions can't move to another subject's topic.",
+        "permission": "You can't edit some of the selected questions."
+      },
+      "delete": "Delete",
+      "cantDelete": "You can't delete some of the selected questions (approved, or added by someone else)."
+    },
+    "delete": {
+      "button": "Delete",
+      "titleOne": "Delete this question?",
+      "titleMany": "Delete {countText} {count, plural, one {question} other {questions}}?",
+      "bodyOne": "The question will leave the question bank and filters.",
+      "bodyMany": "The questions will leave the question bank and filters.",
+      "usedOne": "The {countText} {count, plural, one {exam} other {exams}} that already used it won't change.",
+      "usedMany": "Exams that already used them won't change.",
+      "cancel": "No, keep",
+      "confirm": "Yes, delete",
+      "deleting": "Deleting…",
+      "doneOne": "The question was deleted.",
+      "doneMany": "{countText} {count, plural, one {question was} other {questions were}} deleted.",
+      "errors": {
+        "invalid": "Something doesn't match. Reload the page and try again.",
+        "permission": "You can't delete some of these questions."
+      }
+    },
+    "order": {
+      "button": "Change order",
+      "metaTitle": "Question order",
+      "title": "Question list",
+      "summary": "{topic} · {countText} {count, plural, one {question} other {questions}}",
+      "moving": "Moving question {n}",
+      "unsaved": "Order changed, not saved",
+      "cancel": "Cancel",
+      "save": "Save order",
+      "saving": "Saving…",
+      "saved": "Question order saved.",
+      "note": "Students get questions in this order in practice, and papers use it when \"In order\" is chosen.",
+      "noteSmall": "Questions brought in by AI go to the end of the topic in book order. Drag to change the order.",
+      "listLabel": "Questions of {topic}, in order",
+      "handle": "Move question {n}: {text}",
+      "hint": "Drag to move, or press the up or down arrow key to move one place.",
+      "movedTo": "The question is now number {n}.",
+      "pickTopic": "Choose above which topic's questions to arrange.",
+      "choose": "Choose",
+      "errors": {
+        "invalid": "Something doesn't match. Reload the page and try again.",
+        "permission": "You don't have permission to change the order.",
+        "changed": "Questions were added, deleted or moved in this topic meanwhile. Reload the page and arrange again."
+      }
+    }
   }
 }

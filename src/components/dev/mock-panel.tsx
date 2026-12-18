@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Popover } from "radix-ui";
 import { FlaskConicalIcon, XIcon } from "lucide-react";
@@ -17,8 +18,9 @@ import {
   mockTogglePageFlag,
   mockSetLoginAs,
   mockSwitchAccount,
+  mockSetStaff,
 } from "@/lib/mock-data/mock-panel-actions";
-import type { AuthStatus } from "@/lib/types";
+import type { AuthStatus, StaffRole } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { focusRing } from "@/components/common/buttons";
 
@@ -55,8 +57,16 @@ type MockPanelLabels = {
   bkashResults: Record<MockBkashResult, string>;
   priceChanged: string;
   bkashDown: string;
+  staffTitle: string;
+  staffHint: string;
+  staffNone: string;
+  staffOpen: string;
+  staffRoles: Record<StaffRole, string>;
   close: string;
 };
+
+// Client file-এ `staff.ts` (next/headers) import করা যায় না, তাই তালিকা এখানে
+const STAFF_CHOICES: readonly StaffRole[] = ["superAdmin", "subAdmin", "teacher", "editor"];
 
 
 /** বাছাইয়ের button (filter-এর মতো `aria-pressed`; বাছা = pink ভরাট) */
@@ -110,6 +120,8 @@ export function MockPanel({
   live,
   purchase,
   pages,
+  staffRole,
+  staffHref,
   labels,
 }: {
   status: AuthStatus;
@@ -118,6 +130,8 @@ export function MockPanel({
   live: MockLiveSettings;
   purchase: MockPurchaseSettings;
   pages: MockPageSettings;
+  staffRole: StaffRole | null;
+  staffHref: string;
   labels: MockPanelLabels;
 }) {
   const router = useRouter();
@@ -216,6 +230,25 @@ export function MockPanel({
               {labels.resetChanges}
             </button>
           </div>
+
+          <Group title={labels.staffTitle} hint={labels.staffHint} wrap>
+            <Choice pressed={staffRole === null} disabled={isPending} onClick={() => run(() => mockSetStaff("none"))}>
+              {labels.staffNone}
+            </Choice>
+            {STAFF_CHOICES.map((role) => (
+              <Choice key={role} pressed={staffRole === role} disabled={isPending} onClick={() => run(() => mockSetStaff(role))}>
+                {labels.staffRoles[role]}
+              </Choice>
+            ))}
+          </Group>
+          {staffRole && (
+            <Link
+              href={staffHref}
+              className={cn("flex min-h-11 items-center justify-center rounded-lg border px-3 text-sm font-semibold hover:border-primary hover:text-primary", focusRing)}
+            >
+              {labels.staffOpen}
+            </Link>
+          )}
 
           <Group title={labels.liveTitle} hint={labels.liveHint} wrap>
             {MOCK_LIVE_STATES.map((state) => (

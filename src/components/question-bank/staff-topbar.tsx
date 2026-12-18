@@ -1,0 +1,46 @@
+import { getTranslations } from "next-intl/server";
+import { LanguageToggle } from "@/components/layout/language-toggle";
+import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { routes } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import type { StaffUser } from "@/lib/types";
+import type { QbNavLink } from "./qb-nav";
+import { QbMobileMenu } from "./qb-mobile-menu";
+import { StaffAccountMenu } from "./staff-account-menu";
+
+// প্রশ্নব্যাংকের উপরের বার (wireframe Q-01): লোগো (চাপলে প্রশ্নব্যাংকের ড্যাশবোর্ড), "প্রশ্নব্যাংক" | ভাষা, dark mode,
+// ছবি + "নাম · role ▾"। Mobile/tablet-এ বাঁয়ে ☰ (menu sheet)। ঘণ্টা এখনো নেই: staff-এর নোটিফিকেশন (যেমন AI সীমা ৮০%)
+// backend-এর সাথে আসবে।
+export async function StaffTopbar({ user, locale, nav }: { user: StaffUser; locale: Locale; nav: QbNavLink[] }) {
+  const t = await getTranslations("QuestionBank");
+  const th = await getTranslations("Header");
+  const troles = await getTranslations("Staff.roles");
+  const roleLabel = troles(user.role);
+
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background print:hidden">
+      <div className="flex h-16 items-center gap-2 px-3 md:gap-3 md:px-6 lg:h-[73px] lg:gap-4 lg:px-7">
+        <QbMobileMenu items={nav} openLabel={t("openMenu")} title={t("menu")} />
+        <Logo href={routes.questionBank} className="shrink-0 [&_img]:h-8 md:[&_img]:h-10" />
+        <span className="hidden text-[17px] font-semibold md:inline">{t("title")}</span>
+        <span className="flex-1" />
+        <div className="lg:hidden">
+          <LanguageToggle locale={locale} variant="compact" label={th("switchLanguage")} />
+        </div>
+        <div className="hidden lg:block">
+          <LanguageToggle locale={locale} variant="full" label={th("switchLanguage")} />
+        </div>
+        <div className="hidden md:block">
+          <ThemeToggle label={th("toggleTheme")} />
+        </div>
+        <StaffAccountMenu
+          userId={user.id}
+          name={user.name}
+          roleLabel={roleLabel}
+          labels={{ trigger: t("accountMenu", { name: user.name, role: roleLabel }), logout: t("logout") }}
+        />
+      </div>
+    </header>
+  );
+}

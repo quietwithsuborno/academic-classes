@@ -1111,3 +1111,146 @@ export interface MyCourseReview {
   /** শেষ কবে পাঠানো/বদলানো (ISO) */
   updatedAt: string;
 }
+
+// ---------- প্রশ্নব্যাংকের staff (Q-01–Q-08) ----------
+
+/** Staff-এর role (SRS 2.7); Guardian role নেই। Student আলাদা (`AuthStatus`)। */
+export type StaffRole = "superAdmin" | "subAdmin" | "teacher" | "editor";
+
+/**
+ * প্রশ্নব্যাংকের কোন কাজ করতে পারে (FR-ROLE-19–23)। Super Admin-এর সব; বাকিদের যেটা Super Admin দেন।
+ * Permission না থাকলে sidebar-এ সেই menu লুকানো, page খুললে ড্যাশবোর্ডে ফেরত।
+ */
+export type QbPermission =
+  | "addQuestion" //  হাতে লেখা, Excel থেকে যোগ, ফেরত আসা ঠিক করা
+  | "aiImport" //     AI দিয়ে প্রশ্ন যোগ (Q-06)
+  | "approve" //      অনুমোদন (Q-04)
+  | "reports" //      শিক্ষার্থীদের বলা ভুল প্রশ্ন (Q-05)
+  | "papers" //       প্রশ্নপত্র (Q-07)
+  | "topics" //       অধ্যায়, টপিক, প্রশ্নের ধরন (Q-08)
+  | "aiUsage"; //     AI-এর ব্যবহার (Q06-Cost)
+
+export interface StaffUser extends AuthUser {
+  role: StaffRole;
+  permissions: QbPermission[];
+}
+
+/** Q-01 ড্যাশবোর্ডের সংখ্যার card (নিজের প্রশ্ন; Super Admin-এর আলাদা overview QB-5-এ) */
+export interface QbMyCounts {
+  /** অনুমোদনকারী ফেরত দিয়েছেন, ঠিক করা বাকি */
+  returned: number;
+  /** লেখা শেষ হয়নি */
+  drafts: number;
+  /** অনুমোদনের অপেক্ষায় */
+  pending: number;
+  /** শিক্ষার্থীরা ভুল জানিয়েছে (নিজের দায়িত্বে) */
+  reports: number;
+}
+
+/** AI দিয়ে প্রশ্ন যোগের একটা কাজ (Q-06): এক ফাইল বা কয়েকটা ছবি */
+export interface QbAiJob {
+  id: string;
+  /** "[বইয়ের নাম].pdf" */
+  fileName: string;
+  pageFrom: number;
+  pageTo: number;
+  /** reading = AI পড়ছে; review = পড়া শেষ, মানুষের দেখা বাকি */
+  status: "reading" | "review";
+  /** পড়া শেষ হয়েছে কয় পাতা */
+  pagesDone: number;
+  /** এ পর্যন্ত কয়টা প্রশ্ন তৈরি */
+  questionsMade: number;
+  /** AI মিলিয়ে দেখেছে, সব ঠিক */
+  okCount: number;
+  /** সন্দেহ আছে, মানুষকে দেখতে হবে */
+  checkCount: number;
+}
+
+/** প্রশ্নের ধরন (ছাঁচ)। পরে Super Admin ধরন যোগ/বন্ধ করবেন (Q08-Types)। MCQ আর সৃজনশীল ছাড়া বাকিগুলো "প্রশ্ন + উত্তর"। */
+export type QbQuestionType = "mcq" | "short" | "knowledge" | "comprehension" | "cq";
+
+/** শ্রেণি → বিষয় → অধ্যায় → টপিক (Q-08-এ Super Admin সাজান) */
+export interface QbCatalog {
+  classes: { id: string; name: string }[];
+  subjects: { id: string; classId: string; name: string; chapters: { id: string; name: string; topics: { id: string; name: string }[] }[] }[];
+}
+
+/** লেখা চলছে বা ফেরত আসা প্রশ্ন (এডিট করা যায় এমন রূপ; API-র প্রশ্নের খসড়া) */
+export interface QbEditableQuestion {
+  id: string;
+  type: QbQuestionType;
+  /** প্রশ্ন (সৃজনশীলে উদ্দীপক) */
+  text: string;
+  /** MCQ: ৪টা অপশন (ক–ঘ) */
+  options: string[];
+  /** MCQ: সঠিক অপশনের index; না বাছা হলে null */
+  answer: number | null;
+  /** MCQ-এ ব্যাখ্যা, সংক্ষিপ্তে উত্তর */
+  explanation: string;
+  /** সৃজনশীল: ক, খ, গ, ঘ অংশের প্রশ্ন */
+  parts: string[];
+  classId: string;
+  subjectId: string;
+  chapterId: string;
+  /** টপিক বাছা না হলে null */
+  topicId: string | null;
+}
+
+/** অনুমোদনকারী ফেরত দিয়েছেন (Q04-Return) */
+export interface QbReturnedQuestion extends QbEditableQuestion {
+  reason: string;
+  returnedBy: { name: string; role: StaffRole };
+  /** ISO */
+  returnedAt: string;
+}
+
+/** লেখা শেষ হয়নি */
+export interface QbDraftQuestion extends QbEditableQuestion {
+  /** শেষ কবে লেখা (ISO) */
+  updatedAt: string;
+}
+
+/** Q-01 Super Admin-এর overview (spec ৩.২); backend এলে `GET /qb/overview` */
+export interface QbOverview {
+  pending: number;
+  reports: number;
+  approved: number;
+  addedThisMonth: number;
+  aiUsage: { percent: number; /** নতুন মাস শুরু (ISO) */ resetsAt: string };
+  papers: { papers: number; onlineExams: number; students: number; topChapter: string };
+  bySubject: { subjectId: string; name: string; count: number }[];
+  lowChapters: { chapterId: string; name: string; subject: string; count: number }[];
+  contributors: { id: string; name: string; role: StaffRole; thisMonth: number; returned: number }[];
+  /** এ মাসে যোগের ভাগ (%) */
+  sources: { ai: number; manual: number; excel: number };
+  /** অনুমোদনে গড় সময় (দিন) */
+  avgApprovalDays: number;
+  /** ফেরতের হার (%) */
+  returnRate: number;
+  /** শিক্ষার্থীদের বলা ভুল, খোলা */
+  openReports: number;
+}
+
+export type QbDifficulty = "easy" | "medium" | "hard";
+/** প্রশ্নের অবস্থা: অনুমোদিত, অপেক্ষায়, খসড়া, ফেরত এসেছে, শিক্ষার্থী ভুল জানিয়েছে */
+export type QbStatus = "approved" | "pending" | "draft" | "returned" | "reported";
+export type QbSource = "ai" | "manual" | "excel";
+
+/** Q-02 সব প্রশ্ন: bank-এর একটা প্রশ্ন (API-র প্রশ্ন; `GET /qb/questions`) */
+export interface QbBankQuestion extends QbEditableQuestion {
+  /** বোর্ডের id; বোর্ডের প্রশ্ন না হলে null */
+  board: string | null;
+  year: number | null;
+  difficulty: QbDifficulty;
+  status: QbStatus;
+  source: QbSource;
+  addedBy: { id: string; name: string; role: StaffRole };
+  /** ISO */
+  addedAt: string;
+  approvedBy: { name: string; role: StaffRole } | null;
+  approvedAt: string | null;
+  /** কয়টা পরীক্ষা/প্রশ্নপত্রে ব্যবহার হয়েছে */
+  usedInExams: number;
+  /** টপিকের ভেতরে ক্রম (Q02-Order) */
+  order: number;
+}

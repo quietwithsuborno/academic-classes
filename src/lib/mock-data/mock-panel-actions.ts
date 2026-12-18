@@ -6,6 +6,7 @@ import { DEVICE_CHANGE_LIMIT, MOCK_DEVICE_CHANGES_COOKIE } from "./devices";
 import { MOCK_LIVE_COOKIE, isMockLiveState, serializeMockLive } from "./live-class-state";
 import { MOCK_PURCHASE_COOKIE, isMockBkashResult, serializeMockPurchase } from "./purchase-state";
 import { MOCK_PAGES_COOKIE, isMockPageFlag, parseMockPages, serializeMockPages } from "./pages-state";
+import { MOCK_STAFF_COOKIE, isStaffRole } from "./staff";
 import {
   MOCK_DEVICE_LIMIT_COOKIE,
   MOCK_LOGIN_AS_COOKIE,
@@ -78,4 +79,12 @@ export async function mockTogglePageFlag(flag: string): Promise<void> {
   const store = await cookies();
   const settings = parseMockPages(store.get(MOCK_PAGES_COOKIE)?.value);
   store.set(MOCK_PAGES_COOKIE, serializeMockPages({ ...settings, [flag]: !settings[flag] }), settingOptions);
+}
+
+/** প্রশ্নব্যাংকের staff (QB-1): কোন role-এ login; "none" = staff নেই */
+export async function mockSetStaff(role: string): Promise<void> {
+  if (!isMockPanelEnabled()) return;
+  const store = await cookies();
+  if (role === "none") store.delete(MOCK_STAFF_COOKIE);
+  else if (isStaffRole(role)) store.set(MOCK_STAFF_COOKIE, role, settingOptions);
 }

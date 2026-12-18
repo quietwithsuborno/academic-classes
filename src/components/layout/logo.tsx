@@ -6,10 +6,11 @@ import { cn } from "@/lib/utils";
 // Light mode-এ কালো লেখার logo, dark mode-এ সাদা লেখার logo (D-13)।
 // দুটোই HTML-এ থাকে, CSS (dark: class) ঠিক করে কোনটা দেখাবে,
 // তাই page খোলার সময় ভুল logo ঝলক দেয় না।
-export function Logo({ className }: { className?: string }) {
+/** `href` না দিলে website-এর home; প্রশ্নব্যাংকে প্রশ্নব্যাংকের ড্যাশবোর্ড (wireframe Q-01) */
+export function Logo({ className, href = routes.home }: { className?: string; href?: string }) {
   return (
     <Link
-      href={routes.home}
+      href={href}
       className={cn(
         "flex h-11 min-w-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         className
