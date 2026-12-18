@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { qbMissingFields } from "@/lib/qb-question";
 import type { QbEditableQuestion, QbQuestionType } from "@/lib/types";
 import { MOCK_QB_SENT_COOKIE, findMockQbEditable, getMockQbSentIds } from "./question-bank";
+import { QB_TYPES } from "@/lib/qb-filters";
 import { mockCookieOptions } from "./mock-session";
 import { getMockStaff, savesDirectly } from "./staff";
 
@@ -12,7 +13,7 @@ import { getMockStaff, savesDirectly } from "./staff";
 
 export type QbSubmitResult = { ok: true; direct: boolean } | { ok: false; missing: string[] };
 
-const TYPES: readonly QbQuestionType[] = ["mcq", "short", "knowledge", "comprehension", "cq"];
+const TYPES: readonly QbQuestionType[] = QB_TYPES;
 
 /** Browser থেকে আসা data আবার যাচাই (server action বাইরে থেকেও ডাকা যায়) */
 function readQuestion(id: string, input: unknown): QbEditableQuestion | null {

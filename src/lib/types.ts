@@ -1167,7 +1167,12 @@ export interface QbAiJob {
 }
 
 /** প্রশ্নের ধরন (ছাঁচ)। পরে Super Admin ধরন যোগ/বন্ধ করবেন (Q08-Types)। MCQ আর সৃজনশীল ছাড়া বাকিগুলো "প্রশ্ন + উত্তর"। */
-export type QbQuestionType = "mcq" | "short" | "knowledge" | "comprehension" | "cq";
+/**
+ * প্রশ্নের ধরন। প্রথম পাঁচটা আগে থেকে; Q-03 (Q3-1) থেকে আরও চারটা (wireframe Q03-Types):
+ * multi = বহুপদী সমাপ্তিসূচক, shared = অভিন্ন তথ্যভিত্তিক, math = গাণিতিক সমস্যা, trueFalse = সত্য/মিথ্যা।
+ * Backend-এ ধরন একটা table (Q-08-এ Super Admin চালু/বন্ধ করেন); এই নামগুলো তার id।
+ */
+export type QbQuestionType = "mcq" | "short" | "knowledge" | "comprehension" | "cq" | "multi" | "shared" | "math" | "trueFalse";
 
 /** শ্রেণি → বিষয় → অধ্যায় → টপিক (Q-08-এ Super Admin সাজান) */
 export interface QbCatalog {

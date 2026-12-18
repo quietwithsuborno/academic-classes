@@ -137,6 +137,11 @@ export function currentTime(): number {
   return Date.now();
 }
 
+/** বাংলাদেশে এখন কোন সাল (Q-03-এর সালের তালিকা); শুধু `await connection()`-এর পরে */
+export function currentYear(): number {
+  return Number(new Intl.DateTimeFormat("en", { year: "numeric", timeZone: TIME_ZONE }).format(Date.now()));
+}
+
 /** "১ জানুয়ারি ২০২৭" / "January 1, 2027" (নীতিমালার "শেষ হালনাগাদ", P-14–P-16); বাংলায় Intl-এর কমা বাদ (wireframe) */
 export function formatFullDate(iso: string, locale: Locale): string {
   const text = new Intl.DateTimeFormat(intlLocale(locale), {

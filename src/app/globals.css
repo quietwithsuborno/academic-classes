@@ -323,3 +323,60 @@
     }
   }
 }
+
+/*
+ * প্রশ্নব্যাংকের ঘরের লেখা (Q3-3, `src/lib/qb-rich.ts`): editor আর যেখানে প্রশ্ন দেখায়, দুই জায়গাতেই `.qb-rich`।
+ * ফন্টের id `qbWriteSettings.fonts`-এর সাথে মিলিয়ে।
+ * `@layer components`-এর ভেতরে না: এই project-এর Turbopack + Tailwind-এ সেই block-টা CSS-এ পৌঁছায় না (Q3-3-এ দেখা)।
+ */
+.qb-rich [data-font="kalpurush"] {
+  font-family: Kalpurush, var(--font-sans), sans-serif;
+}
+.qb-rich [data-font="solaiman"] {
+  font-family: SolaimanLipi, "Solaiman Lipi", var(--font-sans), sans-serif;
+}
+.qb-rich [data-font="times"] {
+  font-family: "Times New Roman", Times, serif;
+}
+.qb-rich table {
+  margin-block: 0.5rem;
+  border-collapse: collapse;
+}
+.qb-rich td {
+  min-width: 4rem;
+  border: 1px solid var(--border);
+  padding: 0.375rem 0.625rem;
+  vertical-align: top;
+}
+.qb-rich sup,
+.qb-rich sub {
+  font-size: 0.75em;
+}
+
+/* Q-03 সমীকরণ (Q3-4): ঘরের ভেতরে বসানো সমীকরণ চাপা যায়; সমীকরণ editor-এর দেখায় প্রতিটা লেখার অংশ চাপা যায়,
+   বাছা অংশ হালকা pink, খালি অংশ ফাঁকা বাক্স। এগুলোও @layer-এর বাইরে (উপরের কারণে)। */
+.qb-eq math {
+  font-size: 1.1em;
+}
+.qb-rich .qb-eq {
+  display: inline-block;
+  margin-inline: 0.125rem;
+  padding: 0 0.25rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.qb-rich .qb-eq:hover {
+  background: var(--accent);
+}
+.qb-eq-editing .qb-eq-leaf {
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+.qb-eq-editing .qb-eq-active {
+  background: color-mix(in oklab, var(--primary) 16%, transparent);
+  outline: 1.5px solid var(--primary);
+}
+.qb-eq-empty {
+  color: var(--muted-foreground);
+}
