@@ -1259,3 +1259,78 @@ export interface QbBankQuestion extends QbEditableQuestion {
   /** টপিকের ভেতরে ক্রম (Q02-Order) */
   order: number;
 }
+
+// ---------- Q-04 অনুমোদন ----------
+
+/** অনুমোদনের প্রশ্নের যে ঘর বদলাতে পারে (বদলানো প্রশ্নে "কী বদলেছে") */
+export type QbReviewField = "text" | "options" | "answer" | "explanation" | "parts";
+
+/** প্রশ্নের লেখা অংশ (সব HTML, লেখার ঘরের মতো — `src/lib/qb-rich.ts`) */
+export interface QbReviewContent {
+  text: string;
+  options: string[];
+  answer: number | null;
+  explanation: string;
+  parts: string[];
+}
+
+/** Q-04: অনুমোদনের অপেক্ষায় একটা আলাদা প্রশ্ন (হাতে লেখা বা Q-01 থেকে পাঠানো) */
+export interface QbReviewQuestion extends QbReviewContent {
+  id: string;
+  type: QbQuestionType;
+  classId: string;
+  subjectId: string;
+  chapterId: string;
+  topicId: string;
+  board: string | null;
+  year: number | null;
+  difficulty: QbDifficulty;
+  sentBy: { id: string; name: string; role: StaffRole };
+  /** ISO */
+  sentAt: string;
+  /** আগে অনুমোদিত প্রশ্নের বদল হলে এখন যা চলছে (D-245: অনুমোদন পর্যন্ত শিক্ষার্থীরা এটাই দেখে); নতুন হলে null */
+  before: (QbReviewContent & { changed: QbReviewField[] }) | null;
+}
+
+/** AI যা মিলিয়ে দেখেছে (Q04-Batch); `option` = কোন অপশন (০ = ক) */
+export type QbBatchCheck =
+  | { kind: "answerMatch"; ok: true }
+  | { kind: "answerMismatch"; ok: false; option: number }
+  | { kind: "solutionAi"; ok: false }
+  | { kind: "solutionBook"; ok: true }
+  | { kind: "notInBank"; ok: true }
+  | { kind: "similarInBank"; ok: false }
+  | { kind: "blurry"; ok: false; option: number };
+
+/** AI ব্যাচের একটা প্রশ্ন (বই থেকে পড়া) */
+export interface QbBatchItem extends QbReviewContent {
+  id: string;
+  /** বইয়ে প্রশ্নের নম্বর */
+  no: number;
+  /** বইয়ের কোন পাতায় */
+  page: number;
+  type: QbQuestionType;
+  topicId: string;
+  board: string | null;
+  year: number | null;
+  difficulty: QbDifficulty;
+  /** সমাধান AI-এর লেখা (বইয়ে নেই) — "AI সলিউশন" চিহ্ন (D-247) */
+  aiSolution: boolean;
+  checks: QbBatchCheck[];
+  /** bank-এ প্রায় একই প্রশ্ন */
+  similar: { text: string; board: string | null; year: number | null; status: QbStatus; score: number } | null;
+}
+
+/** Q-04: AI ব্যাচ — এক ফাইলের কয়েক পাতা থেকে পড়া প্রশ্ন, একসাথে অনুমোদন (Q04-Batch) */
+export interface QbReviewBatch {
+  id: string;
+  fileName: string;
+  pageFrom: number;
+  pageTo: number;
+  classId: string;
+  subjectId: string;
+  chapterId: string;
+  sentBy: { id: string; name: string; role: StaffRole };
+  sentAt: string;
+  items: QbBatchItem[];
+}

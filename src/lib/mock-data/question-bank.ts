@@ -1,7 +1,8 @@
 // প্রশ্নব্যাংকের mock data (Q-01–Q-08)। Backend এলে প্রতিটা function API ডাকবে; type = API-র type।
 
 import { cookies } from "next/headers";
-import type { QbAiJob, QbCatalog, QbDraftQuestion, QbMyCounts, QbOverview, QbReturnedQuestion, StaffUser } from "@/lib/types";
+import type { QbAiJob, QbCatalog, QbDraftQuestion, QbEditableQuestion, QbMyCounts, QbOverview, QbReturnedQuestion, StaffUser } from "@/lib/types";
+import { findMockQbReviewSeed, getMockQbReviewQueue, getMockQbReviewReturned } from "./question-bank-review";
 
 /**
  * পাঠিয়ে দেওয়া প্রশ্নের id (কমা দিয়ে): ফেরত/খসড়ার তালিকা থেকে বাদ যায় (mock; backend এলে প্রশ্নের অবস্থা বদলাবে)।
@@ -26,8 +27,10 @@ export interface QbMenuCounts {
 
 export async function getMockQbMenuCounts(user: StaffUser): Promise<QbMenuCounts> {
   // Backend এলে: Super Admin-এর সব; বাকিদের শুধু নিজের বিষয়ের/দায়িত্বের (D-245)
-  void user;
-  return { approvals: 30, reports: 3 };
+  // অনুমোদন: আলাদা প্রশ্ন + ব্যাচে বাকি প্রশ্ন (Q-04-এর তালিকা থেকে)
+  const queue = await getMockQbReviewQueue(user);
+  const approvals = queue.questions.length + queue.batches.reduce((sum, batch) => sum + batch.items.length, 0);
+  return { approvals, reports: 3 };
 }
 
 /** Q-01: নিজের প্রশ্নের সংখ্যা (wireframe Main) */
@@ -168,9 +171,10 @@ const draftSeed: QbDraftQuestion[] = [
 
 /** Q-01 "ফেরত এসেছে, ঠিক করুন": নিজের প্রশ্ন, নতুন ফেরত আগে */
 export async function getMockQbReturned(user: StaffUser): Promise<QbReturnedQuestion[]> {
-  void user;
   const sent = await getMockQbSentIds();
-  return returnedSeed.filter((question) => !sent.has(question.id));
+  // Q-04-এ অনুমোদনকারী যা ফেরত দিয়েছেন (Q04-Return), নতুনটা আগে
+  const fromReview = (await getMockQbReviewReturned(user)).reverse();
+  return [...fromReview, ...returnedSeed].filter((question) => !sent.has(question.id));
 }
 
 /** Q-01 "লেখা শেষ হয়নি": নিজের খসড়া, শেষ লেখা আগে */
@@ -180,9 +184,26 @@ export async function getMockQbDrafts(user: StaffUser): Promise<QbDraftQuestion[
   return draftSeed.filter((question) => !sent.has(question.id));
 }
 
-/** পাঠানোর আগে যাচাইয়ের জন্য: id দিয়ে ফেরত বা খসড়া প্রশ্ন */
-export function findMockQbEditable(id: string) {
-  return [...returnedSeed, ...draftSeed].find((question) => question.id === id) ?? null;
+/** পাঠানোর আগে যাচাইয়ের জন্য: id দিয়ে ফেরত বা খসড়া প্রশ্ন (Q-04 থেকে ফেরত আসাগুলোও) */
+export function findMockQbEditable(id: string): QbEditableQuestion | null {
+  const own = [...returnedSeed, ...draftSeed].find((question) => question.id === id);
+  if (own) return own;
+  const review = findMockQbReviewSeed(id);
+  if (!review) return null;
+  const mcq = review.type === "mcq";
+  return {
+    id: review.id,
+    type: review.type,
+    text: review.text,
+    options: mcq ? review.options : [],
+    answer: mcq ? review.answer : null,
+    explanation: review.explanation,
+    parts: [],
+    classId: review.classId,
+    subjectId: review.subjectId,
+    chapterId: review.chapterId,
+    topicId: review.topicId,
+  };
 }
 
 /** Q-01 "AI-এর কাজ": নিজের দেওয়া কাজ, নতুনটা আগে (wireframe Main) */

@@ -66,6 +66,7 @@ export const routes = {
   qbOrder: "/staff/question-bank/questions/order", // Q-02 টপিকের ভেতরে প্রশ্নের ক্রম (?topic=)
   qbWrite: "/staff/question-bank/write", //      Q-03 হাতে লিখুন
   qbApprovals: "/staff/question-bank/approvals", // Q-04 অনুমোদন
+  qbApprovalBatch: "/staff/question-bank/approvals/batch", // Q-04 AI ব্যাচ (`?id=`)
   qbReports: "/staff/question-bank/reports", //  Q-05 শিক্ষার্থীদের বলা ভুল প্রশ্ন
   qbAiImport: "/staff/question-bank/ai-import", // Q-06 AI দিয়ে প্রশ্ন যোগ (Excel-সহ)
   qbPapers: "/staff/question-bank/papers", //    Q-07 প্রশ্নপত্র
@@ -568,4 +569,27 @@ export const qbListSettings = {
   showApprovedBy: true,
   /** খোলা সারির তথ্য: কয়টা পরীক্ষায় ব্যবহার হয়েছে */
   showUsage: true,
+} as const;
+
+/**
+ * Q-04 অনুমোদন (wireframe Q04-*, D-204)। স্থির: প্রশ্ন, অপশন, উত্তর/ব্যাখ্যা, অনুমোদন/ফেরত/ঠিক করার বোতাম,
+ * বদলানো প্রশ্নের আগে-পরে, ফেরতের "কী ঠিক করতে হবে", ব্যাচের টিক আর আসল পাতা।
+ */
+export const qbReviewSettings = {
+  /** শিরোনামের পাশে বিষয় দিয়ে বাছা */
+  showSubjectFilter: true,
+  /** সারিতে ধরন (MCQ, জ্ঞানমূলক …) */
+  showType: true,
+  /** সারিতে কে পাঠিয়েছেন আর কবে */
+  showSentBy: true,
+  /** খোলা সারির তথ্য (বিষয়, অধ্যায়, বোর্ড, কঠিনতা, কে যোগ করেছেন) */
+  showInfo: true,
+  /** বদলানো প্রশ্নে "কী বদলেছে" আর "কে বদলেছেন" */
+  showChangeDetails: true,
+  /** ফেরতের কারণের chip ("উত্তর ভুল" …); লেখার ঘর সবসময় */
+  showReturnReasons: true,
+  /** ব্যাচে "AI যা মিলিয়ে দেখেছে" */
+  showBatchChecks: true,
+  /** ব্যাচে টপিক / বোর্ড / সাল / কঠিনতা */
+  showBatchInfo: true,
 } as const;
