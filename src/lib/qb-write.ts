@@ -65,6 +65,11 @@ export interface QbWriteForm {
   steps: string[];
   /** ব্যাখ্যা বা সমাধান (ছোট ধরনে উত্তর, গাণিতিকে চূড়ান্ত উত্তর) */
   explanation: string;
+  /**
+   * ব্যাখ্যা/সমাধানটা নিবিড়ের লেখা (Q3-6, D-247: পাশে "AI সলিউশন" চিহ্ন)। নিবিড়ের লেখা রাখলে true;
+   * হাতে বদলালেও থাকে (নিবিড়ের লেখাই ভিত্তি), ঘর পুরো খালি করলে false।
+   */
+  aiSolution: boolean;
   classId: string;
   subjectId: string;
   chapterId: string;
@@ -107,6 +112,7 @@ export function emptyQbWriteForm(type: QbQuestionType = "mcq"): QbWriteForm {
     parts: emptyQbParts(),
     steps: [""],
     explanation: "",
+    aiSolution: false,
     classId: "",
     subjectId: "",
     chapterId: "",

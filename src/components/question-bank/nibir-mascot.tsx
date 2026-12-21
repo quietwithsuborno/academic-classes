@@ -200,7 +200,8 @@ export function NibirMascot({ labels }: { labels: NibirMascotLabels }) {
         </span>
       </button>
 
-      {activePin && <NibirPanel key={activePin.targetId} pin={activePin} labels={labels} />}
+      {/* ঘরের নিজের কথার box থাকলে (Q-03 হাতে লিখুন) ভাসমান panel না */}
+      {activePin && !activePin.inline && <NibirPanel key={activePin.targetId} pin={activePin} labels={labels} />}
     </>
   );
 }

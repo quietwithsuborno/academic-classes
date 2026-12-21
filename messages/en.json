@@ -2464,6 +2464,78 @@
       "notImage": "This isn't an image, or it couldn't be opened. Use a PNG or JPG.",
       "noImage": "There's no image in what you copied. Take a screenshot first.",
       "lost": "The earlier image is no longer available. Add it again; the text is kept."
-    }
+    },
+    "nibir": {
+      "button": "Nibir",
+      "call": "Call Nibir to this field",
+      "name": "Nibir",
+      "close": "Close",
+      "input": "Tell Nibir",
+      "placeholder": "Tell Nibir: type or paste a picture",
+      "attach": "Add a picture",
+      "removeAttachment": "Remove {name}",
+      "pasteHint": "You can paste a picture with Ctrl+V",
+      "send": "Send",
+      "thinking": "Nibir is looking…",
+      "empty": "Write what should change in this field. The change shows right in the field.",
+      "reply": "Shown the change in the field. Press Tab to keep it.",
+      "change": "Nibir's change",
+      "old": "Old text",
+      "next": "New text",
+      "keep": "Keep (Tab)",
+      "revert": "Undo (Esc)",
+      "kept": "Nibir's change kept",
+      "reverted": "Old text restored",
+      "sample": "Sample text from Nibir (real AI later)",
+      "mockAdd": "(Nibir's change, sample)",
+      "place": "{field}: place here",
+      "open": "Nibir on {field}: open the chat",
+      "dropHere": "Drops here",
+      "ask": "Ask Nibir to write the solution",
+      "askText": "Write the solution for this question",
+      "solution": [
+        "First, write down what the question gives.",
+        "Then put in the formula needed.",
+        "Work it out to get the answer."
+      ],
+      "suggestion": "The solution has few steps. Add 2 steps?",
+      "yes": "Yes",
+      "no": "No",
+      "stepsText": "Add 2 steps to the solution",
+      "steps": [
+        "Step: write which formula is needed.",
+        "Step: put in the values and check the answer."
+      ],
+      "aiMark": "AI solution"
+    },
+    "preview": {
+      "title": "What students will see",
+      "device": "Which screen to preview",
+      "phone": "Phone",
+      "computer": "Computer",
+      "question": "Question {n}",
+      "empty": "The question shows here once you write it.",
+      "afterAnswer": "Shown after answering",
+      "correct": "Correct answer: {answer}",
+      "noAnswer": "Correct answer not chosen yet",
+      "marks": "{n} marks",
+      "sample": "Sample answer",
+      "steps": "Solution",
+      "step": "Step {n}",
+      "finalAnswer": "Final answer",
+      "answer": "Answer"
+    },
+    "similar": {
+      "title": "A question like this already exists",
+      "body": "The text is almost the same. If it is a different question, you can still send it.",
+      "mine": "You are writing",
+      "bank": "In the question bank",
+      "answer": "Answer:",
+      "sendAnyway": "Different question, send anyway",
+      "drop": "Drop this one",
+      "close": "Close"
+    },
+    "optionName": "Option {label}",
+    "statementName": "Statement {label}"
   }
 }

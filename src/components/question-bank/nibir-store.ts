@@ -2,8 +2,20 @@
 // সব প্রশ্নব্যাংক page-এ একটাই নিবিড়, তাই বাইরের store (`useSyncExternalStore`)। ভাসার জায়গা এই device-এর
 // localStorage-এ ("জায়গাটা মনে থাকে"); বসানো আর কথাবার্তা শুধু এই tab-এ (backend এলে কাজগুলো server-এ, যিনি বলেছেন তাঁর নামে)।
 
-export type NibirMessage = { id: number; from: "me" | "nibir"; text: string };
-export type NibirPin = { n: number; targetId: string; label: string; messages: NibirMessage[]; thinking: boolean };
+/** `attachment`: সাথে দেওয়া ছবির নাম (Q3-6, ঘরের কথার box-এ পেস্ট বা বাছা) */
+export type NibirMessage = { id: number; from: "me" | "nibir"; text: string; attachment?: string };
+/** নিবিড়ের প্রস্তাবিত বদল, ঘরের ভেতরেই দেখায় (পুরোনো কাটা, নতুনটা চিহ্নিত); রাখলে বা ফেরালে null */
+export type NibirProposal = { old: string; next: string };
+export type NibirPin = {
+  n: number;
+  targetId: string;
+  label: string;
+  messages: NibirMessage[];
+  thinking: boolean;
+  /** ঘর নিজেই কথার box দেখায় (Q-03 হাতে লিখুন); ভাসমান panel খোলে না */
+  inline: boolean;
+  proposal: NibirProposal | null;
+};
 export type NibirState = {
   /** ঘর বাছার মোড: সব ঘরের উপরে "এখানে বসান" button */
   picking: boolean;
@@ -41,14 +53,22 @@ export function stopPicking() {
   if (state.picking) set({ ...state, picking: false });
 }
 
-/** ঘরে বসানো; আগে থেকে বসানো থাকলে সেই কথাবার্তাই খোলে। `say` দিলে সাথে সাথে পাঠায় (প্রস্তাব-chip)। */
-export function placeNibir(targetId: string, label: string, say?: { text: string; reply: string }) {
+/**
+ * ঘরে বসানো; আগে থেকে বসানো থাকলে সেই কথাবার্তাই খোলে। `say` দিলে সাথে সাথে পাঠায় (প্রস্তাব-chip)।
+ * `inline`: ঘর নিজের ভেতরেই কথার box দেখায় (Q3-6)।
+ */
+export function placeNibir(
+  targetId: string,
+  label: string,
+  say?: { text: string; reply: string; proposal?: NibirProposal },
+  inline = false
+) {
   const existing = state.pins.find((pin) => pin.targetId === targetId);
   const pins = existing
     ? state.pins
-    : [...state.pins, { n: state.pins.length + 1, targetId, label, messages: [], thinking: false }];
+    : [...state.pins, { n: state.pins.length + 1, targetId, label, messages: [], thinking: false, inline, proposal: null }];
   set({ picking: false, pins, activeTargetId: targetId });
-  if (say) sendToNibir(targetId, say.text, say.reply);
+  if (say) sendToNibir(targetId, say.text, say.reply, { proposal: say.proposal });
 }
 
 export function openNibir(targetId: string) {
@@ -62,22 +82,32 @@ function updatePin(targetId: string, change: (pin: NibirPin) => NibirPin) {
   set({ ...state, pins: state.pins.map((pin) => (pin.targetId === targetId ? change(pin) : pin)) });
 }
 
-/** Mock: একটু পরে নিবিড়ের উত্তর (backend এলে AI-এর আসল উত্তর, আর বদলটা ঘরের ভেতরে দেখাবে) */
-export function sendToNibir(targetId: string, text: string, reply: string) {
+/**
+ * Mock: একটু পরে নিবিড়ের উত্তর (backend এলে AI-এর আসল উত্তর)। `proposal` দিলে উত্তরের সাথে ঘরে বদলটা দেখায়
+ * (Q3-6: ঘর সেটা আগে-পরে দেখায়, "রাখুন (Tab)" / "আগেরটা (Esc)")।
+ */
+export function sendToNibir(targetId: string, text: string, reply: string, extra?: { attachment?: string; proposal?: NibirProposal }) {
   const message = text.trim();
-  if (!message) return;
+  if (!message && !extra?.attachment) return;
   updatePin(targetId, (pin) => ({
     ...pin,
     thinking: true,
-    messages: [...pin.messages, { id: nextMessageId++, from: "me", text: message }],
+    proposal: null,
+    messages: [...pin.messages, { id: nextMessageId++, from: "me", text: message, attachment: extra?.attachment }],
   }));
   setTimeout(() => {
     updatePin(targetId, (pin) => ({
       ...pin,
       thinking: false,
+      proposal: extra?.proposal ?? null,
       messages: [...pin.messages, { id: nextMessageId++, from: "nibir", text: reply }],
     }));
   }, 1200);
+}
+
+/** নিবিড়ের বদল রাখা বা ফেরানো হলো: ঘর আবার সাধারণ লেখার ঘর */
+export function settleNibirProposal(targetId: string) {
+  updatePin(targetId, (pin) => ({ ...pin, proposal: null }));
 }
 
 // ---------- ভাসার জায়গা ----------

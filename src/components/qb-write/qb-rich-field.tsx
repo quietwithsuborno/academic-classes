@@ -1,20 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ClipboardEvent, type DragEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { Dialog } from "radix-ui";
 import { ImageIcon, TableIcon, XIcon } from "lucide-react";
 import { focusRing, outlineButton } from "@/components/common/buttons";
 import { qbWriteSettings } from "@/config/site";
-import { qbFigureDecode, qbFigureEncode, type QbFigure } from "@/lib/qb-figure";
+import { qbFigureDecode, type QbFigure } from "@/lib/qb-figure";
 import { qbLoadImage } from "@/lib/qb-image";
-import { qbMathDecode, qbMathEncode, qbMathToMathML, type QbMathRow } from "@/lib/qb-math";
+import { qbMathDecode, type QbMathRow } from "@/lib/qb-math";
+import { NibirFace } from "@/components/question-bank/nibir-face";
+import { getNibir, getServerNibir, placeNibir, settleNibirProposal, subscribeNibir } from "@/components/question-bank/nibir-store";
+import { NibirTarget } from "@/components/question-bank/nibir-target";
+import { qbRichIsBlank } from "@/lib/qb-rich";
 import { cn } from "@/lib/utils";
+import { equationNode, figureNode, fillEmbeds } from "./qb-embeds";
 import { QbEquationEditor, type QbEqLabels } from "./qb-equation-editor";
 import { QbFigureDialog, type QbFigLabels, type QbFigMode, type QbFigOpen } from "./qb-figure-dialog";
+import { QbNibirChange, QbNibirTalk, qbNibirMockEdit, qbNibirTarget, type QbNibirLabels } from "./qb-nibir-talk";
 
 // Q-03 প্রতিটা ঘরের editor (Q3-3, spec §২.৫, wireframe Q03-MCQ-এর "অপশন খ")।
 // - ঘরে focus এলে মাথায় ছোট toolbar: ফন্ট, মোটা, বাঁকা, নিচে দাগ, উপরে ছোট, নিচে ছোট, টেবিল;
-//   ডানে "কার্সর যেখানে, সেখানেই বসবে"। নিবিড় (Q3-6) পরের ধাপে এই সারিতেই।
+//   ডানে "কার্সর যেখানে, সেখানেই বসবে"।
+// - নিবিড় (Q3-6, wireframe Q03-Pin): toolbar-এর "নিবিড়" বা ভাসমান নিবিড়কে ঘরে বসানো → ঘরের নিচে কথার box
+//   (`qb-nibir-talk.tsx`); নিবিড়ের বদল ঘরের জায়গাতেই আগে-পরে দেখায়, Tab = রাখুন, Esc = আগেরটা।
 // - সমীকরণ (Q3-4, wireframe Q03-Inline-Eq): "√x সমীকরণ" চাপলে ঘরের ঠিক নিচে ছোট panel (`QbEquationEditor`),
 //   "বড় করে খুলুন" চাপলে dialog। বসে কার্সরের জায়গায়, `<span data-eq contenteditable=false>` হিসেবে (ভেতরে MathML);
 //   বসানো সমীকরণে চাপলে আবার panel খোলে, বদলে "বদলান"। Server ভেতরের MathML বাদ দিয়ে শুধু গঠন রাখে, তাই ঘরে
@@ -48,59 +56,8 @@ export type QbRichLabels = {
   equation: string;
   eq: QbEqLabels;
   figure: QbFigLabels;
+  nibir: QbNibirLabels;
 };
-
-/** ঘরের ভেতরে সমীকরণের span: গঠন থেকে MathML, চাপা যায় কিন্তু ভেতরে লেখা যায় না */
-function equationNode(row: QbMathRow) {
-  const span = document.createElement("span");
-  span.dataset.eq = qbMathEncode(row);
-  span.contentEditable = "false";
-  span.className = "qb-eq";
-  span.innerHTML = qbMathToMathML(row);
-  return span;
-}
-
-/**
- * ঘরের ভেতরে ছবি: ছবি আসা পর্যন্ত (বা না এলে) "ছবি না এলে শিক্ষার্থী যা দেখবে" লেখা, এলে শুধু ছবি
- * (`data-state` loading → ok / broken, CSS `globals.css`-এর `.qb-fig`)। `fallback`: লেখা খালি থাকলে যা দেখায়।
- */
-function figureNode(figure: QbFigure, fallback: string) {
-  const span = document.createElement("span");
-  span.dataset.fig = qbFigureEncode(figure);
-  span.dataset.state = "loading";
-  span.contentEditable = "false";
-  span.className = "qb-fig";
-  span.setAttribute("role", "img");
-  span.setAttribute("aria-label", figure.alt || fallback);
-  // DOM-এ বানানো (JSX না), browser-এর নিজের ছবি; screen reader পড়ে বাইরের span-এর aria-label
-  const image = document.createElement("img");
-  image.alt = "";
-  image.decoding = "async";
-  image.addEventListener("load", () => (span.dataset.state = "ok"));
-  image.addEventListener("error", () => (span.dataset.state = "broken"));
-  image.src = figure.src;
-  const text = document.createElement("span");
-  text.className = "qb-fig-alt";
-  text.textContent = figure.alt || fallback;
-  span.append(image, text);
-  return span;
-}
-
-/** server থেকে আসা খালি `data-eq` / `data-fig` span ভরা (ভুল গঠন হলে বাদ) */
-function fillEmbeds(element: HTMLElement, fallback: string) {
-  element.querySelectorAll<HTMLElement>("span[data-eq]").forEach((span) => {
-    if (span.querySelector("math")) return;
-    const row = qbMathDecode(span.dataset.eq ?? "");
-    if (row) span.replaceWith(equationNode(row));
-    else span.remove();
-  });
-  element.querySelectorAll<HTMLElement>("span[data-fig]").forEach((span) => {
-    if (span.querySelector("img")) return;
-    const figure = qbFigureDecode(span.dataset.fig ?? "");
-    if (figure) span.replaceWith(figureNode(figure, fallback));
-    else span.remove();
-  });
-}
 
 type Mark = "bold" | "italic" | "underline" | "superscript" | "subscript";
 const MARKS: { mark: Mark; key: "bold" | "italic" | "underline" | "sup" | "sub"; face: React.ReactNode }[] = [
@@ -127,6 +84,8 @@ export function QbRichField({
   required,
   multiline = true,
   rows = 2,
+  name,
+  onNibirKept,
   labels,
 }: {
   id: string;
@@ -140,6 +99,10 @@ export function QbRichField({
   /** এক লাইনের ঘর (অপশন, বাক্য): Enter নতুন লাইন বানায় না */
   multiline?: boolean;
   rows?: number;
+  /** নিবিড়ের কথার box-এ ঘরের নাম ("অপশন খ"); না দিলে `label` */
+  name?: string;
+  /** নিবিড়ের বদল রাখা হলে (ব্যাখ্যার ঘরে "AI সলিউশন" চিহ্ন, D-247) */
+  onNibirKept?: () => void;
   labels: QbRichLabels;
 }) {
   const editor = useRef<HTMLDivElement>(null);
@@ -161,6 +124,15 @@ export function QbRichField({
   const [figure, setFigure] = useState<QbFigOpen | null>(null);
   const editingFig = useRef<HTMLElement | null>(null);
   const figureKey = useRef(0);
+  /** নিবিড়ের বদল রাখা/ফেরানোর পর screen reader-এর জন্য এক লাইন */
+  const [nibirNote, setNibirNote] = useState("");
+  const nibir = useSyncExternalStore(subscribeNibir, getNibir, getServerNibir);
+  const targetId = qbNibirTarget(id);
+  const pin = nibir.pins.find((item) => item.targetId === targetId);
+  const talking = pin?.inline && nibir.activeTargetId === targetId ? pin : null;
+  const proposal = pin?.proposal ?? null;
+  const fieldName = name ?? label ?? "";
+  const nl = labels.nibir;
 
   // বাইরে থেকে লেখা বদলালে (প্রথম খোলা, পাঠানোর পর খালি, অপশন বাদ দিলে পরেরটা সরে আসা) ঘরে বসানো।
   // লেখার সময় value = ঘরের নিজের HTML, তাই কিছু হয় না, কার্সরও নড়ে না।
@@ -447,11 +419,41 @@ export function QbRichField({
 
   const keep = (event: React.MouseEvent) => event.preventDefault();
 
+  const keepChange = () => {
+    if (!proposal) return;
+    onChange(proposal.next);
+    settleNibirProposal(targetId);
+    onNibirKept?.();
+    setNibirNote(nl.kept);
+  };
+  const revertChange = () => {
+    settleNibirProposal(targetId);
+    setNibirNote(nl.reverted);
+  };
+  const fill = (text: string) => text.replace("{field}", fieldName);
+
   return (
+    <NibirTarget
+      targetId={targetId}
+      inline
+      labels={{ name: fieldName, place: fill(nl.place), open: fill(nl.open), dropHere: nl.dropHere }}
+    >
     <div
+      onKeyDown={(event) => {
+        // নিবিড়ের বদল দেখানো থাকলে: Tab = রাখুন, Esc = আগেরটা (wireframe Q03-Pin)
+        if (!proposal) return;
+        if (event.key === "Tab" && !event.shiftKey) {
+          event.preventDefault();
+          keepChange();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          revertChange();
+        }
+      }}
       className={cn(
         "group min-w-0 rounded-[10px] border border-input bg-background focus-within:border-primary",
-        invalid && "border-destructive"
+        invalid && "border-destructive",
+        proposal && "border-primary"
       )}
     >
       <div
@@ -529,6 +531,22 @@ export function QbRichField({
           <TableIcon aria-hidden="true" className="size-[18px]" />
           {labels.table}
         </button>
+        <button
+          type="button"
+          aria-label={nl.call}
+          aria-expanded={Boolean(talking)}
+          onMouseDown={keep}
+          onClick={() => {
+            remember();
+            setEquation(null);
+            setTableOpen(false);
+            placeNibir(targetId, fieldName, undefined, true);
+          }}
+          className={tool}
+        >
+          <NibirFace className="size-6" />
+          {nl.button}
+        </button>
         <span className="ms-auto hidden px-1.5 text-xs text-muted-foreground sm:inline">{labels.hint}</span>
         {tableOpen && (
           <div className="flex w-full flex-wrap items-end gap-2 border-t px-1 pt-2 pb-1">
@@ -565,8 +583,26 @@ export function QbRichField({
         onClick={onEditorClick}
         onKeyDown={onKeyDown}
         style={{ minHeight: multiline ? `${rows * 1.6 + 1.25}rem` : undefined }}
-        className="qb-rich min-h-11 overflow-x-auto px-3 py-2.5 text-[15px] leading-relaxed break-words outline-none"
+        className={cn("qb-rich min-h-11 overflow-x-auto px-3 py-2.5 text-[15px] leading-relaxed break-words outline-none", proposal && "hidden")}
       />
+      {proposal && (
+        <QbNibirChange proposal={proposal} labels={nl} fallback={labels.figure.button} onKeep={keepChange} onRevert={revertChange} />
+      )}
+      <span role="status" className="sr-only">
+        {nibirNote}
+      </span>
+      {talking && (
+        <QbNibirTalk
+          key={talking.targetId}
+          pin={talking}
+          labels={nl}
+          makeProposal={() => {
+            const old = editor.current?.innerHTML ?? value;
+            return { old: qbRichIsBlank(old) ? "" : old, next: qbNibirMockEdit(old, nl, qbRichIsBlank(old)) };
+          }}
+          onClose={() => editor.current?.focus()}
+        />
+      )}
       {equation?.where === "inline" && (
         <div role="group" aria-label={labels.eq.title} className="border-t bg-muted/40 p-3">
           <QbEquationEditor
@@ -611,6 +647,7 @@ export function QbRichField({
       </Dialog.Root>
       <QbFigureDialog state={figure} labels={labels.figure} onInsert={placeFigure} onClose={closeFigure} returnFocus={restore} />
     </div>
+    </NibirTarget>
   );
 }
 

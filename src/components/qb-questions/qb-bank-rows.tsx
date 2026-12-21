@@ -9,24 +9,19 @@ import { formatNumber, formatYear } from "@/lib/format";
 import { QB_BOARDS, canDeleteQbQuestion, canEditQbQuestion } from "@/lib/mock-data/question-bank-list";
 import { hasQbPermission } from "@/lib/mock-data/staff";
 import { formatFullDate } from "@/lib/schedule-format";
-import type { QbBankQuestion, QbCatalog, QbStatus, StaffUser } from "@/lib/types";
+import type { QbBankQuestion, QbCatalog, StaffUser } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { QbDeleteButton } from "./qb-delete";
 import { QbPickBox } from "./qb-pick-box";
+import { QB_STATUS_STYLE, qbStatusChip } from "./qb-status";
 
 // Q-02-এর সারি (wireframe Q02-List/Detail): মাথায় প্রশ্ন, "টপিক · বোর্ড সাল", ধরন, কঠিনতা, কে যোগ করেছেন, অবস্থা।
 // চাপলে জায়গায় খোলে (QB-3-এর `QbRows`)। খোলা অংশে অপশন (সঠিকটা চিহ্নিত), সৃজনশীলের অংশ, ব্যাখ্যা/উত্তর,
 // তথ্যের তালিকা (Q2-2), বোতাম "বদলান" / "এর মতো আরেকটি প্রশ্ন লিখুন" / "মুছুন" (Q2-4, dialog সহ), আর D-245-এর নোট।
 // বোতাম দুটো আপাতত "হাতে লিখুন" route-এ `?edit=` / `?copy=` (editor Q-03-এ)।
 
-const STATUS_STYLE: Record<QbStatus, string> = {
-  approved: "bg-success/12 text-success",
-  pending: "bg-secondary text-primary",
-  draft: "bg-muted text-muted-foreground",
-  returned: "border border-primary/50 text-primary",
-  reported: "bg-destructive/10 text-destructive",
-};
-const chip = "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap";
+const STATUS_STYLE = QB_STATUS_STYLE;
+const chip = qbStatusChip;
 
 export async function QbBankRows({
   items,

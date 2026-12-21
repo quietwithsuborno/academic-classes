@@ -7,11 +7,22 @@ import { flushSync } from "react-dom";
 import { DropdownMenu } from "radix-ui";
 import { CheckIcon, ChevronDownIcon, PlusIcon, SaveIcon, SendIcon } from "lucide-react";
 import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
+import { closeNibir } from "@/components/question-bank/nibir-store";
 import { showQbToast } from "@/components/question-bank/qb-toast";
 import { routes } from "@/config/site";
-import { qbWriteSave } from "@/lib/mock-data/question-bank-write-actions";
-import { QB_MAIN_TYPES, QB_MORE_TYPES, emptyQbWriteForm, qbWriteMissing, type QbWriteForm, type QbWriteMissing } from "@/lib/qb-write";
+import { qbWriteSave, type QbSimilarQuestion } from "@/lib/mock-data/question-bank-write-actions";
+import {
+  QB_MAIN_TYPES,
+  QB_MORE_TYPES,
+  emptyQbWriteForm,
+  qbHasOptions,
+  qbWriteMissing,
+  type QbWriteForm,
+  type QbWriteMissing,
+} from "@/lib/qb-write";
+import { QbSimilarDialog, type QbSimilarLabels } from "./qb-similar-dialog";
 import { QbTypeFields, qbFieldId, type QbFieldLabels } from "./qb-write-fields";
+import { QbWritePreview, type QbPreviewLabels } from "./qb-write-preview";
 import type { QbQuestionType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +30,7 @@ import { cn } from "@/lib/utils";
 // বাঁয়ে লেখা (ধরনের সারি, প্রশ্ন, অপশন বা অংশ, ব্যাখ্যা), ডানে "কোথায় থাকবে" (wireframe-এর flex 3 : 2, ছোট screen-এ নিচে)।
 // প্রতিটা ধরনের ছাঁচ `qb-write-fields.tsx`-এ (Q3-2); ঘরগুলো এখনো সাধারণ লেখার ঘর, Q3-3-এ toolbar-ওয়ালা editor।
 // ধরন বদলালে শুধু ছাঁচ বদলায়, লেখা হারায় না (অপশন লুকানো থাকলেও state-এ থাকে)।
+// Q3-6: ডান কলামে "কোথায় থাকবে"-এর নিচে "শিক্ষার্থী যেমন দেখবে" (flag), পাঠানোর সময় একই রকম প্রশ্ন পেলে সতর্কতার dialog।
 
 type Option = { value: string; label: string; parent?: string };
 
@@ -48,6 +60,9 @@ export type QbWriteLabels = {
   missing: Record<QbWriteMissing, string>;
   done: { bank: string; approval: string; reapproval: string };
   errors: { invalid: string; permission: string };
+  /** "শিক্ষার্থী যেমন দেখবে"; admin বন্ধ রাখলে null */
+  preview: QbPreviewLabels | null;
+  similar: QbSimilarLabels;
 };
 
 const select = "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-2.5 text-[15px] aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-60";
@@ -71,6 +86,8 @@ export function QbWriteFormView({
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [pendingIntent, setPendingIntent] = useState<"draft" | "submit" | null>(null);
+  /** প্রশ্নব্যাংকে প্রায় একই রকম প্রশ্ন (dialog খোলা) */
+  const [similar, setSimilar] = useState<QbSimilarQuestion | null>(null);
 
   // দেখানো ভুলগুলো লেখার সাথে সাথে মিলিয়ে নেওয়া (ঘর ভরলে দাগ চলে যায়, নতুন দাগ পাঠানোর সময়ই)
   const stillMissing = qbWriteMissing(form);
@@ -79,7 +96,27 @@ export function QbWriteFormView({
 
   const set = <K extends keyof QbWriteForm>(key: K, value: QbWriteForm[K]) => setForm((current) => ({ ...current, [key]: value }));
 
-  const save = (intent: "draft" | "submit") => {
+  /** পরের প্রশ্ন: ধরন আর "কোথায় থাকবে" থাকে (একই টপিকে পরপর লেখা হয়), লেখা খালি */
+  const nextQuestion = () => {
+    // আগের প্রশ্নের ঘরে খোলা নিবিড়ের কথা বন্ধ (বসানো চিহ্ন থাকে, চাপলে আবার খোলে)
+    closeNibir();
+    setShown([]);
+    setSavedText(null);
+    setForm((current) => ({
+      ...emptyQbWriteForm(current.type),
+      classId: current.classId,
+      subjectId: current.subjectId,
+      chapterId: current.chapterId,
+      topicId: current.topicId,
+      board: current.board,
+      year: current.year,
+      difficulty: current.difficulty,
+    }));
+    window.scrollTo({ top: 0 });
+    document.getElementById("qw-text")?.focus({ preventScroll: true });
+  };
+
+  const save = (intent: "draft" | "submit", allowSimilar = false) => {
     setError(null);
     if (intent === "submit") {
       const now = qbWriteMissing(form);
@@ -92,38 +129,35 @@ export function QbWriteFormView({
     }
     setPendingIntent(intent);
     startTransition(async () => {
-      const result = await qbWriteSave(form, intent, editId);
+      const result = await qbWriteSave(form, intent, editId, allowSimilar);
       setPendingIntent(null);
       if (!result.ok) {
         if (result.reason === "missing") setShown(result.missing);
+        else if (result.reason === "similar") setSimilar(result.similar);
         else setError(labels.errors[result.reason]);
         return;
       }
+      setSimilar(null);
       if (result.kind === "draft") {
         setSavedText(labels.draftSaved.replace("{time}", result.savedText));
         return;
       }
       showQbToast(labels.done[result.kind]);
-      setShown([]);
-      setSavedText(null);
       if (editId) {
         router.push(routes.qbQuestions);
         return;
       }
-      // পরের প্রশ্ন: ধরন আর "কোথায় থাকবে" থাকে (একই টপিকে পরপর লেখা হয়), লেখা খালি
-      setForm((current) => ({
-        ...emptyQbWriteForm(current.type),
-        classId: current.classId,
-        subjectId: current.subjectId,
-        chapterId: current.chapterId,
-        topicId: current.topicId,
-        board: current.board,
-        year: current.year,
-        difficulty: current.difficulty,
-      }));
-      window.scrollTo({ top: 0 });
-      document.getElementById("qw-text")?.focus({ preventScroll: true });
+      nextQuestion();
     });
+  };
+
+  // সতর্কতার বাঁ পাশ: এখন যা লেখা হচ্ছে (প্রশ্ন আর উত্তর)
+  const letters = labels.fields.letters;
+  const optionAnswer = qbHasOptions(form.type) && form.answer !== null ? form.answer : null;
+  const mine = {
+    text: form.text,
+    answerLetter: optionAnswer === null ? null : (letters[optionAnswer] ?? null),
+    answer: optionAnswer === null ? form.explanation : (form.options[optionAnswer] ?? ""),
   };
 
   const moreType = QB_MORE_TYPES.includes(form.type) ? form.type : null;
@@ -241,8 +275,9 @@ export function QbWriteFormView({
           <QbTypeFields form={form} setForm={setForm} invalid={invalid} labels={labels.fields} />
         </div>
 
-        {/* ডানে: কোথায় থাকবে */}
-        <section aria-labelledby="qw-place" className="flex min-w-0 flex-[2_1_360px] flex-col gap-3.5 rounded-[10px] border bg-card p-5">
+        {/* ডানে: কোথায় থাকবে, তার নিচে শিক্ষার্থী যেমন দেখবে */}
+        <div className="flex min-w-0 flex-[2_1_360px] flex-col gap-6">
+        <section aria-labelledby="qw-place" className="flex min-w-0 flex-col gap-3.5 rounded-[10px] border bg-card p-5">
           <h2 id="qw-place" className="text-lg font-bold">
             {labels.place}
           </h2>
@@ -275,7 +310,24 @@ export function QbWriteFormView({
             />
           </div>
         </section>
+        {labels.preview && <QbWritePreview form={form} labels={labels.preview} />}
+        </div>
       </div>
+
+      <QbSimilarDialog
+        similar={similar}
+        mine={mine}
+        letters={letters}
+        fallback={labels.fields.rich.figure.button}
+        labels={labels.similar}
+        pending={isPending}
+        onSendAnyway={() => save("submit", true)}
+        onDrop={() => {
+          setSimilar(null);
+          nextQuestion();
+        }}
+        onClose={() => setSimilar(null)}
+      />
     </div>
   );
 }

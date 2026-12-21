@@ -3,6 +3,8 @@
 import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { flushSync } from "react-dom";
 import { PlusIcon, XIcon } from "lucide-react";
+import { NibirFace } from "@/components/question-bank/nibir-face";
+import { placeNibir } from "@/components/question-bank/nibir-store";
 import { focusRing, outlineButton } from "@/components/common/buttons";
 import { qbWriteSettings } from "@/config/site";
 import {
@@ -16,7 +18,9 @@ import {
 } from "@/lib/qb-write";
 import { qbRichIsBlank } from "@/lib/qb-rich";
 import { cn } from "@/lib/utils";
+import { qbNibirTarget } from "./qb-nibir-talk";
 import { QbRichField, type QbRichLabels } from "./qb-rich-field";
+import { AiMark } from "./qb-write-preview";
 
 // Q-03 প্রতিটা ধরনের ছাঁচ (Q3-2, spec §৫ "ধরন বদলালে শুধু ছাঁচ বদলায়, editor একই")।
 // - MCQ: অপশন (২ থেকে `maxOptions`), পাশে radio = ঠিক উত্তর, "অপশন যোগ করুন"
@@ -27,6 +31,8 @@ import { QbRichField, type QbRichLabels } from "./qb-rich-field";
 // - সত্য/মিথ্যা: বাক্য, সত্য না মিথ্যা, ব্যাখ্যা
 // - জ্ঞানমূলক / অনুধাবনমূলক / সংক্ষিপ্ত: প্রশ্ন আর উত্তর
 // প্রতিটা লেখার ঘর `QbRichField` (Q3-3: focus-এ toolbar, লেখা HTML হিসেবে)।
+// ব্যাখ্যা/সমাধানের ঘরে নিবিড় (Q3-6, wireframe Q03-Pin, D-247): "নিবিড়কে সমাধান লিখতে বলুন", লেখা ছোট হলে নিজে থেকে
+// প্রস্তাব ("সমাধানে ধাপ কম। ২টা ধাপ যোগ করব?" হ্যাঁ / না), রাখলে পাশে "AI সলিউশন" চিহ্ন (ঘর পুরো খালি করলে যায়)।
 
 export type QbFieldLabels = {
   question: string;
@@ -37,6 +43,9 @@ export type QbFieldLabels = {
   letters: string[];
   /** "{label} সঠিক উত্তর" */
   correct: string;
+  /** নিবিড়ের কথার box-এ ঘরের নাম: "অপশন {label}", "বাক্য {label}" */
+  optionName: string;
+  statementName: string;
   addOption: string;
   /** "অপশন {label} বাদ দিন" */
   removeOption: string;
@@ -73,12 +82,32 @@ export type QbFieldLabels = {
   /** ০–৯ (locale-এর অঙ্ক) */
   digits: string;
   rich: QbRichLabels;
+  /** ব্যাখ্যার ঘরে নিবিড় (Q3-6) */
+  nibir: {
+    ask: string;
+    /** নিবিড়কে পাঠানো কথা (কথার box-এ দেখায়) */
+    askText: string;
+    reply: string;
+    /** Mock সমাধান, লাইন ধরে */
+    solution: string[];
+    suggestion: string;
+    yes: string;
+    no: string;
+    stepsText: string;
+    /** Mock: যোগ করা ২টা ধাপ */
+    steps: string[];
+    aiMark: string;
+  };
 };
 
 const qbBox =
   "w-full min-w-0 rounded-[10px] border border-input bg-background px-3 py-2.5 text-[15px] aria-invalid:border-destructive";
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
+const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const linesHtml = (lines: string[]) => lines.map(escapeHtml).join("<br>");
+/** tag বাদে লেখার দৈর্ঘ্য (ছোট সমাধান চেনা) */
+const plainLength = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, " ").trim().length;
 
 /** ছোট "বাদ দিন" (×) বোতাম, ৪৪px */
 function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
@@ -147,6 +176,8 @@ export function QbTypeFields({
 }) {
   // নমুনা উত্তরের ঘর খোলা কিনা (লেখা থাকলে সবসময় খোলা)
   const [samples, setSamples] = useState<number[]>([]);
+  // নিবিড়ের নিজে থেকে প্রস্তাব ("না" চাপলে বা মেনে নিলে আর দেখায় না)
+  const [suggestOff, setSuggestOff] = useState(false);
   const s = qbWriteSettings;
   const type = form.type;
   const num = (value: number) => String(value).replace(/\d/g, (digit) => l.digits[Number(digit)] ?? digit);
@@ -179,11 +210,25 @@ export function QbTypeFields({
           ? l.explanation
           : l.answerField;
 
+  // ব্যাখ্যার ঘরে নিবিড়: কথা পাঠিয়ে বদলটা ঘরে দেখানো (রাখলে `aiSolution`)
+  const explanationBlank = blank(form.explanation);
+  const askNibir = (text: string, next: string) =>
+    placeNibir(
+      qbNibirTarget("qw-explanation"),
+      explanationLabel,
+      { text, reply: l.nibir.reply, proposal: { old: explanationBlank ? "" : form.explanation, next } },
+      true
+    );
+  const showSuggestion =
+    s.showNibirSuggestions && !suggestOff && !explanationBlank && plainLength(form.explanation) < s.shortSolution;
+  const textLabel = qbHasStem(type) ? l.stem : type === "trueFalse" ? l.tfStatement : l.question;
+
   return (
     <>
-      <Field id="qw-text" label={qbHasStem(type) ? l.stem : type === "trueFalse" ? l.tfStatement : l.question} required>
+      <Field id="qw-text" label={textLabel} required>
         <QbRichField
           id="qw-text"
+          name={textLabel}
           labelledBy="qw-text-label"
           rows={qbHasStem(type) ? 5 : 3}
           value={form.text}
@@ -212,6 +257,7 @@ export function QbTypeFields({
                   value={value}
                   onChange={(html) => editList("statements", index, html)}
                   label={`${l.statements}: ${l.roman[index]}`}
+                  name={fill(l.statementName, { label: l.roman[index] })}
                   invalid={(invalid("statements") && blank(value)) || undefined}
                   labels={l.rich}
                 />
@@ -252,6 +298,7 @@ export function QbTypeFields({
                   value={value}
                   onChange={(html) => editList("options", index, html)}
                   label={`${l.options}: ${l.letters[index]}`}
+                  name={fill(l.optionName, { label: l.letters[index] })}
                   invalid={(invalid("options") && blank(value)) || undefined}
                   labels={l.rich}
                 />
@@ -289,6 +336,7 @@ export function QbTypeFields({
                 </div>
                 <QbRichField
                   id={`qw-item-${index}-text`}
+                  name={fill(l.item, { n: num(index + 1) })}
                   labelledBy={`qw-item-${index}-label`}
                   value={item.text}
                   onChange={(html) => editItem(index, { text: html })}
@@ -313,6 +361,7 @@ export function QbTypeFields({
                         value={value}
                         onChange={(html) => editItem(index, { options: item.options.map((option, k) => (k === at ? html : option)) })}
                         label={`${fill(l.item, { n: num(index + 1) })}, ${l.options}: ${l.letters[at]}`}
+                        name={`${fill(l.item, { n: num(index + 1) })}, ${fill(l.optionName, { label: l.letters[at] })}`}
                         invalid={(invalid("items") && blank(value)) || undefined}
                         labels={l.rich}
                       />
@@ -362,6 +411,7 @@ export function QbTypeFields({
                   </div>
                   <QbRichField
                     id={`qw-part-${index}`}
+                    name={`${l.parts}: ${l.letters[index]}`}
                     labelledBy={`qw-part-${index}-label`}
                     value={part.text}
                     onChange={(html) => editPart(index, { text: html })}
@@ -384,6 +434,7 @@ export function QbTypeFields({
                       </div>
                       <QbRichField
                         id={`qw-sample-${index}`}
+                        name={`${l.letters[index]}: ${l.sample}`}
                         labelledBy={`qw-sample-${index}-label`}
                         rows={3}
                         value={part.sample}
@@ -424,6 +475,7 @@ export function QbTypeFields({
                 <div className="min-w-0 flex-1">
                   <QbRichField
                     id={`qw-step-${index}`}
+                    name={fill(l.step, { n: num(index + 1) })}
                     labelledBy={`qw-step-${index}-label`}
                     value={value}
                     onChange={(html) => editList("steps", index, html)}
@@ -472,13 +524,61 @@ export function QbTypeFields({
       )}
 
       {qbHasExplanation(type) && (
-        <Field id="qw-explanation" label={explanationLabel} required>
+        <Field
+          id="qw-explanation"
+          label={explanationLabel}
+          required
+          mark={form.aiSolution && s.showAiSolutionMark && !explanationBlank ? <AiMark label={l.nibir.aiMark} /> : null}
+          action={
+            s.showAskSolution ? (
+              <button
+                type="button"
+                onClick={() =>
+                  askNibir(l.nibir.askText, explanationBlank ? linesHtml(l.nibir.solution) : `${form.explanation}<br>${linesHtml(l.nibir.solution)}`)
+                }
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-primary/40 bg-secondary py-1 pr-3.5 pl-1.5 text-sm font-semibold text-primary hover:border-primary",
+                  focusRing
+                )}
+              >
+                <NibirFace className="size-7" />
+                {l.nibir.ask}
+              </button>
+            ) : null
+          }
+        >
+          {showSuggestion && (
+            <p className="flex flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-primary/50 bg-secondary/50 py-1 pr-1 pl-2 text-sm font-semibold">
+              <NibirFace className="size-7" />
+              <span className="min-w-0 flex-1">{l.nibir.suggestion}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSuggestOff(true);
+                  askNibir(l.nibir.stepsText, `${form.explanation}<br>${linesHtml(l.nibir.steps)}`);
+                }}
+                className={cn("min-h-11 rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary/90", focusRing)}
+              >
+                {l.nibir.yes}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSuggestOff(true)}
+                className={cn("min-h-11 rounded-lg px-4 hover:bg-background", focusRing)}
+              >
+                {l.nibir.no}
+              </button>
+            </p>
+          )}
           <QbRichField
             id="qw-explanation"
             labelledBy="qw-explanation-label"
+            name={explanationLabel}
             rows={type === "math" ? 2 : 4}
             value={form.explanation}
-            onChange={(html) => patch({ explanation: html })}
+            // পুরো খালি করলে "AI সলিউশন" চিহ্ন যায় (নতুন করে লেখা = নিজের লেখা)
+            onChange={(html) => patch(blank(html) ? { explanation: html, aiSolution: false } : { explanation: html })}
+            onNibirKept={() => patch({ aiSolution: true })}
             required
             invalid={invalid("explanation")}
             labels={l.rich}
@@ -489,12 +589,32 @@ export function QbTypeFields({
   );
 }
 
-function Field({ id, label, required, children }: { id: string; label: string; required?: boolean; children: ReactNode }) {
+function Field({
+  id,
+  label,
+  required,
+  mark,
+  action,
+  children,
+}: {
+  id: string;
+  label: string;
+  required?: boolean;
+  /** label-এর পাশে চিহ্ন ("AI সলিউশন") */
+  mark?: ReactNode;
+  /** ডানে বোতাম ("নিবিড়কে সমাধান লিখতে বলুন") */
+  action?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-2">
-      <label id={`${id}-label`} htmlFor={id} onClick={() => document.getElementById(id)?.focus()} className="text-[15px] font-semibold">
-        {label} {required && <span aria-hidden="true">*</span>}
-      </label>
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+        <label id={`${id}-label`} htmlFor={id} onClick={() => document.getElementById(id)?.focus()} className="text-[15px] font-semibold">
+          {label} {required && <span aria-hidden="true">*</span>}
+        </label>
+        {mark}
+        {action && <span className="ms-auto">{action}</span>}
+      </div>
       {children}
     </div>
   );

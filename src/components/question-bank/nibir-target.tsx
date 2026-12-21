@@ -25,11 +25,14 @@ export function NibirTarget({
   targetId,
   labels,
   className,
+  inline = false,
   children,
 }: {
   targetId: string;
   labels: NibirTargetLabels;
   className?: string;
+  /** ঘর নিজেই কথার box দেখায় (Q3-6) */
+  inline?: boolean;
   children: React.ReactNode;
 }) {
   const nibir = useSyncExternalStore(subscribeNibir, getNibir, getServerNibir);
@@ -60,7 +63,7 @@ export function NibirTarget({
         <button
           type="button"
           data-nibir-place=""
-          onClick={() => placeNibir(targetId, labels.name)}
+          onClick={() => placeNibir(targetId, labels.name, undefined, inline)}
           className={cn(
             "absolute -inset-1 z-10 flex items-start justify-end rounded-[10px] border-2 border-dashed border-primary bg-primary/5 p-1.5 text-xs font-bold text-primary hover:bg-primary/10",
             focusRing
