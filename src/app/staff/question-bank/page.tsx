@@ -9,7 +9,8 @@ import { QbStatCard, QbStatGrid } from "@/components/question-bank/qb-stat-card"
 import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import { getMockQbAiJobs, getMockQbCatalog, getMockQbDrafts, getMockQbMyCounts, getMockQbOverview, getMockQbReturned } from "@/lib/mock-data/question-bank";
+import { getMockQbCatalog, getMockQbDrafts, getMockQbMyCounts, getMockQbOverview, getMockQbReturned } from "@/lib/mock-data/question-bank";
+import { getMockQbAiJobs } from "@/lib/mock-data/question-bank-ai";
 import { hasQbPermission, requireStaff, savesDirectly } from "@/lib/mock-data/staff";
 
 // Q-01 প্রশ্নব্যাংকের ড্যাশবোর্ড (spec 3)। Shell `layout.tsx`-এ (QB-2)।
@@ -60,7 +61,7 @@ export default async function QuestionBankPage() {
 
   const [counts, jobs, returned, drafts, catalog] = await Promise.all([
     getMockQbMyCounts(user),
-    getMockQbAiJobs(user),
+    getMockQbAiJobs(user).then((list) => list.filter((job) => job.status === "reading" || job.status === "review")),
     getMockQbReturned(user),
     getMockQbDrafts(user),
     getMockQbCatalog(),

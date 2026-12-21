@@ -16,12 +16,18 @@ export function QbPaperSortable({
   onMove,
   handleLabel,
   render,
+  className,
+  rowClassName = "items-start gap-1 rounded-[10px] border bg-background py-2 pr-2 pl-1",
 }: {
   ids: string[];
   onMove: (from: number, to: number) => void;
   /** "৩ নম্বর প্রশ্ন সরান" (index ধরে) */
   handleLabel: (index: number) => string;
   render: (id: string, index: number) => ReactNode;
+  /** তালিকার ফাঁক বা দাগ (Q-08-এর টেবিলের সারিতে `divide-y`) */
+  className?: string;
+  /** সারির রূপ (কোণ, border, ফাঁক); দাগ আর টানার ছায়া সবসময় থাকে */
+  rowClassName?: string;
 }) {
   const list = useRef<HTMLOListElement>(null);
   const drag = useRef<{ from: number; startY: number; mids: number[]; row: HTMLElement; to: number } | null>(null);
@@ -36,11 +42,14 @@ export function QbPaperSortable({
   };
 
   return (
-    <ol ref={list} className="flex flex-col gap-2">
+    <ol ref={list} className={cn("flex flex-col", className ?? "gap-2")}>
       {ids.map((id, index) => (
         <li
           key={id}
-          className="relative flex items-start gap-1 rounded-[10px] border bg-background py-2 pr-2 pl-1 data-[drop=after]:after:absolute data-[drop=after]:after:inset-x-2 data-[drop=after]:after:-bottom-1.5 data-[drop=after]:after:h-0.5 data-[drop=after]:after:rounded-full data-[drop=after]:after:bg-primary data-[drop=before]:before:absolute data-[drop=before]:before:inset-x-2 data-[drop=before]:before:-top-1.5 data-[drop=before]:before:h-0.5 data-[drop=before]:before:rounded-full data-[drop=before]:before:bg-primary data-dragging:z-10 data-dragging:shadow-lg"
+          className={cn(
+            rowClassName,
+            "relative flex data-[drop=after]:after:absolute data-[drop=after]:after:inset-x-2 data-[drop=after]:after:-bottom-1.5 data-[drop=after]:after:h-0.5 data-[drop=after]:after:rounded-full data-[drop=after]:after:bg-primary data-[drop=before]:before:absolute data-[drop=before]:before:inset-x-2 data-[drop=before]:before:-top-1.5 data-[drop=before]:before:h-0.5 data-[drop=before]:before:rounded-full data-[drop=before]:before:bg-primary data-dragging:z-10 data-dragging:bg-background data-dragging:shadow-lg"
+          )}
         >
           <button
             type="button"

@@ -68,7 +68,9 @@ export const routes = {
   qbApprovals: "/staff/question-bank/approvals", // Q-04 অনুমোদন
   qbApprovalBatch: "/staff/question-bank/approvals/batch", // Q-04 AI ব্যাচ (`?id=`)
   qbReports: "/staff/question-bank/reports", //  Q-05 শিক্ষার্থীদের বলা ভুল প্রশ্ন
-  qbAiImport: "/staff/question-bank/ai-import", // Q-06 AI দিয়ে প্রশ্ন যোগ (Excel-সহ)
+  qbAiImport: "/staff/question-bank/ai-import", // Q-06 AI দিয়ে প্রশ্ন যোগ (`?via=pdf|scan`, কাজ `?job=`, স্টুডিও `&view=studio`)
+  qbAiUsage: "/staff/question-bank/ai-import/usage", // Q-06 AI-এর ব্যবহার (Super Admin)
+  qbExcel: "/staff/question-bank/ai-import/excel", // Q-06 Excel থেকে যোগ (AI ছাড়া)
   qbPapers: "/staff/question-bank/papers", //    Q-07 প্রশ্নপত্র
   qbTopics: "/staff/question-bank/topics", //    Q-08 অধ্যায়, টপিক ও প্রশ্নের ধরন
 } as const;
@@ -595,6 +597,51 @@ export const qbReviewSettings = {
 } as const;
 
 /**
+ * Q-06 AI দিয়ে প্রশ্ন যোগ আর Excel (D-204: পাতা দেওয়া, "AI দিয়ে পড়ান", স্টুডিওর প্রশ্ন আর সেভ বোতাম স্থির;
+ * বাকি তথ্য admin চাইলে বন্ধ)। Backend এলে admin panel-এর settings API থেকে; সীমার হিসাব AI provider-এর subscription থেকে।
+ */
+export const qbAiSettings = {
+  /** উপরে ধাপের সারি (পাতা দিন → AI পড়ছে → দেখে ঠিক করুন → সেভ) */
+  showSteps: true,
+  /** "জানা থাকলে বেছে দিন" (শ্রেণি, বিষয়, অধ্যায়, টপিক) */
+  showKnownFields: true,
+  /** "কখন লাগবে" (তাড়া নেই / এখনই) */
+  showUrgency: true,
+  /** "AI সীমার কতটা লাগবে" */
+  showLimitEstimate: true,
+  /** "ফোন দিয়ে স্ক্যান" */
+  showScan: true,
+  /** "আগের কাজ" তালিকা */
+  showPreviousJobs: true,
+  /** আগের কাজের সারিতে কে দিয়েছেন */
+  showJobBy: true,
+  /** AI পড়ার সময় পাতা ধরে তালিকা */
+  showPageList: true,
+  /** স্টুডিও: "AI যা মিলিয়ে দেখেছে" */
+  showChecks: true,
+  /** স্টুডিও: প্রশ্নের টপিক / বোর্ড / সাল / কঠিনতা */
+  showQuestionInfo: true,
+  /** স্টুডিও: "নিবিড়ের কাজ" card */
+  showNibirTasks: true,
+  /** নিবিড়কে মুখে বলা (মাইক) */
+  showVoice: true,
+  /** স্টুডিও: "ঠিক আছে"-র তালিকায় প্রথমে কয়টা সারি */
+  okRowsFirst: 4,
+  /** একবারে সর্বোচ্চ কয়টা ছবি */
+  maxImages: 20,
+  /** এক পাতা পড়াতে এ মাসের সীমার কত % ("তাড়া নেই"-এ অর্ধেক, "এখনই"-তে দ্বিগুণ) — mock, আসলে provider-এর দাম থেকে */
+  percentPerPage: 0.32,
+  /** এত % পার হলে Super Admin-কে নোটিফিকেশন */
+  warnPercent: 80,
+  /** Mock: AI এক পাতা পড়তে কত সেকেন্ড নেয় ("এখনই"-তে অর্ধেক) */
+  mockSecondsPerPage: 4,
+  /** Excel: একবারে সর্বোচ্চ কয়টা প্রশ্ন */
+  excelMaxRows: 500,
+  /** Excel যাচাইয়ের এক পাতায় কয়টা সারি */
+  excelRowsPerPage: 10,
+} as const;
+
+/**
  * Q-05 শিক্ষার্থীদের বলা ভুল প্রশ্ন (D-204: প্রশ্ন, ভাগ, "ভুল নেই"/"প্রশ্ন ঠিক করুন", শিক্ষার্থীরা কী ভুল বলেছে আর কখন স্থির)।
  * Backend এলে admin panel-এর settings API থেকে।
  */
@@ -664,4 +711,17 @@ export const qbPaperSettings = {
   showScriptUpload: true,
   /** ভুল উত্তরে কত কাটা যাবে */
   negativeMark: 0.25,
+} as const;
+
+/**
+ * Q-08 অধ্যায়, টপিক ও প্রশ্নের ধরন (Super Admin; spec §১০, D-259)। স্থির: নাম, মুছুন, যোগ, চালু/বন্ধ।
+ * Backend এলে admin panel-এর settings থেকে।
+ */
+export const qbTopicSettings = {
+  /** অধ্যায়ের সারিতে "৫টি টপিক · ২১০টি প্রশ্ন", টপিকের সারিতে প্রশ্নের সংখ্যা */
+  showCounts: true,
+  /** ধরনের তালিকায় ছাঁচ (যেমন "এক উত্তর, ৪ অপশন") */
+  showTemplates: true,
+  /** পার্মানেন্টলি ডিলিটে "কয়টা পরীক্ষায় ব্যবহার হয়েছে" */
+  showUsedInExams: true,
 } as const;

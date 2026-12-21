@@ -3,6 +3,7 @@ import type { QbBankQuestion, QbDifficulty, QbQuestionType, QbSource, QbStatus, 
 import { cookies } from "next/headers";
 import { qbListSettings } from "@/config/site";
 import { MOCK_QB_BANK_COOKIE } from "./question-bank";
+import { getMockQbCatalog, qbTopicPlaces } from "./question-bank-catalog";
 import { hasQbPermission } from "./staff";
 
 // Q-02 সব প্রশ্ন (mock)। Backend এলে `GET /qb/questions?subject=…&page=…` — ছাঁকা, সাজানো আর পাতা ভাগ server-এ,
@@ -248,9 +249,9 @@ export async function getMockQbBankChanges(): Promise<QbBankChanges> {
   }
 }
 
-/** টপিকের id থেকে [বিষয়, অধ্যায়] */
-export function findQbTopicPlace(topicId: string): [string, string] | null {
-  return TOPIC_PLACE[topicId] ?? null;
+/** টপিকের id থেকে [বিষয়, অধ্যায়] (Q-08-এ যোগ করা টপিকসহ; মোছা টপিকে null) */
+export async function findMockQbTopicPlace(topicId: string): Promise<[string, string] | null> {
+  return qbTopicPlaces(await getMockQbCatalog()).get(topicId) ?? null;
 }
 
 /**
@@ -258,12 +259,13 @@ export function findQbTopicPlace(topicId: string): [string, string] | null {
  * সেভ করা ক্রম আগে, তারপর টপিকের নিজের বাকি প্রশ্ন, আর অন্য টপিক থেকে সরিয়ে আনা প্রশ্ন সবার শেষে (Q2-3-এর dialog-এর কথা)।
  */
 export async function getMockQbBank(): Promise<QbBankQuestion[]> {
-  const changes = await getMockQbBankChanges();
+  const [changes, catalog] = await Promise.all([getMockQbBankChanges(), getMockQbCatalog()]);
+  const places = qbTopicPlaces(catalog);
   const list = bank
     .filter((question) => !changes.deleted.includes(question.id))
     .map((question) => {
       const topicId = changes.topics[question.id];
-      const placeOf = topicId ? TOPIC_PLACE[topicId] : undefined;
+      const placeOf = topicId ? places.get(topicId) : undefined;
       return placeOf ? { ...question, topicId, subjectId: placeOf[0], chapterId: placeOf[1] } : { ...question };
     });
   const rank = (question: QbBankQuestion) => {

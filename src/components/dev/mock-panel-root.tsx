@@ -85,6 +85,7 @@ export async function MockPanelRoot() {
           scriptPageError: t("pageFlags.scriptPageError"),
           reviewFail: t("pageFlags.reviewFail"),
           commentFail: t("pageFlags.commentFail"),
+          aiLimitLow: t("pageFlags.aiLimitLow"),
         },
         staffTitle: t("staffTitle"),
         staffHint: t("staffHint"),

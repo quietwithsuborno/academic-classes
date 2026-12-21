@@ -6,7 +6,7 @@ import {
   canDeleteQbQuestion,
   canEditQbQuestion,
   canOrderQbTopic,
-  findQbTopicPlace,
+  findMockQbTopicPlace,
   getMockQbBank,
   getMockQbBankChanges,
   getMockQbTopicQuestions,
@@ -24,7 +24,7 @@ export async function qbMoveQuestions(ids: unknown, topicId: unknown): Promise<Q
   if (!user || !Array.isArray(ids) || ids.length === 0 || ids.length > 200 || typeof topicId !== "string") {
     return { ok: false, reason: "invalid" };
   }
-  const place = findQbTopicPlace(topicId);
+  const place = await findMockQbTopicPlace(topicId);
   const bank = await getMockQbBank();
   const questions = ids.map((id) => bank.find((question) => question.id === id));
   if (!place || questions.some((question) => !question)) return { ok: false, reason: "invalid" };
@@ -78,7 +78,7 @@ export type QbOrderResult = { ok: true } | { ok: false; reason: "invalid" | "per
  */
 export async function qbSaveTopicOrder(topicId: unknown, ids: unknown): Promise<QbOrderResult> {
   const user = await getMockStaff();
-  if (!user || typeof topicId !== "string" || !findQbTopicPlace(topicId) || !Array.isArray(ids)) return { ok: false, reason: "invalid" };
+  if (!user || typeof topicId !== "string" || !(await findMockQbTopicPlace(topicId)) || !Array.isArray(ids)) return { ok: false, reason: "invalid" };
   if (!canOrderQbTopic(user)) return { ok: false, reason: "permission" };
   const current = (await getMockQbTopicQuestions(topicId)).map((question) => question.id);
   const sent = ids.filter((id): id is string => typeof id === "string");

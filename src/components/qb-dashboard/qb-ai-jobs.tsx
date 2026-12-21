@@ -24,7 +24,7 @@ export async function QbAiJobs({ jobs, locale }: { jobs: QbAiJob[]; locale: Loca
       <QbRows label={t("title")}>
         {jobs.map((job) => {
           const pages = job.pageTo - job.pageFrom + 1;
-          const title = t("file", { name: job.fileName, from: n(job.pageFrom), to: n(job.pageTo) });
+          const title = job.source === "images" ? t("images", { n: n(pages) }) : t("file", { name: job.fileName, from: n(job.pageFrom), to: n(job.pageTo) });
           if (job.status === "reading") {
             return (
               <QbRow
@@ -37,7 +37,7 @@ export async function QbAiJobs({ jobs, locale }: { jobs: QbAiJob[]; locale: Loca
                 <p className="text-[15px]">{t("madeSoFar", { count: job.questionsMade, countText: n(job.questionsMade) })}</p>
                 <p className="text-sm text-muted-foreground">{t("keepsRunning")}</p>
                 <div className="flex flex-wrap gap-2">
-                  <Link href={routes.qbAiImport} className={outlineButton}>
+                  <Link href={`${routes.qbAiImport}?job=${job.id}&view=studio`} className={outlineButton}>
                     {t("seeMade")}
                   </Link>
                 </div>
@@ -56,7 +56,7 @@ export async function QbAiJobs({ jobs, locale }: { jobs: QbAiJob[]; locale: Loca
                 <li className="font-semibold text-primary">{t("check", { count: job.checkCount, countText: n(job.checkCount) })}</li>
               </ul>
               <div className="flex flex-wrap gap-2">
-                <Link href={routes.qbAiImport} className={filledButton}>
+                <Link href={`${routes.qbAiImport}?job=${job.id}`} className={filledButton}>
                   {t("openStudio")}
                 </Link>
               </div>

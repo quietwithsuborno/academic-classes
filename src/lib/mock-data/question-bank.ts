@@ -1,8 +1,9 @@
 // প্রশ্নব্যাংকের mock data (Q-01–Q-08)। Backend এলে প্রতিটা function API ডাকবে; type = API-র type।
 
 import { cookies } from "next/headers";
-import type { QbAiJob, QbCatalog, QbDraftQuestion, QbEditableQuestion, QbMyCounts, QbOverview, QbReturnedQuestion, StaffUser } from "@/lib/types";
+import type { QbDraftQuestion, QbEditableQuestion, QbMyCounts, QbOverview, QbReturnedQuestion, StaffUser } from "@/lib/types";
 import { getMockQbReportCounts } from "./question-bank-reports";
+import { getMockQbAiLimit } from "./question-bank-ai";
 import { findMockQbReviewSeed, getMockQbReviewQueue, getMockQbReviewReturned } from "./question-bank-review";
 
 /**
@@ -42,81 +43,8 @@ export async function getMockQbMyCounts(user: StaffUser): Promise<QbMyCounts> {
   return { returned: returned.length, drafts: drafts.length, pending: 12 + sent.size, reports: reports.mine };
 }
 
-/** শ্রেণি → বিষয় → অধ্যায় → টপিক (mock; Q-08-এর data) */
-export async function getMockQbCatalog(): Promise<QbCatalog> {
-  return {
-    classes: [
-      { id: "ssc", name: "এসএসসি (নবম–দশম)" },
-      { id: "hsc", name: "এইচএসসি (একাদশ–দ্বাদশ)" },
-    ],
-    subjects: [
-      {
-        id: "phy1",
-        classId: "hsc",
-        name: "পদার্থবিজ্ঞান ১ম পত্র",
-        chapters: [
-          { id: "phy1-1", name: "১. ভৌতজগৎ ও পরিমাপ", topics: [{ id: "t-measure", name: "পরিমাপ ও একক" }] },
-          {
-            id: "phy1-2",
-            name: "২. ভেক্টর",
-            topics: [
-              { id: "t-resultant", name: "ভেক্টরের লব্ধি" },
-              { id: "t-resolution", name: "ভেক্টরের বিভাজন" },
-              { id: "t-kinds", name: "ভেক্টরের প্রকারভেদ" },
-              { id: "t-river", name: "নদী ও নৌকা" },
-              { id: "t-dot", name: "স্কেলার গুণন" },
-              { id: "t-cross", name: "ভেক্টর গুণন" },
-            ],
-          },
-          {
-            id: "phy1-3",
-            name: "৩. গতিবিদ্যা",
-            topics: [
-              { id: "t-velocity", name: "বেগ ও ত্বরণ" },
-              { id: "t-freefall", name: "পড়ন্ত বস্তু" },
-              { id: "t-projectile", name: "প্রক্ষেপক" },
-            ],
-          },
-          { id: "phy1-4", name: "৪. নিউটনিয়ান বলবিদ্যা", topics: [{ id: "t-newton", name: "নিউটনের সূত্র" }] },
-          { id: "phy1-5", name: "৫. কাজ, শক্তি ও ক্ষমতা", topics: [{ id: "t-energy", name: "শক্তি ও ক্ষমতা" }] },
-          {
-            id: "phy1-10",
-            name: "১০. আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব",
-            topics: [{ id: "t-gas-law", name: "গ্যাসের সূত্র" }],
-          },
-        ],
-      },
-      {
-        id: "phy2",
-        classId: "hsc",
-        name: "পদার্থবিজ্ঞান ২য় পত্র",
-        chapters: [
-          {
-            id: "phy2-3",
-            name: "৩. চল তড়িৎ",
-            topics: [
-              { id: "t-ohm", name: "ওহমের সূত্র" },
-              { id: "t-circuit", name: "রোধ ও বর্তনী" },
-              { id: "t-kirchhoff", name: "কির্শফের সূত্র" },
-            ],
-          },
-        ],
-      },
-      {
-        id: "bio1",
-        classId: "hsc",
-        name: "জীববিজ্ঞান ১ম পত্র",
-        chapters: [{ id: "bio1-1", name: "১. কোষ ও এর গঠন", topics: [{ id: "t-dogma", name: "সেন্ট্রাল ডগমা" }, { id: "t-organelle", name: "কোষ অঙ্গাণু" }] }],
-      },
-      {
-        id: "hmath1",
-        classId: "hsc",
-        name: "উচ্চতর গণিত ১ম পত্র",
-        chapters: [{ id: "hm1-10", name: "১০. যোগজীকরণ", topics: [{ id: "t-definite", name: "নির্দিষ্ট যোগজ" }, { id: "t-substitution", name: "প্রতিস্থাপন" }] }],
-      },
-    ],
-  };
-}
+/** শ্রেণি → বিষয় → অধ্যায় → টপিক: Q-08-এর বদলসহ (`question-bank-catalog.ts`) */
+export { getMockQbCatalog } from "./question-bank-catalog";
 
 const returnedSeed: QbReturnedQuestion[] = [
   {
@@ -221,44 +149,15 @@ export function findMockQbEditable(id: string): QbEditableQuestion | null {
   };
 }
 
-/** Q-01 "AI-এর কাজ": নিজের দেওয়া কাজ, নতুনটা আগে (wireframe Main) */
-export async function getMockQbAiJobs(user: StaffUser): Promise<QbAiJob[]> {
-  void user;
-  return [
-    {
-      id: "job_45",
-      fileName: "[বইয়ের নাম].pdf",
-      pageFrom: 45,
-      pageTo: 50,
-      status: "review",
-      pagesDone: 6,
-      questionsMade: 24,
-      okCount: 21,
-      checkCount: 3,
-    },
-    {
-      id: "job_60",
-      fileName: "[বইয়ের নাম].pdf",
-      pageFrom: 60,
-      pageTo: 69,
-      status: "reading",
-      pagesDone: 3,
-      questionsMade: 11,
-      okCount: 0,
-      checkCount: 0,
-    },
-  ];
-}
-
 /** Q-01 Super Admin-এর overview (mock, wireframe Q01-Home-Admin-এর সংখ্যা) */
 export async function getMockQbOverview(user: StaffUser): Promise<QbOverview> {
-  const { open } = await getMockQbReportCounts(user);
+  const [{ open }, limit] = await Promise.all([getMockQbReportCounts(user), getMockQbAiLimit()]);
   return {
     pending: 30,
     reports: open,
     approved: 2480,
     addedThisMonth: 129,
-    aiUsage: { percent: 62, resetsAt: "2027-01-01T00:00:00+06:00" },
+    aiUsage: { percent: Math.round(limit.usedPercent), resetsAt: limit.resetsAt },
     papers: { papers: 18, onlineExams: 7, students: 1240, topChapter: "পদার্থবিজ্ঞান ১ম পত্র, ২. ভেক্টর" },
     bySubject: [
       { subjectId: "phy1", name: "পদার্থবিজ্ঞান ১ম পত্র", count: 620 },

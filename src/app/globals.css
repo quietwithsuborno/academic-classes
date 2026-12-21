@@ -418,3 +418,56 @@
 .qb-rich .qb-fig[data-state="ok"] .qb-fig-alt {
   display: none;
 }
+
+/* Q-06 ধাপের সারি: দাগ বাঁ থেকে ভরে, টিক ছোট থেকে বড় হয় (শুধু transform, D-39) */
+@keyframes qb-ai-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes qb-ai-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.qb-ai-fill {
+  animation: qb-ai-fill 0.6s ease-out both;
+}
+.qb-ai-pop {
+  animation: qb-ai-pop 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qb-ai-fill,
+  .qb-ai-pop {
+    animation: none;
+  }
+}
+
+/* নিবিড়ের মাইক: "শুনছি…" বার ওঠানামা (শুধু transform, D-39) */
+@keyframes qb-voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.qb-voice-bar {
+  animation: qb-voice-bar 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qb-voice-bar {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}

@@ -6,7 +6,7 @@ import { currentTime } from "@/lib/schedule-format";
 import {
   MOCK_QB_REVIEW_COOKIE,
   QB_RETURN_REASONS,
-  findMockQbBatchSeed,
+  findMockQbBatch,
   findMockQbReviewQuestion,
   getMockQbReviewState,
   type QbReturnReason,
@@ -77,7 +77,7 @@ export async function qbReturnQuestion(id: unknown, why: unknown, note: unknown)
 export async function qbApproveBatch(batchId: unknown, approve: unknown, drop: unknown): Promise<QbReviewResult> {
   const user = await approver();
   if (!user) return { ok: false, reason: "permission" };
-  const batch = typeof batchId === "string" ? findMockQbBatchSeed(batchId) : null;
+  const batch = typeof batchId === "string" ? await findMockQbBatch(batchId) : null;
   if (!batch) return { ok: false, reason: "invalid" };
   const ids = new Set(batch.items.map((item) => item.id));
   const pick = (value: unknown) => (Array.isArray(value) ? value.filter((id): id is string => typeof id === "string" && ids.has(id)) : []);
@@ -98,7 +98,7 @@ export async function qbApproveBatch(batchId: unknown, approve: unknown, drop: u
 export async function qbReturnBatch(batchId: unknown, note: unknown): Promise<QbReviewResult> {
   const user = await approver();
   if (!user) return { ok: false, reason: "permission" };
-  const batch = typeof batchId === "string" ? findMockQbBatchSeed(batchId) : null;
+  const batch = typeof batchId === "string" ? await findMockQbBatch(batchId) : null;
   if (!batch) return { ok: false, reason: "invalid" };
   if (typeof note !== "string" || !note.trim()) return { ok: false, reason: "missing" };
   const state = await getMockQbReviewState();

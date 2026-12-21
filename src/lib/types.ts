@@ -1147,15 +1147,34 @@ export interface QbMyCounts {
   reports: number;
 }
 
+/** Q-06: বইয়ের পাতা কীভাবে এল — ছবি/স্ক্রিনশট, PDF, ফোনে স্ক্যান */
+export type QbAiSource = "images" | "pdf" | "scan";
+
+/** Q-06: AI যে পাতা পড়তে পারেনি, আর কেন */
+export interface QbAiUnreadPage {
+  page: number;
+  reason: "blurry" | "noQuestions";
+}
+
 /** AI দিয়ে প্রশ্ন যোগের একটা কাজ (Q-06): এক ফাইল বা কয়েকটা ছবি */
 export interface QbAiJob {
   id: string;
-  /** "[বইয়ের নাম].pdf" */
+  source: QbAiSource;
+  /** "[বইয়ের নাম].pdf"; ছবি বা স্ক্যান হলে খালি (নাম "৪টি স্ক্রিনশট" লেখা থেকে) */
   fileName: string;
   pageFrom: number;
   pageTo: number;
-  /** reading = AI পড়ছে; review = পড়া শেষ, মানুষের দেখা বাকি */
-  status: "reading" | "review";
+  /** কে দিয়েছেন */
+  by: { id: string; name: string; role: StaffRole };
+  /** কবে দিয়েছেন (ISO) */
+  at: string;
+  /** "এখনই" (সীমা দ্বিগুণ খরচ) */
+  urgent: boolean;
+  /**
+   * reading = AI পড়ছে; review = পড়া শেষ, মানুষের দেখা বাকি;
+   * saved = Super Admin সেভ করেছেন; sent = অনুমোদনে পাঠানো হয়েছে (Q-04)
+   */
+  status: "reading" | "review" | "saved" | "sent";
   /** পড়া শেষ হয়েছে কয় পাতা */
   pagesDone: number;
   /** এ পর্যন্ত কয়টা প্রশ্ন তৈরি */
@@ -1164,6 +1183,23 @@ export interface QbAiJob {
   okCount: number;
   /** সন্দেহ আছে, মানুষকে দেখতে হবে */
   checkCount: number;
+  /** পড়া যায়নি এমন পাতা (নতুন ছবি দেওয়া বা বাদ দেওয়া বাকি) */
+  unread: QbAiUnreadPage[];
+  /** সেভ বা পাঠানো শেষ হলে: কয়টা গেল, কয়টা বাকি থাকল, কয়টা বাদ */
+  result: { saved: number; left: number; removed: number } | null;
+}
+
+/** Q-06 AI-এর ব্যবহার (Super Admin, wireframe Q06-Cost): AI provider-এর subscription-এর সীমা থেকে, টাকায় না (D-251) */
+export interface QbAiUsage {
+  plan: string;
+  /** নতুন মাস কবে শুরু (ISO) */
+  resetsAt: string;
+  /** এ মাসে সীমার কত % ব্যবহার হয়েছে */
+  usedPercent: number;
+  pagesRead: number;
+  questionsMade: number;
+  questionsSaved: number;
+  people: { id: string; name: string; role: StaffRole; pages: number; questions: number; percent: number }[];
 }
 
 /** প্রশ্নের ধরন (ছাঁচ)। পরে Super Admin ধরন যোগ/বন্ধ করবেন (Q08-Types)। MCQ আর সৃজনশীল ছাড়া বাকিগুলো "প্রশ্ন + উত্তর"। */
@@ -1178,6 +1214,17 @@ export type QbQuestionType = "mcq" | "short" | "knowledge" | "comprehension" | "
 export interface QbCatalog {
   classes: { id: string; name: string }[];
   subjects: { id: string; classId: string; name: string; chapters: { id: string; name: string; topics: { id: string; name: string }[] }[] }[];
+}
+
+/** Q-08 প্রশ্নের ধরনের সারি। শুরুর ধরনে `name`/`template` null (UI-র লেখা থেকে); Super Admin-এর যোগ করায় নিজের লেখা */
+export interface QbTypeRow {
+  id: string;
+  custom: boolean;
+  name: string | null;
+  template: string | null;
+  enabled: boolean;
+  /** এই ধরনে bank-এ কয়টা প্রশ্ন (থাকলে মোছা যায় না, শুধু বন্ধ) */
+  count: number;
 }
 
 /** লেখা চলছে বা ফেরত আসা প্রশ্ন (এডিট করা যায় এমন রূপ; API-র প্রশ্নের খসড়া) */

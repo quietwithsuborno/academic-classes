@@ -7,6 +7,7 @@ import { qbWriteSettings } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber, formatYear } from "@/lib/format";
 import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
+import { getMockQbEnabledTypes } from "@/lib/mock-data/question-bank-catalog";
 import { QB_BOARDS } from "@/lib/mock-data/question-bank-list";
 import { getMockQbWriteSource } from "@/lib/mock-data/question-bank-write";
 import { requireStaff, savesDirectly } from "@/lib/mock-data/staff";
@@ -42,7 +43,10 @@ async function QbWriteContent({ searchParams }: { searchParams: PageProps<"/staf
   const tr = await getTranslations("Staff.roles");
   const params = await searchParams;
   const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string).slice(0, 40) : null);
-  const [catalog, source] = await Promise.all([getMockQbCatalog(), getMockQbWriteSource(user, one("edit"), one("copy"))]);
+  const [catalog, source, enabledTypes] = await Promise.all([getMockQbCatalog(), getMockQbWriteSource(user, one("edit"), one("copy")), getMockQbEnabledTypes()]);
+  // Q-08-এ বন্ধ করা ধরন নতুন প্রশ্নে বাছা যায় না; নতুন প্রশ্নের শুরুর ধরন বন্ধ হলে প্রথম চালু ধরন
+  const initial =
+    source.mode !== "edit" && !enabledTypes.includes(source.form.type) && enabledTypes[0] ? { ...source.form, type: enabledTypes[0] } : source.form;
   await connection();
   const thisYear = currentYear();
   const s = qbWriteSettings;
@@ -64,9 +68,10 @@ async function QbWriteContent({ searchParams }: { searchParams: PageProps<"/staf
   return (
     <QbWriteFormView
       key={editing ? source.id : source.mode}
-      initial={source.form}
+      initial={initial}
       editId={editing ? source.id : null}
       options={{
+        types: enabledTypes,
         classes: catalog.classes.map((item) => ({ value: item.id, label: item.name })),
         subjects: catalog.subjects.map((item) => ({ value: item.id, label: item.name, parent: item.classId })),
         chapters: catalog.subjects.flatMap((subject) =>

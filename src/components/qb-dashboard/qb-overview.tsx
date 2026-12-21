@@ -44,9 +44,9 @@ export async function QbOverview({ data, locale }: { data: QbOverviewData; local
       )}
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
-        {/* AI সাবস্ক্রিপশন: পুরো card link (AI খরচের পাতা Q06-Cost আসা পর্যন্ত Q-06) */}
+        {/* AI সাবস্ক্রিপশন: পুরো card link, AI-এর ব্যবহারের পাতায় (Q06-Cost) */}
         {s.showAiUsage && (
-          <Link href={routes.qbAiImport} className={cn(panel, cardHover, focusRing)}>
+          <Link href={routes.qbAiUsage} className={cn(panel, cardHover, focusRing)}>
             <span className="flex items-center justify-between gap-2">
               <h2 className={panelTitle}>{t("ai.title")}</h2>
               <ChevronRightIcon aria-hidden="true" className="size-5 text-muted-foreground" />

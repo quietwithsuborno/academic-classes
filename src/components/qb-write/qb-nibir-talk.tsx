@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ClipboardEvent } from "react";
-import { ImageIcon, SendIcon, XIcon } from "lucide-react";
+import { ImageIcon, MicIcon, SendIcon, XIcon } from "lucide-react";
 import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
 import { NibirFace } from "@/components/question-bank/nibir-face";
 import { closeNibir, sendToNibir, type NibirPin, type NibirProposal } from "@/components/question-bank/nibir-store";
@@ -12,7 +12,8 @@ import { QbRichView } from "./qb-rich-view";
 // - Toolbar-এর "নিবিড়" বোতাম (বা ভাসমান নিবিড়কে ঘরে বসানো) → ঘরের ঠিক নিচে কথার box: "নিবিড় · অপশন খ",
 //   লিখে বা ছবি পেস্ট/বেছে বলা। ভাসমান panel খোলে না (pin-এর `inline`)।
 // - নিবিড়ের উত্তরের সাথে বদলটা ঘরের ভেতরেই: পুরোনো লেখা কাটা, নতুনটা চিহ্নিত; "রাখুন (Tab)" / "আগেরটা (Esc)"।
-// - মুখে বলা (মাইক) Q-06-এর সাথে (wireframe Q06-Voice), এখানে না।
+// - মুখে বলা (wireframe Q06-Voice, Q-06-এ যোগ, Q-03-এও চলে): মাইক চাপলে "শুনছি…", "থামুন" চাপলে বলা কথা লেখার ঘরে
+//   আসে, দেখে নিয়ে পাঠানো (সরাসরি যায় না, ভুল শোনা ঠিক করার সুযোগ)। Mock: নমুনা লেখা; backend এলে speech-to-text।
 // Mock: নিবিড়ের বদল সত্যি AI না (`qbNibirMockEdit`); backend এলে উত্তর আর বদল দুটোই server থেকে।
 
 export type QbNibirLabels = {
@@ -47,6 +48,8 @@ export type QbNibirLabels = {
   /** "{field}-এ বসানো নিবিড়: কথা খুলুন" */
   open: string;
   dropHere: string;
+  /** মুখে বলা (না দিলে মাইক নেই) */
+  voice?: { mic: string; listening: string; hint: string; stop: string; cancel: string; sample: string };
 };
 
 /** ঘরের id থেকে নিবিড়ের ঠিকানা (ভাসমান নিবিড় `data-nibir-target` দেখে চেনে) */
@@ -77,6 +80,7 @@ export function QbNibirTalk({
 }) {
   const [text, setText] = useState("");
   const [attachment, setAttachment] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const titleId = `${pin.targetId}-nibir`;
@@ -175,6 +179,44 @@ export function QbNibirTalk({
             </button>
           </span>
         )}
+        {listening && labels.voice && (
+          <div role="status" className="flex flex-wrap items-center gap-3 rounded-[10px] border border-primary/40 bg-background px-3 py-2">
+            <span aria-hidden="true" className="flex h-6 items-end gap-0.5">
+              {[0, 1, 2, 3, 4].map((bar) => (
+                <span
+                  key={bar}
+                  className="qb-voice-bar h-full w-1 origin-bottom rounded-full bg-primary motion-reduce:animate-none"
+                  style={{ animationDelay: `${bar * 0.12}s` }}
+                />
+              ))}
+            </span>
+            <span className="min-w-0 flex-1 text-sm">
+              <b className="block">{labels.voice.listening}</b>
+              <span className="text-muted-foreground">{labels.voice.hint}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setText((value) => (value.trim() ? `${value.trim()} ${labels.voice?.sample ?? ""}` : (labels.voice?.sample ?? "")));
+                setListening(false);
+                inputRef.current?.focus();
+              }}
+              className={cn(filledButton, "shrink-0")}
+            >
+              {labels.voice.stop}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setListening(false);
+                inputRef.current?.focus();
+              }}
+              className={cn(outlineButton, "shrink-0")}
+            >
+              {labels.voice.cancel}
+            </button>
+          </div>
+        )}
         <div className="flex items-center gap-2">
           <input
             ref={inputRef}
@@ -194,6 +236,21 @@ export function QbNibirTalk({
           >
             <ImageIcon aria-hidden="true" className="size-[18px]" />
           </button>
+          {labels.voice && (
+            <button
+              type="button"
+              onClick={() => setListening(true)}
+              aria-label={labels.voice.mic}
+              aria-pressed={listening}
+              className={cn(
+                "flex size-11 shrink-0 items-center justify-center rounded-[10px] border bg-background hover:bg-accent",
+                listening && "border-primary text-primary",
+                focusRing
+              )}
+            >
+              <MicIcon aria-hidden="true" className="size-[18px]" />
+            </button>
+          )}
           <input
             ref={fileRef}
             type="file"

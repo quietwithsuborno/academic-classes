@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import type { QbReturnedQuestion, QbReviewBatch, QbReviewQuestion, StaffRole, StaffUser } from "@/lib/types";
+import { getMockQbAiSentBatches } from "./question-bank-ai";
 import { getMockQbReportFixesForReview } from "./question-bank-reports";
 import { mockStaffUsers } from "./staff";
 
@@ -401,7 +402,7 @@ export type QbReviewQueue = {
 /** অনুমোদনের তালিকা: যা এখনো অনুমোদন বা ফেরত হয়নি; আলাদা প্রশ্ন পুরোনোটা আগে (অপেক্ষার ক্রমে) */
 export async function getMockQbReviewQueue(user: StaffUser): Promise<QbReviewQueue> {
   void user; // Backend: Super Admin-এর সব, বাকিদের দায়িত্বের বিষয়
-  const [state, reportFixes] = await Promise.all([getMockQbReviewState(), getMockQbReportFixesForReview()]);
+  const [state, reportFixes, aiBatches] = await Promise.all([getMockQbReviewState(), getMockQbReportFixesForReview(), getMockQbAiSentBatches()]);
   const done = new Set([...state.a, ...state.r.map((item) => item.id)]);
   // Q-05-এ Super Admin ছাড়া কেউ ঠিক করলে সেটাও বদলানো প্রশ্ন হিসেবে এখানে (লেখা আগেই HTML)
   const questions = [
@@ -411,11 +412,12 @@ export async function getMockQbReviewQueue(user: StaffUser): Promise<QbReviewQue
     ...reportFixes.filter((question) => !done.has(question.id)),
   ]
     .sort((a, b) => a.sentAt.localeCompare(b.sentAt));
-  const batches = batchSeed
+  // Q-06 থেকে পাঠানো ব্যাচের লেখা আগেই HTML (স্টুডিওর বদলসহ), তাই `toHtml` শুধু seed-এ
+  const batches = [...batchSeed.map((batch) => ({ ...batch, items: batch.items.map(toHtml) })), ...aiBatches]
     .filter((batch) => !state.br.includes(batch.id))
     .map((batch) => {
       const handled = new Set([...(state.b[batch.id]?.a ?? []), ...(state.b[batch.id]?.d ?? [])]);
-      return { ...batch, items: batch.items.filter((entry) => !handled.has(entry.id)).map(toHtml) };
+      return { ...batch, items: batch.items.filter((entry) => !handled.has(entry.id)) };
     })
     .filter((batch) => batch.items.length > 0);
   return { questions, batches };
@@ -435,6 +437,10 @@ export async function findMockQbReviewQuestion(id: string): Promise<QbReviewQues
 }
 export function findMockQbBatchSeed(id: string) {
   return batchSeed.find((batch) => batch.id === id) ?? null;
+}
+/** Seed বা Q-06 থেকে পাঠানো ব্যাচ (server action-এ যাচাই) */
+export async function findMockQbBatch(id: string): Promise<QbReviewBatch | null> {
+  return findMockQbBatchSeed(id) ?? (await getMockQbAiSentBatches()).find((batch) => batch.id === id) ?? null;
 }
 
 /**

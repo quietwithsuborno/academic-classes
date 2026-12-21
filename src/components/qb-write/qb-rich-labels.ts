@@ -114,6 +114,14 @@ export async function getQbRichLabels(digits: string): Promise<QbRichLabels> {
       place: t.raw("nibir.place") as string,
       open: t.raw("nibir.open") as string,
       dropHere: t("nibir.dropHere"),
+      voice: {
+        mic: t("nibir.mic"),
+        listening: t("nibir.listening"),
+        hint: t("nibir.voiceHint"),
+        stop: t("nibir.voiceStop"),
+        cancel: t("nibir.voiceCancel"),
+        sample: t("nibir.voiceSample"),
+      },
     },
   };
 }

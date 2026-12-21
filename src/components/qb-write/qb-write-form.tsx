@@ -76,7 +76,8 @@ export function QbWriteFormView({
   initial: QbWriteForm;
   /** Q-02 থেকে "বদলান" হলে প্রশ্নের id */
   editId: string | null;
-  options: { classes: Option[]; subjects: Option[]; chapters: Option[]; topics: Option[]; boards: Option[]; years: Option[]; difficulties: Option[] };
+  /** Q-08-এ চালু ধরন (বন্ধগুলো লেখার সময় দেখায় না; এডিটের প্রশ্নের নিজের ধরন তবু থাকে) */
+  options: { types: QbQuestionType[]; classes: Option[]; subjects: Option[]; chapters: Option[]; topics: Option[]; boards: Option[]; years: Option[]; difficulties: Option[] };
   labels: QbWriteLabels;
 }) {
   const router = useRouter();
@@ -160,7 +161,10 @@ export function QbWriteFormView({
     answer: optionAnswer === null ? form.explanation : (form.options[optionAnswer] ?? ""),
   };
 
-  const moreType = QB_MORE_TYPES.includes(form.type) ? form.type : null;
+  const shownType = (type: QbQuestionType) => options.types.includes(type) || type === initial.type;
+  const mainTypes = QB_MAIN_TYPES.filter(shownType);
+  const moreTypes = QB_MORE_TYPES.filter(shownType);
+  const moreType = moreTypes.includes(form.type) ? form.type : null;
   const fl = labels.meta;
 
   return (
@@ -217,7 +221,7 @@ export function QbWriteFormView({
         {/* বাঁয়ে: লেখা */}
         <div className="flex min-w-0 flex-[3_1_460px] flex-col gap-5">
           <div role="group" aria-label={labels.typesLabel} className="flex flex-wrap gap-2">
-            {QB_MAIN_TYPES.map((type) => (
+            {mainTypes.map((type) => (
               <TypeButton key={type} active={form.type === type} aria-pressed={form.type === type} onClick={() => set("type", type)}>
                 {labels.types[type]}
               </TypeButton>
@@ -236,7 +240,7 @@ export function QbWriteFormView({
                   className="z-50 w-[min(340px,calc(100vw-32px))] rounded-[10px] border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
                 >
                   <DropdownMenu.RadioGroup value={form.type} onValueChange={(value) => set("type", value as QbQuestionType)}>
-                    {[...QB_MAIN_TYPES, ...QB_MORE_TYPES].map((type) => (
+                    {[...mainTypes, ...moreTypes].map((type) => (
                       <DropdownMenu.RadioItem
                         key={type}
                         value={type}
@@ -259,7 +263,7 @@ export function QbWriteFormView({
                   {labels.manageTypes && (
                     <DropdownMenu.Item asChild>
                       <Link
-                        href={routes.qbTopics}
+                        href={`${routes.qbTopics}?view=types`}
                         className="flex min-h-11 items-center gap-2 rounded-md px-3 text-[15px] font-semibold text-primary outline-none data-[highlighted]:bg-secondary"
                       >
                         <PlusIcon aria-hidden="true" className="size-4" />
