@@ -380,3 +380,41 @@
 .qb-eq-empty {
   color: var(--muted-foreground);
 }
+
+/* Q-03 ছবি বা গ্রাফ (Q3-5, `src/lib/qb-figure.ts`): ঘরে বসানো ছবি। ছবি আসা পর্যন্ত বা না এলে
+   "ছবি না এলে শিক্ষার্থী যা দেখবে" লেখাটা দেখায় (data-state loading / broken), এলে শুধু ছবি (ok)। @layer-এর বাইরে। */
+.qb-rich .qb-fig {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0.25rem 0.125rem;
+  border-radius: 0.375rem;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.qb-rich .qb-fig img {
+  display: block;
+  max-width: 100%;
+  max-height: 20rem;
+  height: auto;
+  border-radius: 0.375rem;
+}
+.qb-rich .qb-fig:hover {
+  outline: 2px solid var(--accent-foreground);
+  outline-offset: 2px;
+}
+.qb-rich .qb-fig:not([data-state="ok"]) img {
+  display: none;
+}
+.qb-rich .qb-fig-alt {
+  display: block;
+  max-width: 24rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.375rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.875em;
+}
+.qb-rich .qb-fig[data-state="ok"] .qb-fig-alt {
+  display: none;
+}

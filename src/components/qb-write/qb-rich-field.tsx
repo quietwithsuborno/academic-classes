@@ -2,26 +2,33 @@
 
 import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { Dialog } from "radix-ui";
-import { TableIcon, XIcon } from "lucide-react";
+import { ImageIcon, TableIcon, XIcon } from "lucide-react";
 import { focusRing, outlineButton } from "@/components/common/buttons";
 import { qbWriteSettings } from "@/config/site";
+import { qbFigureDecode, qbFigureEncode, type QbFigure } from "@/lib/qb-figure";
+import { qbLoadImage } from "@/lib/qb-image";
 import { qbMathDecode, qbMathEncode, qbMathToMathML, type QbMathRow } from "@/lib/qb-math";
 import { cn } from "@/lib/utils";
 import { QbEquationEditor, type QbEqLabels } from "./qb-equation-editor";
+import { QbFigureDialog, type QbFigLabels, type QbFigMode, type QbFigOpen } from "./qb-figure-dialog";
 
 // Q-03 প্রতিটা ঘরের editor (Q3-3, spec §২.৫, wireframe Q03-MCQ-এর "অপশন খ")।
 // - ঘরে focus এলে মাথায় ছোট toolbar: ফন্ট, মোটা, বাঁকা, নিচে দাগ, উপরে ছোট, নিচে ছোট, টেবিল;
-//   ডানে "কার্সর যেখানে, সেখানেই বসবে"। ছবি বা গ্রাফ (Q3-5), নিবিড় (Q3-6) পরের ধাপে এই সারিতেই।
+//   ডানে "কার্সর যেখানে, সেখানেই বসবে"। নিবিড় (Q3-6) পরের ধাপে এই সারিতেই।
 // - সমীকরণ (Q3-4, wireframe Q03-Inline-Eq): "√x সমীকরণ" চাপলে ঘরের ঠিক নিচে ছোট panel (`QbEquationEditor`),
 //   "বড় করে খুলুন" চাপলে dialog। বসে কার্সরের জায়গায়, `<span data-eq contenteditable=false>` হিসেবে (ভেতরে MathML);
 //   বসানো সমীকরণে চাপলে আবার panel খোলে, বদলে "বদলান"। Server ভেতরের MathML বাদ দিয়ে শুধু গঠন রাখে, তাই ঘরে
 //   লেখা বসানোর পর খালি `data-eq` span-গুলো আবার MathML দিয়ে ভরা হয় (`fillEquations`)।
+// - ছবি বা গ্রাফ (Q3-5, wireframe Q03-Graph): toolbar-এর বোতাম, বা ঘরে সরাসরি ছবি পেস্ট/টেনে আনা → dialog
+//   (`QbFigureDialog`: কাটা, পরিষ্কার, "ছবি না এলে" লেখা)। বসে কার্সরের জায়গায় `<span data-fig contenteditable=false>`
+//   হিসেবে (ভেতরে `<img>` আর "ছবি না এলে" লেখা — ছবি আসা পর্যন্ত বা না এলে লেখাটা দেখায়)। চাপলে আবার dialog।
+//   Server ভেতরের `<img>` বাদ দেয়, তাই সমীকরণের মতোই ঘরে বসানোর পর আবার ভরা হয় (`fillEmbeds`)।
 // - contenteditable; লেখা `onChange`-এ HTML হয়ে যায়, server `sanitizeQbRich` দিয়ে পরিষ্কার করে।
 // - Toolbar ঘরের ভেতরে (focus-within), তাই toolbar-এ গেলেও খোলা থাকে। বোতাম mouse-এ চাপলে ঘরের focus আর
 //   কার্সর যায় না (`onMouseDown` preventDefault); keyboard দিয়ে গেলে শেষ কার্সর মনে রাখা থাকে, কাজের আগে ফেরত।
 // - Mouse/keyboard দিয়ে বাছা লেখায় B/I/U ইত্যাদি `document.execCommand` দিয়ে (পুরোনো API, কিন্তু সব browser-এ
 //   চলে, undo-ও কাজ করে; নতুন package লাগে না)। ফন্ট নিজে span দিয়ে মোড়ানো (execCommand-এর `<font>` না)।
-// - Paste আর টেনে আনা: শুধু লেখা (বাইরের রং/ফন্ট/HTML আসে না); ছবি paste Q3-5-এ।
+// - Paste আর টেনে আনা: শুধু লেখা (বাইরের রং/ফন্ট/HTML আসে না); ছবি হলে ছবির dialog।
 
 export type QbRichLabels = {
   font: string;
@@ -40,6 +47,7 @@ export type QbRichLabels = {
   digits: string;
   equation: string;
   eq: QbEqLabels;
+  figure: QbFigLabels;
 };
 
 /** ঘরের ভেতরে সমীকরণের span: গঠন থেকে MathML, চাপা যায় কিন্তু ভেতরে লেখা যায় না */
@@ -52,12 +60,44 @@ function equationNode(row: QbMathRow) {
   return span;
 }
 
-/** server থেকে আসা খালি `data-eq` span ভরা (ভুল গঠন হলে বাদ) */
-function fillEquations(element: HTMLElement) {
+/**
+ * ঘরের ভেতরে ছবি: ছবি আসা পর্যন্ত (বা না এলে) "ছবি না এলে শিক্ষার্থী যা দেখবে" লেখা, এলে শুধু ছবি
+ * (`data-state` loading → ok / broken, CSS `globals.css`-এর `.qb-fig`)। `fallback`: লেখা খালি থাকলে যা দেখায়।
+ */
+function figureNode(figure: QbFigure, fallback: string) {
+  const span = document.createElement("span");
+  span.dataset.fig = qbFigureEncode(figure);
+  span.dataset.state = "loading";
+  span.contentEditable = "false";
+  span.className = "qb-fig";
+  span.setAttribute("role", "img");
+  span.setAttribute("aria-label", figure.alt || fallback);
+  // DOM-এ বানানো (JSX না), browser-এর নিজের ছবি; screen reader পড়ে বাইরের span-এর aria-label
+  const image = document.createElement("img");
+  image.alt = "";
+  image.decoding = "async";
+  image.addEventListener("load", () => (span.dataset.state = "ok"));
+  image.addEventListener("error", () => (span.dataset.state = "broken"));
+  image.src = figure.src;
+  const text = document.createElement("span");
+  text.className = "qb-fig-alt";
+  text.textContent = figure.alt || fallback;
+  span.append(image, text);
+  return span;
+}
+
+/** server থেকে আসা খালি `data-eq` / `data-fig` span ভরা (ভুল গঠন হলে বাদ) */
+function fillEmbeds(element: HTMLElement, fallback: string) {
   element.querySelectorAll<HTMLElement>("span[data-eq]").forEach((span) => {
     if (span.querySelector("math")) return;
     const row = qbMathDecode(span.dataset.eq ?? "");
     if (row) span.replaceWith(equationNode(row));
+    else span.remove();
+  });
+  element.querySelectorAll<HTMLElement>("span[data-fig]").forEach((span) => {
+    if (span.querySelector("img")) return;
+    const figure = qbFigureDecode(span.dataset.fig ?? "");
+    if (figure) span.replaceWith(figureNode(figure, fallback));
     else span.remove();
   });
 }
@@ -117,6 +157,10 @@ export function QbRichField({
   } | null>(null);
   /** যে বসানো সমীকরণ বদলানো হচ্ছে (নতুন হলে null) */
   const editingEq = useRef<HTMLElement | null>(null);
+  /** ছবির dialog (খোলা থাকলে তার শুরুর অবস্থা) আর যে বসানো ছবি বদলানো হচ্ছে */
+  const [figure, setFigure] = useState<QbFigOpen | null>(null);
+  const editingFig = useRef<HTMLElement | null>(null);
+  const figureKey = useRef(0);
 
   // বাইরে থেকে লেখা বদলালে (প্রথম খোলা, পাঠানোর পর খালি, অপশন বাদ দিলে পরেরটা সরে আসা) ঘরে বসানো।
   // লেখার সময় value = ঘরের নিজের HTML, তাই কিছু হয় না, কার্সরও নড়ে না।
@@ -124,9 +168,9 @@ export function QbRichField({
     const element = editor.current;
     if (element && element.innerHTML !== value) {
       element.innerHTML = value;
-      fillEquations(element);
+      fillEmbeds(element, labels.figure.button);
     }
-  }, [value]);
+  }, [value, labels.figure.button]);
 
   const emit = () => {
     if (editor.current) onChange(editor.current.innerHTML);
@@ -252,18 +296,22 @@ export function QbRichField({
     setEquation((current) => ({ where, initial, editing: initial !== null, key: (current?.key ?? 0) + 1 }));
   };
 
-  /** নতুন সমীকরণ কার্সরের জায়গায় (বা বদলানো হলে আগেরটার জায়গায়), তারপর কার্সর ঠিক পরে */
-  const placeEquation = (row: QbMathRow) => {
+  /**
+   * সমীকরণ/ছবি কার্সরের জায়গায় (বা বদলানো হলে আগেরটার জায়গায়), তারপর কার্সর ঠিক পরে; বসানো গেলে true।
+   * জায়গাটা মনে রাখা কার্সর (`saved`) থেকে, browser-এর এখনকার selection থেকে না: dialog খোলা থাকলে তার focus trap
+   * selection dialog-এর ভেতরে টেনে রাখে, তখন selection ধরলে জিনিসটা ঘরের বাইরে চলে যেত (Q3-5-এ দেখা)।
+   */
+  const placeInline = (node: HTMLElement, old: HTMLElement | null) => {
     const element = editor.current;
-    if (!element) return;
-    const node = equationNode(row);
-    const old = editingEq.current;
+    if (!element) return false;
     if (old && element.contains(old)) old.replaceWith(node);
     else {
-      restore();
-      const selection = document.getSelection();
-      if (!selection?.rangeCount) return;
-      const range = selection.getRangeAt(0);
+      let range = saved.current;
+      if (!range || !element.contains(range.startContainer)) {
+        range = document.createRange();
+        range.selectNodeContents(element);
+        range.collapse(false);
+      }
       range.deleteContents();
       range.insertNode(node);
     }
@@ -277,10 +325,59 @@ export function QbRichField({
     after.collapse(true);
     document.getSelection()?.removeAllRanges();
     document.getSelection()?.addRange(after);
+    return true;
+  };
+
+  const placeEquation = (row: QbMathRow) => {
+    if (!placeInline(equationNode(row), editingEq.current)) return;
     editingEq.current = null;
     setEquation(null);
     emit();
     remember();
+  };
+
+  // ---------- ছবি বা গ্রাফ ----------
+  const showFigure = (open: Omit<QbFigOpen, "key">) => {
+    setEquation(null);
+    setTableOpen(false);
+    figureKey.current += 1;
+    setFigure({ ...open, key: figureKey.current });
+  };
+
+  /** ঘরে পেস্ট/টেনে আনা ছবি নিয়ে dialog */
+  const figureFromFile = async (file: File, mode: QbFigMode) => {
+    editingFig.current = null;
+    const source = await qbLoadImage(file, qbWriteSettings.figureMaxSide);
+    showFigure({ mode, source, alt: "", editing: false, error: source ? null : labels.figure.notImage });
+  };
+
+  /** বসানো ছবিতে চাপলে: সেই ছবি আর লেখা নিয়ে dialog (ছবি আর পাওয়া না গেলে নতুন করে দিতে বলা) */
+  const editFigure = async (holder: HTMLElement) => {
+    editingFig.current = holder;
+    const current = qbFigureDecode(holder.dataset.fig ?? "");
+    let source: HTMLCanvasElement | null = null;
+    if (current) {
+      try {
+        source = await qbLoadImage(await (await fetch(current.src)).blob(), qbWriteSettings.figureMaxSide);
+      } catch {
+        source = null;
+      }
+    }
+    showFigure({ mode: "computer", source, alt: current?.alt ?? "", editing: true, error: source ? null : labels.figure.lost });
+  };
+
+  const placeFigure = (value: QbFigure) => {
+    if (!placeInline(figureNode(value, labels.figure.button), editingFig.current)) return;
+    editingFig.current = null;
+    setFigure(null);
+    emit();
+    remember();
+  };
+
+  // কার্সর ফেরত dialog বন্ধ হওয়ার পরে (`returnFocus`), এখানে না
+  const closeFigure = () => {
+    editingFig.current = null;
+    setFigure(null);
   };
 
   const closeEquation = () => {
@@ -289,25 +386,40 @@ export function QbRichField({
     restore();
   };
 
-  /** বসানো সমীকরণে চাপলে বদলানোর panel */
+  /** বসানো সমীকরণে চাপলে বদলানোর panel, ছবিতে চাপলে ছবির dialog */
   const onEditorClick = (event: MouseEvent<HTMLDivElement>) => {
+    const picture = (event.target as Element).closest<HTMLElement>("[data-fig]");
+    if (picture && editor.current?.contains(picture)) {
+      remember();
+      void editFigure(picture);
+      return;
+    }
     const holder = (event.target as Element).closest<HTMLElement>("[data-eq]");
     if (!holder || !editor.current?.contains(holder)) return;
     editingEq.current = holder;
     openEquation(qbMathDecode(holder.dataset.eq ?? ""));
   };
 
+  const imageIn = (files: FileList) => [...files].find((file) => file.type.startsWith("image/"));
+
   const onPaste = (event: ClipboardEvent<HTMLDivElement>) => {
     event.preventDefault();
+    const image = imageIn(event.clipboardData.files);
+    if (image) {
+      remember();
+      void figureFromFile(image, "paste");
+      return;
+    }
     const text = event.clipboardData.getData("text/plain");
     document.execCommand("insertText", false, multiline ? text : text.replace(/\s*\n\s*/g, " "));
   };
 
-  // টেনে আনা লেখাও শুধু লেখা হিসেবে (বাইরের পাতার HTML/ছবি ঢোকে না; ছবি Q3-5-এ নিজের পথে)
+  // টেনে আনা লেখাও শুধু লেখা হিসেবে (বাইরের পাতার HTML ঢোকে না); ছবির file হলে ছাড়ার জায়গায় ছবির dialog
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
+    const image = imageIn(event.dataTransfer.files);
     const text = event.dataTransfer.getData("text/plain");
-    if (!text) return;
+    if (!image && !text) return;
     const point = document.caretPositionFromPoint?.(event.clientX, event.clientY);
     if (point) {
       const range = document.createRange();
@@ -315,6 +427,11 @@ export function QbRichField({
       range.collapse(true);
       document.getSelection()?.removeAllRanges();
       document.getSelection()?.addRange(range);
+    }
+    if (image) {
+      remember();
+      void figureFromFile(image, "computer");
+      return;
     }
     document.execCommand("insertText", false, multiline ? text : text.replace(/\s*\n\s*/g, " "));
   };
@@ -384,6 +501,20 @@ export function QbRichField({
             √x
           </span>
           {labels.equation}
+        </button>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onMouseDown={keep}
+          onClick={() => {
+            remember();
+            editingFig.current = null;
+            showFigure({ mode: "paste", source: null, alt: "", editing: false, error: null });
+          }}
+          className={tool}
+        >
+          <ImageIcon aria-hidden="true" className="size-[18px]" />
+          {labels.figure.button}
         </button>
         <button
           type="button"
@@ -478,6 +609,7 @@ export function QbRichField({
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+      <QbFigureDialog state={figure} labels={labels.figure} onInsert={placeFigure} onClose={closeFigure} returnFocus={restore} />
     </div>
   );
 }

@@ -2426,6 +2426,44 @@
       "cancel": "Cancel",
       "insert": "Insert",
       "update": "Update"
+    },
+    "fig": {
+      "button": "Image or graph",
+      "title": "Insert an image or graph",
+      "editTitle": "Change the image or graph",
+      "close": "Close",
+      "sources": "Where from",
+      "paste": "Paste a screenshot (Ctrl + V)",
+      "book": "Cut from a book page",
+      "computer": "From computer",
+      "pasteZone": "Press Ctrl + V here",
+      "pasteHint": "Take a screenshot first (Win + Shift + S on Windows), then paste it here.",
+      "bookPick": "Add a page photo",
+      "bookHint": "A book page photographed on a phone or scanned. Then drag the corners to keep only the part you need.",
+      "computerPick": "Choose an image",
+      "computerHint": "An image saved on your computer (PNG, JPG). You can crop it afterwards if needed.",
+      "sourceBook": "Book page · drag the corners to crop",
+      "sourceOther": "Your image · drag the corners to crop if needed",
+      "corners": [
+        "Top left corner, move with the arrow keys",
+        "Top right corner, move with the arrow keys",
+        "Bottom left corner, move with the arrow keys",
+        "Bottom right corner, move with the arrow keys"
+      ],
+      "moveFrame": "Drag to move the crop area",
+      "another": "Another image",
+      "result": "How it will look in the question",
+      "clean": "Remove paper marks and shadows",
+      "straighten": "Straighten if tilted",
+      "alt": "What students see if the image doesn't load",
+      "altPlaceholder": "E.g. graph of y = x² − 4, crossing the x-axis at (−2, 0) and (2, 0)",
+      "note": "The graph goes in exactly as it is in the book. It is not redrawn.",
+      "cancel": "Cancel",
+      "insert": "Insert into question",
+      "update": "Update",
+      "notImage": "This isn't an image, or it couldn't be opened. Use a PNG or JPG.",
+      "noImage": "There's no image in what you copied. Take a screenshot first.",
+      "lost": "The earlier image is no longer available. Add it again; the text is kept."
     }
   }
 }
