@@ -111,7 +111,8 @@ export function NibirMascot({ labels }: { labels: NibirMascotLabels }) {
     if (target?.dataset.nibirTarget) {
       // ঘরে বসল: ভাসমান নিবিড় নিজের জায়গায় ফেরে, ঘরের কোণে নম্বরসহ মুখ
       element.style.transform = "";
-      placeNibir(target.dataset.nibirTarget, target.dataset.nibirLabel ?? "");
+      // ঘর নিজে কথার box দেখালে (`data-nibir-inline`, Q-07-এর প্রিভিউ) ভাসমান panel না
+      placeNibir(target.dataset.nibirTarget, target.dataset.nibirLabel ?? "", undefined, target.dataset.nibirInline !== undefined);
       return;
     }
     const rect = element.getBoundingClientRect();

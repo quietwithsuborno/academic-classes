@@ -64,12 +64,15 @@ export function QbNibirTalk({
   pin,
   labels,
   makeProposal,
+  makeReply,
   onClose,
 }: {
   pin: NibirPin;
   labels: QbNibirLabels;
-  /** পাঠানোর সময় ঘরের এখনকার লেখা থেকে নিবিড়ের (mock) বদল */
-  makeProposal: () => NibirProposal;
+  /** পাঠানোর সময় ঘরের এখনকার লেখা (আর যা বলা হলো) থেকে নিবিড়ের (mock) বদল; null = বদল নেই */
+  makeProposal: (said: string) => NibirProposal | null;
+  /** যা বলা হলো তার উত্তর (না দিলে `labels.reply`); `makeProposal`-এর পরে ডাকা হয় (Q-07: কোন প্রশ্নে বদলাল) */
+  makeReply?: (said: string) => string;
   onClose: () => void;
 }) {
   const [text, setText] = useState("");
@@ -85,7 +88,8 @@ export function QbNibirTalk({
 
   const send = () => {
     if (pin.thinking || (!text.trim() && !attachment)) return;
-    sendToNibir(pin.targetId, text, labels.reply, { attachment: attachment ?? undefined, proposal: makeProposal() });
+    const proposal = makeProposal(text) ?? undefined;
+    sendToNibir(pin.targetId, text, makeReply?.(text) ?? labels.reply, { attachment: attachment ?? undefined, proposal });
     setText("");
     setAttachment(null);
   };

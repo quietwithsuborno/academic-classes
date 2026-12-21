@@ -1384,3 +1384,94 @@ export interface QbReportedQuestion extends QbReviewContent {
   /** null = ঠিক করা বাকি */
   resolution: QbReportResolution | null;
 }
+
+// ---------- Q-07 প্রশ্নপত্র ----------
+
+/** এক ধরনের প্রশ্ন কয়টা (Q07-Rules-এর "কেমন প্রশ্ন"-এর একটা সারি) */
+export interface QbPaperTypeRule {
+  type: QbQuestionType;
+  count: number;
+  /** প্রতিটায় নম্বর */
+  marks: number;
+  /** সৃজনশীল: কয়টার উত্তর দিতে হবে (না হলে null = সবগুলো) */
+  answer: number | null;
+}
+
+/** প্রশ্নপত্রের নিয়ম (`POST /qb/papers` — system bank থেকে বাছে) */
+export interface QbPaperRules {
+  classId: string;
+  subjectId: string;
+  chapterIds: string[];
+  /** বাছা টপিক (খালি = বাছা অধ্যায়ের সব টপিক) */
+  topicIds: string[];
+  types: QbPaperTypeRule[];
+  /** কঠিনতার ভাগ (%), যোগফল ১০০ */
+  mix: { easy: number; medium: number; hard: number };
+  /** আমার আগের পরীক্ষায় আসা প্রশ্ন বাদ */
+  skipMine: boolean;
+  /** বোর্ডের প্রশ্ন আগে */
+  boardFirst: boolean;
+  /** প্রতি টপিক থেকে অন্তত একটা */
+  eachTopic: boolean;
+}
+
+/** প্রশ্নপত্রে যাওয়ার মতো bank-এর প্রশ্ন (অনুমোদিত; লেখা HTML) */
+export interface QbPaperQuestion extends QbReviewContent {
+  id: string;
+  type: QbQuestionType;
+  subjectId: string;
+  chapterId: string;
+  topicId: string;
+  difficulty: QbDifficulty;
+  board: string | null;
+  year: number | null;
+}
+
+/** প্রশ্নপত্রের একটা অংশ (MCQ, সৃজনশীল …): বাছা প্রশ্নের id, ক্রমে */
+export interface QbPaperSection {
+  type: QbQuestionType;
+  marks: number;
+  answer: number | null;
+  ids: string[];
+  /** "বদলে দিন" বা নিবিড়ে বদলানো (চিহ্ন দেখায়) */
+  replaced: string[];
+}
+
+/** অনলাইন পরীক্ষার ফল কখন */
+export type QbExamResultWhen = "instant" | "afterEnd" | "manual";
+
+/** অনলাইন পরীক্ষা (Q07-Publish); প্রকাশে প্রশ্নপত্রের কপি রাখা হয় (D-250) */
+export interface QbOnlineExam {
+  status: "draft" | "published";
+  name: string;
+  batchId: string;
+  /** "2026-12-22" (বাংলাদেশের দিন) */
+  date: string;
+  /** "10:00" */
+  start: string;
+  /** মিনিট */
+  duration: number;
+  /** শুরুর কত মিনিট পর পর্যন্ত শুরু করা যায় */
+  late: number;
+  result: QbExamResultWhen;
+  negative: boolean;
+  shuffle: boolean;
+  scriptUpload: boolean;
+}
+
+/** তৈরি প্রশ্নপত্র (mock-এ একটাই খসড়া; backend-এ `GET /qb/papers/:id`) */
+export interface QbPaper {
+  title: string;
+  rules: QbPaperRules;
+  sections: QbPaperSection[];
+  answerKey: boolean;
+  sets: boolean;
+  exam: QbOnlineExam | null;
+}
+
+/** কোন ব্যাচের শিক্ষার্থীরা পরীক্ষা দেবে */
+export interface QbExamBatch {
+  id: string;
+  name: string;
+  students: number;
+}

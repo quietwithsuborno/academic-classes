@@ -32,6 +32,7 @@ import { MOCK_STUDY_COOKIE_PREFIX } from "./study-state";
 import { MOCK_PROFILE_COOKIE, mockProfileSeed } from "./profile";
 import { MOCK_STAFF_COOKIE } from "./staff";
 import { MOCK_QB_BANK_COOKIE, MOCK_QB_SENT_COOKIE } from "./question-bank";
+import { MOCK_QB_PAPERS_COOKIE } from "./question-bank-papers";
 import { MOCK_QB_REPORTS_COOKIE } from "./question-bank-reports";
 import { MOCK_QB_REVIEW_COOKIE } from "./question-bank-review";
 
@@ -93,5 +94,5 @@ export async function clearMockAccountCookies() {
 export async function clearAllMockCookies() {
   await clearMockAccountCookies();
   const store = await cookies();
-  for (const name of [MOCK_DEVICE_CHANGES_COOKIE, MOCK_LOGIN_AS_COOKIE, MOCK_DEVICE_LIMIT_COOKIE, MOCK_LIVE_COOKIE, MOCK_PURCHASE_COOKIE, MOCK_PAGES_COOKIE, MOCK_STAFF_COOKIE, MOCK_QB_SENT_COOKIE, MOCK_QB_BANK_COOKIE, MOCK_QB_REVIEW_COOKIE, MOCK_QB_REPORTS_COOKIE]) store.delete(name);
+  for (const name of [MOCK_DEVICE_CHANGES_COOKIE, MOCK_LOGIN_AS_COOKIE, MOCK_DEVICE_LIMIT_COOKIE, MOCK_LIVE_COOKIE, MOCK_PURCHASE_COOKIE, MOCK_PAGES_COOKIE, MOCK_STAFF_COOKIE, MOCK_QB_SENT_COOKIE, MOCK_QB_BANK_COOKIE, MOCK_QB_REVIEW_COOKIE, MOCK_QB_REPORTS_COOKIE, MOCK_QB_PAPERS_COOKIE]) store.delete(name);
 }

@@ -55,6 +55,7 @@ export async function getMockQbCatalog(): Promise<QbCatalog> {
         classId: "hsc",
         name: "পদার্থবিজ্ঞান ১ম পত্র",
         chapters: [
+          { id: "phy1-1", name: "১. ভৌতজগৎ ও পরিমাপ", topics: [{ id: "t-measure", name: "পরিমাপ ও একক" }] },
           {
             id: "phy1-2",
             name: "২. ভেক্টর",
@@ -67,6 +68,17 @@ export async function getMockQbCatalog(): Promise<QbCatalog> {
               { id: "t-cross", name: "ভেক্টর গুণন" },
             ],
           },
+          {
+            id: "phy1-3",
+            name: "৩. গতিবিদ্যা",
+            topics: [
+              { id: "t-velocity", name: "বেগ ও ত্বরণ" },
+              { id: "t-freefall", name: "পড়ন্ত বস্তু" },
+              { id: "t-projectile", name: "প্রক্ষেপক" },
+            ],
+          },
+          { id: "phy1-4", name: "৪. নিউটনিয়ান বলবিদ্যা", topics: [{ id: "t-newton", name: "নিউটনের সূত্র" }] },
+          { id: "phy1-5", name: "৫. কাজ, শক্তি ও ক্ষমতা", topics: [{ id: "t-energy", name: "শক্তি ও ক্ষমতা" }] },
           {
             id: "phy1-10",
             name: "১০. আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব",

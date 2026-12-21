@@ -614,3 +614,54 @@ export const qbReportSettings = {
   /** "নিবিড়কে বলুন" বোতাম */
   showNibir: true,
 } as const;
+
+/**
+ * Q-07 প্রশ্নপত্র (spec §৯): কী দেখাবে আর শুরুর মান। স্থির (না থাকলে page চলে না): কোথা থেকে, কেমন প্রশ্ন,
+ * প্রশ্নপত্রের তালিকা, প্রিভিউ, প্রিন্ট, অনলাইন পরীক্ষার তারিখ-সময়। Backend এলে admin-এর settings API থেকে।
+ */
+export const qbPaperSettings = {
+  /** নিয়মের পাতায় টপিক বাছা (শুধু অধ্যায় দিয়েও চলে) */
+  showTopicNote: true,
+  /** "কঠিনতার ভাগ" বার */
+  showDifficultyMix: true,
+  /** ডানের সারাংশে "bank-এ আছে MCQ …টি" */
+  showBankCount: true,
+  /** সারিতে অধ্যায় আর কঠিনতা */
+  showQuestionMeta: true,
+  /** সারিতে বোর্ডের নাম-সাল */
+  showBoardTag: true,
+  /** "শেষে উত্তরপত্র" টিক */
+  showAnswerKey: true,
+  /** "প্রশ্নের ক্রম শিক্ষার্থীভেদে আলাদা (সেট ক, খ)" টিক */
+  showSets: true,
+  /** Word / PDF বোতাম */
+  showWord: true,
+  showPdf: true,
+  /** প্রিভিউয়ের প্রশ্নে নিবিড় বসানো */
+  showNibir: true,
+  /** একটা অংশে প্রথমে কয়টা সারি, বাকি "আরও …টি দেখুন" চাপলে */
+  rowsShownFirst: 5,
+  /** পরীক্ষার সময়ের হিসাব (মিনিট): MCQ প্রতিটা, সৃজনশীল উত্তর দিতে হবে এমন প্রতিটা, বাকিগুলো প্রতিটা (বোর্ডের নিয়মে MCQ ২৫ মিনিট, সৃজনশীল ২ ঘণ্টা ১০ মিনিট) */
+  minutes: { mcq: 1, cq: 26, other: 5 },
+  /** নতুন প্রশ্নপত্রের শুরুর নিয়ম */
+  defaultTypes: [
+    { type: "mcq", count: 25, marks: 1, answer: null },
+    { type: "cq", count: 8, marks: 10, answer: 5 },
+  ],
+  defaultMix: { easy: 30, medium: 50, hard: 20 },
+  /** "ধরন যোগ করুন"-এ যে ধরন যোগ করা যায় */
+  addableTypes: ["mcq", "cq", "short", "knowledge", "comprehension"],
+  /** অনলাইন পরীক্ষা: শুরুর সময়ের ঘর (প্রতি ৩০ মিনিট), পরীক্ষার সময় আর দেরিতে শুরুর বাছাই (মিনিট) */
+  examStartFrom: "08:00",
+  examStartTo: "21:00",
+  examDurations: [30, 45, 60, 90, 120, 150, 180, 210],
+  examLateOptions: [5, 10, 15, 30, 60],
+  examLateDefault: 15,
+  examStartDefault: "10:00",
+  /** অনলাইন পরীক্ষার টিকগুলো দেখাবে কি না */
+  showNegativeMarking: true,
+  showShuffle: true,
+  showScriptUpload: true,
+  /** ভুল উত্তরে কত কাটা যাবে */
+  negativeMark: 0.25,
+} as const;

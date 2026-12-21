@@ -43,6 +43,7 @@ export function NibirTarget({
     <div
       data-nibir-target={targetId}
       data-nibir-label={labels.name}
+      data-nibir-inline={inline ? "true" : undefined}
       className={cn(
         "group/nibir relative rounded-[10px] outline-offset-4 data-[nibir-over]:outline-2 data-[nibir-over]:outline-primary data-[nibir-over]:outline-dashed",
         active && "outline-2 outline-primary",
