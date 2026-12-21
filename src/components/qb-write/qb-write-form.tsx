@@ -77,7 +77,8 @@ export function QbWriteFormView({
   /** Q-02 থেকে "বদলান" হলে প্রশ্নের id */
   editId: string | null;
   /** Q-08-এ চালু ধরন (বন্ধগুলো লেখার সময় দেখায় না; এডিটের প্রশ্নের নিজের ধরন তবু থাকে) */
-  options: { types: QbQuestionType[]; classes: Option[]; subjects: Option[]; chapters: Option[]; topics: Option[]; boards: Option[]; years: Option[]; difficulties: Option[] };
+  /** customTypes: Q-08-এ Super Admin-এর বানানো চালু ধরন (লেখা সংক্ষিপ্তের মতো) */
+  options: { types: QbQuestionType[]; customTypes: { id: string; name: string; template: string }[]; classes: Option[]; subjects: Option[]; chapters: Option[]; topics: Option[]; boards: Option[]; years: Option[]; difficulties: Option[] };
   labels: QbWriteLabels;
 }) {
   const router = useRouter();
@@ -164,7 +165,12 @@ export function QbWriteFormView({
   const shownType = (type: QbQuestionType) => options.types.includes(type) || type === initial.type;
   const mainTypes = QB_MAIN_TYPES.filter(shownType);
   const moreTypes = QB_MORE_TYPES.filter(shownType);
-  const moreType = moreTypes.includes(form.type) ? form.type : null;
+  const custom = options.customTypes.find((item) => item.id === form.customType) ?? null;
+  const moreType = custom ? null : moreTypes.includes(form.type) ? form.type : null;
+  const pickType = (value: string) =>
+    value.startsWith("custom:")
+      ? setForm((current) => ({ ...current, type: "short", customType: value.slice("custom:".length) }))
+      : setForm((current) => ({ ...current, type: value as QbQuestionType, customType: "" }));
   const fl = labels.meta;
 
   return (
@@ -222,14 +228,14 @@ export function QbWriteFormView({
         <div className="flex min-w-0 flex-[3_1_460px] flex-col gap-5">
           <div role="group" aria-label={labels.typesLabel} className="flex flex-wrap gap-2">
             {mainTypes.map((type) => (
-              <TypeButton key={type} active={form.type === type} aria-pressed={form.type === type} onClick={() => set("type", type)}>
+              <TypeButton key={type} active={!custom && form.type === type} aria-pressed={!custom && form.type === type} onClick={() => pickType(type)}>
                 {labels.types[type]}
               </TypeButton>
             ))}
             <DropdownMenu.Root>
               <DropdownMenu.Trigger asChild>
-                <TypeButton active={moreType !== null}>
-                  {moreType ? labels.types[moreType] : labels.more}
+                <TypeButton active={moreType !== null || custom !== null}>
+                  {custom ? custom.name : moreType ? labels.types[moreType] : labels.more}
                   <ChevronDownIcon aria-hidden="true" className="size-4" />
                 </TypeButton>
               </DropdownMenu.Trigger>
@@ -239,7 +245,7 @@ export function QbWriteFormView({
                   sideOffset={6}
                   className="z-50 w-[min(340px,calc(100vw-32px))] rounded-[10px] border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
                 >
-                  <DropdownMenu.RadioGroup value={form.type} onValueChange={(value) => set("type", value as QbQuestionType)}>
+                  <DropdownMenu.RadioGroup value={custom ? `custom:${custom.id}` : form.type} onValueChange={pickType}>
                     {[...mainTypes, ...moreTypes].map((type) => (
                       <DropdownMenu.RadioItem
                         key={type}
@@ -254,6 +260,24 @@ export function QbWriteFormView({
                         <span className="flex min-w-0 flex-col">
                           <span className="text-[15px] font-semibold">{labels.types[type]}</span>
                           {labels.typeHints[type] && <span className="text-[13px] text-muted-foreground">{labels.typeHints[type]}</span>}
+                        </span>
+                      </DropdownMenu.RadioItem>
+                    ))}
+                    {/* Q-08-এ বানানো ধরন: নাম আর ছাঁচ */}
+                    {options.customTypes.map((item) => (
+                      <DropdownMenu.RadioItem
+                        key={item.id}
+                        value={`custom:${item.id}`}
+                        className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 py-1.5 outline-none data-[highlighted]:bg-secondary data-[highlighted]:text-secondary-foreground"
+                      >
+                        <span className="flex size-4 shrink-0 items-center justify-center">
+                          <DropdownMenu.ItemIndicator>
+                            <CheckIcon aria-hidden="true" className="size-4 text-primary" />
+                          </DropdownMenu.ItemIndicator>
+                        </span>
+                        <span className="flex min-w-0 flex-col">
+                          <span className="text-[15px] font-semibold">{item.name}</span>
+                          {item.template && <span className="text-[13px] text-muted-foreground">{item.template}</span>}
                         </span>
                       </DropdownMenu.RadioItem>
                     ))}
@@ -275,6 +299,8 @@ export function QbWriteFormView({
               </DropdownMenu.Portal>
             </DropdownMenu.Root>
           </div>
+          {/* নিজের বানানো ধরন: ছাঁচ (কেমন প্রশ্ন লিখতে হবে) মনে করিয়ে দেওয়া */}
+          {custom?.template && <p className="-mt-3 text-[13px] text-muted-foreground">{custom.template}</p>}
 
           <QbTypeFields form={form} setForm={setForm} invalid={invalid} labels={labels.fields} />
         </div>

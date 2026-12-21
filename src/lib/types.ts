@@ -1133,6 +1133,11 @@ export type QbPermission =
 export interface StaffUser extends AuthUser {
   role: StaffRole;
   permissions: QbPermission[];
+  /**
+   * যে বিষয়গুলোতে কাজ করতে পারেন: Teacher-এর = তাঁকে দেওয়া course-এর বিষয় (client, 21 Dec: অন্য course-এর প্রশ্নে
+   * তাঁর দরকার নেই)। না থাকলে সব বিষয়।
+   */
+  subjectIds?: string[];
 }
 
 /** Q-01 ড্যাশবোর্ডের সংখ্যার card (নিজের প্রশ্ন; Super Admin-এর আলাদা overview QB-5-এ) */
@@ -1305,6 +1310,8 @@ export interface QbBankQuestion extends QbEditableQuestion {
   usedInExams: number;
   /** টপিকের ভেতরে ক্রম (Q02-Order) */
   order: number;
+  /** Q-08-এর নিজের বানানো ধরনে লেখা হলে সেই ধরন (`type` তখন "short") */
+  customType?: { id: string; name: string };
 }
 
 // ---------- Q-04 অনুমোদন ----------
@@ -1430,6 +1437,8 @@ export interface QbReportedQuestion extends QbReviewContent {
   owner: { id: string; name: string; role: StaffRole };
   /** null = ঠিক করা বাকি */
   resolution: QbReportResolution | null;
+  /** আগের ঠিক করা Q-04 থেকে ফেরত এসেছে (আবার ঠিক করা বাকি): কারণের code, লেখা, কে, কবে; না হলে null */
+  returned: { why: string[]; note: string; by: { name: string; role: StaffRole }; at: string } | null;
 }
 
 // ---------- Q-07 প্রশ্নপত্র ----------

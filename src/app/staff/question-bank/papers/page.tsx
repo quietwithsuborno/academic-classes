@@ -13,10 +13,9 @@ import { getQbRichLabels } from "@/components/qb-write/qb-rich-labels";
 import { qbPaperSettings, routes } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
 import { QB_BOARDS } from "@/lib/mock-data/question-bank-list";
 import { QB_EXAM_BATCHES, getMockQbPaperEntry, getMockQbPaperPool, mockQbMyExamQuestionIds } from "@/lib/mock-data/question-bank-papers";
-import { requireStaff } from "@/lib/mock-data/staff";
+import { getMockQbCatalogForStaff, qbSubjectAllowed, requireStaff } from "@/lib/mock-data/staff";
 import { qbDhakaIso, qbPaperMinutes } from "@/lib/qb-paper";
 import { currentTime, dayKey, formatClock, formatDayMonth } from "@/lib/schedule-format";
 import type { QbDifficulty, QbOnlineExam, QbPaper, QbPaperRules, QbQuestionType } from "@/lib/types";
@@ -54,7 +53,9 @@ async function QbPapersContent({ searchParams }: { searchParams: PageProps<"/sta
   const autoPrint = params.print === "1";
   const s = qbPaperSettings;
 
-  const [catalog, pool, entry] = await Promise.all([getMockQbCatalog(), getMockQbPaperPool(), getMockQbPaperEntry(user)]);
+  const [catalog, everything, entry] = await Promise.all([getMockQbCatalogForStaff(), getMockQbPaperPool(), getMockQbPaperEntry(user)]);
+  // Teacher শুধু নিজের course-এর বিষয় থেকে প্রশ্নপত্র বানান (client, 21 Dec)
+  const pool = everything.filter((question) => qbSubjectAllowed(user, question.subjectId));
   const mine = mockQbMyExamQuestionIds(entry);
   const paper = entry.paper;
   const n = (value: number) => formatNumber(value, locale);

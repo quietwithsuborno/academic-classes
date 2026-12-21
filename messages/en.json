@@ -2371,7 +2371,9 @@
       "tableCols": "Columns",
       "tableInsert": "Insert table",
       "tableCancel": "Cancel",
-      "hint": "Goes where the cursor is"
+      "hint": "Goes where the cursor is",
+      "tableAddRow": "+ Row",
+      "tableAddCol": "+ Column"
     },
     "eq": {
       "button": "Equation",
@@ -2427,7 +2429,14 @@
       "remove": "Remove this part",
       "cancel": "Cancel",
       "insert": "Insert",
-      "update": "Update"
+      "update": "Update",
+      "matrix": {
+        "size": "Matrix {r}×{c}",
+        "addRow": "+ Row",
+        "addCol": "+ Column",
+        "dropRow": "− Row",
+        "dropCol": "− Column"
+      }
     },
     "fig": {
       "button": "Image or graph",
@@ -2634,7 +2643,8 @@
       "returned": "Returned.",
       "failed": "That did not work. Open the page again and retry.",
       "missing": "Question, options and explanation cannot be empty.",
-      "permission": "You do not have approval permission."
+      "permission": "You do not have approval permission.",
+      "pendingNibir": "Keep (Tab) or undo (Esc) Nibir's change first, then approve."
     },
     "batch": {
       "back": "Back to approvals",
@@ -2813,6 +2823,10 @@
       "awaitingNote": "Students see the old version until it is approved.",
       "before": "Before",
       "after": "Now"
+    },
+    "returned": {
+      "chip": "Returned in review",
+      "reason": "{name}: {reason}"
     }
   },
   "QbPapers": {
@@ -3517,7 +3531,20 @@
       "warnBody": "The topic \"{name}\" and its {n} questions will be removed from the database.",
       "used": "{u} of these questions were used in exams before.",
       "past": "Exams already held keep their questions and results.",
-      "back": "Go back"
+      "back": "Go back",
+      "chapter": {
+        "title": "Delete chapter \"{name}\"?",
+        "body": "The topics of this chapter have {n} questions in total. First choose where they go.",
+        "empty": "This chapter has no questions. The chapter and its {t} topics will be deleted.",
+        "moveTo": "Move the questions to this topic of another chapter",
+        "moveDelete": "Move questions and delete chapter",
+        "deleteEmpty": "Delete chapter",
+        "noTarget": "No other chapter in this subject has a topic. Add one first, or delete permanently with the questions.",
+        "foreverTitle": "Permanently delete the chapter with {n} questions?",
+        "warnBody": "Chapter \"{name}\", all its topics and {n} questions will be removed from the database.",
+        "button": "Delete chapter",
+        "buttonLabel": "Delete chapter \"{name}\""
+      }
     },
     "types": {
       "add": "Add type",

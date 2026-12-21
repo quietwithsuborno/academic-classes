@@ -27,9 +27,11 @@ export type QbReviewState = {
   b: Record<string, { a: string[]; d: string[] }>;
   /** পুরো ফেরত দেওয়া ব্যাচ */
   br: string[];
+  /** অনুমোদন কে কবে করলেন (প্রশ্নের id → [staff id, ISO]); Q-02-এর bank-এ "অনুমোদন করেছেন" */
+  ab: Record<string, [string, string]>;
 };
 
-const EMPTY: QbReviewState = { a: [], r: [], b: {}, br: [] };
+const EMPTY: QbReviewState = { a: [], r: [], b: {}, br: [], ab: {} };
 
 export async function getMockQbReviewState(): Promise<QbReviewState> {
   try {
@@ -40,6 +42,7 @@ export async function getMockQbReviewState(): Promise<QbReviewState> {
       r: Array.isArray(parsed.r) ? parsed.r.filter((item) => item && typeof item.id === "string") : [],
       b: parsed.b && typeof parsed.b === "object" ? parsed.b : {},
       br: Array.isArray(parsed.br) ? parsed.br.filter((id) => typeof id === "string") : [],
+      ab: parsed.ab && typeof parsed.ab === "object" ? parsed.ab : {},
     };
   } catch {
     return EMPTY;
@@ -434,6 +437,10 @@ export function findMockQbReviewSeed(id: string) {
 /** Seed বা Q-05-এর ঠিক করা প্রশ্ন (server action-এ যাচাই; Q-05-এরটা cookie থেকে) */
 export async function findMockQbReviewQuestion(id: string): Promise<QbReviewQuestion | null> {
   return findMockQbReviewSeed(id) ?? (await getMockQbReportFixesForReview()).find((question) => question.id === id) ?? null;
+}
+/** সব seed ব্যাচ (অনুমোদিত প্রশ্ন Q-02-এর bank-এ তোলার জন্য) */
+export function getMockQbBatchSeeds(): readonly QbReviewBatch[] {
+  return batchSeed;
 }
 export function findMockQbBatchSeed(id: string) {
   return batchSeed.find((batch) => batch.id === id) ?? null;

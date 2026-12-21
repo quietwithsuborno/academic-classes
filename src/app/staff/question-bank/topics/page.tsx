@@ -69,7 +69,11 @@ async function QbTopicsContent({ searchParams }: { searchParams: PageProps<"/sta
   if (view === "types") {
     const tm = await getTranslations("QbDashboard.mine");
     const counts = new Map<string, number>();
-    for (const question of bank) counts.set(question.type, (counts.get(question.type) ?? 0) + 1);
+    // নিজের বানানো ধরনে লেখা প্রশ্ন সেই ধরনে গোনা (তার `type` "short" হলেও)
+    for (const question of bank) {
+      const key = question.customType?.id ?? question.type;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
     const rows: QbTypeView[] = (await getMockQbTypeRows()).map((row) => {
       const count = counts.get(row.id) ?? 0;
       return {
@@ -140,7 +144,8 @@ async function QbTopicsContent({ searchParams }: { searchParams: PageProps<"/sta
     const entry = byTopic.get(topic.id) ?? { count: 0, used: 0 };
     return { id: topic.id, name: topic.name, count: entry.count, countText: t("countText", { n: n(entry.count) }), used: entry.used, usedText: n(entry.used) };
   });
-  const targets: QbTopicTargetGroup[] = (subject?.chapters ?? []).map((item) => ({ label: item.name, topics: item.topics }));
+  const targets: QbTopicTargetGroup[] = (subject?.chapters ?? []).map((item) => ({ chapterId: item.id, label: item.name, topics: item.topics }));
+  const chapterQuestions = topics.reduce((sum, topic) => sum + topic.count, 0);
 
   return (
     <div className="flex flex-col gap-5 pb-20">
@@ -165,7 +170,19 @@ async function QbTopicsContent({ searchParams }: { searchParams: PageProps<"/sta
         hasSubjects={subject !== null}
         subjectId={subject?.id ?? ""}
         chapters={chapters}
-        chapter={chapter ? { id: chapter.id, label: chapter.name } : null}
+        chapter={
+          chapter
+            ? {
+                id: chapter.id,
+                label: chapter.name,
+                count: chapterQuestions,
+                countText: t("countText", { n: n(chapterQuestions) }),
+                topicCount: n(chapter.topics.length),
+                used: topics.reduce((sum, topic) => sum + topic.used, 0),
+                usedText: n(topics.reduce((sum, topic) => sum + topic.used, 0)),
+              }
+            : null
+        }
         topics={topics}
         targets={targets}
         showCounts={s.showCounts}

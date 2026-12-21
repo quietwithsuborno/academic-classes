@@ -6,11 +6,10 @@ import { QbWriteFormView } from "@/components/qb-write/qb-write-form";
 import { qbWriteSettings } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber, formatYear } from "@/lib/format";
-import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
-import { getMockQbEnabledTypes } from "@/lib/mock-data/question-bank-catalog";
+import { getMockQbEnabledCustomTypes, getMockQbEnabledTypes } from "@/lib/mock-data/question-bank-catalog";
 import { QB_BOARDS } from "@/lib/mock-data/question-bank-list";
 import { getMockQbWriteSource } from "@/lib/mock-data/question-bank-write";
-import { requireStaff, savesDirectly } from "@/lib/mock-data/staff";
+import { requireStaff, savesDirectly, getMockQbCatalogForStaff } from "@/lib/mock-data/staff";
 import { QB_DIFFICULTIES } from "@/lib/qb-filters";
 import { QB_MAIN_TYPES, QB_MORE_TYPES } from "@/lib/qb-write";
 import { currentYear } from "@/lib/schedule-format";
@@ -43,7 +42,7 @@ async function QbWriteContent({ searchParams }: { searchParams: PageProps<"/staf
   const tr = await getTranslations("Staff.roles");
   const params = await searchParams;
   const one = (key: string) => (typeof params[key] === "string" ? (params[key] as string).slice(0, 40) : null);
-  const [catalog, source, enabledTypes] = await Promise.all([getMockQbCatalog(), getMockQbWriteSource(user, one("edit"), one("copy")), getMockQbEnabledTypes()]);
+  const [catalog, source, enabledTypes, customTypes] = await Promise.all([getMockQbCatalogForStaff(), getMockQbWriteSource(user, one("edit"), one("copy")), getMockQbEnabledTypes(), getMockQbEnabledCustomTypes()]);
   // Q-08-এ বন্ধ করা ধরন নতুন প্রশ্নে বাছা যায় না; নতুন প্রশ্নের শুরুর ধরন বন্ধ হলে প্রথম চালু ধরন
   const initial =
     source.mode !== "edit" && !enabledTypes.includes(source.form.type) && enabledTypes[0] ? { ...source.form, type: enabledTypes[0] } : source.form;
@@ -72,6 +71,7 @@ async function QbWriteContent({ searchParams }: { searchParams: PageProps<"/staf
       editId={editing ? source.id : null}
       options={{
         types: enabledTypes,
+        customTypes,
         classes: catalog.classes.map((item) => ({ value: item.id, label: item.name })),
         subjects: catalog.subjects.map((item) => ({ value: item.id, label: item.name, parent: item.classId })),
         chapters: catalog.subjects.flatMap((subject) =>

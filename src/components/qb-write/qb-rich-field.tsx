@@ -13,7 +13,7 @@ import { getNibir, getServerNibir, placeNibir, settleNibirProposal, subscribeNib
 import { NibirTarget } from "@/components/question-bank/nibir-target";
 import { qbRichIsBlank } from "@/lib/qb-rich";
 import { cn } from "@/lib/utils";
-import { equationNode, figureNode, fillEmbeds } from "./qb-embeds";
+import { equationNode, figureNode, fillEmbeds, markEmbeds } from "./qb-embeds";
 import { QbEquationEditor, type QbEqLabels } from "./qb-equation-editor";
 import { QbFigureDialog, type QbFigLabels, type QbFigMode, type QbFigOpen } from "./qb-figure-dialog";
 import { QbNibirChange, QbNibirTalk, qbNibirMockEdit, qbNibirTarget, type QbNibirLabels } from "./qb-nibir-talk";
@@ -36,6 +36,8 @@ import { QbNibirChange, QbNibirTalk, qbNibirMockEdit, qbNibirTarget, type QbNibi
 //   কার্সর যায় না (`onMouseDown` preventDefault); keyboard দিয়ে গেলে শেষ কার্সর মনে রাখা থাকে, কাজের আগে ফেরত।
 // - Mouse/keyboard দিয়ে বাছা লেখায় B/I/U ইত্যাদি `document.execCommand` দিয়ে (পুরোনো API, কিন্তু সব browser-এ
 //   চলে, undo-ও কাজ করে; নতুন package লাগে না)। ফন্ট নিজে span দিয়ে মোড়ানো (execCommand-এর `<font>` না)।
+// - বসানো সমীকরণ/ছবি Tab-এ পৌঁছানো যায়, Enter/Space-এ খোলে (`markEmbeds`)। এগুলো বসানো আর টেবিলে সারি/কলাম যোগ
+//   নিজে DOM বদলায়, browser-এর undo ধরে না; তাই শেষ এমন কাজের নিজের undo/redo (Ctrl+Z, Ctrl+Y / Ctrl+Shift+Z)।
 // - Paste আর টেনে আনা: শুধু লেখা (বাইরের রং/ফন্ট/HTML আসে না); ছবি হলে ছবির dialog।
 
 export type QbRichLabels = {
@@ -50,6 +52,8 @@ export type QbRichLabels = {
   tableCols: string;
   tableInsert: string;
   tableCancel: string;
+  tableAddRow: string;
+  tableAddCol: string;
   hint: string;
   /** ০–৯ (locale-এর অঙ্ক) */
   digits: string;
@@ -107,7 +111,7 @@ export function QbRichField({
 }) {
   const editor = useRef<HTMLDivElement>(null);
   const saved = useRef<Range | null>(null);
-  const [active, setActive] = useState<{ marks: Mark[]; font: string }>({ marks: [], font: "" });
+  const [active, setActive] = useState<{ marks: Mark[]; font: string; table: boolean }>({ marks: [], font: "", table: false });
   const [tableOpen, setTableOpen] = useState(false);
   const [size, setSize] = useState({ rows: 2, cols: 2 });
   /** সমীকরণ panel: কোথায় (ঘরের নিচে / dialog) আর কী নিয়ে খোলা; `key` বদলালে editor নতুন করে শুরু */
@@ -120,6 +124,11 @@ export function QbRichField({
   } | null>(null);
   /** যে বসানো সমীকরণ বদলানো হচ্ছে (নতুন হলে null) */
   const editingEq = useRef<HTMLElement | null>(null);
+  /**
+   * নিজে DOM বদলানো কাজের (সমীকরণ/ছবি বসানো, টেবিলে সারি/কলাম) undo/redo: browser-এর Ctrl+Z শুধু execCommand-এর
+   * কাজ ফেরায়, এগুলো না। শেষ কাজের আগে-পরের HTML রাখা; ঘর এখনো "পরের" অবস্থায় থাকলে Ctrl+Z আগেরটা ফেরায়।
+   */
+  const undoStep = useRef<{ before: string; after: string; undone: boolean } | null>(null);
   /** ছবির dialog (খোলা থাকলে তার শুরুর অবস্থা) আর যে বসানো ছবি বদলানো হচ্ছে */
   const [figure, setFigure] = useState<QbFigOpen | null>(null);
   const editingFig = useRef<HTMLElement | null>(null);
@@ -141,11 +150,74 @@ export function QbRichField({
     if (element && element.innerHTML !== value) {
       element.innerHTML = value;
       fillEmbeds(element, labels.figure.button);
+      markEmbeds(element);
     }
   }, [value, labels.figure.button]);
 
   const emit = () => {
     if (editor.current) onChange(editor.current.innerHTML);
+  };
+
+  // ছবির লোড অবস্থা (data-state) undo-র তুলনায় ধরা হয় না
+  const snapshot = () => (editor.current?.innerHTML ?? "").replace(/ data-state="[a-z]+"/g, "");
+  /** নিজে DOM বদলানোর কাজ undo-যোগ্য করে চালানো */
+  const undoable = (change: () => boolean) => {
+    const before = snapshot();
+    if (!change()) return false;
+    undoStep.current = { before, after: snapshot(), undone: false };
+    return true;
+  };
+  /** Ctrl+Z / Ctrl+Y: নিজের কাজ হলে ফেরত (true), নইলে browser-এর নিজের undo চলে */
+  const undoOwn = (redo: boolean) => {
+    const element = editor.current;
+    const step = undoStep.current;
+    if (!element || !step || step.undone !== redo || snapshot() !== (redo ? step.before : step.after)) return false;
+    element.innerHTML = redo ? step.after : step.before;
+    fillEmbeds(element, labels.figure.button);
+    markEmbeds(element);
+    step.undone = !redo;
+    const end = document.createRange();
+    end.selectNodeContents(element);
+    end.collapse(false);
+    document.getSelection()?.removeAllRanges();
+    document.getSelection()?.addRange(end);
+    emit();
+    return true;
+  };
+
+  /** টেবিলে কার্সরের সারির পরে নতুন সারি, বা কলামের পরে নতুন কলাম */
+  const growTable = (what: "row" | "col") => {
+    const element = editor.current;
+    const start = saved.current?.startContainer;
+    const cell = (start instanceof Element ? start : start?.parentElement)?.closest("td");
+    if (!element || !cell || !element.contains(cell)) return;
+    const done = undoable(() => {
+      const row = cell.parentElement as HTMLTableRowElement;
+      if (what === "row") {
+        const next = document.createElement("tr");
+        for (let at = 0; at < row.cells.length; at += 1) next.insertCell().innerHTML = "<br>";
+        row.after(next);
+      } else {
+        const index = cell.cellIndex;
+        cell.closest("table")?.querySelectorAll("tr").forEach((item) => {
+          const added = item.insertCell(Math.min(index + 1, item.cells.length));
+          added.innerHTML = "<br>";
+        });
+      }
+      return true;
+    });
+    if (!done) return;
+    element.focus();
+    const target = what === "row" ? (cell.parentElement?.nextElementSibling as HTMLTableRowElement | null)?.cells[cell.cellIndex] : cell.nextElementSibling;
+    if (target) {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      range.collapse(true);
+      document.getSelection()?.removeAllRanges();
+      document.getSelection()?.addRange(range);
+    }
+    emit();
+    remember();
   };
 
   /** কার্সর/বাছাই মনে রাখা আর toolbar-এর চালু অবস্থা মেলানো */
@@ -159,6 +231,7 @@ export function QbRichField({
     setActive({
       marks: MARKS.map((item) => item.mark).filter((mark) => document.queryCommandState(mark)),
       font: holder?.closest("[data-font]")?.getAttribute("data-font") ?? "",
+      table: Boolean(holder?.closest("td")),
     });
   };
 
@@ -260,6 +333,8 @@ export function QbRichField({
       document.getSelection()?.removeAllRanges();
       document.getSelection()?.addRange(range);
     }
+    // কার্সর টেবিলে, তাই "+ সারি / + কলাম" সাথে সাথে দেখায়
+    remember();
   };
 
   const openEquation = (initial: QbMathRow | null, where: "inline" | "dialog" = "inline") => {
@@ -287,6 +362,7 @@ export function QbRichField({
       range.deleteContents();
       range.insertNode(node);
     }
+    markEmbeds(element);
     // contenteditable=false-এর পরে কার্সর রাখতে একটা অদৃশ্য অক্ষর (server মুছে দেয়)
     const next = node.nextSibling;
     const gap = next instanceof Text && next.data.startsWith("\u200b") ? next : document.createTextNode("\u200b");
@@ -301,7 +377,7 @@ export function QbRichField({
   };
 
   const placeEquation = (row: QbMathRow) => {
-    if (!placeInline(equationNode(row), editingEq.current)) return;
+    if (!undoable(() => placeInline(equationNode(row), editingEq.current))) return;
     editingEq.current = null;
     setEquation(null);
     emit();
@@ -339,7 +415,7 @@ export function QbRichField({
   };
 
   const placeFigure = (value: QbFigure) => {
-    if (!placeInline(figureNode(value, labels.figure.button), editingFig.current)) return;
+    if (!undoable(() => placeInline(figureNode(value, labels.figure.button), editingFig.current))) return;
     editingFig.current = null;
     setFigure(null);
     emit();
@@ -358,18 +434,22 @@ export function QbRichField({
     restore();
   };
 
-  /** বসানো সমীকরণে চাপলে বদলানোর panel, ছবিতে চাপলে ছবির dialog */
-  const onEditorClick = (event: MouseEvent<HTMLDivElement>) => {
-    const picture = (event.target as Element).closest<HTMLElement>("[data-fig]");
-    if (picture && editor.current?.contains(picture)) {
+  /** বসানো সমীকরণ বা ছবি খোলা (mouse বা keyboard) */
+  const openEmbed = (holder: HTMLElement) => {
+    if (!editor.current?.contains(holder)) return;
+    if (holder.dataset.fig !== undefined) {
       remember();
-      void editFigure(picture);
+      void editFigure(holder);
       return;
     }
-    const holder = (event.target as Element).closest<HTMLElement>("[data-eq]");
-    if (!holder || !editor.current?.contains(holder)) return;
     editingEq.current = holder;
     openEquation(qbMathDecode(holder.dataset.eq ?? ""));
+  };
+
+  /** বসানো সমীকরণে চাপলে বদলানোর panel, ছবিতে চাপলে ছবির dialog */
+  const onEditorClick = (event: MouseEvent<HTMLDivElement>) => {
+    const holder = (event.target as Element).closest<HTMLElement>("[data-fig],[data-eq]");
+    if (holder) openEmbed(holder);
   };
 
   const imageIn = (files: FileList) => [...files].find((file) => file.type.startsWith("image/"));
@@ -409,6 +489,20 @@ export function QbRichField({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // বসানো সমীকরণ/ছবিতে Tab দিয়ে এসে Enter বা Space: mouse-এ চাপার মতোই খোলে
+    const embed = (event.target as Element).closest?.<HTMLElement>("[data-eq],[data-fig]");
+    if (embed && event.target === embed && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openEmbed(embed);
+      return;
+    }
+    const key = event.key.toLowerCase();
+    if ((event.ctrlKey || event.metaKey) && (key === "z" || key === "y")) {
+      if (undoOwn(key === "y" || event.shiftKey)) {
+        event.preventDefault();
+        return;
+      }
+    }
     if (!multiline && event.key === "Enter") event.preventDefault();
     const shortcut = event.ctrlKey || event.metaKey ? { b: "bold", i: "italic", u: "underline" }[event.key.toLowerCase()] : undefined;
     if (shortcut) {
@@ -548,6 +642,16 @@ export function QbRichField({
           {nl.button}
         </button>
         <span className="ms-auto hidden px-1.5 text-xs text-muted-foreground sm:inline">{labels.hint}</span>
+        {active.table && (
+          <>
+            <button type="button" onMouseDown={keep} onClick={() => growTable("row")} className={cn(tool, "px-3")}>
+              {labels.tableAddRow}
+            </button>
+            <button type="button" onMouseDown={keep} onClick={() => growTable("col")} className={cn(tool, "px-3")}>
+              {labels.tableAddCol}
+            </button>
+          </>
+        )}
         {tableOpen && (
           <div className="flex w-full flex-wrap items-end gap-2 border-t px-1 pt-2 pb-1">
             <TableSize label={labels.tableRows} digits={labels.digits} value={size.rows} onChange={(rows) => setSize((current) => ({ ...current, rows }))} />

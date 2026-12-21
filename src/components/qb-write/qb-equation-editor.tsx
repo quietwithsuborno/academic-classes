@@ -14,7 +14,9 @@ import {
   qbMathIsBlank,
   qbMathLeaves,
   qbMathNormalize,
+  qbMathMatrixAt,
   qbMathRemove,
+  qbMathResize,
   qbMathSetText,
   qbMathTextAt,
   qbMathToMathML,
@@ -60,6 +62,8 @@ export type QbEqLabels = {
   prev: string;
   next: string;
   remove: string;
+  /** Matrix বড়/ছোট (কার্সর matrix-এর ভেতরে থাকলে দেখায়) */
+  matrix: { size: string; addRow: string; addCol: string; dropRow: string; dropCol: string; digits: string };
   cancel: string;
   insert: string;
   update: string;
@@ -102,6 +106,9 @@ export function QbEquationEditor({
   const at = leaves.findIndex((path) => path.join(".") === activeKey);
   const value = qbMathTextAt(row, active) ?? "";
   const focusPart = () => document.getElementById("qb-eq-part")?.focus();
+  const matrix = qbMathMatrixAt(row, active);
+  const digit = (value: number | undefined) => String(value ?? "").replace(/\d/g, (d) => l.matrix.digits[Number(d)] ?? d);
+  const fillMatrix = (label: string) => label.replace("{r}", digit(matrix?.r)).replace("{c}", digit(matrix?.c));
 
   const use = (next: QbMathRow) => {
     const normal = qbMathNormalize(next);
@@ -338,6 +345,34 @@ export function QbEquationEditor({
             >
               <ChevronRightIcon aria-hidden="true" className="size-5 rtl:rotate-180" />
             </button>
+            {matrix && (
+              <div role="group" aria-label={fillMatrix(l.matrix.size)} className="flex flex-wrap items-center gap-1.5">
+                <span className="text-sm text-muted-foreground">{fillMatrix(l.matrix.size)}</span>
+                {(
+                  [
+                    [l.matrix.addRow, 1, 0, matrix.r >= 6],
+                    [l.matrix.addCol, 0, 1, matrix.c >= 6],
+                    [l.matrix.dropRow, -1, 0, matrix.r <= 1],
+                    [l.matrix.dropCol, 0, -1, matrix.c <= 1],
+                  ] as const
+                ).map(([label, dr, dc, off]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    disabled={off}
+                    onClick={() => {
+                      const result = qbMathResize(row, active, dr, dc);
+                      if (!result) return;
+                      setRow(result.row);
+                      setActive(result.path);
+                    }}
+                    className={cn(chip, "px-3 text-sm disabled:opacity-40")}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               type="button"
               aria-label={l.remove}

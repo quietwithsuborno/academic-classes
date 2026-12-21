@@ -48,7 +48,7 @@ const staffById = (id: string): Person | null => {
 };
 const person = (id: string): Person => staffById(id) ?? { id: mockStaffUsers.editor.id, name: mockStaffUsers.editor.name, role: "editor" };
 
-type Seed = Omit<QbReportedQuestion, "owner" | "resolution">;
+type Seed = Omit<QbReportedQuestion, "owner" | "resolution" | "returned">;
 
 const report = (id: string, studentId: string, kind: QbStudentReport["kind"], note: string, at: string): QbStudentReport => ({ id, studentId, kind, note, at });
 
@@ -170,7 +170,6 @@ export function mockQbReportOriginal(id: string): QbReviewContent | null {
 export async function getMockQbReports(): Promise<QbReportedQuestion[]> {
   const [cookie, review] = await Promise.all([getMockQbReportsState(), getMockQbReviewState()]);
   const state: QbReportsState = { ...seedState, ...cookie };
-  const returned = new Set(review.r.map((item) => item.id));
   const approved = new Set(review.a);
 
   return seed.map((item) => {
@@ -180,7 +179,8 @@ export async function getMockQbReports(): Promise<QbReportedQuestion[]> {
     const s = entry.s;
     let resolution: QbReportResolution | null = null;
     let content = original;
-    if (s && !(s.k === "fix" && s.rid && returned.has(s.rid))) {
+    const back = s?.k === "fix" && s.rid ? review.r.find((item) => item.id === s.rid) : undefined;
+    if (s && !back) {
       const by = person(s.by);
       if (s.k === "no") {
         resolution = { kind: "noError", by, at: s.at, note: s.note ?? "" };
@@ -197,7 +197,14 @@ export async function getMockQbReports(): Promise<QbReportedQuestion[]> {
         content = s.c;
       }
     }
-    return { ...item, ...content, reports: [...item.reports].sort((a, b) => b.at.localeCompare(a.at)), owner, resolution };
+    return {
+      ...item,
+      ...content,
+      reports: [...item.reports].sort((a, b) => b.at.localeCompare(a.at)),
+      owner,
+      resolution,
+      returned: back ? { why: back.why, note: back.note, by: back.by, at: back.at } : null,
+    };
   });
 }
 

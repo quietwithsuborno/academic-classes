@@ -17,6 +17,7 @@ function toForm(question: QbBankQuestion): QbWriteForm {
   const four = (list: string[]) => [0, 1, 2, 3].map((index) => qbPlainToRich(list[index] ?? ""));
   return {
     ...blank,
+    customType: question.customType?.id ?? "",
     text: qbPlainToRich(question.text),
     // অপশন কমপক্ষে ৪টা ঘর (বেশি থাকলে সব)
     options: question.options.length

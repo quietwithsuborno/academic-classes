@@ -96,6 +96,12 @@ type Group = "doubt" | "ok" | "all";
 // - বাঁয়ে আসল পাতা (বড় screen-এ sticky), "পাতায় দেখুন" চাপলে সেই পাতা আর প্রশ্নটা চিহ্নিত।
 // - সব প্রশ্নে টিক শুরুতে, শুধু bank-এ প্রায় একই থাকলে টিক নেই; "এটা বাদ দিন" = bank-এ যাবে না।
 // - অনুমোদন = টিক দেওয়া প্রশ্ন; টিক তোলা প্রশ্ন অপেক্ষায় থাকে (তালিকায় ব্যাচ কম সংখ্যায় থাকে)।
+/**
+ * যে প্রশ্নের টিক হাতে তোলা হয়েছে (ব্যাচ ধরে), এই tab খোলা থাকা পর্যন্ত মনে থাকে। অনুমোদনের পর তালিকা বদলালে
+ * component নতুন করে বসে (`key`), তখন যেন বাকি প্রশ্নে টিক আবার না ফেরে।
+ */
+const untickedByBatch = new Map<string, Set<string>>();
+
 export function QbBatchReview({
   batchId,
   items,
@@ -113,7 +119,16 @@ export function QbBatchReview({
 }) {
   const router = useRouter();
   const [group, setGroup] = useState<Group>(() => (items.some((item) => item.doubt) ? "doubt" : "all"));
-  const [checked, setChecked] = useState(() => new Set(items.filter((item) => !item.similar).map((item) => item.id)));
+  const [checked, setCheckedState] = useState(() => {
+    const unticked = untickedByBatch.get(batchId);
+    return new Set(items.filter((item) => !item.similar && !unticked?.has(item.id)).map((item) => item.id));
+  });
+  const setChecked = (update: (set: Set<string>) => Set<string>) =>
+    setCheckedState((set) => {
+      const next = update(set);
+      untickedByBatch.set(batchId, new Set(items.filter((item) => !next.has(item.id)).map((item) => item.id)));
+      return next;
+    });
   const [dropped, setDropped] = useState(() => new Set<string>());
   const [comparing, setComparing] = useState<string | null>(null);
   const [page, setPage] = useState(() => items.find((item) => item.doubt)?.page ?? pageFrom);

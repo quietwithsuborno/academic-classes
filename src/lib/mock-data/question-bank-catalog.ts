@@ -237,7 +237,8 @@ export function applyQbTopicChanges(base: QbCatalog, changes: QbTopicChanges): Q
           .map(rename);
         return { ...rename(chapter), topics: sortByOrder(topics, changes.order[chapter.id], (topic) => topic.id) };
       });
-      return { ...subject, chapters };
+      // মোছা অধ্যায় (client, 21 Dec: অধ্যায় মোছার উপায় লাগবে) — নম্বর বাকিগুলোর আগের মতোই থাকে
+      return { ...subject, chapters: chapters.filter((chapter) => !changes.removed.includes(chapter.id)) };
     }),
   };
 }
@@ -269,6 +270,13 @@ export async function getMockQbTypeRows(): Promise<Omit<QbTypeRow, "count">[]> {
 }
 
 /** প্রশ্ন লেখার সময় যে ধরন দেখাবে (Q-03): চালু শুরুর ধরন, ক্রমে */
+/** চালু থাকা নিজের বানানো ধরন (Q-03-এর "আরও ধরন"-এ) */
+export async function getMockQbEnabledCustomTypes(): Promise<QbCustomType[]> {
+  return (await getMockQbTypeRows())
+    .filter((row) => row.enabled && row.custom)
+    .map((row) => ({ id: row.id, name: row.name ?? "", template: row.template ?? "" }));
+}
+
 export async function getMockQbEnabledTypes(): Promise<QbQuestionType[]> {
   return (await getMockQbTypeRows()).filter((row) => row.enabled && !row.custom).map((row) => row.id as QbQuestionType);
 }

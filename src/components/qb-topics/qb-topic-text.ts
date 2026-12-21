@@ -46,7 +46,10 @@ export type QbTopicText = {
     | "past"
     | "back",
     string
-  >;
+  > & {
+    /** অধ্যায় মোছার লেখা (টপিকের লেখার জায়গায় বসে) */
+    chapter: Record<"title" | "body" | "empty" | "moveTo" | "moveDelete" | "deleteEmpty" | "noTarget" | "foreverTitle" | "warnBody" | "button" | "buttonLabel", string>;
+  };
   types: Record<
     "add" | "list" | "colType" | "colTemplate" | "colOn" | "switchLabel" | "custom" | "note" | "addTitle" | "addDesc" | "name" | "namePh" | "template" | "templatePh" | "cancel" | "submit",
     string

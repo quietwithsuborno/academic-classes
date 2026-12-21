@@ -6,9 +6,8 @@ import { currentTime, dayKey } from "@/lib/schedule-format";
 import type { QbExamResultWhen, QbOnlineExam, QbPaperRules, QbPaperSection, QbPaperTypeRule, QbQuestionType } from "@/lib/types";
 import { qbPaperSettings } from "@/config/site";
 import { mockCookieOptions } from "./mock-session";
-import { getMockQbCatalog } from "./question-bank";
 import { MOCK_QB_PAPERS_COOKIE, QB_EXAM_BATCHES, getMockQbPaperPool, mockQbMyExamQuestionIds, mockQbPaperState } from "./question-bank-papers";
-import { getMockStaff, hasQbPermission } from "./staff";
+import { getMockStaff, hasQbPermission, getMockQbCatalogForStaff } from "./staff";
 
 // Q-07-এর কাজ (mock, server action)। Backend-এর পথ `question-bank-papers.ts`-এর মাথায়।
 // প্রতিটা কাজে আবার দেখা: login আর `papers` permission, নিয়ম ঠিক আছে, প্রশ্নগুলো সত্যি bank-এ আছে।
@@ -30,7 +29,7 @@ const TYPES = qbPaperSettings.addableTypes as readonly string[];
 /** ব্যবহারকারীর পাঠানো নিয়ম যাচাই (বিষয়-অধ্যায় catalog-এ আছে, সংখ্যা সীমার ভেতরে) */
 async function readRules(value: unknown): Promise<QbPaperRules | null> {
   if (!isObject(value)) return null;
-  const catalog = await getMockQbCatalog();
+  const catalog = await getMockQbCatalogForStaff();
   const subject = catalog.subjects.find((item) => item.id === value.subjectId);
   if (!subject || subject.classId !== value.classId) return null;
   const chapterIds = Array.isArray(value.chapterIds) ? value.chapterIds.filter((id): id is string => typeof id === "string") : [];

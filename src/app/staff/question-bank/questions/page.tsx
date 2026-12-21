@@ -10,9 +10,8 @@ import { QbFilterBar } from "@/components/qb-questions/qb-filter-bar";
 import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber, formatYear } from "@/lib/format";
-import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
 import { QB_BOARDS, QB_CONTRIBUTORS, canDeleteQbQuestion, canEditQbQuestion, canOrderQbTopic, getMockQbBankPage, getMockQbYears } from "@/lib/mock-data/question-bank-list";
-import { hasQbPermission, requireStaff } from "@/lib/mock-data/staff";
+import { hasQbPermission, requireStaff, getMockQbCatalogForStaff } from "@/lib/mock-data/staff";
 import { QB_DIFFICULTIES, QB_NOT_BOARD, QB_SORTS, QB_STATUSES, QB_TYPES, countQbFilters, parseQbFilters, qbFiltersToQuery } from "@/lib/qb-filters";
 
 // Q-02 সব প্রশ্ন (spec §৪, wireframe Q02-List/Q02-Empty), ধাপ Q2-1: তালিকা, filter (URL-এ), সাজানো, পাতা ভাগ, খালি অবস্থা।
@@ -40,7 +39,7 @@ async function QbQuestionsContent({ searchParams }: { searchParams: PageProps<"/
   const tm = await getTranslations("QbDashboard.mine");
   const troles = await getTranslations("Staff.roles");
   const filters = parseQbFilters(await searchParams);
-  const [catalog, data] = await Promise.all([getMockQbCatalog(), getMockQbBankPage(filters)]);
+  const [catalog, data] = await Promise.all([getMockQbCatalogForStaff(), getMockQbBankPage(filters, user.subjectIds)]);
   const canAdd = hasQbPermission(user, "addQuestion");
   const canAi = hasQbPermission(user, "aiImport");
   // ক্রম বদলানো টপিক ধরে (Q2-5): টপিক বাছা থাকলে আর অন্তত দুটো প্রশ্ন থাকলে

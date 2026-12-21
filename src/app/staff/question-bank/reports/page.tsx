@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CheckIcon, CircleCheckIcon, ClockIcon, FlagIcon } from "lucide-react";
+import { CheckIcon, CircleCheckIcon, ClockIcon, FlagIcon, Undo2Icon } from "lucide-react";
 import { focusRing } from "@/components/common/buttons";
 import { EmptyState } from "@/components/common/empty-state";
 import { QbRow, QbRows } from "@/components/question-bank/qb-rows";
@@ -16,9 +16,8 @@ import { QbRichView } from "@/components/qb-write/qb-rich-view";
 import { qbReportSettings, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
 import { getMockQbReports, mockQbReportOwners } from "@/lib/mock-data/question-bank-reports";
-import { requireStaff, savesDirectly } from "@/lib/mock-data/staff";
+import { getMockQbCatalogForStaff, qbSubjectAllowed, requireStaff, savesDirectly } from "@/lib/mock-data/staff";
 import { qbPlainText } from "@/lib/qb-diff";
 import { daysFromToday } from "@/lib/schedule-format";
 import type { QbReportedQuestion, StaffRole } from "@/lib/types";
@@ -54,6 +53,7 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("QbReports");
   const trv = await getTranslations("QbReview");
+  const tr = (code: string) => trv(`return.reasons.${code}`);
   const tm = await getTranslations("QbDashboard.mine");
   const troles = await getTranslations("Staff.roles");
   const s = qbReportSettings;
@@ -61,7 +61,9 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
   const rawView = typeof params.view === "string" ? params.view : "";
   const view: View = (VIEWS as readonly string[]).includes(rawView) ? (rawView as View) : "open";
   const subject = typeof params.subject === "string" ? params.subject : "";
-  const [catalog, all] = await Promise.all([getMockQbCatalog(), getMockQbReports()]);
+  const [catalog, everything] = await Promise.all([getMockQbCatalogForStaff(), getMockQbReports()]);
+  // Teacher শুধু নিজের course-এর বিষয়ের ভুল দেখেন (client, 21 Dec)
+  const all = everything.filter((item) => qbSubjectAllowed(user, item.subjectId));
   const n = (value: number) => formatNumber(value, locale);
   const digits = Array.from({ length: 10 }, (_, digit) => formatNumber(digit, locale)).join("");
   const rich = await getQbRichLabels(digits);
@@ -298,11 +300,31 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
         </span>
       );
     }
-    if (!s.showReportCount && !s.showOwner) return undefined;
+    // Q-04 থেকে ফেরত: কারণ সারিতেই, যাতে আবার ঠিক করার সময় জানা থাকে
+    const back = item.returned;
+    if (!s.showReportCount && !s.showOwner && !back) return undefined;
     return (
-      <span className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
-        {s.showReportCount && <span className="font-semibold text-foreground">{t("count", { n: n(item.reports.length) })}</span>}
-        {s.showOwner && <span>{who(item.owner)}</span>}
+      <span className="flex flex-col gap-1">
+        {(s.showReportCount || s.showOwner) && (
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
+            {s.showReportCount && <span className="font-semibold text-foreground">{t("count", { n: n(item.reports.length) })}</span>}
+            {s.showOwner && <span>{who(item.owner)}</span>}
+          </span>
+        )}
+        {back && (
+          <span className="flex flex-wrap items-center gap-1.5">
+            <span className={cn(chip, "bg-destructive/10 text-destructive")}>
+              <Undo2Icon aria-hidden="true" className="size-3.5" />
+              {t("returned.chip")}
+            </span>
+            <span className="text-[13px] text-foreground">
+              {t("returned.reason", {
+                name: back.by.name,
+                reason: [back.why.map((code) => tr(code)).join(", "), back.note].filter(Boolean).join(": "),
+              })}
+            </span>
+          </span>
+        )}
       </span>
     );
   };

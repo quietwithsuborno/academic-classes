@@ -16,11 +16,10 @@ import { getQbRichLabels } from "@/components/qb-write/qb-rich-labels";
 import { qbAiSettings, routes } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent, formatYear } from "@/lib/format";
-import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
-import { getMockQbAiJob, getMockQbAiJobs, getMockQbAiLimit } from "@/lib/mock-data/question-bank-ai";
+import { getMockQbAiJob, getMockQbAiJobs, getMockQbAiLimit, type QbAiJobRecord } from "@/lib/mock-data/question-bank-ai";
 import { QB_BOARDS } from "@/lib/mock-data/question-bank-list";
 import { qbBatchDoubt } from "@/lib/mock-data/question-bank-review";
-import { hasQbPermission, requireStaff, savesDirectly } from "@/lib/mock-data/staff";
+import { hasQbPermission, requireStaff, savesDirectly, getMockQbCatalogForStaff } from "@/lib/mock-data/staff";
 import { QB_DIFFICULTIES } from "@/lib/qb-filters";
 import { currentYear, formatDayMonth } from "@/lib/schedule-format";
 import type { QbAiJob, QbAiSource, QbBatchCheck, QbBatchItem, StaffUser } from "@/lib/types";
@@ -88,7 +87,7 @@ async function Steps({ current, running = false, digits }: { current: number; ru
 // ---------- পাতা দেওয়া ----------
 async function QbAiGiveView({ user, via, locale, digits }: { user: StaffUser; via: QbAiSource; locale: Locale; digits: string }) {
   const t = await getTranslations("QbAi");
-  const [catalog, jobs, limit] = await Promise.all([getMockQbCatalog(), getMockQbAiJobs(user), getMockQbAiLimit()]);
+  const [catalog, jobs, limit] = await Promise.all([getMockQbCatalogForStaff(), getMockQbAiJobs(user), getMockQbAiLimit()]);
 
   // এই ফাইলের কোন পাতা আগে পড়া হয়েছে ("আগে পড়া পাতা বাদ দিন")
   const readPages: Record<string, number[]> = {};
@@ -172,7 +171,9 @@ async function QbAiJobView({ user, jobId, studio, locale, digits }: { user: Staf
   if (job.status === "saved" || job.status === "sent") return <QbAiFinished job={job} title={title} user={user} locale={locale} digits={digits} back={back} />;
   if (job.status === "reading" && !studio) return <QbAiReadingView job={job} all={found.all} title={title} locale={locale} digits={digits} />;
   if (job.unread.length > 0 && !studio) return <QbAiUnreadView job={job} made={found.items.length} title={title} locale={locale} digits={digits} />;
-  return <QbAiStudioView job={job} items={found.items} cls={found.record.cls ?? null} title={title} user={user} locale={locale} digits={digits} />;
+  return (
+    <QbAiStudioView job={job} items={found.items} cls={found.record.cls ?? null} draft={found.record.dr ?? null} title={title} user={user} locale={locale} digits={digits} />
+  );
 }
 
 async function QbAiReadingView({ job, all, title, locale, digits }: { job: QbAiJob; all: QbBatchItem[]; title: string; locale: Locale; digits: string }) {
@@ -304,12 +305,14 @@ async function QbAiStudioView({
   job,
   items,
   cls,
+  draft,
   title,
   user,
   locale,
   digits,
 }: {
   job: QbAiJob;
+  draft: QbAiJobRecord["dr"] | null;
   items: QbBatchItem[];
   cls: { c: string; s: string; ch: string } | null;
   title: string;
@@ -325,7 +328,7 @@ async function QbAiStudioView({
   const tk = await getTranslations("QbAi.give.known");
   const tw = await getTranslations("QbWrite");
   const n = (value: number) => formatNumber(value, locale);
-  const [catalog, rich] = await Promise.all([getMockQbCatalog(), getQbRichLabels(digits)]);
+  const [catalog, rich] = await Promise.all([getMockQbCatalogForStaff(), getQbRichLabels(digits)]);
   const letters = [tm("opt.0"), tm("opt.1"), tm("opt.2"), tm("opt.3")];
   const boardName = (board: string | null) => QB_BOARDS.find((item) => item.id === board)?.name ?? null;
 
@@ -403,6 +406,7 @@ async function QbAiStudioView({
         readingNote={job.status === "reading" ? ts("stillReading", { total: n(total), done: n(job.pagesDone) }) : null}
         catalog={catalog}
         initialPlace={initialPlace}
+        draft={draft ?? null}
         placeLabels={{ class: tk("class"), subject: tk("subject"), chapter: tk("chapter") }}
         boards={QB_BOARDS.map((board) => ({ id: board.id, name: board.name }))}
         years={years}

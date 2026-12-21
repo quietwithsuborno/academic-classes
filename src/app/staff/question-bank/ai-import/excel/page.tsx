@@ -5,8 +5,7 @@ import { QbExcel, type QbExcelText } from "@/components/qb-ai/qb-excel";
 import { qbAiSettings, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
-import { requireStaff, savesDirectly } from "@/lib/mock-data/staff";
+import { requireStaff, savesDirectly, getMockQbCatalogForStaff } from "@/lib/mock-data/staff";
 
 // Q-06 Excel থেকে যোগ (spec §৮.৫, wireframe Q06-Upload / Sample / Check): AI ছাড়া, সীমা খরচ হয় না।
 // কাজ সব `QbExcel`-এ (ফাইল পড়া আর যাচাই browser-এ, mock); এখানে লেখা আর অধিকার।
@@ -33,7 +32,7 @@ async function QbExcelContent() {
   const ta = await getTranslations("QbAi");
   const tm = await getTranslations("QbDashboard.mine");
   const root = await getTranslations();
-  const catalog = await getMockQbCatalog();
+  const catalog = await getMockQbCatalogForStaff();
   const digits = Array.from({ length: 10 }, (_, digit) => formatNumber(digit, locale)).join("");
   const direct = savesDirectly(user);
 

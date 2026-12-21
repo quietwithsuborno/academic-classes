@@ -6,7 +6,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { routes } from "@/config/site";
-import type { QbPermission, StaffRole, StaffUser } from "@/lib/types";
+import type { QbCatalog, QbPermission, StaffRole, StaffUser } from "@/lib/types";
+import { getMockQbCatalog } from "./question-bank-catalog";
 
 export const MOCK_STAFF_COOKIE = "mock_staff";
 
@@ -37,6 +38,8 @@ export const mockStaffUsers: Record<StaffRole, StaffUser> = {
     avatarUrl: null,
     role: "teacher",
     permissions: ["addQuestion", "aiImport", "reports", "papers"],
+    // তাঁকে দেওয়া course: এইচএসসি পদার্থবিজ্ঞান (১ম আর ২য় পত্র)। Backend-এ course-এর দায়িত্ব থেকে আসবে।
+    subjectIds: ["phy1", "phy2"],
   },
   // Editor-এর "reports": শিক্ষার্থীর বলা ভুল ঠিক করার দায়িত্ব যিনি প্রশ্ন যোগ করেছেন তাঁর (FR-QB-21, D-245), তাই Q-05 খোলে (D-256)
   editor: { id: "stf_004", name: "তাসলিমা খাতুন", avatarUrl: null, role: "editor", permissions: ["addQuestion", "aiImport", "reports"] },
@@ -50,6 +53,24 @@ export async function getMockStaff(): Promise<StaffUser | null> {
 
 export function hasQbPermission(user: StaffUser, permission: QbPermission): boolean {
   return user.permissions.includes(permission);
+}
+
+/** এই বিষয়ে কাজ করতে পারেন কিনা (Teacher শুধু নিজের course-এর বিষয়ে) */
+export function qbSubjectAllowed(user: StaffUser, subjectId: string): boolean {
+  return !user.subjectIds || user.subjectIds.includes(subjectId);
+}
+
+/** শ্রেণি → বিষয়ের তালিকা থেকে যেগুলোতে কাজ করতে পারেন না সেগুলো বাদ (শ্রেণিও, যদি তার কোনো বিষয় না থাকে) */
+export function qbCatalogFor(user: StaffUser, catalog: QbCatalog): QbCatalog {
+  if (!user.subjectIds) return catalog;
+  const subjects = catalog.subjects.filter((subject) => qbSubjectAllowed(user, subject.id));
+  return { classes: catalog.classes.filter((item) => subjects.some((subject) => subject.classId === item.id)), subjects };
+}
+
+/** Login করা staff যে শ্রেণি/বিষয়ে কাজ করতে পারেন (page-এর select আর server action-এর যাচাই দুটোতেই) */
+export async function getMockQbCatalogForStaff(): Promise<QbCatalog> {
+  const [user, catalog] = await Promise.all([getMockStaff(), getMockQbCatalog()]);
+  return user ? qbCatalogFor(user, catalog) : catalog;
 }
 
 /** Super Admin-এর সেভ সরাসরি bank-এ; বাকিদের প্রশ্ন অনুমোদনে (Q-04) যায় (D-246, D-249) */

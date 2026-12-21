@@ -72,6 +72,12 @@ export type QbAiJobRecord = {
   ed?: Record<string, QbAiEdit>;
   sentBy?: string;
   sentAt?: string;
+  /** স্টুডিওর খসড়া (সেভের আগে reload-এ না হারাতে): বদল, "ঠিক আছে" চিহ্ন, বাদ দেওয়া */
+  dr?: { ed: Record<string, QbAiEdit>; ok: string[]; rm: string[] };
+  /** Super Admin-এর সরাসরি সেভ (অনুমোদন ছাড়া bank-এ): কোন প্রশ্ন, কে, কবে; বদল `ed`-এ */
+  sv?: string[];
+  svBy?: string;
+  svAt?: string;
 };
 
 type State = { jobs: QbAiJobRecord[]; seed: Record<string, Partial<QbAiJobRecord>> };
@@ -120,7 +126,8 @@ export async function mockQbAiState() {
     },
     /** নতুন কাজ যোগ (পুরোনো শেষ হওয়া কাজ বাদ দিয়ে cookie ছোট রাখা) */
     add(job: QbAiJobRecord): string {
-      const kept = state.jobs.filter((item) => item.st === "run" || item.st === "stop" || item.st === "sent").slice(-4);
+      // সেভ করা কাজও থাকে যদি তার প্রশ্ন bank-এ গেছে (`sv`), নইলে Q-02 থেকে হারায়
+      const kept = state.jobs.filter((item) => item.st === "run" || item.st === "stop" || item.st === "sent" || (item.sv?.length ?? 0) > 0).slice(-4);
       return JSON.stringify({ ...state, jobs: [...kept, job] });
     },
   };
@@ -276,27 +283,8 @@ export async function getMockQbAiSentBatches(): Promise<QbReviewBatch[]> {
   return all
     .filter((job) => (job.ids?.length ?? 0) > 0 && job.sentBy)
     .map((job) => {
-      const sent = new Set(job.ids);
       const sender = Object.values(mockStaffUsers).find((item) => item.id === job.sentBy) ?? mockStaffUsers.editor;
-      const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const items = mockQbAiAllItems(job, now)
-        .filter((item) => sent.has(item.id))
-        .map((item) => {
-          const edit = job.ed?.[item.id] ?? {};
-          // Seed-এর লেখা সাধারণ লেখা; বদল আগে থেকেই HTML
-          return {
-            ...item,
-            text: edit.text ?? escape(item.text),
-            options: edit.options ?? item.options.map(escape),
-            explanation: edit.explanation ?? escape(item.explanation),
-            answer: edit.answer !== undefined ? edit.answer : item.answer,
-            aiSolution: edit.aiSolution ?? item.aiSolution,
-            topicId: edit.topicId ?? item.topicId,
-            board: edit.board !== undefined ? edit.board : item.board,
-            year: edit.year !== undefined ? edit.year : item.year,
-            difficulty: edit.difficulty ?? item.difficulty,
-          };
-        });
+      const items = editedItems(job, job.ids ?? [], now);
       return {
         id: job.id,
         fileName: job.file || "স্ক্রিনশট",
@@ -310,4 +298,39 @@ export async function getMockQbAiSentBatches(): Promise<QbReviewBatch[]> {
         items,
       } satisfies QbReviewBatch;
     });
+}
+
+/** কাজের কিছু প্রশ্ন, স্টুডিওর বদলসহ (লেখা HTML: seed-এর সাধারণ লেখা escape করা, বদল আগে থেকেই HTML) */
+function editedItems(job: QbAiJobRecord, ids: string[], now: number): QbBatchItem[] {
+  const wanted = new Set(ids);
+  const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return mockQbAiAllItems(job, now)
+    .filter((item) => wanted.has(item.id))
+    .map((item) => {
+      const edit = job.ed?.[item.id] ?? {};
+      return {
+        ...item,
+        text: edit.text ?? escape(item.text),
+        options: edit.options ?? item.options.map(escape),
+        explanation: edit.explanation ?? escape(item.explanation),
+        answer: edit.answer !== undefined ? edit.answer : item.answer,
+        aiSolution: edit.aiSolution ?? item.aiSolution,
+        topicId: edit.topicId ?? item.topicId,
+        board: edit.board !== undefined ? edit.board : item.board,
+        year: edit.year !== undefined ? edit.year : item.year,
+        difficulty: edit.difficulty ?? item.difficulty,
+      };
+    });
+}
+
+/** Super Admin-এর সরাসরি সেভ করা প্রশ্ন (Q-02-এর bank-এ যোগ হয়): প্রশ্ন, কোন জায়গায়, কে, কবে */
+export async function getMockQbAiSavedItems(): Promise<{ item: QbBatchItem; place: { c: string; s: string; ch: string }; by: string; at: string }[]> {
+  await connection();
+  const { all } = await mockQbAiState();
+  const now = currentTime();
+  return all
+    .filter((job) => (job.sv?.length ?? 0) > 0)
+    .flatMap((job) =>
+      editedItems(job, job.sv ?? [], now).map((item) => ({ item, place: job.cls ?? PHY2, by: job.svBy ?? "stf_001", at: job.svAt ?? job.at }))
+    );
 }

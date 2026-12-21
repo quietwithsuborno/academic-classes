@@ -141,6 +141,7 @@ async function QbApprovalsContent({ searchParams }: { searchParams: PageProps<"/
         failed: t("done.failed"),
         missing: t("done.missing"),
         permission: t("done.permission"),
+        pendingNibir: t("done.pendingNibir"),
       },
       rich,
     };

@@ -125,7 +125,7 @@ export async function QbBankRows({
             meta={meta}
             aside={
               <span className="flex flex-wrap items-center gap-1.5">
-                {s.showType && <span className={cn(chip, "bg-muted text-foreground")}>{tm(`types.${question.type}`)}</span>}
+                {s.showType && <span className={cn(chip, "bg-muted text-foreground")}>{question.customType?.name || tm(`types.${question.type}`)}</span>}
                 {s.showDifficulty && <span className={cn(chip, "border text-muted-foreground")}>{t(`difficulty.${question.difficulty}`)}</span>}
                 {s.showAddedBy && (
                   <span className="text-[13px] text-muted-foreground">

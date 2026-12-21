@@ -3,7 +3,8 @@ import type { QbBankQuestion, QbDifficulty, QbQuestionType, QbSource, QbStatus, 
 import { cookies } from "next/headers";
 import { qbListSettings } from "@/config/site";
 import { MOCK_QB_BANK_COOKIE } from "./question-bank";
-import { getMockQbCatalog, qbTopicPlaces } from "./question-bank-catalog";
+import { getMockQbAddedQuestions } from "./question-bank-added";
+import { getMockQbCatalog, getMockQbTypeRows, qbTopicPlaces } from "./question-bank-catalog";
 import { hasQbPermission } from "./staff";
 
 // Q-02 সব প্রশ্ন (mock)। Backend এলে `GET /qb/questions?subject=…&page=…` — ছাঁকা, সাজানো আর পাতা ভাগ server-এ,
@@ -233,8 +234,31 @@ export function canOrderQbTopic(user: StaffUser): boolean {
   return hasQbPermission(user, "approve");
 }
 
-/** Mock-এ bank-এর বদল (টপিক বদল, মোছা, টপিকের ক্রম) cookie-তে; backend এলে এগুলো DB-তে */
-export type QbBankChanges = { topics: Record<string, string>; deleted: string[]; order: Record<string, string[]> };
+/**
+ * Q-03-এ Super Admin-এর সরাসরি সেভ (নতুন প্রশ্ন, বা পুরোনোর বদল — একই id): ছোট নামে, লেখা সাধারণ আর ছোট করা,
+ * কারণ cookie-তে জায়গা কম (শেষের `QB_ADDED_MAX`টা থাকে)। Backend-এ `POST/PUT /qb/questions`।
+ */
+export type QbAddedRecord = {
+  id: string;
+  ty: QbQuestionType;
+  tx: string;
+  op: string[];
+  an: number | null;
+  ex: string;
+  pt: string[];
+  t: string;
+  bd: string | null;
+  yr: number | null;
+  df: QbDifficulty;
+  by: string;
+  at: string;
+  /** নিজের বানানো ধরনের id (Q-08) */
+  ct?: string;
+};
+export const QB_ADDED_MAX = 8;
+
+/** Mock-এ bank-এর বদল (টপিক বদল, মোছা, টপিকের ক্রম, Super Admin-এর হাতে লেখা) cookie-তে; backend এলে এগুলো DB-তে */
+export type QbBankChanges = { topics: Record<string, string>; deleted: string[]; order: Record<string, string[]>; added: QbAddedRecord[] };
 
 export async function getMockQbBankChanges(): Promise<QbBankChanges> {
   try {
@@ -243,9 +267,10 @@ export async function getMockQbBankChanges(): Promise<QbBankChanges> {
       topics: value.topics && typeof value.topics === "object" ? value.topics : {},
       deleted: Array.isArray(value.deleted) ? value.deleted.filter((id) => typeof id === "string") : [],
       order: value.order && typeof value.order === "object" ? value.order : {},
+      added: Array.isArray(value.added) ? value.added.filter((item) => item && typeof item.id === "string" && typeof item.t === "string") : [],
     };
   } catch {
-    return { topics: {}, deleted: [], order: {} };
+    return { topics: {}, deleted: [], order: {}, added: [] };
   }
 }
 
@@ -259,9 +284,47 @@ export async function findMockQbTopicPlace(topicId: string): Promise<[string, st
  * সেভ করা ক্রম আগে, তারপর টপিকের নিজের বাকি প্রশ্ন, আর অন্য টপিক থেকে সরিয়ে আনা প্রশ্ন সবার শেষে (Q2-3-এর dialog-এর কথা)।
  */
 export async function getMockQbBank(): Promise<QbBankQuestion[]> {
-  const [changes, catalog] = await Promise.all([getMockQbBankChanges(), getMockQbCatalog()]);
+  const [changes, catalog, extra, typeRows] = await Promise.all([getMockQbBankChanges(), getMockQbCatalog(), getMockQbAddedQuestions(), getMockQbTypeRows()]);
   const places = qbTopicPlaces(catalog);
-  const list = bank
+  // Super Admin-এর হাতে লেখা (Q-03): নতুন হলে যোগ, পুরোনো id হলে সেই প্রশ্নের জায়গায়
+  const written = new Map<string, QbBankQuestion>();
+  for (const record of changes.added) {
+    const place = places.get(record.t);
+    if (!place) continue;
+    const base = bank.find((question) => question.id === record.id);
+    const author = person(record.by);
+    written.set(record.id, {
+      id: record.id,
+      type: record.ty,
+      text: record.tx,
+      options: record.op,
+      answer: record.an,
+      explanation: record.ex,
+      parts: record.pt,
+      classId: "hsc",
+      subjectId: place[0],
+      chapterId: place[1],
+      topicId: record.t,
+      board: record.bd,
+      year: record.yr,
+      difficulty: record.df,
+      status: "approved",
+      source: base?.source ?? "manual",
+      addedBy: base?.addedBy ?? author,
+      addedAt: base?.addedAt ?? record.at,
+      approvedBy: base?.approvedBy ?? null,
+      approvedAt: base?.approvedAt ?? record.at,
+      usedInExams: base?.usedInExams ?? 0,
+      order: 0,
+      ...(() => {
+        const custom = record.ct ? typeRows.find((row) => row.custom && row.id === record.ct) : undefined;
+        return custom ? { customType: { id: custom.id, name: custom.name ?? "" } } : {};
+      })(),
+    });
+  }
+  // অনুমোদিত (Q-04) আর AI-এর সরাসরি সেভ (Q-06): যে টপিক মুছে গেছে তার প্রশ্ন বাদ
+  const known = extra.filter((question) => question.topicId && places.has(question.topicId));
+  const list = [...bank.map((question) => written.get(question.id) ?? question), ...[...written.values()].filter((question) => !bank.some((item) => item.id === question.id)), ...known]
     .filter((question) => !changes.deleted.includes(question.id))
     .map((question) => {
       const topicId = changes.topics[question.id];
@@ -289,9 +352,9 @@ export async function getMockQbTopicQuestions(topicId: string): Promise<QbBankQu
   return (await getMockQbBank()).filter((question) => question.topicId === topicId).sort((a, b) => a.order - b.order);
 }
 
-/** Filter, সাজানো আর পাতা ভাগ (server-এ) */
-export async function getMockQbBankPage(filters: QbFilters): Promise<QbBankPage> {
-  const list = (await getMockQbBank()).filter((question) => matches(question, filters));
+/** Filter, সাজানো আর পাতা ভাগ (server-এ)। `subjectIds` দিলে শুধু সেই বিষয়ের (Teacher-এর নিজের course) */
+export async function getMockQbBankPage(filters: QbFilters, subjectIds?: string[]): Promise<QbBankPage> {
+  const list = (await getMockQbBank()).filter((question) => (!subjectIds || subjectIds.includes(question.subjectId)) && matches(question, filters));
   if (filters.sort === "old") list.sort((a, b) => a.addedAt.localeCompare(b.addedAt));
   else if (filters.sort === "order") list.sort((a, b) => (a.topicId ?? "").localeCompare(b.topicId ?? "") || a.order - b.order);
   else list.sort((a, b) => b.addedAt.localeCompare(a.addedAt));

@@ -80,6 +80,11 @@ export interface QbWriteForm {
   year: string;
   /** না বাছা হলে "" */
   difficulty: QbDifficulty | "";
+  /**
+   * Q-08-এ Super Admin-এর বানানো ধরনের id (না হলে "")। এমন ধরনে লেখা সংক্ষিপ্তের মতো (প্রশ্ন + উত্তর), তাই `type` = "short";
+   * ধরনের নাম আর ছাঁচ ঘরের উপরে দেখায়। Backend-এ ধরনের নিজের লেখার ছাঁচ এলে আলাদা ঘর হবে।
+   */
+  customType: string;
 }
 
 export type QbWriteMissing =
@@ -120,6 +125,7 @@ export function emptyQbWriteForm(type: QbQuestionType = "mcq"): QbWriteForm {
     board: "",
     year: "",
     difficulty: "",
+    customType: "",
   };
 }
 

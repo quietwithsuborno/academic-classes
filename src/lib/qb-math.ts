@@ -130,6 +130,37 @@ export function qbMathRemove(row: QbMathRow, path: QbMathPath): { row: QbMathRow
   return { row: edited, path: [...boxPath, Math.max(0, boxIndex - 1)] };
 }
 
+/** নির্বাচিত ঘর যে matrix-এর ভেতরে তার মাপ (না থাকলে null) */
+export function qbMathMatrixAt(row: QbMathRow, path: QbMathPath): { r: number; c: number } | null {
+  if (path.length < 3) return null;
+  const box = rowAt(row, path.slice(0, -3))?.[path[path.length - 3]];
+  return box && box.t === "mat" ? { r: box.r ?? 1, c: box.c ?? 1 } : null;
+}
+
+/**
+ * Matrix-এ সারি/কলাম যোগ বা বাদ (শেষে; ১ থেকে ৬, decode-এর সীমা)। যোগ হলে নতুন ঘরগুলো খালি, বাদ হলে শেষ সারি/কলামের
+ * লেখা যায়। কার্সর matrix-এর প্রথম ঘরে।
+ */
+export function qbMathResize(row: QbMathRow, path: QbMathPath, rows: number, cols: number): { row: QbMathRow; path: QbMathPath } | null {
+  const size = qbMathMatrixAt(row, path);
+  if (!size) return null;
+  const r = Math.min(6, Math.max(1, size.r + rows));
+  const c = Math.min(6, Math.max(1, size.c + cols));
+  if (r === size.r && c === size.c) return null;
+  const boxPath = path.slice(0, -3);
+  const boxIndex = path[path.length - 3];
+  const edited = editRow(row, boxPath, (inner) =>
+    inner.map((item, at) => {
+      if (at !== boxIndex || item.t !== "mat") return item;
+      const slots: QbMathRow[] = [];
+      for (let i = 0; i < r; i += 1)
+        for (let j = 0; j < c; j += 1) slots.push(i < size.r && j < size.c ? item.s[i * size.c + j] : [text()]);
+      return { ...item, r, c, s: slots };
+    })
+  );
+  return { row: qbMathNormalize(edited), path: [...boxPath, boxIndex, 0, 0] };
+}
+
 /** সমীকরণে কিছু আছে কিনা */
 export function qbMathIsBlank(row: QbMathRow): boolean {
   return row.every((item) => (item.t === "x" ? item.v.trim() === "" : false));

@@ -52,7 +52,7 @@ export async function qbApproveQuestion(id: unknown, edits: unknown = null): Pro
     if (qbRichIsBlank(text) || qbRichIsBlank(explanation)) return { ok: false, reason: "missing" };
     if (seed.type === "mcq" && (options.length < seed.options.length || options.some(qbRichIsBlank))) return { ok: false, reason: "missing" };
   }
-  await save({ ...state, a: [...state.a, id] });
+  await save({ ...state, a: [...state.a, id], ab: { ...state.ab, [id]: [user.id, new Date(currentTime()).toISOString()] } });
   return { ok: true };
 }
 
@@ -87,8 +87,10 @@ export async function qbApproveBatch(batchId: unknown, approve: unknown, drop: u
   const state = await getMockQbReviewState();
   if (state.br.includes(batch.id)) return { ok: false, reason: "invalid" };
   const before = state.b[batch.id] ?? { a: [], d: [] };
+  const stamp: [string, string] = [user.id, new Date(currentTime()).toISOString()];
   await save({
     ...state,
+    ab: { ...state.ab, ...Object.fromEntries(approved.map((id) => [id, stamp])) },
     b: { ...state.b, [batch.id]: { a: [...new Set([...before.a, ...approved])], d: [...new Set([...before.d, ...dropped])] } },
   });
   return { ok: true };

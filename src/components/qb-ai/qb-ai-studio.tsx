@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
@@ -32,7 +32,7 @@ import { QbNibirChange, QbNibirTalk, qbNibirMockEdit, type QbNibirLabels } from 
 import { QbRichField, type QbRichLabels } from "@/components/qb-write/qb-rich-field";
 import { QbRichView } from "@/components/qb-write/qb-rich-view";
 import type { QbAiEdit } from "@/lib/mock-data/question-bank-ai";
-import { qbAiSave, type QbAiSaveResult } from "@/lib/mock-data/question-bank-ai-actions";
+import { qbAiKeepDraft, qbAiSave, type QbAiSaveResult } from "@/lib/mock-data/question-bank-ai-actions";
 import { qbParseNumber } from "@/lib/qb-ai";
 import { qbRichIsBlank } from "@/lib/qb-rich";
 import type { QbCatalog, QbDifficulty, QbQuestionType } from "@/lib/types";
@@ -213,7 +213,7 @@ const BATCH = "ai:batch";
 // - "দেখতে হবে"-র প্রশ্ন পুরো card: নিবিড় (পুরো প্রশ্নে বা প্রশ্ন/অপশন/সমাধানের ঘরে), নিজে এডিট, আরও (Editor-কে, চিত্র,
 //   আসল পাতায়, বাদ), "ঠিক আছে"; তথ্য বদলানো যায়। "ঠিক আছে"-র প্রশ্ন ছোট সারি, খুললে একই card।
 // - সেভ = দেখা শেষ (ঠিক আছে) প্রশ্ন; Super Admin-এর সরাসরি bank-এ, বাকিদের অনুমোদনে (Q-04)।
-// Mock: নিবিড়ের বদল আসল AI না; বদল cookie-তে যায় শুধু সেভের সময় (তার আগে reload-এ হারায়)।
+// Mock: নিবিড়ের বদল আসল AI না। বদল, "ঠিক আছে" আর বাদ দেওয়া একটু পরে নিজে থেকে খসড়া হিসেবে cookie-তে (`qbAiKeepDraft`), তাই reload-এ হারায় না।
 export function QbAiStudio({
   jobId,
   items,
@@ -225,6 +225,7 @@ export function QbAiStudio({
   readingNote,
   catalog,
   initialPlace,
+  draft,
   placeLabels,
   boards,
   years,
@@ -254,6 +255,8 @@ export function QbAiStudio({
   readingNote: string | null;
   catalog: QbCatalog;
   initialPlace: Place;
+  /** আগের খসড়া (reload-এর আগের বদল); না থাকলে null */
+  draft: { ed: Record<string, QbAiEdit>; ok: string[]; rm: string[] } | null;
   placeLabels: { class: string; subject: string; chapter: string };
   boards: { id: string; name: string }[];
   /** সালের তালিকা (নতুনটা আগে) */
@@ -274,12 +277,12 @@ export function QbAiStudio({
   const router = useRouter();
   const nibir = useSyncExternalStore(subscribeNibir, getNibir, getServerNibir);
   const [group, setGroup] = useState<Group>(() => (items.some((item) => item.doubt) ? "doubt" : "all"));
-  const [marked, setMarked] = useState(() => new Set<string>());
-  const [removed, setRemoved] = useState(() => new Set<string>());
+  const [marked, setMarked] = useState(() => new Set<string>(draft?.ok ?? []));
+  const [removed, setRemoved] = useState(() => new Set<string>(draft?.rm ?? []));
   const [toEditor, setToEditor] = useState(() => new Set<string>());
   const [kept, setKept] = useState(() => new Set<string>());
   const [figFixed, setFigFixed] = useState(() => new Set<string>());
-  const [edits, setEdits] = useState<Record<string, QbAiEdit>>({});
+  const [edits, setEdits] = useState<Record<string, QbAiEdit>>(() => draft?.ed ?? {});
   const [place, setPlace] = useState<Place>(initialPlace);
   const [page, setPage] = useState(() => items.find((item) => item.doubt)?.page ?? pageFrom);
   const [onPageMark, setOnPageMark] = useState<string | null>(null);
@@ -296,6 +299,20 @@ export function QbAiStudio({
   const [done, setDone] = useState<Extract<QbAiSaveResult, { ok: true }> | null>(null);
   const [saving, startSaving] = useTransition();
   const reply = useRef("");
+
+  // খসড়া মনে রাখা: বদলের ১ সেকেন্ড পরে (প্রতিটা অক্ষরে না); প্রথমবার আর একই অবস্থা আবার পাঠানো হয় না
+  const lastDraft = useRef(JSON.stringify({ edits: draft?.ed ?? {}, ok: draft?.ok ?? [], removed: draft?.rm ?? [] }));
+  useEffect(() => {
+    if (done) return;
+    const value = { edits, ok: [...marked], removed: [...removed] };
+    const text = JSON.stringify(value);
+    if (text === lastDraft.current) return;
+    const timer = setTimeout(() => {
+      lastDraft.current = text;
+      void qbAiKeepDraft(jobId, value);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [edits, marked, removed, done, jobId]);
 
   const num = (value: number) => toDigits(value, digits);
   const current = (item: QbAiStudioItem): QbAiStudioItem => ({ ...item, ...edits[item.id] }) as QbAiStudioItem;

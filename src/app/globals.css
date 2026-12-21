@@ -398,6 +398,12 @@
   height: auto;
   border-radius: 0.375rem;
 }
+/* Tab দিয়ে আসা বসানো সমীকরণ/ছবি (Enter-এ খোলে): বাকি project-এর মতো ২px pink outline */
+.qb-rich .qb-eq:focus-visible,
+.qb-rich .qb-fig:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .qb-rich .qb-fig:hover {
   outline: 2px solid var(--accent-foreground);
   outline-offset: 2px;

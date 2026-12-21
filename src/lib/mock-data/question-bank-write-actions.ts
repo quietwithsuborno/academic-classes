@@ -9,15 +9,20 @@ import { emptyQbWriteForm, qbWriteMissing, type QbWriteForm, type QbWriteMissing
 import { currentTime, formatClock, formatFullDate } from "@/lib/schedule-format";
 import { qbSimilarity } from "@/lib/qb-similar";
 import type { QbBankQuestion, QbDifficulty, QbQuestionType, QbStatus, StaffRole } from "@/lib/types";
-import { getMockQbCatalog } from "./question-bank";
-import { QB_BOARDS, canEditQbQuestion, getMockQbBank } from "./question-bank-list";
-import { getMockStaff, hasQbPermission, savesDirectly } from "./staff";
+import { cookies } from "next/headers";
+import { MOCK_QB_BANK_COOKIE } from "./question-bank";
+import { getMockQbEnabledCustomTypes } from "./question-bank-catalog";
+import { qbRichToPlain } from "./question-bank-added";
+import { QB_ADDED_MAX, QB_BOARDS, canEditQbQuestion, getMockQbBank, getMockQbBankChanges, type QbAddedRecord } from "./question-bank-list";
+import { mockCookieOptions } from "./mock-session";
+import { getMockStaff, hasQbPermission, savesDirectly, getMockQbCatalogForStaff } from "./staff";
 
 // Q-03 হাতে লিখুনের সেভ (Q3-1, mock)। Backend এলে:
 //   খসড়া → `PUT /qb/drafts/:id` (লেখা চলাকালীন মনে রাখা)
 //   পাঠান → `POST /qb/questions` (নতুন) বা `PUT /qb/questions/:id` (বদল): Super Admin হলে সরাসরি bank-এ,
 //           বাকিদের অনুমোদনে (Q-04); অনুমোদিত প্রশ্ন Editor/Teacher বদলালে আবার অনুমোদন, ততক্ষণ পুরোনোটা চলে (D-245)।
-// Mock-এ লেখা কোথাও জমা হয় না (cookie-তে জায়গা কম, ছবি/সমীকরণ এলে আরও বড়): শুধু যাচাই আর ফলাফল ফেরত।
+// Mock-এ অনুমোদনে পাঠানো লেখা জমা হয় না (cookie-তে জায়গা কম, ছবি/সমীকরণ এলে আরও বড়): শুধু যাচাই আর ফলাফল ফেরত।
+// Super Admin-এর সরাসরি সেভ ছোট করে bank-এর cookie-তে (`added`), যাতে Q-02-এ দেখায়।
 
 export type QbWriteResult =
   | { ok: true; kind: "draft"; savedText: string }
@@ -90,7 +95,7 @@ async function readForm(input: unknown): Promise<QbWriteForm | null> {
   if (!QB_TYPES.includes(type)) return null;
 
   // "কোথায় থাকবে": catalog-এ আছে আর একটা আরেকটার ভেতরে কিনা (ভুল জোড়া হলে খালি ধরা হয়)
-  const catalog = await getMockQbCatalog();
+  const catalog = await getMockQbCatalogForStaff();
   const classId = catalog.classes.some((item) => item.id === text("classId")) ? text("classId") : "";
   const subject = catalog.subjects.find((item) => item.id === text("subjectId") && item.classId === classId);
   const chapter = subject?.chapters.find((item) => item.id === text("chapterId"));
@@ -99,6 +104,8 @@ async function readForm(input: unknown): Promise<QbWriteForm | null> {
   const difficulty = text("difficulty") as QbDifficulty;
 
   const blank = emptyQbWriteForm(type);
+  // নিজের বানানো ধরন: চালু থাকলে, আর লেখা সংক্ষিপ্তের মতো
+  const customType = type === "short" && (await getMockQbEnabledCustomTypes()).some((item) => item.id === text("customType")) ? text("customType") : "";
   const options = list(value.options, 2, s.maxOptions);
   const parts = blank.parts.map((part, index) => {
     const raw = record(Array.isArray(value.parts) ? value.parts[index] : undefined);
@@ -130,6 +137,7 @@ async function readForm(input: unknown): Promise<QbWriteForm | null> {
     board: QB_BOARDS.some((item) => item.id === text("board")) ? text("board") : "",
     year: Number.isInteger(year) && year >= 1990 && year <= 2100 ? String(year) : "",
     difficulty: QB_DIFFICULTIES.includes(difficulty) ? difficulty : "",
+    customType,
   };
 }
 
@@ -166,9 +174,37 @@ export async function qbWriteSave(input: unknown, intent: unknown, editId: unkno
     const similar = await findSimilar(form, editing?.id ?? null, locale);
     if (similar) return { ok: false, reason: "similar", similar };
   }
-  if (savesDirectly(user)) return { ok: true, kind: "bank" };
+  if (savesDirectly(user)) {
+    await saveToBank(form, editing?.id ?? null, user.id);
+    return { ok: true, kind: "bank" };
+  }
   // Q-02-এর নোটের মতো একই নিয়ম (D-245): Editor/Teacher অনুমোদিত প্রশ্ন বদলালে আবার অনুমোদন
   const approved = editing?.status === "approved" || editing?.status === "reported";
   const recheck = approved && (user.role === "editor" || user.role === "teacher");
   return { ok: true, kind: recheck ? "reapproval" : "approval" };
+}
+
+/** Super Admin-এর সেভ: Q-02-এর bank-এ (সাধারণ লেখা, ছোট করে; cookie-তে শেষের কয়েকটা) */
+async function saveToBank(form: QbWriteForm, editId: string | null, by: string) {
+  if (!form.topicId) return;
+  const plain = (html: string, max: number) => qbRichToPlain(html).slice(0, max);
+  const changes = await getMockQbBankChanges();
+  const record: QbAddedRecord = {
+    id: editId ?? `bw_${crypto.randomUUID().slice(0, 8)}`,
+    ty: form.type,
+    ...(form.customType ? { ct: form.customType } : {}),
+    tx: plain(form.text, 300),
+    op: form.type === "mcq" || form.type === "multi" ? form.options.map((option) => plain(option, 120)) : [],
+    an: form.type === "mcq" || form.type === "multi" || form.type === "trueFalse" ? form.answer : null,
+    ex: plain([form.explanation, ...(form.type === "math" ? form.steps : [])].join(" "), 300),
+    pt: form.type === "cq" ? form.parts.map((part) => plain(part.text, 160)) : [],
+    t: form.topicId,
+    bd: form.board || null,
+    yr: form.year ? Number(form.year) : null,
+    df: (form.difficulty || "medium") as QbDifficulty,
+    by,
+    at: new Date(currentTime()).toISOString(),
+  };
+  const added = [...changes.added.filter((item) => item.id !== record.id), record].slice(-QB_ADDED_MAX);
+  (await cookies()).set(MOCK_QB_BANK_COOKIE, JSON.stringify({ ...changes, added }), mockCookieOptions);
 }

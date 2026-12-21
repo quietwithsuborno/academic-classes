@@ -8,7 +8,7 @@ import { QbAiDialog } from "@/components/qb-ai/qb-ai-dialog";
 import { fillText } from "@/components/qb-ai/qb-ai-text";
 import { focusAfterQbAction } from "@/components/qb-questions/qb-delete";
 import { showQbToast } from "@/components/question-bank/qb-toast";
-import { qbDeleteTopic } from "@/lib/mock-data/question-bank-catalog-actions";
+import { qbDeleteChapter, qbDeleteTopic } from "@/lib/mock-data/question-bank-catalog-actions";
 import { cn } from "@/lib/utils";
 import { qbTopicError, type QbTopicText } from "./qb-topic-text";
 import type { QbTopicView } from "./qb-topic-board";
@@ -18,16 +18,19 @@ import type { QbTopicView } from "./qb-topic-board";
 // ২. পার্মানেন্টলি: কয়টা প্রশ্ন চিরতরে যাবে, কয়টা পরীক্ষায় ব্যবহার হয়েছে; "ফিরে যান" / "পার্মানেন্টলি ডিলিট" (বাড়তি টিক নেই, spec)।
 // আগের পরীক্ষার নিজের কপি থাকে, তাই সেগুলোর প্রশ্ন আর ফল বদলায় না।
 
-export type QbTopicTargetGroup = { label: string; topics: { id: string; name: string }[] };
+export type QbTopicTargetGroup = { chapterId: string; label: string; topics: { id: string; name: string }[] };
 
 export function QbTopicRemove({
+  kind = "topic",
   topic,
   targets,
   showUsed,
   text,
   onClose,
 }: {
-  topic: QbTopicView;
+  /** অধ্যায় মোছা হলে "chapter": `topic`-এ অধ্যায়ের নাম আর মোট প্রশ্ন, `topicCount`-এ টপিকের সংখ্যা */
+  kind?: "topic" | "chapter";
+  topic: QbTopicView & { topicCount?: string };
   targets: QbTopicTargetGroup[];
   showUsed: boolean;
   text: QbTopicText;
@@ -38,7 +41,7 @@ export function QbTopicRemove({
   const [target, setTarget] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const r = text.remove;
+  const r = kind === "chapter" ? { ...text.remove, ...text.remove.chapter } : text.remove;
   const targetName = targets.flatMap((group) => group.topics).find((item) => item.id === target)?.name ?? "";
 
   const run = (how: { moveTo: string } | { forever: true }) => {
@@ -47,7 +50,7 @@ export function QbTopicRemove({
       return;
     }
     startTransition(async () => {
-      const result = await qbDeleteTopic(topic.id, how);
+      const result = kind === "chapter" ? await qbDeleteChapter(topic.id, how) : await qbDeleteTopic(topic.id, how);
       const problem = qbTopicError(result, text);
       if (problem) {
         setError(problem);
@@ -58,11 +61,35 @@ export function QbTopicRemove({
       showQbToast(
         "moveTo" in how
           ? fillText(text.toast.moved, { n: topic.countText, target: targetName, name: topic.name })
-          : fillText(text.toast.deletedForever, { name: topic.name, n: topic.countText })
+          : topic.count === 0
+            ? fillText(text.toast.deleted, { name: topic.name })
+            : fillText(text.toast.deletedForever, { name: topic.name, n: topic.countText })
       );
       router.refresh();
     });
   };
+
+  // প্রশ্ন নেই এমন অধ্যায়: টপিকগুলোও যায়, তাই এক ধাপের নিশ্চিত করা (টপিকে এটা লাগে না, সরাসরি মোছে)
+  if (kind === "chapter" && topic.count === 0) {
+    return (
+      <QbAiDialog open onClose={onClose} title={fillText(r.title, { name: topic.name })} description={fillText(text.remove.chapter.empty, { t: topic.topicCount ?? "" })} closeLabel={r.close}>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <div className="flex flex-wrap justify-end gap-2">
+          <button type="button" onClick={onClose} disabled={isPending} className={outlineButton}>
+            {r.keep}
+          </button>
+          <button type="button" onClick={() => run({ forever: true })} disabled={isPending} className={cn(filledButton, "bg-destructive hover:bg-destructive/90")}>
+            <Trash2Icon aria-hidden="true" className="size-[18px]" />
+            {isPending ? r.working : text.remove.chapter.deleteEmpty}
+          </button>
+        </div>
+      </QbAiDialog>
+    );
+  }
 
   if (step === "forever") {
     return (

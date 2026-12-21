@@ -151,6 +151,42 @@ export async function qbDeleteTopic(topicId: unknown, how: unknown): Promise<QbT
   return { ok: true, count: questions.length };
 }
 
+/**
+ * অধ্যায় মোছা (client-এর উত্তর, 21 Dec)। টপিকের মতোই: প্রশ্ন থাকলে `moveTo` (একই বিষয়ের অন্য অধ্যায়ের কোনো টপিকে
+ * সব প্রশ্ন) বা `forever`; প্রশ্ন না থাকলে সরাসরি। অধ্যায়ের সব টপিকও যায়।
+ */
+export async function qbDeleteChapter(chapterId: unknown, how: unknown): Promise<QbTopicResult & { count?: number }> {
+  if (!(await allowed())) return { ok: false, reason: "permission" };
+  const catalog = await getMockQbCatalog();
+  const subject = catalog.subjects.find((item) => item.chapters.some((chapter) => chapter.id === chapterId));
+  const chapter = subject?.chapters.find((item) => item.id === chapterId);
+  if (!subject || !chapter || typeof chapterId !== "string") return { ok: false, reason: "invalid" };
+  const option = how && typeof how === "object" ? (how as { moveTo?: unknown; forever?: unknown }) : {};
+  const topicIds = new Set(chapter.topics.map((topic) => topic.id));
+  const questions = (await getMockQbBank()).filter((question) => question.topicId && topicIds.has(question.topicId));
+
+  if (questions.length > 0) {
+    const bank = await getMockQbBankChanges();
+    if (option.forever === true) {
+      bank.deleted.push(...questions.map((question) => question.id));
+    } else {
+      const target = subject.chapters
+        .filter((item) => item.id !== chapter.id)
+        .flatMap((item) => item.topics)
+        .find((topic) => topic.id === option.moveTo);
+      if (!target) return { ok: false, reason: "target" };
+      for (const question of questions) bank.topics[question.id] = target.id;
+    }
+    for (const id of topicIds) delete bank.order[id];
+    (await cookies()).set(MOCK_QB_BANK_COOKIE, JSON.stringify(bank), mockCookieOptions);
+  }
+  const changes = await getMockQbTopicChanges();
+  changes.removed.push(chapter.id, ...topicIds);
+  delete changes.order[chapter.id];
+  await save(changes);
+  return { ok: true, count: questions.length };
+}
+
 /** ধরন চালু/বন্ধ। অন্তত একটা চালু থাকতে হবে, নইলে প্রশ্ন লেখাই যায় না। */
 export async function qbToggleType(id: unknown, enabled: unknown): Promise<QbTopicResult> {
   if (!(await allowed())) return { ok: false, reason: "permission" };
@@ -186,7 +222,7 @@ export async function qbDeleteType(id: unknown): Promise<QbTopicResult> {
   const rows = await getMockQbTypeRows();
   const row = rows.find((item) => item.id === id);
   if (!row || typeof id !== "string") return { ok: false, reason: "invalid" };
-  if ((await getMockQbBank()).some((question) => question.type === id)) return { ok: false, reason: "inUse" };
+  if ((await getMockQbBank()).some((question) => (question.customType?.id ?? question.type) === id)) return { ok: false, reason: "inUse" };
   if (row.enabled && !row.custom && rows.filter((item) => item.enabled && !item.custom && item.id !== id).length === 0) return { ok: false, reason: "lastType" };
   const changes = await getMockQbTopicChanges();
   changes.typesRemoved.push(id);

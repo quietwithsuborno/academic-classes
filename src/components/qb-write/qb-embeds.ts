@@ -41,6 +41,16 @@ export function figureNode(figure: QbFigure, fallback: string) {
   return span;
 }
 
+/**
+ * Editor-এর ভেতরে বসানো সমীকরণ/ছবি keyboard-এ পৌঁছানো যায় (Tab), Enter/Space-এ খোলে (`qb-rich-field.tsx`)।
+ * শিক্ষার্থীর preview-তে (`qb-rich-view.tsx`) ডাকা হয় না, তাই সেখানে Tab-এ থামে না।
+ */
+export function markEmbeds(element: HTMLElement) {
+  element.querySelectorAll<HTMLElement>("span[data-eq], span[data-fig]").forEach((span) => {
+    span.tabIndex = 0;
+  });
+}
+
 /** server থেকে আসা খালি `data-eq` / `data-fig` span ভরা (ভুল গঠন হলে বাদ) */
 export function fillEmbeds(element: HTMLElement, fallback: string) {
   element.querySelectorAll<HTMLElement>("span[data-eq]").forEach((span) => {

@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import type { QbExamBatch, QbPaper, QbPaperQuestion, StaffUser } from "@/lib/types";
+import { getMockQbCatalog } from "./question-bank-catalog";
 import { getMockQbBank } from "./question-bank-list";
 
 // Q-07 প্রশ্নপত্রের mock (spec §৯, wireframe Q07-Rules/Paper/Pin/Publish/Published)। Backend এলে:
@@ -27,7 +28,20 @@ async function readState(): Promise<State> {
 }
 
 export async function getMockQbPaperEntry(user: StaffUser): Promise<Entry> {
-  return (await readState())[user.id] ?? { paper: null, exams: [] };
+  const entry = (await readState())[user.id] ?? { paper: null, exams: [] };
+  if (!entry.paper) return entry;
+  // নিয়মে মোছা অধ্যায়/টপিক থাকলে বাদ (Q-08-এ পরে মোছা হলে "আবার বানান"-এ ভুল নাম না দেখায়)
+  const subject = (await getMockQbCatalog()).subjects.find((item) => item.id === entry.paper?.rules.subjectId);
+  const chapters = new Set(subject?.chapters.map((chapter) => chapter.id) ?? []);
+  const topics = new Set(subject?.chapters.flatMap((chapter) => chapter.topics.map((topic) => topic.id)) ?? []);
+  const rules = entry.paper.rules;
+  return {
+    ...entry,
+    paper: {
+      ...entry.paper,
+      rules: { ...rules, chapterIds: rules.chapterIds.filter((id) => chapters.has(id)), topicIds: rules.topicIds.filter((id) => topics.has(id)) },
+    },
+  };
 }
 
 /** Server action থেকে: এই জনের প্রশ্নপত্র বা পরীক্ষা বদলে cookie-তে রাখা */

@@ -4,7 +4,7 @@ import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CheckIcon, PencilIcon, SparklesIcon, Undo2Icon } from "lucide-react";
 import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
-import { closeNibir, placeNibir } from "@/components/question-bank/nibir-store";
+import { closeNibir, getNibir, placeNibir } from "@/components/question-bank/nibir-store";
 import { showQbToast } from "@/components/question-bank/qb-toast";
 import { qbNibirTarget } from "@/components/qb-write/qb-nibir-talk";
 import { QbRichField, type QbRichLabels } from "@/components/qb-write/qb-rich-field";
@@ -41,7 +41,8 @@ export type QbReviewItemLabels = {
     send: string;
     noteMissing: string;
   };
-  done: { approved: string; returned: string; failed: string; missing: string; permission: string };
+  /** pendingNibir: নিবিড়ের বদল রাখা/বাতিল না করে অনুমোদন চাপলে */
+  done: { approved: string; returned: string; failed: string; missing: string; permission: string; pendingNibir: string };
   rich: QbRichLabels;
 };
 
@@ -90,11 +91,21 @@ export function QbReviewItem({
     showQbToast(result.reason === "missing" ? l.done.missing : result.reason === "permission" ? l.done.permission : l.done.failed);
   };
 
-  const approve = () =>
+  const approve = () => {
+    // নিবিড়ের বদল দেখানো অবস্থায় অনুমোদন চাপলে আগের লেখা যেত (রাখা হয়নি বলে) — তাই আগে রাখা/বাতিল করতে বলা
+    if (mode === "edit") {
+      const waiting = getNibir().pins.find((pin) => pin.proposal && pin.targetId.startsWith(qbNibirTarget(`${base}-`)));
+      if (waiting) {
+        showQbToast(l.done.pendingNibir);
+        document.getElementById(waiting.targetId.slice(qbNibirTarget("").length))?.focus();
+        return;
+      }
+    }
     startTransition(async () => {
       const edits = mode === "edit" ? { text: draft.text, options: draft.options, answer: draft.answer, explanation: draft.explanation } : null;
       finish(await qbApproveQuestion(id, edits), l.done.approved);
     });
+  };
 
   const sendReturn = () => {
     if (!note.trim()) {

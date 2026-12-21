@@ -7,11 +7,10 @@ import { qbRichIsBlank, sanitizeQbRich } from "@/lib/qb-rich";
 import { currentTime, currentYear } from "@/lib/schedule-format";
 import type { QbAiSource, QbDifficulty } from "@/lib/types";
 import { mockCookieOptions } from "./mock-session";
-import { getMockQbCatalog } from "./question-bank";
 import { MOCK_QB_AI_COOKIE, getMockQbAiLimit, mockQbAiOpenItems, mockQbAiPagesDone, mockQbAiState, type QbAiEdit, type QbAiJobRecord } from "./question-bank-ai";
 import { QB_BOARDS } from "./question-bank-list";
 import { qbBatchDoubt } from "./question-bank-review";
-import { getMockStaff, hasQbPermission, savesDirectly } from "./staff";
+import { getMockStaff, hasQbPermission, savesDirectly, getMockQbCatalogForStaff } from "./staff";
 
 // Q-06-এর কাজ (mock, server action)। Backend-এর পথ `question-bank-ai.ts`-এর মাথায়।
 // প্রতিটা কাজে আবার দেখা: login আর permission, কাজটা এই জনের, সংখ্যা আর id সীমার ভেতরে।
@@ -38,7 +37,7 @@ async function write(value: string) {
 /** জানা শ্রেণি/বিষয়/অধ্যায়/টপিক: catalog-এ থাকলে রাখা (না দিলে "AI ধরুক") */
 async function readPlace(value: unknown): Promise<QbAiJobRecord["cls"] | null> {
   if (!isObject(value)) return null;
-  const catalog = await getMockQbCatalog();
+  const catalog = await getMockQbCatalogForStaff();
   const subject = catalog.subjects.find((item) => item.id === value.subjectId && item.classId === value.classId);
   const chapter = subject?.chapters.find((item) => item.id === value.chapterId);
   if (!subject || !chapter) return null;
@@ -194,7 +193,7 @@ export async function qbAiSave(id: unknown, input: unknown): Promise<QbAiSaveRes
   const editor = new Set(user.role === "editor" ? [] : pick(input.editor));
   const place = await readPlace(input.batch);
   if (!place) return { ok: false, reason: "invalid" };
-  const catalog = await getMockQbCatalog();
+  const catalog = await getMockQbCatalogForStaff();
   const topics = new Set(catalog.subjects.find((item) => item.id === place.s)?.chapters.find((item) => item.id === place.ch)?.topics.map((topic) => topic.id) ?? []);
   const going = open.filter((item) => (!qbBatchDoubt(item) || marked.has(item.id)) && !removed.has(item.id) && !editor.has(item.id));
   if (going.length === 0 && removed.size === 0 && editor.size === 0) return { ok: false, reason: "missing" };
@@ -217,11 +216,18 @@ export async function qbAiSave(id: unknown, input: unknown): Promise<QbAiSaveRes
     ...job,
     cls: place,
     dn: [...new Set([...(job.dn ?? []), ...handled])],
+    // সেভ হলো, খসড়া আর লাগে না
+    dr: undefined,
     res,
     st: finished,
     ...(finished === "saved" || finished === "sent" ? { pd: mockQbAiPagesDone(job, currentTime()) } : {}),
     ...(direct
-      ? {}
+      ? {
+          sv: [...new Set([...(job.sv ?? []), ...going.map((item) => item.id)])],
+          ed: { ...job.ed, ...edits },
+          svBy: user.id,
+          svAt: new Date(currentTime()).toISOString(),
+        }
       : {
           ids: [...new Set([...(job.ids ?? []), ...going.map((item) => item.id)])],
           ed: { ...job.ed, ...edits },
@@ -231,6 +237,31 @@ export async function qbAiSave(id: unknown, input: unknown): Promise<QbAiSaveRes
   };
   await write(state.update(next));
   return { ok: true, mode: direct ? "saved" : "sent", saved: going.length, left, removed: removed.size };
+}
+
+/**
+ * স্টুডিওর খসড়া মনে রাখা (বদলের একটু পরে নিজে থেকে ডাকা হয়): reload করলে বদল, "ঠিক আছে" আর বাদ দেওয়া ফেরে।
+ * সেভের মতোই যাচাই; ভুল বদল (খালি লেখা) বাদ পড়ে, বাকিটা থাকে। Backend-এ `PUT /qb/ai-jobs/:id/draft`।
+ */
+export async function qbAiKeepDraft(id: unknown, input: unknown): Promise<QbAiResult> {
+  const found = await ownJob(id);
+  if (!found) return { ok: false, reason: "permission" };
+  if (!isObject(input)) return { ok: false, reason: "invalid" };
+  const { state, job } = found;
+  if (job.st === "saved" || job.st === "sent") return { ok: false, reason: "invalid" };
+  const open = mockQbAiOpenItems(job, currentTime());
+  const byId = new Map(open.map((item) => [item.id, item]));
+  const pick = (value: unknown) => strings(value).filter((item) => byId.has(item));
+  const topics = new Set((await getMockQbCatalogForStaff()).subjects.flatMap((subject) => subject.chapters.flatMap((chapter) => chapter.topics.map((topic) => topic.id))));
+  const ed: Record<string, QbAiEdit> = {};
+  const rawEdits = isObject(input.edits) ? input.edits : {};
+  for (const [itemId, raw] of Object.entries(rawEdits)) {
+    const item = byId.get(itemId);
+    const edit = item ? readEdit(raw, item.options.length, topics) : null;
+    if (edit && Object.keys(edit).length > 0) ed[itemId] = edit;
+  }
+  await write(state.update({ ...job, dr: { ed, ok: pick(input.ok), rm: pick(input.removed) } }));
+  return { ok: true };
 }
 
 /** Excel থেকে যোগ: টিক দেওয়া সারি (mock-এ শুধু সংখ্যা যাচাই; backend-এ ফাইলের সারি আর ঠিক করা মান) */

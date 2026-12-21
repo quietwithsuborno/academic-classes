@@ -23,6 +23,8 @@ import { qbTopicError, type QbTopicText } from "./qb-topic-text";
 // - প্রশ্ন নেই এমন টপিক "মুছুন"-এ সাথে সাথে যায়; প্রশ্ন থাকলে dialog (`QbTopicRemove`)।
 
 export type QbChapterView = { id: string; number: string; title: string; meta: string; href: string; current: boolean };
+/** বাছা অধ্যায়: নাম ("২. ভেক্টর"), মোট প্রশ্ন আর টপিক (মোছার dialog-এর জন্য) */
+export type QbChapterPick = { id: string; label: string; count: number; countText: string; topicCount: string; used: number; usedText: string };
 export type QbTopicView = { id: string; name: string; count: number; countText: string; used: number; usedText: string };
 
 /** শ্রেণি আর বিষয় (wireframe: শিরোনামের ডানে; ফোনে নিচে) — বদলালে URL বদলায় */
@@ -86,7 +88,7 @@ export function QbTopicBoard({
   subjectId: string;
   chapters: QbChapterView[];
   /** বাছা অধ্যায় (`label` = "২. ভেক্টর") */
-  chapter: { id: string; label: string } | null;
+  chapter: QbChapterPick | null;
   topics: QbTopicView[];
   /** প্রশ্ন সরানোর জায়গা: একই বিষয়ের সব টপিক, অধ্যায় ধরে */
   targets: QbTopicTargetGroup[];
@@ -213,7 +215,7 @@ function QbTopicList({
   showUsed,
   text,
 }: {
-  chapter: { id: string; label: string };
+  chapter: QbChapterPick;
   topics: QbTopicView[];
   targets: QbTopicTargetGroup[];
   showCounts: boolean;
@@ -225,6 +227,7 @@ function QbTopicList({
   const [editing, setEditing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState<QbTopicView | null>(null);
+  const [removingChapter, setRemovingChapter] = useState(false);
   const [isPending, startTransition] = useTransition();
   const byId = new Map(topics.map((topic) => [topic.id, topic]));
 
@@ -342,6 +345,30 @@ function QbTopicList({
           </div>
         )}
       </div>
+
+      {/* অধ্যায় মোছা (client, 21 Dec): ঝুঁকির কাজ, তাই টেবিলের নিচে আলাদা, শিরোনামের পাশে না */}
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => setRemovingChapter(true)}
+          aria-label={fillText(text.remove.chapter.buttonLabel, { name: chapter.label })}
+          className={cn(outlineButton, "border-destructive/50 text-destructive hover:bg-destructive/8")}
+        >
+          <Trash2Icon aria-hidden="true" className="size-[18px]" />
+          {text.remove.chapter.button}
+        </button>
+      </div>
+
+      {removingChapter && (
+        <QbTopicRemove
+          kind="chapter"
+          topic={{ id: chapter.id, name: chapter.label, count: chapter.count, countText: chapter.countText, used: chapter.used, usedText: chapter.usedText, topicCount: chapter.topicCount }}
+          targets={targets.filter((group) => group.chapterId !== chapter.id && group.topics.length > 0)}
+          showUsed={showUsed}
+          text={text}
+          onClose={() => setRemovingChapter(false)}
+        />
+      )}
 
       {removing && (
         <QbTopicRemove

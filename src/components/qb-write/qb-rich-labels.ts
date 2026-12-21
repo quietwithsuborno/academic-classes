@@ -18,6 +18,8 @@ export async function getQbRichLabels(digits: string): Promise<QbRichLabels> {
     tableInsert: t("rich.tableInsert"),
     tableCancel: t("rich.tableCancel"),
     hint: t("rich.hint"),
+    tableAddRow: t("rich.tableAddRow"),
+    tableAddCol: t("rich.tableAddCol"),
     digits,
     equation: t("eq.button"),
     eq: {
@@ -54,6 +56,7 @@ export async function getQbRichLabels(digits: string): Promise<QbRichLabels> {
       cancel: t("eq.cancel"),
       insert: t("eq.insert"),
       update: t("eq.update"),
+      matrix: { ...(t.raw("eq.matrix") as Record<"size" | "addRow" | "addCol" | "dropRow" | "dropCol", string>), digits },
     },
     figure: {
       button: t("fig.button"),
