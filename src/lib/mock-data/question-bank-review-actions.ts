@@ -7,7 +7,7 @@ import {
   MOCK_QB_REVIEW_COOKIE,
   QB_RETURN_REASONS,
   findMockQbBatchSeed,
-  findMockQbReviewSeed,
+  findMockQbReviewQuestion,
   getMockQbReviewState,
   type QbReturnReason,
   type QbReviewState,
@@ -38,13 +38,13 @@ const pending = (state: QbReviewState, id: string) => !state.a.includes(id) && !
 export async function qbApproveQuestion(id: unknown, edits: unknown = null): Promise<QbReviewResult> {
   const user = await approver();
   if (!user) return { ok: false, reason: "permission" };
-  if (typeof id !== "string" || !findMockQbReviewSeed(id)) return { ok: false, reason: "invalid" };
+  const seed = typeof id === "string" ? await findMockQbReviewQuestion(id) : null;
+  if (typeof id !== "string" || !seed) return { ok: false, reason: "invalid" };
   const state = await getMockQbReviewState();
   if (!pending(state, id)) return { ok: false, reason: "invalid" };
   if (edits !== null) {
     if (typeof edits !== "object") return { ok: false, reason: "invalid" };
     const value = edits as Record<string, unknown>;
-    const seed = findMockQbReviewSeed(id)!;
     const text = sanitizeQbRich(typeof value.text === "string" ? value.text : "");
     const explanation = sanitizeQbRich(typeof value.explanation === "string" ? value.explanation : "");
     const options = Array.isArray(value.options) ? value.options.slice(0, 6).map((item) => sanitizeQbRich(typeof item === "string" ? item : "")) : [];
@@ -60,7 +60,7 @@ export async function qbApproveQuestion(id: unknown, edits: unknown = null): Pro
 export async function qbReturnQuestion(id: unknown, why: unknown, note: unknown): Promise<QbReviewResult> {
   const user = await approver();
   if (!user) return { ok: false, reason: "permission" };
-  if (typeof id !== "string" || !findMockQbReviewSeed(id)) return { ok: false, reason: "invalid" };
+  if (typeof id !== "string" || !(await findMockQbReviewQuestion(id))) return { ok: false, reason: "invalid" };
   const text = typeof note === "string" ? note.trim().slice(0, 300) : "";
   if (!text) return { ok: false, reason: "missing" };
   const reasons = Array.isArray(why) ? QB_RETURN_REASONS.filter((reason) => why.includes(reason)) : [];

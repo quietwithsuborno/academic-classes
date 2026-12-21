@@ -1334,3 +1334,53 @@ export interface QbReviewBatch {
   sentAt: string;
   items: QbBatchItem[];
 }
+
+// ---------- Q-05 শিক্ষার্থীদের বলা ভুল ----------
+
+/** শিক্ষার্থী কী ভুল বলেছে (student-এর "ভুল জানাও"-এর বাছাই) */
+export type QbReportKind = "answer" | "explanation" | "question" | "option" | "spelling" | "other";
+
+/** একজন শিক্ষার্থীর জানানো ভুল (`POST /qb/questions/:id/reports`) */
+export interface QbStudentReport {
+  id: string;
+  /** শিক্ষার্থীর ID (নাম না) */
+  studentId: string;
+  kind: QbReportKind;
+  /** শিক্ষার্থী যা লিখেছে (না লিখলে খালি) */
+  note: string;
+  /** ISO */
+  at: string;
+}
+
+/** কী হলো: নিজে ঠিক করা (বদলসহ), বা "ভুল নেই" (কারণ শিক্ষার্থীরা দেখে) */
+export type QbReportResolution =
+  | {
+      kind: "fixed";
+      by: { id: string; name: string; role: StaffRole };
+      at: string;
+      /** যারা জানিয়েছে তাদের notification গেছে কিনা */
+      notified: boolean;
+      /** Super Admin ছাড়া কেউ ঠিক করলে Q-04-এ অনুমোদনের অপেক্ষায় (ততক্ষণ আগেরটা চলে, D-245) */
+      awaitingApproval: boolean;
+      /** ঠিক করার আগের লেখা */
+      before: QbReviewContent;
+      changed: QbReviewField[];
+    }
+  | { kind: "noError"; by: { id: string; name: string; role: StaffRole }; at: string; note: string };
+
+/** Q-05: শিক্ষার্থীরা ভুল জানিয়েছে এমন প্রশ্ন (`GET /qb/reports`); লেখা = এখনকার (ঠিক করা হলে নতুন) */
+export interface QbReportedQuestion extends QbReviewContent {
+  id: string;
+  type: QbQuestionType;
+  classId: string;
+  subjectId: string;
+  chapterId: string;
+  topicId: string;
+  addedBy: { id: string; name: string; role: StaffRole };
+  /** নতুনটা আগে */
+  reports: QbStudentReport[];
+  /** ঠিক করার দায়িত্ব (শুরুতে যিনি যোগ করেছেন, D-245; বদলানো যায়) */
+  owner: { id: string; name: string; role: StaffRole };
+  /** null = ঠিক করা বাকি */
+  resolution: QbReportResolution | null;
+}

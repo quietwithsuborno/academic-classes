@@ -593,3 +593,24 @@ export const qbReviewSettings = {
   /** ব্যাচে টপিক / বোর্ড / সাল / কঠিনতা */
   showBatchInfo: true,
 } as const;
+
+/**
+ * Q-05 শিক্ষার্থীদের বলা ভুল প্রশ্ন (D-204: প্রশ্ন, ভাগ, "ভুল নেই"/"প্রশ্ন ঠিক করুন", শিক্ষার্থীরা কী ভুল বলেছে আর কখন স্থির)।
+ * Backend এলে admin panel-এর settings API থেকে।
+ */
+export const qbReportSettings = {
+  /** শিরোনামের পাশে বিষয় দিয়ে বাছা */
+  showSubjectFilter: true,
+  /** সারিতে ধরন (MCQ, জ্ঞানমূলক …) */
+  showType: true,
+  /** সারিতে "৫ জন জানিয়েছে" */
+  showReportCount: true,
+  /** সারিতে কার দায়িত্বে */
+  showOwner: true,
+  /** খোলা সারিতে শিক্ষার্থীর ID আর যা লিখেছে (spec showReporterDetails) */
+  showReporterDetails: true,
+  /** খোলা সারিতে প্রথমে কয়জনের কথা, বাকি "বাকি …টি দেখুন" চাপলে */
+  reportsShownFirst: 3,
+  /** "নিবিড়কে বলুন" বোতাম */
+  showNibir: true,
+} as const;

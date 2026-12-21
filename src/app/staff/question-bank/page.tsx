@@ -53,7 +53,7 @@ export default async function QuestionBankPage() {
     return (
       <div className="flex flex-col gap-6">
         {header}
-        <QbOverview data={await getMockQbOverview()} locale={locale} />
+        <QbOverview data={await getMockQbOverview(user)} locale={locale} />
       </div>
     );
   }

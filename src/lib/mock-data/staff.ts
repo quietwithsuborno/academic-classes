@@ -38,7 +38,8 @@ export const mockStaffUsers: Record<StaffRole, StaffUser> = {
     role: "teacher",
     permissions: ["addQuestion", "aiImport", "reports", "papers"],
   },
-  editor: { id: "stf_004", name: "তাসলিমা খাতুন", avatarUrl: null, role: "editor", permissions: ["addQuestion", "aiImport"] },
+  // Editor-এর "reports": শিক্ষার্থীর বলা ভুল ঠিক করার দায়িত্ব যিনি প্রশ্ন যোগ করেছেন তাঁর (FR-QB-21, D-245), তাই Q-05 খোলে (D-256)
+  editor: { id: "stf_004", name: "তাসলিমা খাতুন", avatarUrl: null, role: "editor", permissions: ["addQuestion", "aiImport", "reports"] },
 };
 
 /** Login করা staff (না থাকলে null) */

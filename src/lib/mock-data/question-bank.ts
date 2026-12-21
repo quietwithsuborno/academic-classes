@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import type { QbAiJob, QbCatalog, QbDraftQuestion, QbEditableQuestion, QbMyCounts, QbOverview, QbReturnedQuestion, StaffUser } from "@/lib/types";
+import { getMockQbReportCounts } from "./question-bank-reports";
 import { findMockQbReviewSeed, getMockQbReviewQueue, getMockQbReviewReturned } from "./question-bank-review";
 
 /**
@@ -28,15 +29,17 @@ export interface QbMenuCounts {
 export async function getMockQbMenuCounts(user: StaffUser): Promise<QbMenuCounts> {
   // Backend এলে: Super Admin-এর সব; বাকিদের শুধু নিজের বিষয়ের/দায়িত্বের (D-245)
   // অনুমোদন: আলাদা প্রশ্ন + ব্যাচে বাকি প্রশ্ন (Q-04-এর তালিকা থেকে)
-  const queue = await getMockQbReviewQueue(user);
+  // ভুল: Q-05-এর তালিকা থেকে, ঠিক করা বাকি
+  const [queue, reports] = await Promise.all([getMockQbReviewQueue(user), getMockQbReportCounts(user)]);
   const approvals = queue.questions.length + queue.batches.reduce((sum, batch) => sum + batch.items.length, 0);
-  return { approvals, reports: 3 };
+  return { approvals, reports: reports.open };
 }
 
 /** Q-01: নিজের প্রশ্নের সংখ্যা (wireframe Main) */
 export async function getMockQbMyCounts(user: StaffUser): Promise<QbMyCounts> {
-  const [returned, drafts, sent] = await Promise.all([getMockQbReturned(user), getMockQbDrafts(user), getMockQbSentIds()]);
-  return { returned: returned.length, drafts: drafts.length, pending: 12 + sent.size, reports: 3 };
+  // ভুল: নিজের দায়িত্বে, ঠিক করা বাকি (Q-05)
+  const [returned, drafts, sent, reports] = await Promise.all([getMockQbReturned(user), getMockQbDrafts(user), getMockQbSentIds(), getMockQbReportCounts(user)]);
+  return { returned: returned.length, drafts: drafts.length, pending: 12 + sent.size, reports: reports.mine };
 }
 
 /** শ্রেণি → বিষয় → অধ্যায় → টপিক (mock; Q-08-এর data) */
@@ -236,10 +239,11 @@ export async function getMockQbAiJobs(user: StaffUser): Promise<QbAiJob[]> {
 }
 
 /** Q-01 Super Admin-এর overview (mock, wireframe Q01-Home-Admin-এর সংখ্যা) */
-export async function getMockQbOverview(): Promise<QbOverview> {
+export async function getMockQbOverview(user: StaffUser): Promise<QbOverview> {
+  const { open } = await getMockQbReportCounts(user);
   return {
     pending: 30,
-    reports: 3,
+    reports: open,
     approved: 2480,
     addedThisMonth: 129,
     aiUsage: { percent: 62, resetsAt: "2027-01-01T00:00:00+06:00" },
@@ -265,6 +269,6 @@ export async function getMockQbOverview(): Promise<QbOverview> {
     sources: { ai: 78, manual: 15, excel: 7 },
     avgApprovalDays: 1,
     returnRate: 4,
-    openReports: 3,
+    openReports: open,
   };
 }

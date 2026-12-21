@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import type { QbReturnedQuestion, QbReviewBatch, QbReviewQuestion, StaffRole, StaffUser } from "@/lib/types";
+import { getMockQbReportFixesForReview } from "./question-bank-reports";
 import { mockStaffUsers } from "./staff";
 
 // Q-04 অনুমোদনের mock (spec §৬, wireframe Q04-*)। Backend এলে:
@@ -400,11 +401,15 @@ export type QbReviewQueue = {
 /** অনুমোদনের তালিকা: যা এখনো অনুমোদন বা ফেরত হয়নি; আলাদা প্রশ্ন পুরোনোটা আগে (অপেক্ষার ক্রমে) */
 export async function getMockQbReviewQueue(user: StaffUser): Promise<QbReviewQueue> {
   void user; // Backend: Super Admin-এর সব, বাকিদের দায়িত্বের বিষয়
-  const state = await getMockQbReviewState();
+  const [state, reportFixes] = await Promise.all([getMockQbReviewState(), getMockQbReportFixesForReview()]);
   const done = new Set([...state.a, ...state.r.map((item) => item.id)]);
-  const questions = questionSeed
-    .filter((question) => !done.has(question.id))
-    .map((question) => ({ ...toHtml(question), before: question.before ? { ...toHtml(question.before), changed: question.before.changed } : null }))
+  // Q-05-এ Super Admin ছাড়া কেউ ঠিক করলে সেটাও বদলানো প্রশ্ন হিসেবে এখানে (লেখা আগেই HTML)
+  const questions = [
+    ...questionSeed
+      .filter((question) => !done.has(question.id))
+      .map((question) => ({ ...toHtml(question), before: question.before ? { ...toHtml(question.before), changed: question.before.changed } : null })),
+    ...reportFixes.filter((question) => !done.has(question.id)),
+  ]
     .sort((a, b) => a.sentAt.localeCompare(b.sentAt));
   const batches = batchSeed
     .filter((batch) => !state.br.includes(batch.id))
@@ -423,6 +428,10 @@ export async function getMockQbReviewBatch(user: StaffUser, id: string): Promise
 /** id দিয়ে আসল seed (server action-এ যাচাই) */
 export function findMockQbReviewSeed(id: string) {
   return questionSeed.find((question) => question.id === id) ?? null;
+}
+/** Seed বা Q-05-এর ঠিক করা প্রশ্ন (server action-এ যাচাই; Q-05-এরটা cookie থেকে) */
+export async function findMockQbReviewQuestion(id: string): Promise<QbReviewQuestion | null> {
+  return findMockQbReviewSeed(id) ?? (await getMockQbReportFixesForReview()).find((question) => question.id === id) ?? null;
 }
 export function findMockQbBatchSeed(id: string) {
   return batchSeed.find((batch) => batch.id === id) ?? null;

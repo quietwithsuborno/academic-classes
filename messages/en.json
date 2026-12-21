@@ -2702,5 +2702,109 @@
       "notFound": "The batch was not found; it may already be approved or returned.",
       "count": "{n}"
     }
+  },
+  "QbReports": {
+    "title": "Questions students reported",
+    "sub": "Questions stay here until they are fixed",
+    "viewLabel": "Which ones to show",
+    "views": {
+      "open": "To fix ({n})",
+      "mine": "Assigned to me ({n})",
+      "done": "Fixed"
+    },
+    "subject": "Subject",
+    "allSubjects": "All subjects",
+    "empty": {
+      "open": "Nothing to fix. Questions students report will appear here.",
+      "mine": "No questions to fix are assigned to you.",
+      "done": "No question has been fixed yet.",
+      "subject": "No questions here for this subject."
+    },
+    "count": "{n} reported",
+    "by": "{name}, {role}",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{n} days ago",
+    "current": "Current answer",
+    "options": "Options",
+    "correct": "Correct",
+    "explanation": "Explanation",
+    "answer": "Answer",
+    "reports": {
+      "title": "What students reported",
+      "studentId": "Student ID",
+      "kind": "What is wrong",
+      "note": "What they wrote",
+      "at": "When",
+      "noNote": "Nothing written",
+      "more": "Show {n} more",
+      "less": "Show less",
+      "kinds": {
+        "answer": "Wrong answer",
+        "explanation": "Wrong explanation",
+        "question": "Error in question",
+        "option": "Error in option",
+        "spelling": "Spelling",
+        "other": "Something else"
+      }
+    },
+    "owner": {
+      "label": "Responsible for fixing",
+      "added": "{name}, {role} (added it)",
+      "option": "{name}, {role}",
+      "saved": "Responsibility changed."
+    },
+    "actions": {
+      "noError": "No error",
+      "nibir": "Ask Nibir",
+      "fix": "Fix the question"
+    },
+    "noError": {
+      "label": "Why there is no error",
+      "placeholder": "For example: the answer matches the textbook definition. See page 32.",
+      "hint": "The {n} students who reported will see this.",
+      "missing": "Write why there is no error.",
+      "cancel": "Cancel",
+      "send": "Send to students",
+      "sending": "Sending…"
+    },
+    "fix": {
+      "question": "Question",
+      "options": "Options, mark the correct one",
+      "optionName": "Option {label}",
+      "correct": "{label} is the correct answer",
+      "changed": "Changed",
+      "changesNote": "What you changed, marked word by word.",
+      "before": "Before",
+      "after": "Now",
+      "notify": "Tell the {n} students who reported that it is fixed",
+      "approvalNote": "Your change will go for approval. Students see the old version until it is approved.",
+      "cancel": "Cancel",
+      "save": "Save the fix",
+      "saving": "Saving…"
+    },
+    "done": {
+      "fixed": "Fixed. The question moved to \"Fixed\".",
+      "fixedReview": "Fixed and sent for approval.",
+      "noError": "Sent to students.",
+      "failed": "That didn't work. Reopen the page and try again.",
+      "missing": "Question, options, correct answer and answer or explanation can't be empty.",
+      "unchanged": "Nothing changed. Make a change first, or press \"No error\" if nothing is wrong.",
+      "permission": "You don't have permission for this."
+    },
+    "resolved": {
+      "fixed": "Fixed",
+      "noError": "No error",
+      "awaiting": "Waiting for approval",
+      "fixedBy": "Fixed by {name}, {role} · {when}",
+      "noErrorBy": "Answered by {name}, {role} · {when}",
+      "reason": "Why there is no error",
+      "notified": "Students who reported were told.",
+      "notNotified": "Students who reported were not told.",
+      "changeNote": "Before and after the fix.",
+      "awaitingNote": "Students see the old version until it is approved.",
+      "before": "Before",
+      "after": "Now"
+    }
   }
 }
