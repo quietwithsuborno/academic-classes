@@ -49,3 +49,31 @@ export const sessionResponseSchema = z.object({
   endReason: z.enum(sessionEndReasons).nullable(),
 });
 export type SessionResponse = z.infer<typeof sessionResponseSchema>;
+
+export const deviceKinds = ["phone", "laptop"] as const;
+
+/** Answer of GET /me/devices and GET /auth/pending-device. The last used device comes first. */
+export const devicesResponseSchema = z.object({
+  devices: z.array(
+    z.object({
+      id: z.uuid(),
+      kind: z.enum(deviceKinds),
+      /** For example "Android". */
+      os: z.string(),
+      browser: z.string(),
+      lastUsedAt: z.iso.datetime(),
+      /** The browser that asked. */
+      current: z.boolean(),
+    }),
+  ),
+  /** How often a device can be replaced, counted over the whole life of the account. */
+  changes: z
+    .object({ limit: z.int().min(0), left: z.int().min(0) })
+    /** Empty for staff, who have no device limit. */
+    .nullable(),
+});
+export type DevicesResponse = z.infer<typeof devicesResponseSchema>;
+
+/** Body of POST /auth/pending-device/replace: the device that loses its place. */
+export const replaceDeviceRequestSchema = z.object({ deviceId: z.uuid() });
+export type ReplaceDeviceRequest = z.infer<typeof replaceDeviceRequestSchema>;

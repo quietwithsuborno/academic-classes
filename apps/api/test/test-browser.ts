@@ -14,11 +14,12 @@ export class TestBrowser {
     private readonly google: FakeGoogle,
   ) {}
 
-  async fetch(path: string, init: { method?: string; headers?: Record<string, string> } = {}) {
+  async fetch(path: string, init: { method?: string; headers?: object; body?: string } = {}) {
     const cookie = [...this.cookies].map(([name, value]) => `${name}=${value}`).join("; ");
     const response = await fetch(`${this.apiUrl}/api/v1${path}`, {
       redirect: "manual",
       method: init.method,
+      body: init.body,
       headers: { cookie, "user-agent": phone, ...init.headers },
     });
     for (const line of response.headers.getSetCookie()) {

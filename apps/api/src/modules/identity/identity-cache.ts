@@ -17,7 +17,11 @@ export class IdentityCache {
   /** `load` reads PostgreSQL. A missing answer is not kept. */
   async read<T>(key: string, schema: z.ZodType<T>, load: () => Promise<T | undefined>) {
     const cached = await this.attempt(() => this.valkey.get(key));
-    if (cached && cached !== CHANGED) return schema.parse(JSON.parse(cached));
+    if (cached && cached !== CHANGED) {
+      const kept = schema.safeParse(JSON.parse(cached));
+      if (kept.success) return kept.data;
+      // Another version of the API wrote it, during a deployment. Read PostgreSQL instead.
+    }
 
     const value = await load();
     if (value !== undefined && cached !== CHANGED) {

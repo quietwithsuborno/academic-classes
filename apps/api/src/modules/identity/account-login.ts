@@ -1,30 +1,26 @@
 import type { Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, count, eq, isNull, or, sql } from "drizzle-orm";
+import { ApiError } from "../../http/api-error.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { accountKey } from "./accounts.js";
-import type { BrowserInfo } from "./browser-info.js";
+import type { Browser } from "./browser.js";
 import { newToken } from "./cookies.js";
 import type { GoogleIdentity } from "./google/google-client.js";
 import { hashToken } from "./hash.js";
 import { IdentityCache } from "./identity-cache.js";
+import { countChanges } from "./registered-devices.js";
 import { devices, sessions, settings, userIdentities, users } from "./schema.js";
 import { sessionKey } from "./sessions.js";
 
 type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+type Settings = typeof settings.$inferSelect;
 type User = Pick<typeof users.$inferSelect, "id" | "status" | "staffRole">;
-
-export type Browser = {
-  /** The cookie that recognises this browser. */
-  deviceToken: string;
-  /** The login this browser had until now, perhaps of someone else. */
-  oldSessionToken: string | undefined;
-  info: BrowserInfo;
-};
 
 export type LoginResult =
   | { result: "ok"; sessionToken: string }
-  | { result: "device-limit" | "suspended" | "moved" };
+  | { result: "device-limit"; userId: string }
+  | { result: "suspended" | "moved" };
 
 const isGoogleAccount = (subject: string) =>
   and(eq(userIdentities.provider, "google"), eq(userIdentities.subject, subject));
@@ -54,6 +50,76 @@ export class AccountLogin {
     return login;
   }
 
+  /**
+   * Finishes a login that stopped at the device limit: takes the place of `oldDeviceId` and returns
+   * the token of the new session.
+   */
+  async replaceDevice(userId: string, oldDeviceId: string, browser: Browser): Promise<string> {
+    const { sessionToken, ended } = await this.db.transaction(async (tx) => {
+      const user = await this.lockActiveUser(tx, userId);
+      const numbers = await this.readSettings(tx);
+
+      // Two tabs can send this together. The second one finds its browser registered already, so
+      // it takes no other place and uses up no change.
+      const placed = await this.findOrAddDevice(tx, user, browser, numbers.deviceLimit);
+      if (placed) return this.startSession(tx, user, placed, browser, numbers);
+
+      if (countChanges(user, numbers).left === 0) throw new ApiError("DEVICE_CHANGES_USED_UP");
+      const removed = await this.removeDevice(tx, userId, oldDeviceId);
+      await tx
+        .update(users)
+        .set({ deviceChangesUsed: sql`${users.deviceChangesUsed} + 1` })
+        .where(eq(users.id, userId));
+      const deviceId = await this.addDevice(tx, user, browser);
+      const started = await this.startSession(tx, user, deviceId, browser, numbers);
+      return { ...started, ended: [...removed, ...started.ended] };
+    });
+    await this.cache.forget(...ended.map(sessionKey));
+    return sessionToken;
+  }
+
+  private async lockActiveUser(tx: Transaction, userId: string) {
+    const [found] = await tx
+      .select()
+      .from(users)
+      .innerJoin(
+        userIdentities,
+        and(eq(userIdentities.userId, users.id), isNull(userIdentities.retiredAt)),
+      )
+      .where(and(eq(users.id, userId), eq(users.status, "active")))
+      .for("update");
+    // Suspended since Google recognised this person. A new login tells them so.
+    if (!found) throw new ApiError("LOGIN_EXPIRED");
+    return found.users;
+  }
+
+  /** Also ends the login on that device. Returns the sessions that ended. */
+  private async removeDevice(tx: Transaction, userId: string, deviceId: string) {
+    const [removed] = await tx
+      .update(devices)
+      .set({ removedAt: sql`now()`, removedReason: "replaced" })
+      .where(
+        and(eq(devices.id, deviceId), eq(devices.userId, userId), isNull(devices.removedAt)),
+      )
+      .returning({ id: devices.id });
+    // Someone else's device, or another browser has just replaced it.
+    if (!removed) {
+      throw new ApiError("VALIDATION", { fields: [{ path: "deviceId", code: "INVALID" }] });
+    }
+    const ended = await tx
+      .update(sessions)
+      .set({ revokedAt: sql`now()`, revokedReason: "deviceRemoved" })
+      .where(and(eq(sessions.deviceId, deviceId), isNull(sessions.revokedAt)))
+      .returning({ tokenHash: sessions.tokenHash });
+    return ended.map(({ tokenHash }) => tokenHash);
+  }
+
+  private async readSettings(tx: Transaction): Promise<Settings> {
+    const [numbers] = await tx.select().from(settings);
+    if (!numbers) throw new Error("identity.settings is empty");
+    return numbers;
+  }
+
   private async loginOnce(
     tx: Transaction,
     identity: GoogleIdentity,
@@ -67,14 +133,11 @@ export class AccountLogin {
     const changed = [accountKey(user.id)];
     if (found) await this.updateIdentity(tx, identity);
 
-    const [numbers] = await tx.select().from(settings);
-    if (!numbers) throw new Error("identity.settings is empty");
-
+    const numbers = await this.readSettings(tx);
     const deviceId = await this.findOrAddDevice(tx, user, browser, numbers.deviceLimit);
-    if (!deviceId) return { result: "device-limit", changed };
+    if (!deviceId) return { result: "device-limit", userId: user.id, changed };
 
-    const days = user.staffRole ? numbers.staffSessionIdleDays : numbers.sessionIdleDays;
-    const { sessionToken, ended } = await this.startSession(tx, user, deviceId, browser, days);
+    const { sessionToken, ended } = await this.startSession(tx, user, deviceId, browser, numbers);
     return { result: "ok", sessionToken, changed: [...changed, ...ended.map(sessionKey)] };
   }
 
@@ -117,15 +180,15 @@ export class AccountLogin {
   private async findOrAddDevice(
     tx: Transaction,
     user: User,
-    { deviceToken, info }: Browser,
+    browser: Browser,
     limit: number,
   ): Promise<string | undefined> {
-    const tokenHash = hashToken(deviceToken);
+    const tokenHash = hashToken(browser.deviceToken);
     const registered = and(eq(devices.userId, user.id), isNull(devices.removedAt));
 
     const [known] = await tx
       .update(devices)
-      .set({ ...info, lastUsedAt: sql`now()` })
+      .set({ ...browser.info, lastUsedAt: sql`now()` })
       .where(and(registered, eq(devices.tokenHash, tokenHash)))
       .returning({ id: devices.id });
     if (known) return known.id;
@@ -134,11 +197,16 @@ export class AccountLogin {
       const [taken] = await tx.select({ count: count() }).from(devices).where(registered);
       if (!taken || taken.count >= limit) return undefined;
     }
+    return this.addDevice(tx, user, browser);
+  }
+
+  private async addDevice(tx: Transaction, user: User, { deviceToken, info }: Browser) {
     const [added] = await tx
       .insert(devices)
-      .values({ userId: user.id, tokenHash, ...info })
+      .values({ userId: user.id, tokenHash: hashToken(deviceToken), ...info })
       .returning({ id: devices.id });
-    return added?.id;
+    if (!added) throw new Error("The device was not added");
+    return added.id;
   }
 
   private async startSession(
@@ -146,7 +214,7 @@ export class AccountLogin {
     user: User,
     deviceId: string,
     { oldSessionToken }: Browser,
-    days: number,
+    numbers: Settings,
   ) {
     const ended = await tx
       .update(sessions)
@@ -163,6 +231,7 @@ export class AccountLogin {
       )
       .returning({ tokenHash: sessions.tokenHash });
 
+    const days = user.staffRole ? numbers.staffSessionIdleDays : numbers.sessionIdleDays;
     const sessionToken = newToken();
     await tx.insert(sessions).values({
       userId: user.id,

@@ -3,6 +3,8 @@ import type { Request } from "express";
 
 export type SignedInUser = {
   id: string;
+  /** The registered browser this request came from. */
+  deviceId: string;
   staffRole: StaffRole | null;
   /** Everything this person may do. For a Super Admin that is the whole list. */
   permissions: ReadonlySet<Permission>;

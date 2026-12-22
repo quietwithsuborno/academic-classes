@@ -406,6 +406,12 @@ describe("the cache", () => {
     expect(await cache.read("test:saved", z.number(), never)).toBe(1);
   });
 
+  it("ignores what another version of the API wrote", async () => {
+    const cache = running.app.get(IdentityCache);
+    await cache.read("test:version", z.string(), () => Promise.resolve("old form"));
+    expect(await cache.read("test:version", z.number(), () => Promise.resolve(2))).toBe(2);
+  });
+
   it("never keeps an answer that was read before a change", async () => {
     const cache = running.app.get(IdentityCache);
     await cache.read("test:race", z.string(), async () => {

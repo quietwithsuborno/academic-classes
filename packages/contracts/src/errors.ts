@@ -8,6 +8,8 @@ export const errorCodes = [
   "SESSION_REVOKED",
   "FORBIDDEN",
   "NOT_FOUND",
+  "DEVICE_CHANGES_USED_UP",
+  "LOGIN_EXPIRED",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",
   "INTERNAL",

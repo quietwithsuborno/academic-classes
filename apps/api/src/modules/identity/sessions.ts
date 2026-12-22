@@ -16,6 +16,7 @@ import { devices, sessions, settings, users } from "./schema.js";
 
 const sessionSchema = z.object({
   userId: z.string(),
+  deviceId: z.string(),
   /** Milliseconds since 1970. */
   expiresAt: z.number(),
   endReason: z.enum(sessionEndReasons).nullable(),
@@ -43,13 +44,15 @@ export class Sessions extends Authenticator {
   }
 
   async authenticate(request: Request): Promise<Authentication> {
-    const { account, endReason } = await this.find(request);
-    if (!account) return { endReason };
+    const { account, deviceId, endReason } = await this.find(request);
+    if (!account || !deviceId) return { endReason };
     const { id, staffRole, permissions } = account;
-    return { user: { id, staffRole, permissions: new Set(permissions) } };
+    return { user: { id, deviceId, staffRole, permissions: new Set(permissions) } };
   }
 
-  async find(request: Request): Promise<{ account?: Account; endReason?: SessionEndReason }> {
+  async find(
+    request: Request,
+  ): Promise<{ account?: Account; deviceId?: string; endReason?: SessionEndReason }> {
     const token = readCookie(request, "session", this.env.WEB_ORIGIN);
     if (!token) return {};
 
@@ -63,7 +66,7 @@ export class Sessions extends Authenticator {
 
     const account = await this.accounts.find(session.userId);
     if (account?.status === "suspended") return { endReason: "suspended" };
-    return { account };
+    return { account, deviceId: session.deviceId };
   }
 
   async logout(request: Request) {
@@ -93,7 +96,7 @@ export class Sessions extends Authenticator {
 
     const { userId, deviceId, endReason, needsRenewal } = session;
     const renewed = needsRenewal ? await this.renew(tokenHash, deviceId) : undefined;
-    return { userId, endReason, expiresAt: (renewed ?? session.expiresAt).getTime() };
+    return { userId, deviceId, endReason, expiresAt: (renewed ?? session.expiresAt).getTime() };
   }
 
   /** Counts the idle days again from now. At most once an hour, not on every request. */

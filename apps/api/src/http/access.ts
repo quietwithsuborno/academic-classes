@@ -1,6 +1,7 @@
 import type { Permission } from "@academic-classes/contracts/identity";
 import {
   type CanActivate,
+  createParamDecorator,
   type ExecutionContext,
   Injectable,
   type OnModuleInit,
@@ -27,6 +28,15 @@ export const LoggedIn = () => allow({ who: "loggedIn" });
 export const RequirePermission = (permission: Permission) =>
   allow({ who: "permission", permission });
 export const SuperAdminOnly = () => allow({ who: "superAdmin" });
+
+type AuthenticatedRequest = Request & { user?: SignedInUser };
+
+/** The logged in person. Works on every route except @Public() ones. */
+export const CurrentUser = createParamDecorator((_data: unknown, context: ExecutionContext) => {
+  const { user } = context.switchToHttp().getRequest<AuthenticatedRequest>();
+  if (!user) throw new Error("@CurrentUser() needs a route that is not @Public()");
+  return user;
+});
 
 function isAllowed(access: Access, user: SignedInUser): boolean {
   switch (access.who) {
@@ -72,11 +82,12 @@ export class AccessGuard implements CanActivate, OnModuleInit {
     const access = this.accessOf(context.getHandler() as () => unknown, context.getClass());
     if (access?.who === "public") return true;
 
-    const request = context.switchToHttp().getRequest<Request>();
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const { user, endReason } = await this.authenticator.authenticate(request);
     if (endReason) throw new ApiError("SESSION_REVOKED", { reason: endReason });
     if (!user) throw new ApiError("UNAUTHENTICATED");
     if (!access || !isAllowed(access, user)) throw new ApiError("FORBIDDEN");
+    request.user = user;
     return true;
   }
 
