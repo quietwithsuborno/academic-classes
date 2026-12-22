@@ -7,6 +7,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./fake-google": {
+      "types": "./dist/fake-google.d.ts",
+      "default": "./dist/fake-google.js"
     }
   },
   "scripts": {
@@ -15,6 +19,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "jose": "6.3.1",
     "pg": "8.23.1",
     "testcontainers": "12.2.3",
     "vitest": "5.1.2"

@@ -40,7 +40,7 @@ export class RateLimitGuard implements CanActivate {
     if (!limit) return true;
 
     const { ip } = context.switchToHttp().getRequest<Request>();
-    if ((await this.count(`rate:${limit}:${ip}`)) <= this.perMinute[limit]) return true;
+    if ((await this.count(`rate:${context.getClass().name}.${context.getHandler().name}:${ip}`)) <= this.perMinute[limit]) return true;
 
     context.switchToHttp().getResponse<Response>().setHeader("Retry-After", WINDOW_SECONDS);
     throw new ApiError("RATE_LIMITED");

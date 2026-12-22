@@ -7,6 +7,7 @@ import { HealthModule } from "./health/health.module.js";
 import { HttpModule } from "./http/http.module.js";
 import { DatabaseModule } from "./infrastructure/database.module.js";
 import { ValkeyModule } from "./infrastructure/valkey.module.js";
+import { IdentityModule } from "./modules/identity/index.js";
 
 @Module({})
 export class AppModule {
@@ -20,6 +21,7 @@ export class AppModule {
         ValkeyModule,
         HttpModule,
         HealthModule,
+        IdentityModule,
       ],
     };
   }

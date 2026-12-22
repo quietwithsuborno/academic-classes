@@ -5,6 +5,8 @@ const valid = {
   DATABASE_URL: "postgresql://user:pw@localhost:5432/db",
   VALKEY_URL: "redis://localhost:6379",
   WEB_ORIGIN: "http://localhost:3000",
+  GOOGLE_CLIENT_ID: "id",
+  GOOGLE_CLIENT_SECRET: "secret",
 };
 
 describe("parseEnv", () => {
@@ -17,6 +19,12 @@ describe("parseEnv", () => {
     const read = () => parseEnv({ DATABASE_URL: "mysql://user:secret-pw@host/db", API_PORT: "abc" });
     expect(read).toThrow(/API_PORT[^]*DATABASE_URL[^]*VALKEY_URL/);
     expect(read).not.toThrow(/secret-pw/);
+  });
+
+  it("refuses a login server without HTTPS in production", () => {
+    const local = { ...valid, GOOGLE_ISSUER: "http://127.0.0.1:9000" };
+    expect(parseEnv(local).GOOGLE_ISSUER).toBe("http://127.0.0.1:9000");
+    expect(() => parseEnv({ ...local, NODE_ENV: "production" })).toThrow(/GOOGLE_ISSUER/);
   });
 
   it.each(["https://example.com/", "https://example.com/login", "example.com"])(

@@ -45,6 +45,9 @@ async function startReady() {
     DATABASE_URL: appUrl,
     VALKEY_URL: testValkeyUrl(),
     WEB_ORIGIN: "http://localhost:3000",
+    GOOGLE_ISSUER: "https://127.0.0.1:1",
+    GOOGLE_CLIENT_ID: "id",
+    GOOGLE_CLIENT_SECRET: "secret-client",
   });
   const url = `http://127.0.0.1:${port}`;
   await vi.waitFor(async () => expect((await fetch(`${url}/health/ready`)).status).toBe(200), {
@@ -65,13 +68,16 @@ describe("the API process", () => {
 
   it("logs each request with its id but never login tokens", async () => {
     const api = await startReady();
-    const response = await fetch(`${api.url}/api/v1/unknown`, {
-      headers: { authorization: "Bearer secret-token", cookie: "session=secret-cookie" },
+    // Google cannot be reached here, so the answer leads back to the page the person was on.
+    const response = await fetch(`${api.url}/api/v1/auth/google/start?returnTo=/search%3Fq=secret-word`, {
+      redirect: "manual",
+      headers: { authorization: "Bearer secret-token", cookie: "session=secret-cookie", referer: "http://localhost:3000/secret-page" },
     });
     const id = response.headers.get("x-request-id");
     expect(id).toBeTruthy();
+    expect(response.headers.get("location")).toContain("secret-word");
     await vi.waitFor(() => expect(api.output()).toContain(id));
-    expect(api.output()).not.toMatch(/secret-token|secret-cookie/);
+    expect(api.output()).not.toMatch(/secret-/);
   });
 
   // Windows has no SIGTERM: kill() ends the process at once.
