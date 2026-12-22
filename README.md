@@ -7,6 +7,8 @@ Monorepo for the Academic Classes LMS (pnpm workspaces and Turborepo).
 | `apps/web` | Next.js frontend |
 | `apps/api` | NestJS API |
 | `packages/db` | PostgreSQL connection and migrations (Drizzle) |
+| `packages/contracts` | Types and Zod schemas shared by the web app, the API and the Question Bank |
+| `packages/question-bank` | Question Bank, kept independent of the rest of the API |
 | `compose.yaml` | PostgreSQL and Valkey for local development |
 
 ## Setup
@@ -34,5 +36,8 @@ PostgreSQL listens on port 5433 and Valkey on 6379. `pnpm services:down` stops t
 ```
 pnpm typecheck
 pnpm lint
+pnpm boundaries
 pnpm build
 ```
+
+`pnpm boundaries` checks which part of the code may import which. The rules are in `.dependency-cruiser.cjs`.

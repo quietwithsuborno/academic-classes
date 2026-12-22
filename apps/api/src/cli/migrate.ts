@@ -1,4 +1,5 @@
-import { baseMigrations, runMigrations } from "../migrate.ts";
+import { baseMigrations, runMigrations } from "@academic-classes/db";
+import { questionBankMigrations } from "@academic-classes/question-bank";
 
 const url = process.env.DATABASE_MIGRATION_URL;
 if (!url) {
@@ -6,5 +7,5 @@ if (!url) {
   process.exit(1);
 }
 
-await runMigrations(url, [baseMigrations]);
+await runMigrations(url, [baseMigrations, questionBankMigrations]);
 console.log("Migrations are up to date.");
