@@ -1,9 +1,12 @@
 import { Controller, Get, Res } from "@nestjs/common";
+import { ApiExcludeController } from "@nestjs/swagger";
 import type { Response } from "express";
 import { Public } from "../http/access.js";
 import { HealthService } from "./health.service.js";
 
+/** For the hosting platform, not for the web app. */
 @Public()
+@ApiExcludeController()
 @Controller("health")
 export class HealthController {
   constructor(private readonly health: HealthService) {}

@@ -4,6 +4,7 @@ packages:
 
 # These ship prebuilt binaries as optional dependencies, or work without their install scripts.
 allowBuilds:
+  "@scarf/scarf": false
   "@parcel/watcher": false
   "@swc/core": false
   cpu-features: false

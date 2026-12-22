@@ -2,9 +2,10 @@ import { randomUUID } from "node:crypto";
 import {
   type DynamicModule,
   type NestApplicationOptions,
+  StandardSchemaSerializerInterceptor,
   StandardSchemaValidationPipe,
 } from "@nestjs/common";
-import { NestFactory } from "@nestjs/core";
+import { NestFactory, Reflector } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { NextFunction, Request, Response } from "express";
 import type { Env } from "./config/env.js";
@@ -45,6 +46,8 @@ export async function createApp(module: DynamicModule, env: Env, options?: NestA
         }),
     }),
   );
+  // Checks answers against the schema given in @Answers().
+  app.useGlobalInterceptors(new StandardSchemaSerializerInterceptor(app.get(Reflector)));
   // On a stop signal, finish running requests and close the database and Valkey connections.
   // Ending with process.exit lets the logger write its last lines first.
   app.enableShutdownHooks([], { useProcessExit: true });

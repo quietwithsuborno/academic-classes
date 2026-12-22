@@ -1,5 +1,6 @@
 import {
   type DevicesResponse,
+  devicesResponseSchema,
   type ReplaceDeviceRequest,
   replaceDeviceRequestSchema,
 } from "@academic-classes/contracts/identity";
@@ -8,6 +9,7 @@ import type { Request, Response } from "express";
 import { ENV } from "../../config/config.module.js";
 import type { Env } from "../../config/env.js";
 import { CurrentUser, LoggedIn, Public } from "../../http/access.js";
+import { Answers } from "../../http/answers.js";
 import { ApiError } from "../../http/api-error.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { AccountLogin } from "./account-login.js";
@@ -26,6 +28,7 @@ export class DevicesController {
   ) {}
 
   @LoggedIn()
+  @Answers(devicesResponseSchema)
   @Get("me/devices")
   mine(@CurrentUser() user: SignedInUser): Promise<DevicesResponse> {
     return this.devices.list(user.id, user.deviceId);
@@ -34,6 +37,7 @@ export class DevicesController {
   // Public, because nobody is logged in yet. The cookie of a half finished login opens these two.
 
   @Public()
+  @Answers(devicesResponseSchema)
   @Get("auth/pending-device")
   async choices(@Req() request: Request): Promise<DevicesResponse> {
     const { userId } = await this.findPending(request);

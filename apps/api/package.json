@@ -11,6 +11,7 @@
     "lint": "eslint",
     "migrate": "node --env-file-if-exists=../../.env dist/cli/migrate.js",
     "invite-super-admin": "node --env-file-if-exists=../../.env dist/cli/invite-super-admin.js",
+    "openapi": "node dist/cli/write-openapi.js",
     "generate:identity": "drizzle-kit generate --config drizzle/identity.config.ts"
   },
   "dependencies": {
@@ -20,6 +21,7 @@
     "@nestjs/common": "12.7.4",
     "@nestjs/core": "12.7.4",
     "@nestjs/platform-express": "12.7.4",
+    "@nestjs/swagger": "12.1.3",
     "cookie": "2.0.2",
     "drizzle-orm": "0.45.4",
     "ioredis": "6.2.0",

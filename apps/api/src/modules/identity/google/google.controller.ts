@@ -1,4 +1,5 @@
 import { Controller, Get, Inject, Logger, Query, Req, Res } from "@nestjs/common";
+import { ApiExcludeController } from "@nestjs/swagger";
 import type { Request, Response } from "express";
 import { ENV } from "../../../config/config.module.js";
 import type { Env } from "../../../config/env.js";
@@ -17,6 +18,7 @@ type Outcome = LoginResult["result"] | "cancelled" | "failed";
 
 /** Browsers open these addresses themselves, so every answer is a redirect, never JSON. */
 @Public()
+@ApiExcludeController()
 @Controller("auth/google")
 export class GoogleController {
   private readonly logger = new Logger(GoogleController.name);

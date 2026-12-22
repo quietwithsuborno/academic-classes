@@ -32,6 +32,16 @@ pnpm db:migrate
 
 PostgreSQL listens on port 5433 and Valkey on 6379. `pnpm services:down` stops them and keeps the data.
 
+## The API client of the web app
+
+After changing a route or a schema of the API:
+
+```
+pnpm api-client
+```
+
+It writes `apps/api/openapi.json` and, from that, the types in `apps/web/src/lib/api/schema.d.ts`. Commit both. CI fails when they do not match the API.
+
 ## Checks
 
 ```

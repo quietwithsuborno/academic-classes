@@ -1,9 +1,10 @@
-import type { SessionResponse } from "@academic-classes/contracts/identity";
+import { type SessionResponse, sessionResponseSchema } from "@academic-classes/contracts/identity";
 import { Controller, Get, HttpCode, Inject, Post, Req, Res } from "@nestjs/common";
 import type { Request, Response } from "express";
 import { ENV } from "../../config/config.module.js";
 import type { Env } from "../../config/env.js";
 import { Public } from "../../http/access.js";
+import { Answers } from "../../http/answers.js";
 import { clearCookie } from "./cookies.js";
 import { Sessions } from "./sessions.js";
 
@@ -16,6 +17,7 @@ export class SessionController {
   ) {}
 
   /** Who is logged in. Not an error when nobody is, because every page asks this. */
+  @Answers(sessionResponseSchema)
   @Get("session")
   async session(@Req() request: Request): Promise<SessionResponse> {
     const { account, endReason } = await this.sessions.find(request);

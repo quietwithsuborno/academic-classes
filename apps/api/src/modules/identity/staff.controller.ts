@@ -2,7 +2,9 @@ import {
   type AuditLog,
   type AuditLogQuery,
   auditLogQuerySchema,
+  auditLogSchema,
   type InvitationList,
+  invitationListSchema,
   type InvitationRequest,
   invitationRequestSchema,
   type UserParams,
@@ -10,6 +12,7 @@ import {
 } from "@academic-classes/contracts/staff";
 import { Body, Controller, Get, HttpCode, Param, Post, Query } from "@nestjs/common";
 import { CurrentUser, SuperAdminOnly } from "../../http/access.js";
+import { Answers } from "../../http/answers.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { Invitations } from "./invitations.js";
 import { UserDirectory } from "./user-directory.js";
@@ -22,6 +25,7 @@ export class StaffController {
     private readonly directory: UserDirectory,
   ) {}
 
+  @Answers(invitationListSchema)
   @Get("staff-invitations")
   list(): Promise<InvitationList> {
     return this.invitations.list();
@@ -45,6 +49,7 @@ export class StaffController {
     await this.invitations.cancel(actor.id, id);
   }
 
+  @Answers(auditLogSchema)
   @Get("audit-log")
   auditLog(@Query({ schema: auditLogQuerySchema }) query: AuditLogQuery): Promise<AuditLog> {
     return this.directory.auditLog(query);

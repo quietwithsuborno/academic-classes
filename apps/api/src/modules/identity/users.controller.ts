@@ -10,7 +10,9 @@ import {
   type SuspensionRequest,
   suspensionRequestSchema,
   type UserDetails,
+  userDetailsSchema,
   type UserList,
+  userListSchema,
   type UserParams,
   userParamsSchema,
   type UserSearch,
@@ -18,6 +20,7 @@ import {
 } from "@academic-classes/contracts/staff";
 import { Body, Controller, Get, HttpCode, Param, Post, Put, Query } from "@nestjs/common";
 import { CurrentUser, RequirePermission, SuperAdminOnly } from "../../http/access.js";
+import { Answers } from "../../http/answers.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { UserAdmin } from "./user-admin.js";
 import { UserDirectory } from "./user-directory.js";
@@ -32,12 +35,14 @@ export class UsersController {
   ) {}
 
   @RequirePermission("identity.manageUsers")
+  @Answers(userListSchema)
   @Get()
   search(@Query({ schema: userSearchSchema }) { search }: UserSearch): Promise<UserList> {
     return this.directory.search(search);
   }
 
   @RequirePermission("identity.manageUsers")
+  @Answers(userDetailsSchema)
   @Get(":id")
   details(@Param(user) { id }: UserParams): Promise<UserDetails> {
     return this.directory.details(id);
