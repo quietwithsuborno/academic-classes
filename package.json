@@ -11,6 +11,7 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "test": "turbo run build --filter=api --output-logs=errors-only && vitest run",
     "services:up": "docker compose up -d --wait",
     "services:down": "docker compose down",
     "db:migrate": "turbo run build --filter=api --output-logs=errors-only && pnpm --filter api migrate",
@@ -22,6 +23,8 @@
     "eslint": "^9",
     "turbo": "2.11.17",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
   }
 }

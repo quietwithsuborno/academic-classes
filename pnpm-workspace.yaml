@@ -2,8 +2,11 @@ packages:
   - "apps/*"
   - "packages/*"
 
-# These ship prebuilt binaries as optional dependencies, so their install scripts are not needed.
+# These ship prebuilt binaries as optional dependencies, or work without their install scripts.
 allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false
+  cpu-features: false
   esbuild: false
+  protobufjs: false
+  ssh2: false

@@ -20,9 +20,11 @@
     "pg": "8.23.1"
   },
   "devDependencies": {
+    "@academic-classes/testing": "workspace:*",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
     "drizzle-kit": "0.31.11",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }

@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { parseEnv } from "../src/config/env.js";
+
+const valid = {
+  DATABASE_URL: "postgresql://user:pw@localhost:5432/db",
+  VALKEY_URL: "redis://localhost:6379",
+};
+
+describe("parseEnv", () => {
+  it("fills in defaults and turns the port into a number", () => {
+    expect(parseEnv(valid)).toMatchObject({ NODE_ENV: "development", API_PORT: 4000 });
+    expect(parseEnv({ ...valid, API_PORT: "5000" }).API_PORT).toBe(5000);
+  });
+
+  it("names every wrong setting without showing its value", () => {
+    const read = () => parseEnv({ DATABASE_URL: "mysql://user:secret-pw@host/db", API_PORT: "abc" });
+    expect(read).toThrow(/API_PORT[^]*DATABASE_URL[^]*VALKEY_URL/);
+    expect(read).not.toThrow(/secret-pw/);
+  });
+});

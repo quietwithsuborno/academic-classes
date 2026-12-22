@@ -21,7 +21,7 @@ module.exports = {
       from: { path: "^packages/question-bank/" },
       to: {
         path: "^(apps/|packages/)",
-        pathNot: "^packages/(question-bank|contracts|db)/",
+        pathNot: "^packages/(question-bank|contracts|db|testing)/",
       },
     },
     {
@@ -36,7 +36,7 @@ module.exports = {
       comment: "packages/db is technical. It must not know about any business module.",
       severity: "error",
       from: { path: "^packages/db/" },
-      to: { path: "^(apps/|packages/)", pathNot: "^packages/db/" },
+      to: { path: "^(apps/|packages/)", pathNot: "^packages/(db|testing)/" },
     },
     {
       name: "web-uses-contracts-only",
@@ -75,10 +75,17 @@ module.exports = {
     },
     {
       name: "postgres-driver-only-in-db",
-      comment: "Database connections are created only in packages/db.",
+      comment: "Database connections are created only in packages/db, and in test support.",
       severity: "error",
-      from: { pathNot: "^packages/db/" },
+      from: { pathNot: "^packages/(db|testing)/" },
       to: { path: "(^|/)node_modules/pg/" },
+    },
+    {
+      name: "testing-only-in-tests",
+      comment: "packages/testing starts Docker containers. Code that ships must not use it.",
+      severity: "error",
+      from: { pathNot: "^(packages/testing/|(apps|packages)/[^/]+/test/)" },
+      to: { path: "^(packages/testing/|@academic-classes/testing)" },
     },
     {
       name: "no-unresolved",

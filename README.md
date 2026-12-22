@@ -9,6 +9,7 @@ Monorepo for the Academic Classes LMS (pnpm workspaces and Turborepo).
 | `packages/db` | PostgreSQL connection and migrations (Drizzle) |
 | `packages/contracts` | Types and Zod schemas shared by the web app, the API and the Question Bank |
 | `packages/question-bank` | Question Bank, kept independent of the rest of the API |
+| `packages/testing` | Starts throwaway PostgreSQL and Valkey containers for tests |
 | `compose.yaml` | PostgreSQL and Valkey for local development |
 
 ## Setup
@@ -37,7 +38,10 @@ PostgreSQL listens on port 5433 and Valkey on 6379. `pnpm services:down` stops t
 pnpm typecheck
 pnpm lint
 pnpm boundaries
+pnpm test
 pnpm build
 ```
 
 `pnpm boundaries` checks which part of the code may import which. The rules are in `.dependency-cruiser.cjs`.
+
+`pnpm test` needs Docker running. It uses its own temporary containers, never the development database.
