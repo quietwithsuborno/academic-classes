@@ -7,5 +7,6 @@ export function configureApp(app: NestExpressApplication) {
   // Checks request data against the Zod schema given in @Body({ schema }), @Query and @Param.
   app.useGlobalPipes(new StandardSchemaValidationPipe());
   // On a stop signal, finish running requests and close the database and Valkey connections.
-  app.enableShutdownHooks();
+  // Ending with process.exit lets the logger write its last lines first.
+  app.enableShutdownHooks([], { useProcessExit: true });
 }

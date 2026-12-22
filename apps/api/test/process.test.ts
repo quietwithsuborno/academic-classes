@@ -77,10 +77,8 @@ describe("the API process", () => {
   it.skipIf(process.platform === "win32")("closes its connections on SIGTERM", async () => {
     const api = await startReady();
     api.child.kill("SIGTERM");
-    // Node reports the signal, not a code, once Nest has closed everything and passed it on.
-    await once(api.child, "exit");
-    expect(api.child.exitCode ?? api.child.signalCode).toSatisfy(
-      (result) => result === 0 || result === "SIGTERM",
-    );
+    const [code] = await once(api.child, "close");
+    expect(code).toBe(0);
+    expect(api.output()).toContain("Connections closed");
   });
 });

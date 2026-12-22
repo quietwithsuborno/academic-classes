@@ -35,5 +35,6 @@ export class DatabaseModule implements OnApplicationShutdown {
 
   async onApplicationShutdown() {
     await this.connection.close();
+    new Logger("Database").log("Connections closed");
   }
 }

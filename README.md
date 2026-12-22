@@ -45,3 +45,5 @@ pnpm build
 `pnpm boundaries` checks which part of the code may import which. The rules are in `.dependency-cruiser.cjs`.
 
 `pnpm test` needs Docker running. It uses its own temporary containers, never the development database.
+
+GitHub Actions runs lint, typecheck, boundaries and tests on every push to `main` and on every pull request.
