@@ -4,6 +4,7 @@ import { parseEnv } from "../src/config/env.js";
 const valid = {
   DATABASE_URL: "postgresql://user:pw@localhost:5432/db",
   VALKEY_URL: "redis://localhost:6379",
+  WEB_ORIGIN: "http://localhost:3000",
 };
 
 describe("parseEnv", () => {
@@ -17,4 +18,11 @@ describe("parseEnv", () => {
     expect(read).toThrow(/API_PORT[^]*DATABASE_URL[^]*VALKEY_URL/);
     expect(read).not.toThrow(/secret-pw/);
   });
+
+  it.each(["https://example.com/", "https://example.com/login", "example.com"])(
+    "refuses %s as the web origin, because browsers never send it like that",
+    (origin) => {
+      expect(() => parseEnv({ ...valid, WEB_ORIGIN: origin })).toThrow(/WEB_ORIGIN/);
+    },
+  );
 });

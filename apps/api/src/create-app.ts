@@ -1,0 +1,53 @@
+import { randomUUID } from "node:crypto";
+import {
+  type DynamicModule,
+  type NestApplicationOptions,
+  StandardSchemaValidationPipe,
+} from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import type { NextFunction, Request, Response } from "express";
+import type { Env } from "./config/env.js";
+import { ApiError } from "./http/api-error.js";
+
+function prepareRequest(request: Request & { id?: string }, response: Response, next: NextFunction) {
+  // One id per request, so all of its log lines can be found together.
+  request.id = randomUUID();
+  response.setHeader("X-Request-Id", request.id);
+  // Answers belong to one person. No browser or CDN may keep them for the next one.
+  response.setHeader("Cache-Control", "no-store");
+  next();
+}
+
+const fieldPath = (path: readonly (PropertyKey | { key: PropertyKey })[] = []) =>
+  path.map((part) => String(typeof part === "object" ? part.key : part)).join(".");
+
+/** Builds the app with its settings. Tests use this too, so they run the same app as production. */
+export async function createApp(module: DynamicModule, env: Env, options?: NestApplicationOptions) {
+  const app = await NestFactory.create<NestExpressApplication>(module, {
+    ...options,
+    bodyParser: false,
+  });
+  app.disable("x-powered-by");
+  app.set("trust proxy", env.TRUSTED_PROXIES);
+  app.use(prepareRequest);
+  // JSON only. A form on another site can send the other types without asking the browser first.
+  app.useBodyParser("json");
+  // Health checks come from the hosting platform, not from the web app, so they have no version.
+  app.setGlobalPrefix("api/v1", { exclude: ["health/live", "health/ready"] });
+
+  // Checks request data against the Zod schema given in @Body({ schema }), @Query and @Param.
+  app.useGlobalPipes(
+    new StandardSchemaValidationPipe({
+      exceptionFactory: (issues) =>
+        new ApiError(
+          "VALIDATION",
+          issues.map((issue) => ({ path: fieldPath(issue.path), code: "INVALID" })),
+        ),
+    }),
+  );
+  // On a stop signal, finish running requests and close the database and Valkey connections.
+  // Ending with process.exit lets the logger write its last lines first.
+  app.enableShutdownHooks([], { useProcessExit: true });
+  return app;
+}

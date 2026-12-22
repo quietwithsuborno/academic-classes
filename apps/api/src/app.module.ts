@@ -4,6 +4,7 @@ import { ConfigModule } from "./config/config.module.js";
 import type { Env } from "./config/env.js";
 import { loggingOptions } from "./config/logging.js";
 import { HealthModule } from "./health/health.module.js";
+import { HttpModule } from "./http/http.module.js";
 import { DatabaseModule } from "./infrastructure/database.module.js";
 import { ValkeyModule } from "./infrastructure/valkey.module.js";
 
@@ -17,6 +18,7 @@ export class AppModule {
         LoggerModule.forRoot(loggingOptions(env)),
         DatabaseModule,
         ValkeyModule,
+        HttpModule,
         HealthModule,
       ],
     };

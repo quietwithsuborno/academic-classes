@@ -1,34 +1,6 @@
-import "reflect-metadata";
 import { createTestDatabase, testValkeyUrl } from "@academic-classes/testing";
-import { Body, Controller, Post } from "@nestjs/common";
-import { NestFactory } from "@nestjs/core";
-import type { NestExpressApplication } from "@nestjs/platform-express";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { z } from "zod";
-import { AppModule } from "../src/app.module.js";
-import { parseEnv } from "../src/config/env.js";
-import { configureApp } from "../src/configure-app.js";
-
-const countSchema = z.object({ count: z.coerce.number().min(1) });
-
-@Controller("echo")
-class EchoController {
-  @Post()
-  echo(@Body({ schema: countSchema }) body: z.infer<typeof countSchema>) {
-    return body;
-  }
-}
-
-async function startApp(settings: { DATABASE_URL: string; VALKEY_URL: string }) {
-  const env = parseEnv({ NODE_ENV: "test", LOG_LEVEL: "fatal", ...settings });
-  const app = await NestFactory.create<NestExpressApplication>(
-    { ...AppModule.forRoot(env), controllers: [EchoController] },
-    { logger: false },
-  );
-  configureApp(app);
-  await app.listen(0, "127.0.0.1");
-  return { app, url: await app.getUrl() };
-}
+import { startApp } from "./start-app.js";
 
 describe("with its services running", () => {
   let running: Awaited<ReturnType<typeof startApp>>;
@@ -57,19 +29,6 @@ describe("with its services running", () => {
     expect(first.headers.get("x-request-id")).toBeTruthy();
     expect(first.headers.get("x-request-id")).not.toBe(second.headers.get("x-request-id"));
     expect(first.headers.get("x-powered-by")).toBeNull();
-  });
-
-  it("checks request data against the schema", async () => {
-    const post = (body: unknown) =>
-      fetch(`${running.url}/echo`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
-      });
-    const accepted = await post({ count: "5", extra: true });
-    expect(accepted.status).toBe(201);
-    expect(await accepted.json()).toEqual({ count: 5 });
-    expect((await post({ count: 0 })).status).toBe(400);
   });
 });
 

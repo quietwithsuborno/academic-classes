@@ -44,6 +44,7 @@ async function startReady() {
     API_PORT: String(port),
     DATABASE_URL: appUrl,
     VALKEY_URL: testValkeyUrl(),
+    WEB_ORIGIN: "http://localhost:3000",
   });
   const url = `http://127.0.0.1:${port}`;
   await vi.waitFor(async () => expect((await fetch(`${url}/health/ready`)).status).toBe(200), {
@@ -64,7 +65,7 @@ describe("the API process", () => {
 
   it("logs each request with its id but never login tokens", async () => {
     const api = await startReady();
-    const response = await fetch(`${api.url}/unknown`, {
+    const response = await fetch(`${api.url}/api/v1/unknown`, {
       headers: { authorization: "Bearer secret-token", cookie: "session=secret-cookie" },
     });
     const id = response.headers.get("x-request-id");

@@ -1,10 +1,8 @@
 import "reflect-metadata";
-import { NestFactory } from "@nestjs/core";
-import type { NestExpressApplication } from "@nestjs/platform-express";
 import { Logger } from "nestjs-pino";
 import { AppModule } from "./app.module.js";
 import { type Env, parseEnv } from "./config/env.js";
-import { configureApp } from "./configure-app.js";
+import { createApp } from "./create-app.js";
 
 function readEnvOrExit(): Env {
   try {
@@ -16,9 +14,6 @@ function readEnvOrExit(): Env {
 }
 
 const env = readEnvOrExit();
-const app = await NestFactory.create<NestExpressApplication>(AppModule.forRoot(env), {
-  bufferLogs: true,
-});
+const app = await createApp(AppModule.forRoot(env), env, { bufferLogs: true });
 app.useLogger(app.get(Logger));
-configureApp(app);
 await app.listen(env.API_PORT);
