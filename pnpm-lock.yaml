@@ -212,6 +212,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@academic-classes/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@academic-classes/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -264,6 +267,9 @@ importers:
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5
+      drizzle-kit:
+        specifier: 0.31.11
+        version: 0.31.11
       pino-pretty:
         specifier: 13.2.0
         version: 13.2.0

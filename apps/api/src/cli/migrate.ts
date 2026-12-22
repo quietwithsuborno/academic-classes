@@ -1,5 +1,6 @@
 import { baseMigrations, runMigrations } from "@academic-classes/db";
 import { questionBankMigrations } from "@academic-classes/question-bank";
+import { identityMigrations } from "../modules/identity/index.js";
 
 const url = process.env.DATABASE_MIGRATION_URL;
 if (!url) {
@@ -7,5 +8,5 @@ if (!url) {
   process.exit(1);
 }
 
-await runMigrations(url, [baseMigrations, questionBankMigrations]);
+await runMigrations(url, [baseMigrations, identityMigrations, questionBankMigrations]);
 console.log("Migrations are up to date.");
