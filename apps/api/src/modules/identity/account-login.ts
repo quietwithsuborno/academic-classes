@@ -5,15 +5,17 @@ import { ApiError } from "../../http/api-error.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { accountKey } from "./accounts.js";
 import type { Browser } from "./browser.js";
+import { writeAudit } from "./audit.js";
 import { newToken } from "./cookies.js";
+import { endSessions } from "./end-sessions.js";
 import type { GoogleIdentity } from "./google/google-client.js";
 import { hashToken } from "./hash.js";
 import { IdentityCache } from "./identity-cache.js";
+import { acceptInvitation } from "./invitations.js";
 import { countChanges } from "./registered-devices.js";
 import { devices, sessions, settings, userIdentities, users } from "./schema.js";
-import { sessionKey } from "./sessions.js";
+import type { Transaction } from "./transaction.js";
 
-type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type Settings = typeof settings.$inferSelect;
 type User = Pick<typeof users.$inferSelect, "id" | "status" | "staffRole">;
 
@@ -65,7 +67,7 @@ export class AccountLogin {
       if (placed) return this.startSession(tx, user, placed, browser, numbers);
 
       if (countChanges(user, numbers).left === 0) throw new ApiError("DEVICE_CHANGES_USED_UP");
-      const removed = await this.removeDevice(tx, userId, oldDeviceId);
+      const removed = await this.removeDevice(tx, userId, oldDeviceId, browser);
       await tx
         .update(users)
         .set({ deviceChangesUsed: sql`${users.deviceChangesUsed} + 1` })
@@ -74,7 +76,7 @@ export class AccountLogin {
       const started = await this.startSession(tx, user, deviceId, browser, numbers);
       return { ...started, ended: [...removed, ...started.ended] };
     });
-    await this.cache.forget(...ended.map(sessionKey));
+    await this.cache.forget(...ended);
     return sessionToken;
   }
 
@@ -93,25 +95,31 @@ export class AccountLogin {
     return found.users;
   }
 
-  /** Also ends the login on that device. Returns the sessions that ended. */
-  private async removeDevice(tx: Transaction, userId: string, deviceId: string) {
+  /** Also ends the login on that device, and returns it as a cache key. */
+  private async removeDevice(
+    tx: Transaction,
+    userId: string,
+    deviceId: string,
+    { info }: Browser,
+  ) {
     const [removed] = await tx
       .update(devices)
       .set({ removedAt: sql`now()`, removedReason: "replaced" })
       .where(
         and(eq(devices.id, deviceId), eq(devices.userId, userId), isNull(devices.removedAt)),
       )
-      .returning({ id: devices.id });
+      .returning({ kind: devices.kind, os: devices.os, browser: devices.browser });
     // Someone else's device, or another browser has just replaced it.
     if (!removed) {
       throw new ApiError("VALIDATION", { fields: [{ path: "deviceId", code: "INVALID" }] });
     }
-    const ended = await tx
-      .update(sessions)
-      .set({ revokedAt: sql`now()`, revokedReason: "deviceRemoved" })
-      .where(and(eq(sessions.deviceId, deviceId), isNull(sessions.revokedAt)))
-      .returning({ tokenHash: sessions.tokenHash });
-    return ended.map(({ tokenHash }) => tokenHash);
+    await writeAudit(tx, {
+      actorId: userId,
+      action: "device.replaced",
+      target: { type: "user", id: userId },
+      details: { deviceId, from: removed, to: info },
+    });
+    return endSessions(tx, eq(sessions.deviceId, deviceId), "deviceRemoved");
   }
 
   private async readSettings(tx: Transaction): Promise<Settings> {
@@ -129,16 +137,17 @@ export class AccountLogin {
     if (found?.retiredAt) return { result: "moved", changed: [] };
     if (found?.user.status === "suspended") return { result: "suspended", changed: [] };
 
-    const user = found?.user ?? (await this.createUser(tx, identity));
-    const changed = [accountKey(user.id)];
     if (found) await this.updateIdentity(tx, identity);
+    const account = found?.user ?? (await this.createUser(tx, identity));
+    const { user, changed: endedByRole } = await acceptInvitation(tx, account, identity);
+    const changed = [accountKey(user.id), ...endedByRole];
 
     const numbers = await this.readSettings(tx);
     const deviceId = await this.findOrAddDevice(tx, user, browser, numbers.deviceLimit);
     if (!deviceId) return { result: "device-limit", userId: user.id, changed };
 
     const { sessionToken, ended } = await this.startSession(tx, user, deviceId, browser, numbers);
-    return { result: "ok", sessionToken, changed: [...changed, ...ended.map(sessionKey)] };
+    return { result: "ok", sessionToken, changed: [...changed, ...ended] };
   }
 
   /**
@@ -216,20 +225,15 @@ export class AccountLogin {
     { oldSessionToken }: Browser,
     numbers: Settings,
   ) {
-    const ended = await tx
-      .update(sessions)
-      .set({ revokedAt: sql`now()`, revokedReason: "newLogin" })
-      .where(
-        and(
-          isNull(sessions.revokedAt),
-          or(
-            eq(sessions.deviceId, deviceId),
-            // This browser forgets the old cookie now, so nobody could log that session out later.
-            oldSessionToken ? eq(sessions.tokenHash, hashToken(oldSessionToken)) : undefined,
-          ),
-        ),
-      )
-      .returning({ tokenHash: sessions.tokenHash });
+    const ended = await endSessions(
+      tx,
+      or(
+        eq(sessions.deviceId, deviceId),
+        // This browser forgets the old cookie now, so nobody could log that session out later.
+        oldSessionToken ? eq(sessions.tokenHash, hashToken(oldSessionToken)) : undefined,
+      ),
+      "newLogin",
+    );
 
     const days = user.staffRole ? numbers.staffSessionIdleDays : numbers.sessionIdleDays;
     const sessionToken = newToken();
@@ -239,6 +243,6 @@ export class AccountLogin {
       tokenHash: hashToken(sessionToken),
       expiresAt: sql`now() + make_interval(days => ${days})`,
     });
-    return { sessionToken, ended: ended.map(({ tokenHash }) => tokenHash) };
+    return { sessionToken, ended };
   }
 }

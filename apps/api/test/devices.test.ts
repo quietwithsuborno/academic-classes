@@ -1,6 +1,6 @@
 import { errorResponseSchema } from "@academic-classes/contracts/errors";
 import { devicesResponseSchema } from "@academic-classes/contracts/identity";
-import { baseMigrations, createDatabase, runMigrations } from "@academic-classes/db";
+import { auditLog, baseMigrations, createDatabase, runMigrations } from "@academic-classes/db";
 import { createTestDatabase, testValkeyUrl } from "@academic-classes/testing";
 import { fakeClient, type FakeGoogle, startFakeGoogle } from "@academic-classes/testing/fake-google";
 import { and, eq, isNull } from "drizzle-orm";
@@ -124,6 +124,10 @@ describe("a third device", () => {
       devices: [{ current: true }, { current: false }],
       changes: { limit: 2, left: 1 },
     });
+    const { id } = await userOf("replace");
+    expect(await db.select().from(auditLog).where(eq(auditLog.targetId, id))).toMatchObject([
+      { action: "device.replaced", actorId: id, details: { deviceId: oldest } },
+    ]);
     // The half finished login is over.
     expect(await replace(three, oldest)).toBe("LOGIN_EXPIRED");
     // The replaced browser has lost its place.

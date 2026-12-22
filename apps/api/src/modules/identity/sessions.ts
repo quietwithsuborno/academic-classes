@@ -10,6 +10,7 @@ import { type Authentication, Authenticator } from "../../http/authenticator.js"
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { type Account, Accounts } from "./accounts.js";
 import { readCookie } from "./cookies.js";
+import { sessionKey } from "./end-sessions.js";
 import { hashToken } from "./hash.js";
 import { IdentityCache } from "./identity-cache.js";
 import { devices, sessions, settings, users } from "./schema.js";
@@ -22,8 +23,6 @@ const sessionSchema = z.object({
   endReason: z.enum(sessionEndReasons).nullable(),
 });
 type Session = z.infer<typeof sessionSchema>;
-
-export const sessionKey = (tokenHash: Buffer) => `session:${tokenHash.toString("base64url")}`;
 
 /** When a login ends if it is not used again. Staff have a shorter time. */
 const newExpiry = sql`now() + make_interval(days => (

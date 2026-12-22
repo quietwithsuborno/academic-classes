@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "migrate": "node --env-file-if-exists=../../.env dist/cli/migrate.js",
+    "invite-super-admin": "node --env-file-if-exists=../../.env dist/cli/invite-super-admin.js",
     "generate:identity": "drizzle-kit generate --config drizzle/identity.config.ts"
   },
   "dependencies": {

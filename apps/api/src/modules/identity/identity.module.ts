@@ -7,26 +7,40 @@ import { GoogleClient } from "./google/google-client.js";
 import { GoogleLogin } from "./google/google-login.js";
 import { GoogleController } from "./google/google.controller.js";
 import { IdentityCache } from "./identity-cache.js";
+import { Invitations } from "./invitations.js";
 import { LoginAttempts } from "./login-attempts.js";
 import { PendingLogins } from "./pending-logins.js";
 import { RegisteredDevices } from "./registered-devices.js";
 import { SessionController } from "./session.controller.js";
 import { Sessions } from "./sessions.js";
+import { StaffController } from "./staff.controller.js";
+import { UserAdmin } from "./user-admin.js";
+import { UserDirectory } from "./user-directory.js";
+import { UsersController } from "./users.controller.js";
 
 /** Global because the guard on every route asks it who is logged in. */
 @Global()
 @Module({
-  controllers: [DevicesController, GoogleController, SessionController],
+  controllers: [
+    DevicesController,
+    GoogleController,
+    SessionController,
+    StaffController,
+    UsersController,
+  ],
   providers: [
     AccountLogin,
     Accounts,
     GoogleClient,
     GoogleLogin,
     IdentityCache,
+    Invitations,
     LoginAttempts,
     PendingLogins,
     RegisteredDevices,
     Sessions,
+    UserAdmin,
+    UserDirectory,
     { provide: Authenticator, useExisting: Sessions },
   ],
   exports: [Authenticator],

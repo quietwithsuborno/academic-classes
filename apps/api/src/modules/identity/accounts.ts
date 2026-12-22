@@ -35,44 +35,51 @@ export class Accounts {
   ) {}
 
   find(userId: string): Promise<Account | undefined> {
-    return this.cache.read(accountKey(userId), accountSchema, () => this.load(userId));
+    return this.cache.read(accountKey(userId), accountSchema, () => readAccount(this.db, userId));
   }
+}
 
-  private async load(userId: string): Promise<Account | undefined> {
-    const [account] = await this.db
-      .select({
-        id: users.id,
-        status: users.status,
-        staffRole: users.staffRole,
-        name: userIdentities.name,
-        email: userIdentities.email,
-        avatarUrl: userIdentities.pictureUrl,
-      })
-      .from(users)
-      .innerJoin(
-        userIdentities,
-        and(eq(userIdentities.userId, users.id), isNull(userIdentities.retiredAt)),
-      )
-      .where(eq(users.id, userId));
-    if (!account) return undefined;
-    return { ...account, permissions: await this.permissionsOf(userId, account.staffRole) };
+/** Reads the database itself, not the cache. */
+export async function readAccount(
+  db: Pick<Database, "select">,
+  userId: string,
+): Promise<Account | undefined> {
+  const [account] = await db
+    .select({
+      id: users.id,
+      status: users.status,
+      staffRole: users.staffRole,
+      name: userIdentities.name,
+      email: userIdentities.email,
+      avatarUrl: userIdentities.pictureUrl,
+    })
+    .from(users)
+    .innerJoin(
+      userIdentities,
+      and(eq(userIdentities.userId, users.id), isNull(userIdentities.retiredAt)),
+    )
+    .where(eq(users.id, userId));
+  if (!account) return undefined;
+  return { ...account, permissions: await readPermissions(db, userId, account.staffRole) };
+}
+
+/** The role's defaults, changed by what a Super Admin decided for this one person. */
+async function readPermissions(
+  db: Pick<Database, "select">,
+  userId: string,
+  role: StaffRole | null,
+): Promise<Permission[]> {
+  if (!role) return [];
+  if (role === "superAdmin") return [...permissions];
+
+  // One after the other: a transaction has only one connection.
+  const defaults = await db.select().from(rolePermissions).where(eq(rolePermissions.role, role));
+  const changes = await db.select().from(userPermissions).where(eq(userPermissions.userId, userId));
+  const granted = new Set(defaults.map(({ permission }) => permission));
+  for (const { permission, allowed } of changes) {
+    if (allowed) granted.add(permission);
+    else granted.delete(permission);
   }
-
-  /** The role's defaults, changed by what a Super Admin decided for this one person. */
-  private async permissionsOf(userId: string, role: StaffRole | null): Promise<Permission[]> {
-    if (!role) return [];
-    if (role === "superAdmin") return [...permissions];
-
-    const [defaults, changes] = await Promise.all([
-      this.db.select().from(rolePermissions).where(eq(rolePermissions.role, role)),
-      this.db.select().from(userPermissions).where(eq(userPermissions.userId, userId)),
-    ]);
-    const granted = new Set(defaults.map(({ permission }) => permission));
-    for (const { permission, allowed } of changes) {
-      if (allowed) granted.add(permission);
-      else granted.delete(permission);
-    }
-    // From the list in code, so a name only the database knows gives nothing.
-    return permissions.filter((permission) => granted.has(permission));
-  }
+  // From the list in code, so a name only the database knows gives nothing.
+  return permissions.filter((permission) => granted.has(permission));
 }

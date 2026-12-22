@@ -4,6 +4,7 @@ import {
   sessionEndReasons,
   staffRoles,
 } from "@academic-classes/contracts/identity";
+import { userStatuses } from "@academic-classes/contracts/staff";
 import { type SQL, sql } from "drizzle-orm";
 import {
   type AnyPgColumn,
@@ -33,7 +34,6 @@ const time = (name: string) => timestamp(name, { withTimezone: true });
 const oneOf = (column: AnyPgColumn, values: readonly string[]): SQL =>
   sql`${column} in (${sql.raw(values.map((value) => `'${value}'`).join(", "))})`;
 
-const userStatuses = ["active", "suspended"] as const;
 const identityProviders = ["google"] as const;
 const deviceRemovedReasons = ["replaced", "admin"] as const;
 // A Super Admin can do everything, so no rows are kept for that role.

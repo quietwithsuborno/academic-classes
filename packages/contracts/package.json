@@ -15,6 +15,10 @@
     "./question-bank": {
       "types": "./dist/question-bank.d.ts",
       "default": "./dist/question-bank.js"
+    },
+    "./staff": {
+      "types": "./dist/staff.d.ts",
+      "default": "./dist/staff.js"
     }
   },
   "scripts": {
