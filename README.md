@@ -5,6 +5,7 @@ Monorepo for the Academic Classes LMS (pnpm workspaces and Turborepo).
 | Path | What it is |
 |---|---|
 | `apps/web` | Next.js frontend |
+| `apps/api` | NestJS API |
 | `packages/db` | PostgreSQL connection and migrations (Drizzle) |
 | `compose.yaml` | PostgreSQL and Valkey for local development |
 
@@ -23,6 +24,8 @@ For the database, start Docker Desktop, copy `.env.example` to `.env`, then:
 pnpm services:up
 pnpm db:migrate
 ```
+
+`pnpm dev` starts the web app on port 3000 and the API on port 4000 (`/health/ready` shows whether it is working).
 
 PostgreSQL listens on port 5433 and Valkey on 6379. `pnpm services:down` stops them and keeps the data.
 

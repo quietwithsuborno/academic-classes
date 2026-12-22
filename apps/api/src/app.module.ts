@@ -1,0 +1,24 @@
+import { type DynamicModule, Module } from "@nestjs/common";
+import { LoggerModule } from "nestjs-pino";
+import { ConfigModule } from "./config/config.module.js";
+import type { Env } from "./config/env.js";
+import { loggingOptions } from "./config/logging.js";
+import { HealthModule } from "./health/health.module.js";
+import { DatabaseModule } from "./infrastructure/database.module.js";
+import { ValkeyModule } from "./infrastructure/valkey.module.js";
+
+@Module({})
+export class AppModule {
+  static forRoot(env: Env): DynamicModule {
+    return {
+      module: AppModule,
+      imports: [
+        ConfigModule.forRoot(env),
+        LoggerModule.forRoot(loggingOptions(env)),
+        DatabaseModule,
+        ValkeyModule,
+        HealthModule,
+      ],
+    };
+  }
+}
