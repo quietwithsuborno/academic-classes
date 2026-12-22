@@ -34,7 +34,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
       return;
     }
     const body: ErrorResponse = {
-      error: { code: error.code, requestId: request.id, fields: error.fields },
+      error: { code: error.code, requestId: request.id, ...error.details },
     };
     response.status(error.getStatus()).json(body);
   }

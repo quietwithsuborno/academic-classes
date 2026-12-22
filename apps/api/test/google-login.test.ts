@@ -73,7 +73,7 @@ describe("starting a login", () => {
   });
 
   it("gives the browser a cookie that scripts and other sites cannot use", async () => {
-    const cookie = (await start()).response.headers.get("set-cookie");
+    const cookie = (await start()).response.headers.getSetCookie()[0];
     expect(cookie).toMatch(/^__Host-login=[\w-]{43}; Max-Age=600; Path=\/;/);
     expect(cookie).toMatch(/HttpOnly; Secure; SameSite=Lax$/);
   });

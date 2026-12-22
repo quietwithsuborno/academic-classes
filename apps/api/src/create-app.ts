@@ -40,10 +40,9 @@ export async function createApp(module: DynamicModule, env: Env, options?: NestA
   app.useGlobalPipes(
     new StandardSchemaValidationPipe({
       exceptionFactory: (issues) =>
-        new ApiError(
-          "VALIDATION",
-          issues.map((issue) => ({ path: fieldPath(issue.path), code: "INVALID" })),
-        ),
+        new ApiError("VALIDATION", {
+          fields: issues.map((issue) => ({ path: fieldPath(issue.path), code: "INVALID" })),
+        }),
     }),
   );
   // On a stop signal, finish running requests and close the database and Valkey connections.

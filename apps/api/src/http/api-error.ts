@@ -1,9 +1,10 @@
-import type { ErrorCode, FieldError } from "@academic-classes/contracts/errors";
+import type { ErrorCode, ErrorDetails } from "@academic-classes/contracts/errors";
 import { HttpException } from "@nestjs/common";
 
 const statusByCode: Record<ErrorCode, number> = {
   VALIDATION: 400,
   UNAUTHENTICATED: 401,
+  SESSION_REVOKED: 401,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   PAYLOAD_TOO_LARGE: 413,
@@ -15,7 +16,7 @@ const statusByCode: Record<ErrorCode, number> = {
 export class ApiError extends HttpException {
   constructor(
     readonly code: ErrorCode,
-    readonly fields?: FieldError[],
+    readonly details: ErrorDetails = {},
   ) {
     super(code, statusByCode[code]);
   }

@@ -19,3 +19,33 @@ export type StaffRole = z.infer<typeof staffRoleSchema>;
 export const permissions = [...qbPermissions, "identity.manageUsers"] as const;
 export const permissionSchema = z.enum(permissions);
 export type Permission = z.infer<typeof permissionSchema>;
+
+/** Why a login was ended before its time ran out. */
+export const sessionEndReasons = [
+  "logout",
+  "newLogin",
+  "deviceRemoved",
+  "roleChanged",
+  "suspended",
+  "identityChanged",
+] as const;
+export type SessionEndReason = (typeof sessionEndReasons)[number];
+
+/** Answer of GET /auth/session. */
+export const sessionResponseSchema = z.object({
+  /** Empty when nobody is logged in. */
+  user: z
+    .object({
+      id: z.uuid(),
+      name: z.string(),
+      email: z.string(),
+      avatarUrl: z.string().nullable(),
+      staff: z
+        .object({ role: staffRoleSchema, permissions: z.array(permissionSchema) })
+        .nullable(),
+    })
+    .nullable(),
+  /** Why this browser is no longer logged in, for example because another device replaced it. */
+  endReason: z.enum(sessionEndReasons).nullable(),
+});
+export type SessionResponse = z.infer<typeof sessionResponseSchema>;

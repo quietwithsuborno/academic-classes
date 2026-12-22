@@ -1,4 +1,4 @@
-import { type Permission, staffRoles } from "@academic-classes/contracts/identity";
+import { type Permission, sessionEndReasons, staffRoles } from "@academic-classes/contracts/identity";
 import { type SQL, sql } from "drizzle-orm";
 import {
   type AnyPgColumn,
@@ -32,14 +32,6 @@ const userStatuses = ["active", "suspended"] as const;
 const identityProviders = ["google"] as const;
 const deviceKinds = ["phone", "laptop"] as const;
 const deviceRemovedReasons = ["replaced", "admin"] as const;
-const sessionRevokedReasons = [
-  "logout",
-  "newLogin",
-  "deviceRemoved",
-  "roleChanged",
-  "suspended",
-  "identityChanged",
-] as const;
 // A Super Admin can do everything, so no rows are kept for that role.
 const rolesWithDefaults = ["subAdmin", "teacher", "editor"] as const;
 
@@ -145,7 +137,7 @@ export const sessions = identity.table(
     lastUsedAt: time("last_used_at").notNull().defaultNow(),
     expiresAt: time("expires_at").notNull(),
     revokedAt: time("revoked_at"),
-    revokedReason: text("revoked_reason", { enum: sessionRevokedReasons }),
+    revokedReason: text("revoked_reason", { enum: sessionEndReasons }),
   },
   (table) => [
     unique("sessions_token_hash_key").on(table.tokenHash),
@@ -160,7 +152,7 @@ export const sessions = identity.table(
       .where(sql`${table.revokedAt} is null`),
     index("sessions_user_idx").on(table.userId, table.createdAt.desc().nullsFirst()),
     check("sessions_token_hash_check", sql`length(${table.tokenHash}) = 32`),
-    check("sessions_revoked_reason_check", oneOf(table.revokedReason, sessionRevokedReasons)),
+    check("sessions_revoked_reason_check", oneOf(table.revokedReason, sessionEndReasons)),
     check(
       "sessions_revoked_check",
       sql`(${table.revokedAt} is null) = (${table.revokedReason} is null)`,

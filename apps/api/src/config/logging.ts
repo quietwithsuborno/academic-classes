@@ -1,5 +1,25 @@
+import { DrizzleQueryError } from "drizzle-orm";
 import type { Params } from "nestjs-pino";
 import type { Env } from "./env.js";
+
+/**
+ * A failed query carries the values it was sent with, such as email addresses. Keeps only what
+ * helps to find the mistake. Pino has already turned the error into a plain object here.
+ */
+function withoutQueryValues(error: { raw?: unknown; stack?: string }) {
+  const failed = error.raw;
+  if (!(failed instanceof DrizzleQueryError)) return error;
+  const cause = (failed.cause ?? {}) as { message?: string; code?: string; constraint?: string };
+  return {
+    type: "DrizzleQueryError",
+    message: cause.message,
+    code: cause.code,
+    constraint: cause.constraint,
+    query: failed.query,
+    // Only the places in the code. The lines before them repeat the values.
+    stack: failed.stack?.split("\n").filter((line) => /^\s+at /.test(line)).join("\n"),
+  };
+}
 
 /** JSON logs in production, readable lines in development. */
 export function loggingOptions(env: Env): Params {
@@ -10,6 +30,7 @@ export function loggingOptions(env: Env): Params {
       genReqId: (req) => req.id,
       // Addresses carry login codes and search words, so only the part before "?" is logged.
       serializers: {
+        err: withoutQueryValues,
         req: (req: { url: string }) => ({
           ...req,
           url: req.url.split("?")[0],

@@ -8,7 +8,9 @@ import {
   type Type,
 } from "@nestjs/common";
 import { DiscoveryService, MetadataScanner, Reflector } from "@nestjs/core";
+import type { Request } from "express";
 import { ApiError } from "./api-error.js";
+import { Authenticator, type SignedInUser } from "./authenticator.js";
 
 type Access =
   | { who: "public" }
@@ -26,12 +28,25 @@ export const RequirePermission = (permission: Permission) =>
   allow({ who: "permission", permission });
 export const SuperAdminOnly = () => allow({ who: "superAdmin" });
 
+function isAllowed(access: Access, user: SignedInUser): boolean {
+  switch (access.who) {
+    case "public":
+    case "loggedIn":
+      return true;
+    case "permission":
+      return user.permissions.has(access.permission);
+    case "superAdmin":
+      return user.staffRole === "superAdmin";
+  }
+}
+
 @Injectable()
 export class AccessGuard implements CanActivate, OnModuleInit {
   constructor(
     private readonly reflector: Reflector,
     private readonly discovery: DiscoveryService,
     private readonly scanner: MetadataScanner,
+    private readonly authenticator: Authenticator,
   ) {}
 
   /** Stops the API from starting when someone forgot to say who may use a route. */
@@ -53,11 +68,16 @@ export class AccessGuard implements CanActivate, OnModuleInit {
     }
   }
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const access = this.accessOf(context.getHandler() as () => unknown, context.getClass());
     if (access?.who === "public") return true;
-    // Nobody can log in yet, so every other route is closed.
-    throw new ApiError("UNAUTHENTICATED");
+
+    const request = context.switchToHttp().getRequest<Request>();
+    const { user, endReason } = await this.authenticator.authenticate(request);
+    if (endReason) throw new ApiError("SESSION_REVOKED", { reason: endReason });
+    if (!user) throw new ApiError("UNAUTHENTICATED");
+    if (!access || !isAllowed(access, user)) throw new ApiError("FORBIDDEN");
+    return true;
   }
 
   private accessOf(handler: () => unknown, controller: Type) {

@@ -1,8 +1,8 @@
-import { createHash } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
 import type { Redis } from "ioredis";
 import { z } from "zod";
 import { VALKEY } from "../../infrastructure/valkey.module.js";
+import { hashToken } from "./hash.js";
 
 export const LOGIN_ATTEMPT_SECONDS = 10 * 60;
 
@@ -16,7 +16,7 @@ const attemptSchema = z.object({
 export type LoginAttempt = Omit<z.infer<typeof attemptSchema>, "browser">;
 
 const key = (state: string) => `login:${state}`;
-const hash = (cookie: string) => createHash("sha256").update(cookie).digest("base64url");
+const hash = (cookie: string) => hashToken(cookie).toString("base64url");
 
 /** What we must remember while a person is at Google. Several tabs can log in at the same time. */
 @Injectable()
