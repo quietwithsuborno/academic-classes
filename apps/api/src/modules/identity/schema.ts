@@ -47,6 +47,8 @@ export const users = identity.table(
     status: text({ enum: userStatuses }).notNull().default("active"),
     /** Empty for everyone who is not staff. */
     staffRole: text("staff_role", { enum: staffRoles }),
+    /** The database adds one each time the role changes. A course assignment counts only for the same number. */
+    staffRoleGrant: integer("staff_role_grant").notNull().default(0),
     deviceChangesUsed: integer("device_changes_used").notNull().default(0),
     /** Extra device changes a Super Admin granted. */
     deviceChangesExtra: integer("device_changes_extra").notNull().default(0),

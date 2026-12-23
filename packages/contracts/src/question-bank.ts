@@ -4,6 +4,11 @@ import { z } from "zod";
 export const workspaceIdSchema = z.uuid().brand<"WorkspaceId">();
 export type WorkspaceId = z.infer<typeof workspaceIdSchema>;
 
+/** The migration of the Question Bank creates this workspace. */
+export const academicClassesWorkspaceId = workspaceIdSchema.parse(
+  "019b4a00-0000-7000-8000-000000000001",
+);
+
 /** What a person may do in the Question Bank. These names are stored in the database. */
 export const qbPermissions = [
   "qb.addQuestion",

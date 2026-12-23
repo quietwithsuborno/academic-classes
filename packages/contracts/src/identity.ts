@@ -16,7 +16,15 @@ export type StaffRole = z.infer<typeof staffRoleSchema>;
  * Giving roles and permissions is not in the list on purpose: only a Super Admin can do that, and
  * it cannot be handed to anyone else.
  */
-export const permissions = [...qbPermissions, "identity.manageUsers"] as const;
+export const permissions = [
+  ...qbPermissions,
+  "catalog.manageCourses",
+  "catalog.deleteCourses",
+  /** Text and syllabus, only of the courses this person is assigned to. */
+  "catalog.editOwnCourse",
+  "site.edit",
+  "identity.manageUsers",
+] as const;
 export const permissionSchema = z.enum(permissions);
 export type Permission = z.infer<typeof permissionSchema>;
 

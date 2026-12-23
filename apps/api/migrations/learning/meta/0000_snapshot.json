@@ -1,0 +1,711 @@
+{
+  "id": "01fd119d-fbf5-4733-99c1-321c4540a293",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "learning.chapters": {
+      "name": "chapters",
+      "schema": "learning",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "course_subject_id": {
+          "name": "course_subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "removed_at": {
+          "name": "removed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "live": {
+          "name": "live",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "case when removed_at is null then true end",
+            "type": "stored"
+          }
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "chapters_course_subject_id_course_subjects_id_fk": {
+          "name": "chapters_course_subject_id_course_subjects_id_fk",
+          "tableFrom": "chapters",
+          "tableTo": "course_subjects",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "course_subject_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "chapters_live_subject_fk": {
+          "name": "chapters_live_subject_fk",
+          "tableFrom": "chapters",
+          "tableTo": "course_subjects",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "course_subject_id",
+            "live"
+          ],
+          "columnsTo": [
+            "id",
+            "live"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "chapters_id_live_key": {
+          "name": "chapters_id_live_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "live"
+          ]
+        },
+        "chapters_course_subject_id_position_key": {
+          "name": "chapters_course_subject_id_position_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "course_subject_id",
+            "position"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chapters_removed_check": {
+          "name": "chapters_removed_check",
+          "value": "(\"learning\".\"chapters\".\"removed_at\" is null) = (\"learning\".\"chapters\".\"position\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "learning.course_outlines": {
+      "name": "course_outlines",
+      "schema": "learning",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "qb_class_id": {
+          "name": "qb_class_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "layout": {
+          "name": "layout",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "schedule_starts_on": {
+          "name": "schedule_starts_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "schedule_time": {
+          "name": "schedule_time",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "schedule_days": {
+          "name": "schedule_days",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "course_outlines_course_id_qb_class_id_key": {
+          "name": "course_outlines_course_id_qb_class_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "course_id",
+            "qb_class_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "course_outlines_layout_check": {
+          "name": "course_outlines_layout_check",
+          "value": "\"learning\".\"course_outlines\".\"layout\" between 1 and 4"
+        },
+        "course_outlines_schedule_days_check": {
+          "name": "course_outlines_schedule_days_check",
+          "value": "\"learning\".\"course_outlines\".\"schedule_days\" between 1 and 127"
+        },
+        "course_outlines_schedule_check": {
+          "name": "course_outlines_schedule_check",
+          "value": "num_nonnulls(\"learning\".\"course_outlines\".\"schedule_starts_on\", \"learning\".\"course_outlines\".\"schedule_time\", \"learning\".\"course_outlines\".\"schedule_days\") in (0, 3)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "learning.course_subjects": {
+      "name": "course_subjects",
+      "schema": "learning",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "qb_class_id": {
+          "name": "qb_class_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "removed_at": {
+          "name": "removed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "live": {
+          "name": "live",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "case when removed_at is null then true end",
+            "type": "stored"
+          }
+        },
+        "live_class": {
+          "name": "live_class",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "case when removed_at is null then qb_class_id end",
+            "type": "stored"
+          }
+        }
+      },
+      "indexes": {
+        "course_subjects_live_idx": {
+          "name": "course_subjects_live_idx",
+          "columns": [
+            {
+              "expression": "course_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"learning\".\"course_subjects\".\"removed_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "course_subjects_subject_idx": {
+          "name": "course_subjects_subject_idx",
+          "columns": [
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"learning\".\"course_subjects\".\"removed_at\" is null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "course_subjects_course_id_course_outlines_course_id_fk": {
+          "name": "course_subjects_course_id_course_outlines_course_id_fk",
+          "tableFrom": "course_subjects",
+          "tableTo": "course_outlines",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "course_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "course_subjects_same_class_fk": {
+          "name": "course_subjects_same_class_fk",
+          "tableFrom": "course_subjects",
+          "tableTo": "course_outlines",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "course_id",
+            "live_class"
+          ],
+          "columnsTo": [
+            "course_id",
+            "qb_class_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "course_subjects_id_live_key": {
+          "name": "course_subjects_id_live_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "live"
+          ]
+        },
+        "course_subjects_course_id_position_key": {
+          "name": "course_subjects_course_id_position_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "course_id",
+            "position"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "course_subjects_removed_check": {
+          "name": "course_subjects_removed_check",
+          "value": "(\"learning\".\"course_subjects\".\"removed_at\" is null) = (\"learning\".\"course_subjects\".\"position\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "learning.lecture_parts": {
+      "name": "lecture_parts",
+      "schema": "learning",
+      "columns": {
+        "lecture_id": {
+          "name": "lecture_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider": {
+          "name": "provider",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "video_ref": {
+          "name": "video_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duration_seconds": {
+          "name": "duration_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "lecture_parts_lecture_id_lectures_id_fk": {
+          "name": "lecture_parts_lecture_id_lectures_id_fk",
+          "tableFrom": "lecture_parts",
+          "tableTo": "lectures",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "lecture_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "lecture_parts_lecture_id_position_pk": {
+          "name": "lecture_parts_lecture_id_position_pk",
+          "columns": [
+            "lecture_id",
+            "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "lecture_parts_provider_check": {
+          "name": "lecture_parts_provider_check",
+          "value": "\"learning\".\"lecture_parts\".\"provider\" in ('youtube')"
+        },
+        "lecture_parts_duration_seconds_check": {
+          "name": "lecture_parts_duration_seconds_check",
+          "value": "\"learning\".\"lecture_parts\".\"duration_seconds\" > 0"
+        },
+        "lecture_parts_video_ref_check": {
+          "name": "lecture_parts_video_ref_check",
+          "value": "\"learning\".\"lecture_parts\".\"provider\" <> 'youtube' or \"learning\".\"lecture_parts\".\"video_ref\" ~ '^[A-Za-z0-9_-]{11}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "learning.lecture_topics": {
+      "name": "lecture_topics",
+      "schema": "learning",
+      "columns": {
+        "lecture_id": {
+          "name": "lecture_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "text": {
+          "name": "text",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "lecture_topics_lecture_id_lectures_id_fk": {
+          "name": "lecture_topics_lecture_id_lectures_id_fk",
+          "tableFrom": "lecture_topics",
+          "tableTo": "lectures",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "lecture_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "lecture_topics_lecture_id_position_pk": {
+          "name": "lecture_topics_lecture_id_position_pk",
+          "columns": [
+            "lecture_id",
+            "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "learning.lectures": {
+      "name": "lectures",
+      "schema": "learning",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "chapter_id": {
+          "name": "chapter_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_free": {
+          "name": "is_free",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "opens_at": {
+          "name": "opens_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "opens_at_by_hand": {
+          "name": "opens_at_by_hand",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "removed_at": {
+          "name": "removed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "live": {
+          "name": "live",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "case when removed_at is null then true end",
+            "type": "stored"
+          }
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "lectures_chapter_id_chapters_id_fk": {
+          "name": "lectures_chapter_id_chapters_id_fk",
+          "tableFrom": "lectures",
+          "tableTo": "chapters",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "chapter_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "lectures_live_chapter_fk": {
+          "name": "lectures_live_chapter_fk",
+          "tableFrom": "lectures",
+          "tableTo": "chapters",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "chapter_id",
+            "live"
+          ],
+          "columnsTo": [
+            "id",
+            "live"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "lectures_chapter_id_position_key": {
+          "name": "lectures_chapter_id_position_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "chapter_id",
+            "position"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "lectures_removed_check": {
+          "name": "lectures_removed_check",
+          "value": "(\"learning\".\"lectures\".\"removed_at\" is null) = (\"learning\".\"lectures\".\"position\" is not null)"
+        },
+        "lectures_by_hand_check": {
+          "name": "lectures_by_hand_check",
+          "value": "not \"learning\".\"lectures\".\"opens_at_by_hand\" or \"learning\".\"lectures\".\"opens_at\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "learning.outline_drafts": {
+      "name": "outline_drafts",
+      "schema": "learning",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "outline_drafts_course_id_course_outlines_course_id_fk": {
+          "name": "outline_drafts_course_id_course_outlines_course_id_fk",
+          "tableFrom": "outline_drafts",
+          "tableTo": "course_outlines",
+          "schemaTo": "learning",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "course_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "outline_drafts_value_check": {
+          "name": "outline_drafts_value_check",
+          "value": "jsonb_typeof(\"learning\".\"outline_drafts\".\"value\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "learning": "learning"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

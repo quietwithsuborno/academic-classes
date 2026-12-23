@@ -10,7 +10,7 @@ module.exports = {
       comment:
         "The Question Bank becomes a separate product later. Other code uses its types from packages/contracts; only the files that assemble the API may import the package itself.",
       severity: "error",
-      from: { pathNot: "^(packages/question-bank/|apps/api/src/(app\\.module|cli/migrate)\\.ts$)" },
+      from: { pathNot: "^(packages/question-bank/|apps/api/src/(app\\.module|cli/(migrate|sample-data))\\.ts$)" },
       to: { path: questionBank },
     },
     {

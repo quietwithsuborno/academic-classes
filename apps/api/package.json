@@ -11,8 +11,12 @@
     "lint": "eslint",
     "migrate": "node --env-file-if-exists=../../.env dist/cli/migrate.js",
     "invite-super-admin": "node --env-file-if-exists=../../.env dist/cli/invite-super-admin.js",
+    "sample-data": "node --env-file-if-exists=../../.env dist/cli/sample-data.js",
     "openapi": "node dist/cli/write-openapi.js",
-    "generate:identity": "drizzle-kit generate --config drizzle/identity.config.ts"
+    "generate:identity": "drizzle-kit generate --config drizzle/identity.config.ts",
+    "generate:catalog": "drizzle-kit generate --config drizzle/catalog.config.ts",
+    "generate:learning": "drizzle-kit generate --config drizzle/learning.config.ts",
+    "generate:site-content": "drizzle-kit generate --config drizzle/site-content.config.ts"
   },
   "dependencies": {
     "@academic-classes/contracts": "workspace:*",

@@ -35,7 +35,9 @@ async function unprotectedTables() {
         c.relrowsecurity
         and exists (
           select from pg_attribute a
-          where a.attrelid = c.oid and a.attname = 'workspace_id' and a.attnotnull
+          where a.attrelid = c.oid and a.attnotnull
+            -- The list of workspaces is separated by its own id.
+            and a.attname = case c.relname when 'workspaces' then 'id' else 'workspace_id' end
         )
         and exists (select from pg_policy p where p.polrelid = c.oid)
       )

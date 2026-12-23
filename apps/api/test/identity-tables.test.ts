@@ -195,16 +195,35 @@ describe("staff", () => {
     ).rejects.toMatchObject(refusedBy("users_staff_role_check"));
   });
 
-  it("starts with permissions only as an editor", async () => {
-    const defaults = await db.select().from(rolePermissions).orderBy(rolePermissions.permission);
+  it("starts with permissions only as an editor or a teacher", async () => {
+    const defaults = await db
+      .select()
+      .from(rolePermissions)
+      .orderBy(rolePermissions.role, rolePermissions.permission);
     expect(defaults).toEqual([
       { role: "editor", permission: "qb.addQuestion" },
       { role: "editor", permission: "qb.aiImport" },
       { role: "editor", permission: "qb.reports" },
+      { role: "teacher", permission: "catalog.editOwnCourse" },
     ]);
     for (const { permission } of defaults) {
       expect(permissionSchema.safeParse(permission).success).toBe(true);
     }
+  });
+
+  it("has a number that goes up only when the role changes", async () => {
+    const { id } = await addUser();
+    const set = async (values: Partial<typeof users.$inferInsert>) =>
+      (await first(db.update(users).set(values).where(eq(users.id, id)).returning()))
+        .staffRoleGrant;
+
+    expect(await set({ staffRole: "teacher" })).toBe(1);
+    expect(await set({ staffRole: "teacher" })).toBe(1);
+    expect(await set({ status: "suspended" })).toBe(1);
+    expect(await set({ status: "active" })).toBe(1);
+    // Lost and given back: an old course assignment does not count again.
+    expect(await set({ staffRole: null })).toBe(2);
+    expect(await set({ staffRole: "teacher" })).toBe(3);
   });
 
   it("can be given a permission, and it can be set back to the default", async () => {

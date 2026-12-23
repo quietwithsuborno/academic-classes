@@ -1,0 +1,887 @@
+{
+  "id": "fa84e281-f13d-4110-8cf9-58304ac0ad00",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "catalog.course_drafts": {
+      "name": "course_drafts",
+      "schema": "catalog",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "part": {
+          "name": "part",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "course_drafts_course_id_courses_id_fk": {
+          "name": "course_drafts_course_id_courses_id_fk",
+          "tableFrom": "course_drafts",
+          "tableTo": "courses",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "course_drafts_course_id_part_pk": {
+          "name": "course_drafts_course_id_part_pk",
+          "columns": [
+            "course_id",
+            "part"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "course_drafts_part_check": {
+          "name": "course_drafts_part_check",
+          "value": "\"catalog\".\"course_drafts\".\"part\" in ('content', 'listing')"
+        },
+        "course_drafts_value_check": {
+          "name": "course_drafts_value_check",
+          "value": "jsonb_typeof(\"catalog\".\"course_drafts\".\"value\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.course_faqs": {
+      "name": "course_faqs",
+      "schema": "catalog",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "question": {
+          "name": "question",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answer": {
+          "name": "answer",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "course_faqs_course_id_courses_id_fk": {
+          "name": "course_faqs_course_id_courses_id_fk",
+          "tableFrom": "course_faqs",
+          "tableTo": "courses",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "course_faqs_course_id_position_pk": {
+          "name": "course_faqs_course_id_position_pk",
+          "columns": [
+            "course_id",
+            "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "catalog.course_features": {
+      "name": "course_features",
+      "schema": "catalog",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "text": {
+          "name": "text",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "course_features_course_id_courses_id_fk": {
+          "name": "course_features_course_id_courses_id_fk",
+          "tableFrom": "course_features",
+          "tableTo": "courses",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "course_features_course_id_position_pk": {
+          "name": "course_features_course_id_position_pk",
+          "columns": [
+            "course_id",
+            "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "catalog.course_mentors": {
+      "name": "course_mentors",
+      "schema": "catalog",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mentor_id": {
+          "name": "mentor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "course_mentors_mentor_idx": {
+          "name": "course_mentors_mentor_idx",
+          "columns": [
+            {
+              "expression": "mentor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "course_mentors_course_id_courses_id_fk": {
+          "name": "course_mentors_course_id_courses_id_fk",
+          "tableFrom": "course_mentors",
+          "tableTo": "courses",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "course_mentors_course_id_mentor_id_pk": {
+          "name": "course_mentors_course_id_mentor_id_pk",
+          "columns": [
+            "course_id",
+            "mentor_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "course_mentors_course_id_position_key": {
+          "name": "course_mentors_course_id_position_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "course_id",
+            "position"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "catalog.course_slugs": {
+      "name": "course_slugs",
+      "schema": "catalog",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "course_slugs_course_idx": {
+          "name": "course_slugs_course_idx",
+          "columns": [
+            {
+              "expression": "course_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "course_slugs_course_id_courses_id_fk": {
+          "name": "course_slugs_course_id_courses_id_fk",
+          "tableFrom": "course_slugs",
+          "tableTo": "courses",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "course_slugs_slug_course_id_key": {
+          "name": "course_slugs_slug_course_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug",
+            "course_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "course_slugs_slug_check": {
+          "name": "course_slugs_slug_check",
+          "value": "\"catalog\".\"course_slugs\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.course_teachers": {
+      "name": "course_teachers",
+      "schema": "catalog",
+      "columns": {
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role_grant": {
+          "name": "role_grant",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assigned_by": {
+          "name": "assigned_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "assigned_at": {
+          "name": "assigned_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "course_teachers_user_idx": {
+          "name": "course_teachers_user_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "course_teachers_course_id_courses_id_fk": {
+          "name": "course_teachers_course_id_courses_id_fk",
+          "tableFrom": "course_teachers",
+          "tableTo": "courses",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "course_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "course_teachers_course_id_user_id_pk": {
+          "name": "course_teachers_course_id_user_id_pk",
+          "columns": [
+            "course_id",
+            "user_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "catalog.courses": {
+      "name": "courses",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "grade_id": {
+          "name": "grade_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'draft'"
+        },
+        "title": {
+          "name": "title",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "image_file_id": {
+          "name": "image_file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "image_purpose": {
+          "name": "image_purpose",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "'courseImage'",
+            "type": "stored"
+          }
+        },
+        "overview_video_id": {
+          "name": "overview_video_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "price_taka": {
+          "name": "price_taka",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display": {
+          "name": "display",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "first_published_at": {
+          "name": "first_published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_by": {
+          "name": "created_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "courses_public_idx": {
+          "name": "courses_public_idx",
+          "columns": [
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "first_published_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "where": "\"catalog\".\"courses\".\"status\" = 'published'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "courses_grade_idx": {
+          "name": "courses_grade_idx",
+          "columns": [
+            {
+              "expression": "grade_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "courses_grade_id_grades_id_fk": {
+          "name": "courses_grade_id_grades_id_fk",
+          "tableFrom": "courses",
+          "tableTo": "grades",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "grade_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "courses_image_file_fk": {
+          "name": "courses_image_file_fk",
+          "tableFrom": "courses",
+          "tableTo": "files",
+          "schemaTo": "platform",
+          "columnsFrom": [
+            "image_file_id",
+            "image_purpose"
+          ],
+          "columnsTo": [
+            "id",
+            "usable_as"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "courses_image_file_id_key": {
+          "name": "courses_image_file_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "image_file_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "courses_status_check": {
+          "name": "courses_status_check",
+          "value": "\"catalog\".\"courses\".\"status\" in ('draft', 'published', 'archived', 'discarded')"
+        },
+        "courses_overview_video_id_check": {
+          "name": "courses_overview_video_id_check",
+          "value": "\"catalog\".\"courses\".\"overview_video_id\" ~ '^[A-Za-z0-9_-]{11}$'"
+        },
+        "courses_price_taka_check": {
+          "name": "courses_price_taka_check",
+          "value": "\"catalog\".\"courses\".\"price_taka\" >= 0"
+        },
+        "courses_display_check": {
+          "name": "courses_display_check",
+          "value": "jsonb_typeof(\"catalog\".\"courses\".\"display\") = 'object'"
+        },
+        "courses_slug_check": {
+          "name": "courses_slug_check",
+          "value": "(\"catalog\".\"courses\".\"status\" = 'discarded') = (\"catalog\".\"courses\".\"slug\" is null)"
+        },
+        "courses_ready_check": {
+          "name": "courses_ready_check",
+          "value": "\"catalog\".\"courses\".\"status\" in ('draft', 'discarded') or num_nonnulls(\"catalog\".\"courses\".\"description\", \"catalog\".\"courses\".\"image_file_id\", \"catalog\".\"courses\".\"price_taka\") = 3"
+        },
+        "courses_published_check": {
+          "name": "courses_published_check",
+          "value": "(\"catalog\".\"courses\".\"status\" in ('published', 'archived')) = (\"catalog\".\"courses\".\"first_published_at\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.grade_drafts": {
+      "name": "grade_drafts",
+      "schema": "catalog",
+      "columns": {
+        "grade_id": {
+          "name": "grade_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "grade_drafts_grade_id_grades_id_fk": {
+          "name": "grade_drafts_grade_id_grades_id_fk",
+          "tableFrom": "grade_drafts",
+          "tableTo": "grades",
+          "schemaTo": "catalog",
+          "columnsFrom": [
+            "grade_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "grade_drafts_value_check": {
+          "name": "grade_drafts_value_check",
+          "value": "jsonb_typeof(\"catalog\".\"grade_drafts\".\"value\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.grades": {
+      "name": "grades",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "icon_file_id": {
+          "name": "icon_file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "icon_purpose": {
+          "name": "icon_purpose",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "'gradeIcon'",
+            "type": "stored"
+          }
+        },
+        "institution": {
+          "name": "institution",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "has_groups": {
+          "name": "has_groups",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "qb_class_id": {
+          "name": "qb_class_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_hidden": {
+          "name": "is_hidden",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "grades_icon_file_fk": {
+          "name": "grades_icon_file_fk",
+          "tableFrom": "grades",
+          "tableTo": "files",
+          "schemaTo": "platform",
+          "columnsFrom": [
+            "icon_file_id",
+            "icon_purpose"
+          ],
+          "columnsTo": [
+            "id",
+            "usable_as"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "grades_slug_key": {
+          "name": "grades_slug_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        },
+        "grades_icon_file_id_key": {
+          "name": "grades_icon_file_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "icon_file_id"
+          ]
+        },
+        "grades_qb_class_id_key": {
+          "name": "grades_qb_class_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "qb_class_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "grades_slug_check": {
+          "name": "grades_slug_check",
+          "value": "\"catalog\".\"grades\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'"
+        },
+        "grades_institution_check": {
+          "name": "grades_institution_check",
+          "value": "\"catalog\".\"grades\".\"institution\" in ('school', 'college')"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "catalog": "catalog"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

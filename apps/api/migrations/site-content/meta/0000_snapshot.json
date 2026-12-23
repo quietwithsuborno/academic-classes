@@ -1,0 +1,748 @@
+{
+  "id": "6ed7c6f6-288d-421a-9488-ba698856173e",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "site_content.banners": {
+      "name": "banners",
+      "schema": "site_content",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "placement": {
+          "name": "placement",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "file_id": {
+          "name": "file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purpose": {
+          "name": "purpose",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "'banner'",
+            "type": "stored"
+          }
+        },
+        "course_id": {
+          "name": "course_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alt": {
+          "name": "alt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "href": {
+          "name": "href",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_hidden": {
+          "name": "is_hidden",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "ends_at": {
+          "name": "ends_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "banners_file_fk": {
+          "name": "banners_file_fk",
+          "tableFrom": "banners",
+          "tableTo": "files",
+          "schemaTo": "platform",
+          "columnsFrom": [
+            "file_id",
+            "purpose"
+          ],
+          "columnsTo": [
+            "id",
+            "usable_as"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "banners_file_id_key": {
+          "name": "banners_file_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "file_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "banners_placement_check": {
+          "name": "banners_placement_check",
+          "value": "\"site_content\".\"banners\".\"placement\" in ('home', 'courseList')"
+        },
+        "banners_alt_check": {
+          "name": "banners_alt_check",
+          "value": "btrim(\"site_content\".\"banners\".\"alt\") <> ''"
+        },
+        "banners_href_check": {
+          "name": "banners_href_check",
+          "value": "\"site_content\".\"banners\".\"href\" ~ '^(/([^/\\\\]|$)|https://)'"
+        },
+        "banners_target_check": {
+          "name": "banners_target_check",
+          "value": "case when \"site_content\".\"banners\".\"course_id\" is null then \"site_content\".\"banners\".\"alt\" is not null else num_nonnulls(\"site_content\".\"banners\".\"alt\", \"site_content\".\"banners\".\"href\") = 0 end"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.drafts": {
+      "name": "drafts",
+      "schema": "site_content",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "drafts_key_check": {
+          "name": "drafts_key_check",
+          "value": "\"site_content\".\"drafts\".\"key\" in ('home', 'faqs', 'policies', 'contact', 'display')"
+        },
+        "drafts_value_check": {
+          "name": "drafts_value_check",
+          "value": "jsonb_typeof(\"site_content\".\"drafts\".\"value\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.faqs": {
+      "name": "faqs",
+      "schema": "site_content",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "question": {
+          "name": "question",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answer": {
+          "name": "answer",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "site_content.mentor_drafts": {
+      "name": "mentor_drafts",
+      "schema": "site_content",
+      "columns": {
+        "mentor_id": {
+          "name": "mentor_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by": {
+          "name": "updated_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "mentor_drafts_mentor_id_mentors_id_fk": {
+          "name": "mentor_drafts_mentor_id_mentors_id_fk",
+          "tableFrom": "mentor_drafts",
+          "tableTo": "mentors",
+          "schemaTo": "site_content",
+          "columnsFrom": [
+            "mentor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "mentor_drafts_value_check": {
+          "name": "mentor_drafts_value_check",
+          "value": "jsonb_typeof(\"site_content\".\"mentor_drafts\".\"value\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.mentor_lines": {
+      "name": "mentor_lines",
+      "schema": "site_content",
+      "columns": {
+        "mentor_id": {
+          "name": "mentor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "text": {
+          "name": "text",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "mentor_lines_mentor_id_mentors_id_fk": {
+          "name": "mentor_lines_mentor_id_mentors_id_fk",
+          "tableFrom": "mentor_lines",
+          "tableTo": "mentors",
+          "schemaTo": "site_content",
+          "columnsFrom": [
+            "mentor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "mentor_lines_mentor_id_kind_position_pk": {
+          "name": "mentor_lines_mentor_id_kind_position_pk",
+          "columns": [
+            "mentor_id",
+            "kind",
+            "position"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "mentor_lines_kind_check": {
+          "name": "mentor_lines_kind_check",
+          "value": "\"site_content\".\"mentor_lines\".\"kind\" in ('education', 'experience')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.mentor_subjects": {
+      "name": "mentor_subjects",
+      "schema": "site_content",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "mentor_subjects_slug_key": {
+          "name": "mentor_subjects_slug_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "mentor_subjects_slug_check": {
+          "name": "mentor_subjects_slug_check",
+          "value": "\"site_content\".\"mentor_subjects\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.mentors": {
+      "name": "mentors",
+      "schema": "site_content",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuidv7()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "teacher_user_id": {
+          "name": "teacher_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mentor_subject_id": {
+          "name": "mentor_subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "university": {
+          "name": "university",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "photo_file_id": {
+          "name": "photo_file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "photo_purpose": {
+          "name": "photo_purpose",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "generated": {
+            "as": "'mentorPhoto'",
+            "type": "stored"
+          }
+        },
+        "bio": {
+          "name": "bio",
+          "type": "platform.localized_text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "teaching_since": {
+          "name": "teaching_since",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "intro_video_id": {
+          "name": "intro_video_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "facebook_url": {
+          "name": "facebook_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "youtube_url": {
+          "name": "youtube_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "is_hidden": {
+          "name": "is_hidden",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "mentors_public_idx": {
+          "name": "mentors_public_idx",
+          "columns": [
+            {
+              "expression": "position",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "where": "not \"site_content\".\"mentors\".\"is_hidden\"",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "mentors_mentor_subject_id_mentor_subjects_id_fk": {
+          "name": "mentors_mentor_subject_id_mentor_subjects_id_fk",
+          "tableFrom": "mentors",
+          "tableTo": "mentor_subjects",
+          "schemaTo": "site_content",
+          "columnsFrom": [
+            "mentor_subject_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "mentors_photo_file_fk": {
+          "name": "mentors_photo_file_fk",
+          "tableFrom": "mentors",
+          "tableTo": "files",
+          "schemaTo": "platform",
+          "columnsFrom": [
+            "photo_file_id",
+            "photo_purpose"
+          ],
+          "columnsTo": [
+            "id",
+            "usable_as"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "mentors_slug_key": {
+          "name": "mentors_slug_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        },
+        "mentors_teacher_user_id_key": {
+          "name": "mentors_teacher_user_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "teacher_user_id"
+          ]
+        },
+        "mentors_photo_file_id_key": {
+          "name": "mentors_photo_file_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "photo_file_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "mentors_slug_check": {
+          "name": "mentors_slug_check",
+          "value": "\"site_content\".\"mentors\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'"
+        },
+        "mentors_teaching_since_check": {
+          "name": "mentors_teaching_since_check",
+          "value": "\"site_content\".\"mentors\".\"teaching_since\" between 1950 and 2100"
+        },
+        "mentors_intro_video_id_check": {
+          "name": "mentors_intro_video_id_check",
+          "value": "\"site_content\".\"mentors\".\"intro_video_id\" ~ '^[A-Za-z0-9_-]{11}$'"
+        },
+        "mentors_facebook_url_check": {
+          "name": "mentors_facebook_url_check",
+          "value": "\"site_content\".\"mentors\".\"facebook_url\" ~ '^https://'"
+        },
+        "mentors_youtube_url_check": {
+          "name": "mentors_youtube_url_check",
+          "value": "\"site_content\".\"mentors\".\"youtube_url\" ~ '^https://'"
+        },
+        "mentors_photo_check": {
+          "name": "mentors_photo_check",
+          "value": "\"site_content\".\"mentors\".\"is_hidden\" or \"site_content\".\"mentors\".\"photo_file_id\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.policies": {
+      "name": "policies",
+      "schema": "site_content",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "is_published": {
+          "name": "is_published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "content": {
+          "name": "content",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "policies_key_check": {
+          "name": "policies_key_check",
+          "value": "\"site_content\".\"policies\".\"key\" in ('privacy', 'refund', 'terms')"
+        },
+        "policies_content_check": {
+          "name": "policies_content_check",
+          "value": "jsonb_typeof(\"site_content\".\"policies\".\"content\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "site_content.settings": {
+      "name": "settings",
+      "schema": "site_content",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "settings_key_check": {
+          "name": "settings_key_check",
+          "value": "\"site_content\".\"settings\".\"key\" in ('hero', 'contact', 'socialLinks', 'externalLinks', 'display')"
+        },
+        "settings_value_check": {
+          "name": "settings_value_check",
+          "value": "jsonb_typeof(\"site_content\".\"settings\".\"value\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "site_content": "site_content"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

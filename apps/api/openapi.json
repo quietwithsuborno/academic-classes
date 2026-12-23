@@ -306,6 +306,10 @@
                                   "qb.papers",
                                   "qb.topics",
                                   "qb.aiUsage",
+                                  "catalog.manageCourses",
+                                  "catalog.deleteCourses",
+                                  "catalog.editOwnCourse",
+                                  "site.edit",
                                   "identity.manageUsers"
                                 ]
                               }
@@ -1017,6 +1021,10 @@
                               "qb.papers",
                               "qb.topics",
                               "qb.aiUsage",
+                              "catalog.manageCourses",
+                              "catalog.deleteCourses",
+                              "catalog.editOwnCourse",
+                              "site.edit",
                               "identity.manageUsers"
                             ]
                           },
@@ -1275,6 +1283,10 @@
                 "qb.papers",
                 "qb.topics",
                 "qb.aiUsage",
+                "catalog.manageCourses",
+                "catalog.deleteCourses",
+                "catalog.editOwnCourse",
+                "site.edit",
                 "identity.manageUsers"
               ]
             }

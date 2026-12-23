@@ -28,3 +28,4 @@ export function createDatabase({ url, maxConnections = 10, onIdleError }: Databa
 }
 
 export type Database = ReturnType<typeof createDatabase>["db"];
+export type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];

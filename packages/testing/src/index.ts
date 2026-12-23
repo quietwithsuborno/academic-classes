@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import pg from "pg";
 import { inject } from "vitest";
 import type {} from "./global-setup.ts";
@@ -36,4 +36,58 @@ export async function createTestDatabase(): Promise<TestDatabase> {
 
 export function testValkeyUrl(): string {
   return inject("valkeyUrl");
+}
+
+/** The same name always gives the same id. */
+export function idOf(name: string): string {
+  const hex = createHash("sha256").update(name).digest("hex");
+  return hex.slice(0, 32).replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-");
+}
+
+/**
+ * For testing the rules of a table. In the SQL, @name stands for idOf("name").
+ * Nothing is kept: every try runs in a transaction that is rolled back.
+ */
+export async function connectForRules(url: string) {
+  const client = new pg.Client({ connectionString: url });
+  await client.connect();
+  const run = (statement: string) =>
+    client.query(statement.replace(/@(\w+)/g, (_, name: string) => `'${idOf(name)}'`));
+
+  return {
+    /**
+     * "ok", or the name of the rule that refused the last statement (the SQLSTATE code when the
+     * rule has no name). The statements before it must work.
+     */
+    async outcome(...statements: string[]): Promise<string> {
+      const last = statements.at(-1) ?? "";
+      await client.query("begin");
+      try {
+        for (const statement of statements.slice(0, -1)) await run(statement);
+        await client.query("set constraints all immediate; set constraints all deferred");
+        try {
+          await run(last);
+          // Also try the rules that normally wait until commit.
+          await client.query("set constraints all immediate");
+          return "ok";
+        } catch (error) {
+          if (!(error instanceof pg.DatabaseError)) throw error;
+          return error.constraint ?? error.code ?? error.message;
+        }
+      } finally {
+        await client.query("rollback");
+      }
+    },
+    /** The rows of a query that runs after the other statements. */
+    async rows(...statements: string[]): Promise<Record<string, unknown>[]> {
+      await client.query("begin");
+      try {
+        for (const statement of statements.slice(0, -1)) await run(statement);
+        return (await run(statements.at(-1) ?? "")).rows;
+      } finally {
+        await client.query("rollback");
+      }
+    },
+    close: () => client.end(),
+  };
 }

@@ -1,0 +1,5361 @@
+{
+  "grades": [
+    {
+      "slug": "ssc",
+      "name": {
+        "bn": "এসএসসি",
+        "en": "SSC"
+      },
+      "description": {
+        "bn": "নবম-দশম শ্রেণির সব বিষয়",
+        "en": "All subjects for Class 9–10"
+      },
+      "institution": "school",
+      "hasGroups": true,
+      "subjects": [
+        {
+          "key": "physics",
+          "name": {
+            "bn": "পদার্থবিজ্ঞান",
+            "en": "Physics"
+          }
+        },
+        {
+          "key": "chemistry",
+          "name": {
+            "bn": "রসায়ন",
+            "en": "Chemistry"
+          }
+        },
+        {
+          "key": "biology",
+          "name": {
+            "bn": "জীববিজ্ঞান",
+            "en": "Biology"
+          }
+        },
+        {
+          "key": "higher-math",
+          "name": {
+            "bn": "উচ্চতর গণিত",
+            "en": "Higher Mathematics"
+          }
+        },
+        {
+          "key": "math",
+          "name": {
+            "bn": "গণিত",
+            "en": "Mathematics"
+          }
+        },
+        {
+          "key": "bangla",
+          "name": {
+            "bn": "বাংলা",
+            "en": "Bangla"
+          }
+        },
+        {
+          "key": "english",
+          "name": {
+            "bn": "ইংরেজি",
+            "en": "English"
+          }
+        },
+        {
+          "key": "ict",
+          "name": {
+            "bn": "আইসিটি",
+            "en": "ICT"
+          }
+        },
+        {
+          "key": "accounting",
+          "name": {
+            "bn": "হিসাববিজ্ঞান",
+            "en": "Accounting"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hsc",
+      "name": {
+        "bn": "এইচএসসি",
+        "en": "HSC"
+      },
+      "description": {
+        "bn": "একাদশ-দ্বাদশ শ্রেণির সব বিষয়",
+        "en": "All subjects for Class 11–12"
+      },
+      "institution": "college",
+      "hasGroups": true,
+      "subjects": [
+        {
+          "key": "physics-1",
+          "name": {
+            "bn": "পদার্থবিজ্ঞান ১ম পত্র",
+            "en": "Physics 1st Paper"
+          }
+        },
+        {
+          "key": "physics-2",
+          "name": {
+            "bn": "পদার্থবিজ্ঞান ২য় পত্র",
+            "en": "Physics 2nd Paper"
+          }
+        },
+        {
+          "key": "chemistry-1",
+          "name": {
+            "bn": "রসায়ন ১ম পত্র",
+            "en": "Chemistry 1st Paper"
+          }
+        },
+        {
+          "key": "chemistry-2",
+          "name": {
+            "bn": "রসায়ন ২য় পত্র",
+            "en": "Chemistry 2nd Paper"
+          }
+        },
+        {
+          "key": "biology-1",
+          "name": {
+            "bn": "জীববিজ্ঞান ১ম পত্র",
+            "en": "Biology 1st Paper"
+          }
+        },
+        {
+          "key": "biology-2",
+          "name": {
+            "bn": "জীববিজ্ঞান ২য় পত্র",
+            "en": "Biology 2nd Paper"
+          }
+        },
+        {
+          "key": "higher-math-1",
+          "name": {
+            "bn": "উচ্চতর গণিত ১ম পত্র",
+            "en": "Higher Mathematics 1st Paper"
+          }
+        },
+        {
+          "key": "higher-math-2",
+          "name": {
+            "bn": "উচ্চতর গণিত ২য় পত্র",
+            "en": "Higher Mathematics 2nd Paper"
+          }
+        },
+        {
+          "key": "bangla-1",
+          "name": {
+            "bn": "বাংলা ১ম পত্র",
+            "en": "Bangla 1st Paper"
+          }
+        },
+        {
+          "key": "bangla-2",
+          "name": {
+            "bn": "বাংলা ২য় পত্র",
+            "en": "Bangla 2nd Paper"
+          }
+        },
+        {
+          "key": "english-1",
+          "name": {
+            "bn": "ইংরেজি ১ম পত্র",
+            "en": "English 1st Paper"
+          }
+        },
+        {
+          "key": "english-2",
+          "name": {
+            "bn": "ইংরেজি ২য় পত্র",
+            "en": "English 2nd Paper"
+          }
+        },
+        {
+          "key": "accounting-1",
+          "name": {
+            "bn": "হিসাববিজ্ঞান ১ম পত্র",
+            "en": "Accounting 1st Paper"
+          }
+        },
+        {
+          "key": "accounting-2",
+          "name": {
+            "bn": "হিসাববিজ্ঞান ২য় পত্র",
+            "en": "Accounting 2nd Paper"
+          }
+        },
+        {
+          "key": "ict",
+          "name": {
+            "bn": "আইসিটি",
+            "en": "ICT"
+          }
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ssc-physics-full-course",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি পদার্থবিজ্ঞান ফুল কোর্স",
+        "en": "SSC Physics Full Course"
+      },
+      "description": {
+        "bn": "এসএসসি পদার্থবিজ্ঞানের পুরো সিলেবাস এক কোর্সে। প্রতিটা অধ্যায় শুরু হয় মূল ধারণা দিয়ে, তারপর বোর্ড প্রশ্নের সৃজনশীল আর বহুনির্বাচনি সমাধান। প্রতিটা লেকচারের পর ছোট প্র্যাকটিস এক্সাম, যাতে নিজেই বুঝতে পারো কোথায় দুর্বলতা। যারা অঙ্ক দেখে ভয় পায়, তাদের জন্য সূত্র মুখস্থ না করে বুঝে ব্যবহারের কৌশল আলাদা করে দেখানো হয়েছে। ক্লাস হয় লাইভে, আর প্রতিটা ক্লাসের রেকর্ডিং পরে যতবার খুশি দেখা যাবে।",
+        "en": "The complete SSC Physics syllabus in one course. Every chapter starts with the core idea, then moves to board-style creative and multiple-choice solutions. A short practice exam follows each lecture so you can find your weak spots yourself. For students who fear the maths, there are separate sessions on understanding formulas instead of memorising them. Classes are live, and you can watch every recording as often as you like."
+      },
+      "priceTaka": 1500,
+      "image": {
+        "source": "courses/physics.jpg",
+        "byteSize": 13870,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "লাইভ ক্লাস ও রেকর্ডিং",
+          "en": "Live classes and recordings"
+        },
+        {
+          "bn": "১৪টি প্র্যাকটিস এক্সাম",
+          "en": "14 practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        },
+        {
+          "bn": "প্রতিটা অধ্যায়ের লেকচার শিট (PDF)",
+          "en": "Lecture sheet for every chapter (PDF)"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "রুটিন অনুযায়ী নির্দিষ্ট সময়ে লাইভ ক্লাস হবে, ক্লাসে সরাসরি প্রশ্ন করা যাবে। প্রতিটা ক্লাসের রেকর্ডিং পরে কোর্সের ভেতরে পাওয়া যাবে।",
+            "en": "Live classes run at fixed times on the routine, and you can ask questions during class. Every class recording stays available inside the course."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "tanvir-hasan",
+        "nusrat-jahan",
+        "ariful-islam",
+        "sadia-rahman",
+        "mahmudul-karim"
+      ],
+      "layout": 4,
+      "subjects": [
+        {
+          "subject": "physics",
+          "chapters": [
+            {
+              "title": {
+                "bn": "ভৌত রাশি ও পরিমাপ",
+                "en": "Physical Quantities and Measurement"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "পদার্থবিজ্ঞানের পরিচয়",
+                    "en": "Introduction to Physics"
+                  },
+                  "isFree": true,
+                  "topics": [
+                    {
+                      "bn": "পদার্থবিজ্ঞান কী ও কেন পড়ব",
+                      "en": "What physics is and why we study it"
+                    },
+                    {
+                      "bn": "মৌলিক ও লব্ধ রাশি",
+                      "en": "Fundamental and derived quantities"
+                    },
+                    {
+                      "bn": "এককের আন্তর্জাতিক পদ্ধতি (SI)",
+                      "en": "The International System of Units (SI)"
+                    }
+                  ],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2520
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পরিমাপের যন্ত্র",
+                    "en": "Measuring Instruments"
+                  },
+                  "isFree": true,
+                  "topics": [
+                    {
+                      "bn": "স্লাইড ক্যালিপার্স",
+                      "en": "Slide callipers"
+                    },
+                    {
+                      "bn": "স্ক্রু গজ",
+                      "en": "Screw gauge"
+                    }
+                  ],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পরিমাপের ত্রুটি",
+                    "en": "Errors in Measurement"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2400
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2400
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "অধ্যায়ের বোর্ড প্রশ্ন সমাধান",
+                    "en": "Solving Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3900
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "গতি",
+                "en": "Motion"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "স্থিতি ও গতি",
+                    "en": "Rest and Motion"
+                  },
+                  "isFree": false,
+                  "topics": [
+                    {
+                      "bn": "প্রসঙ্গ কাঠামো",
+                      "en": "Frame of reference"
+                    },
+                    {
+                      "bn": "গতির প্রকারভেদ",
+                      "en": "Types of motion"
+                    }
+                  ],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2880
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "দ্রুতি, বেগ ও ত্বরণ",
+                    "en": "Speed, Velocity and Acceleration"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 4200
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "গতির সমীকরণ",
+                    "en": "Equations of Motion"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2850
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2850
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পড়ন্ত বস্তু",
+                    "en": "Falling Bodies"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "বল",
+                "en": "Force"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "নিউটনের গতিসূত্র",
+                    "en": "Newton's Laws of Motion"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 4500
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ভরবেগ ও সংঘর্ষ",
+                    "en": "Momentum and Collisions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3600
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ঘর্ষণ",
+                    "en": "Friction"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "কাজ, ক্ষমতা ও শক্তি",
+                "en": "Work, Power and Energy"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "কাজ ও শক্তি",
+                    "en": "Work and Energy"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 4200
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ক্ষমতা ও কর্মদক্ষতা",
+                    "en": "Power and Efficiency"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "শক্তির রূপান্তর",
+                    "en": "Transformation of Energy"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-biology-1st-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি জীববিজ্ঞান ১ম পত্র",
+        "en": "HSC Biology 1st Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি জীববিজ্ঞান ১ম পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Biology 1st Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1800,
+      "image": {
+        "source": "courses/biology.jpg",
+        "byteSize": 14650,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "১৮টি ভিডিও লেকচার",
+          "en": "18 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "sadia-rahman",
+        "imran-kabir"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "biology-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-physics-1st-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি পদার্থবিজ্ঞান ১ম পত্র",
+        "en": "HSC Physics 1st Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি পদার্থবিজ্ঞান ১ম পত্রের লাইভ ক্লাস, রুটিন ধরে সপ্তাহে তিন দিন। ক্লাসে সরাসরি প্রশ্ন করা যায়, আর প্রতিটা ক্লাসের রেকর্ডিং পরে দেখা যায়। প্রতি দুই অধ্যায় শেষে লাইভ পরীক্ষা আর লিডারবোর্ড, যাতে সারা দেশের শিক্ষার্থীদের মধ্যে নিজের অবস্থান বোঝা যায়। ভেক্টর, গতিবিদ্যা, নিউটনিয়ান বলবিদ্যা থেকে শুরু করে তাপগতিবিদ্যা পর্যন্ত সব অধ্যায়।",
+        "en": "Live HSC Physics 1st Paper classes, three days a week on a fixed routine. You can ask questions during class, and every class recording stays available. A live exam and leaderboard after every two chapters shows where you stand among students across the country. Covers every chapter from vectors and kinematics to thermodynamics."
+      },
+      "priceTaka": 2500,
+      "image": {
+        "source": "courses/physics.jpg",
+        "byteSize": 13870,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "সপ্তাহে ৩টি লাইভ ক্লাস",
+          "en": "3 live classes a week"
+        },
+        {
+          "bn": "প্রতিটা ক্লাসের রেকর্ডিং",
+          "en": "Recording of every class"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "রুটিন অনুযায়ী নির্দিষ্ট সময়ে লাইভ ক্লাস হবে, ক্লাসে সরাসরি প্রশ্ন করা যাবে। প্রতিটা ক্লাসের রেকর্ডিং পরে কোর্সের ভেতরে পাওয়া যাবে।",
+            "en": "Live classes run at fixed times on the routine, and you can ask questions during class. Every class recording stays available inside the course."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "tanvir-hasan",
+        "ariful-islam",
+        "mahmudul-karim"
+      ],
+      "layout": 4,
+      "subjects": [
+        {
+          "subject": "physics-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "ভেক্টর",
+                "en": "Vectors"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "ভেক্টরের ধারণা ও যোগ",
+                    "en": "Vectors and Vector Addition"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 5400
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ডট ও ক্রস গুণন",
+                    "en": "Dot and Cross Products"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ভেক্টর ক্যালকুলাস",
+                    "en": "Vector Calculus"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 5100
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "নিউটনিয়ান বলবিদ্যা",
+                "en": "Newtonian Mechanics"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "বল ও ভরবেগের সংরক্ষণ",
+                    "en": "Force and Conservation of Momentum"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 5700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ঘূর্ণন গতি",
+                    "en": "Rotational Motion"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 6600
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-math-foundation",
+      "grade": "ssc",
+      "title": {
+        "bn": "ফ্রি ক্লাস: গণিতের ভিত্তি",
+        "en": "Free Class: Math Foundation"
+      },
+      "description": {
+        "bn": "নবম-দশম শ্রেণির গণিতের ভিত্তি মজবুত করার ফ্রি কোর্স। ভগ্নাংশ, বীজগণিতের সূত্র, সমীকরণ আর জ্যামিতির মূল ধারণাগুলো ছোট ছোট ভিডিওতে। যারা আগের ক্লাসের গণিতে পিছিয়ে আছ, তাদের জন্য শুরু করার ভালো জায়গা।",
+        "en": "A free course to strengthen the foundation of Class 9–10 maths. Fractions, algebraic formulas, equations and the core ideas of geometry in short videos. A good place to start if you are behind on earlier maths."
+      },
+      "priceTaka": 0,
+      "image": {
+        "source": "courses/math.jpg",
+        "byteSize": 17107,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": null,
+      "features": [
+        {
+          "bn": "২০টি ভিডিও লেকচার",
+          "en": "20 video lectures"
+        },
+        {
+          "bn": "প্রতিটা অধ্যায়ের শেষে কুইজ",
+          "en": "A quiz at the end of every chapter"
+        }
+      ],
+      "faqs": [],
+      "mentors": [
+        "nusrat-jahan",
+        "sadia-rahman"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "math",
+          "chapters": [
+            {
+              "title": {
+                "bn": "সংখ্যা ও ভগ্নাংশ",
+                "en": "Numbers and Fractions"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "ভগ্নাংশের ধারণা",
+                    "en": "Understanding Fractions"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1500
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "দশমিক ও শতকরা",
+                    "en": "Decimals and Percentages"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "বীজগণিতের ভিত্তি",
+                "en": "Foundations of Algebra"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "বীজগণিতের সূত্র",
+                    "en": "Algebraic Formulas"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2100
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "সরল সমীকরণ",
+                    "en": "Linear Equations"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1680
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-chemistry-full-course",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি রসায়ন ফুল কোর্স",
+        "en": "SSC Chemistry Full Course"
+      },
+      "description": {
+        "bn": "এসএসসি রসায়ন ফুল কোর্স কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC Chemistry Full Course covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1200,
+      "image": {
+        "source": "courses/chemistry.jpg",
+        "byteSize": 14636,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৪০টি ভিডিও লেকচার",
+          "en": "40 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "ariful-islam",
+        "rakib-hossain"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "chemistry",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-higher-math",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি উচ্চতর গণিত",
+        "en": "HSC Higher Mathematics"
+      },
+      "description": {
+        "bn": "এইচএসসি উচ্চতর গণিত কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Higher Mathematics covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 2200,
+      "image": {
+        "source": "courses/higher-math.jpg",
+        "byteSize": 15924,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৫৫টি ভিডিও লেকচার",
+          "en": "55 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "nusrat-jahan",
+        "tasnim-ahmed"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "higher-math-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-english-grammar",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি ইংরেজি গ্রামার",
+        "en": "SSC English Grammar"
+      },
+      "description": {
+        "bn": "এসএসসি ইংরেজি গ্রামার কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC English Grammar covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 0,
+      "image": {
+        "source": "courses/english.jpg",
+        "byteSize": 13454,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "১৫টি ভিডিও লেকচার",
+          "en": "15 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "এই কোর্সের সব ভিডিও ফ্রি। লগইন করে \"ফ্রি এনরোল করো\" চাপলেই সিলেবাসের যেকোনো লেকচার দেখা যাবে।",
+            "en": "Every video in this course is free. Log in and tap \"Enroll for free\" to watch any lecture in the syllabus."
+          }
+        }
+      ],
+      "mentors": [
+        "mahmudul-karim",
+        "nabila-chowdhury"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "english",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-ict",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি আইসিটি",
+        "en": "HSC ICT"
+      },
+      "description": {
+        "bn": "এইচএসসি আইসিটি কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC ICT covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 900,
+      "image": {
+        "source": "courses/ict.jpg",
+        "byteSize": 11114,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৩০টি ভিডিও লেকচার",
+          "en": "30 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "ict",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-bangla-1st-paper",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি বাংলা ১ম পত্র",
+        "en": "SSC Bangla 1st Paper"
+      },
+      "description": {
+        "bn": "এসএসসি বাংলা ১ম পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC Bangla 1st Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 0,
+      "image": {
+        "source": "courses/bangla.jpg",
+        "byteSize": 19016,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "২২টি ভিডিও লেকচার",
+          "en": "22 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "এই কোর্সের সব ভিডিও ফ্রি। লগইন করে \"ফ্রি এনরোল করো\" চাপলেই সিলেবাসের যেকোনো লেকচার দেখা যাবে।",
+            "en": "Every video in this course is free. Log in and tap \"Enroll for free\" to watch any lecture in the syllabus."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "bangla",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-general-math",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি সাধারণ গণিত",
+        "en": "SSC General Mathematics"
+      },
+      "description": {
+        "bn": "এসএসসি সাধারণ গণিত কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC General Mathematics covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1400,
+      "image": {
+        "source": "courses/math.jpg",
+        "byteSize": 17107,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৫০টি ভিডিও লেকচার",
+          "en": "50 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "nusrat-jahan",
+        "tasnim-ahmed"
+      ],
+      "layout": 3,
+      "subjects": [
+        {
+          "subject": "math",
+          "chapters": [
+            {
+              "title": {
+                "bn": "বাস্তব সংখ্যা",
+                "en": "Real Numbers"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "সংখ্যার শ্রেণিবিভাগ",
+                    "en": "Types of Numbers"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূলদ ও অমূলদ সংখ্যা",
+                    "en": "Rational and Irrational Numbers"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "আবৃত্ত দশমিক",
+                    "en": "Recurring Decimals"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "বীজগাণিতিক রাশি",
+                "en": "Algebraic Expressions"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "বর্গ ও ঘনের সূত্র",
+                    "en": "Square and Cube Formulas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "উৎপাদকে বিশ্লেষণ",
+                    "en": "Factorisation"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ভাগশেষ উপপাদ্য",
+                    "en": "Remainder Theorem"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "সূচক ও লগারিদম",
+                "en": "Exponents and Logarithms"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "সূচকের নিয়ম",
+                    "en": "Laws of Exponents"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "লগারিদমের ধারণা",
+                    "en": "Understanding Logarithms"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "লগারিদমের অঙ্ক",
+                    "en": "Logarithm Problems"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "সসীম ধারা",
+                "en": "Finite Series"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "সমান্তর ধারা",
+                    "en": "Arithmetic Series"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "গুণোত্তর ধারা",
+                    "en": "Geometric Series"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ধারার অঙ্ক",
+                    "en": "Series Problems"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "higher-math",
+          "chapters": [
+            {
+              "title": {
+                "bn": "সেট ও ফাংশন",
+                "en": "Sets and Functions"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "সেটের ধারণা",
+                    "en": "Understanding Sets"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ফাংশন",
+                    "en": "Functions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "ত্রিকোণমিতি",
+                "en": "Trigonometry"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "কোণের পরিমাপ",
+                    "en": "Measuring Angles"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "ত্রিকোণমিতিক অনুপাত",
+                    "en": "Trigonometric Ratios"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-chemistry-1st-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি রসায়ন ১ম পত্র",
+        "en": "HSC Chemistry 1st Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি রসায়ন ১ম পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Chemistry 1st Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 2300,
+      "image": {
+        "source": "courses/chemistry.jpg",
+        "byteSize": 14636,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৫৮টি ভিডিও লেকচার",
+          "en": "58 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "ariful-islam",
+        "rakib-hossain"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "chemistry-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-higher-math",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি উচ্চতর গণিত",
+        "en": "SSC Higher Mathematics"
+      },
+      "description": {
+        "bn": "এসএসসি উচ্চতর গণিত কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC Higher Mathematics covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1600,
+      "image": {
+        "source": "courses/higher-math.jpg",
+        "byteSize": 15924,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৫২টি ভিডিও লেকচার",
+          "en": "52 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "nusrat-jahan",
+        "tasnim-ahmed"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "higher-math",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-physics-2nd-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি পদার্থবিজ্ঞান ২য় পত্র",
+        "en": "HSC Physics 2nd Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি পদার্থবিজ্ঞান ২য় পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Physics 2nd Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 2500,
+      "image": {
+        "source": "courses/physics.jpg",
+        "byteSize": 13870,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৬২টি ভিডিও লেকচার",
+          "en": "62 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "tanvir-hasan",
+        "farhana-akter"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "physics-2",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-biology-full-course",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি জীববিজ্ঞান ফুল কোর্স",
+        "en": "SSC Biology Full Course"
+      },
+      "description": {
+        "bn": "এসএসসি জীববিজ্ঞান ফুল কোর্স কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC Biology Full Course covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1300,
+      "image": {
+        "source": "courses/biology.jpg",
+        "byteSize": 14650,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৪৪টি ভিডিও লেকচার",
+          "en": "44 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "sadia-rahman",
+        "imran-kabir"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "biology",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-chemistry-2nd-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি রসায়ন ২য় পত্র",
+        "en": "HSC Chemistry 2nd Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি রসায়ন ২য় পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Chemistry 2nd Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 2300,
+      "image": {
+        "source": "courses/chemistry.jpg",
+        "byteSize": 14636,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৫৬টি ভিডিও লেকচার",
+          "en": "56 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "ariful-islam",
+        "rakib-hossain"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "chemistry-2",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-ict-basics",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি আইসিটির ভিত্তি",
+        "en": "SSC ICT Basics"
+      },
+      "description": {
+        "bn": "এসএসসি আইসিটির ভিত্তি কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC ICT Basics covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 0,
+      "image": {
+        "source": "courses/ict.jpg",
+        "byteSize": 11114,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "১২টি ভিডিও লেকচার",
+          "en": "12 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "এই কোর্সের সব ভিডিও ফ্রি। লগইন করে \"ফ্রি এনরোল করো\" চাপলেই সিলেবাসের যেকোনো লেকচার দেখা যাবে।",
+            "en": "Every video in this course is free. Log in and tap \"Enroll for free\" to watch any lecture in the syllabus."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "ict",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-english-1st-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি ইংরেজি ১ম পত্র",
+        "en": "HSC English 1st Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি ইংরেজি ১ম পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC English 1st Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1500,
+      "image": {
+        "source": "courses/english.jpg",
+        "byteSize": 13454,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৩৬টি ভিডিও লেকচার",
+          "en": "36 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "mahmudul-karim",
+        "nabila-chowdhury"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "english-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-accounting",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি হিসাববিজ্ঞান",
+        "en": "SSC Accounting"
+      },
+      "description": {
+        "bn": "এসএসসি হিসাববিজ্ঞান কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC Accounting covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1100,
+      "image": {
+        "source": "courses/accounting.jpg",
+        "byteSize": 21517,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৩৮টি ভিডিও লেকচার",
+          "en": "38 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "accounting",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-bangla-1st-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি বাংলা ১ম পত্র",
+        "en": "HSC Bangla 1st Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি বাংলা ১ম পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Bangla 1st Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1200,
+      "image": {
+        "source": "courses/bangla.jpg",
+        "byteSize": 19016,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৩৪টি ভিডিও লেকচার",
+          "en": "34 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "bangla-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-english-2nd-paper",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি ইংরেজি ২য় পত্র",
+        "en": "SSC English 2nd Paper"
+      },
+      "description": {
+        "bn": "এসএসসি ইংরেজি ২য় পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC English 2nd Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1000,
+      "image": {
+        "source": "courses/english.jpg",
+        "byteSize": 13454,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "২৬টি ভিডিও লেকচার",
+          "en": "26 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "mahmudul-karim",
+        "nabila-chowdhury"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "english",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-higher-math-2nd-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি উচ্চতর গণিত ২য় পত্র",
+        "en": "HSC Higher Mathematics 2nd Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি উচ্চতর গণিত ২য় পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Higher Mathematics 2nd Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 2400,
+      "image": {
+        "source": "courses/higher-math.jpg",
+        "byteSize": 15924,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৫৭টি ভিডিও লেকচার",
+          "en": "57 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [
+        "nusrat-jahan",
+        "tasnim-ahmed"
+      ],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "higher-math-2",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hsc-accounting-1st-paper",
+      "grade": "hsc",
+      "title": {
+        "bn": "এইচএসসি হিসাববিজ্ঞান ১ম পত্র",
+        "en": "HSC Accounting 1st Paper"
+      },
+      "description": {
+        "bn": "এইচএসসি হিসাববিজ্ঞান ১ম পত্র কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "HSC Accounting 1st Paper covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 1900,
+      "image": {
+        "source": "courses/accounting.jpg",
+        "byteSize": 21517,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৪০টি ভিডিও লেকচার",
+          "en": "40 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 1,
+      "subjects": [
+        {
+          "subject": "accounting-1",
+          "chapters": [
+            {
+              "title": {
+                "bn": "মূল ধারণা",
+                "en": "Core Concepts"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ১",
+                    "en": "Core Concepts: Part 1"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 2700
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ২",
+                    "en": "Core Concepts: Part 2"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3000
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "মূল ধারণা: পর্ব ৩",
+                    "en": "Core Concepts: Part 3"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 3300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssc-science-combo",
+      "grade": "ssc",
+      "title": {
+        "bn": "এসএসসি বিজ্ঞান কম্বো কোর্স",
+        "en": "SSC Science Combo Course"
+      },
+      "description": {
+        "bn": "এসএসসি বিজ্ঞান কম্বো কোর্স কোর্সে পুরো সিলেবাস ধাপে ধাপে পড়ানো হয়েছে। প্রতিটা অধ্যায়ে মূল ধারণা, উদাহরণ আর বোর্ড প্রশ্নের সমাধান। প্রতিটা লেকচারের পর প্র্যাকটিস এক্সাম দিয়ে নিজের প্রস্তুতি যাচাই করা যায়। ক্লাসগুলো রেকর্ডেড, তাই নিজের সময়মতো দেখা যাবে।",
+        "en": "SSC Science Combo Course covers the full syllabus step by step. Every chapter has the core ideas, examples and solutions to board questions. A practice exam after each lecture lets you check your preparation. Classes are recorded, so you can watch them in your own time."
+      },
+      "priceTaka": 4500,
+      "image": {
+        "source": "courses/chemistry.jpg",
+        "byteSize": 14636,
+        "width": 800,
+        "height": 450
+      },
+      "overviewVideoId": "YE7VzlLtp-4",
+      "features": [
+        {
+          "bn": "৪৮টি ভিডিও লেকচার",
+          "en": "48 video lectures"
+        },
+        {
+          "bn": "প্র্যাকটিস এক্সাম",
+          "en": "Practice exams"
+        },
+        {
+          "bn": "লাইভ এক্সাম ও লিডারবোর্ড",
+          "en": "Live exams and leaderboard"
+        }
+      ],
+      "faqs": [
+        {
+          "question": {
+            "bn": "এই কোর্সটি কাদের জন্য?",
+            "en": "Who is this course for?"
+          },
+          "answer": {
+            "bn": "যারা এই শ্রেণির সিলেবাস শুরু থেকে গুছিয়ে পড়তে চায়, আর বোর্ড পরীক্ষার প্রশ্নের ধরন হাতে-কলমে শিখতে চায়, তাদের জন্য।",
+            "en": "For students who want to study this grade's syllabus in an organised way from the start and practise board-exam style questions."
+          }
+        },
+        {
+          "question": {
+            "bn": "ক্লাসগুলো কীভাবে হবে?",
+            "en": "How will the classes work?"
+          },
+          "answer": {
+            "bn": "সব ক্লাস রেকর্ডেড ভিডিও। রুটিনে দেওয়া তারিখে নতুন লেকচার প্রকাশ হয়, তারপর নিজের সময়মতো যতবার খুশি দেখা যাবে।",
+            "en": "All classes are recorded videos. New lectures are released on the routine dates, then you can watch them as often as you like."
+          }
+        },
+        {
+          "question": {
+            "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+            "en": "How do I watch the free videos?"
+          },
+          "answer": {
+            "bn": "সিলেবাসে \"ফ্রি ভিডিও\" লেখা লেকচারগুলো কেনার আগেই দেখা যায়। শুধু লগইন করে লেকচারের পাশের \"ফ্রি দেখো\" চাপুন।",
+            "en": "Lectures marked \"Free video\" in the syllabus can be watched before buying. Just log in and tap \"Watch free\" next to the lecture."
+          }
+        }
+      ],
+      "mentors": [],
+      "layout": 2,
+      "subjects": [
+        {
+          "subject": "physics",
+          "chapters": [
+            {
+              "title": {
+                "bn": "গতি",
+                "en": "Motion"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "গতি: মূল ধারণা",
+                    "en": "Motion: Core Ideas"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "গতি: উদাহরণ",
+                    "en": "Motion: Examples"
+                  },
+                  "isFree": true,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "গতি: বোর্ড প্রশ্ন",
+                    "en": "Motion: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "বল",
+                "en": "Force"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "বল: মূল ধারণা",
+                    "en": "Force: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "বল: উদাহরণ",
+                    "en": "Force: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "বল: বোর্ড প্রশ্ন",
+                    "en": "Force: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "chemistry",
+          "chapters": [
+            {
+              "title": {
+                "bn": "পদার্থের গঠন",
+                "en": "Structure of Matter"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "পদার্থের গঠন: মূল ধারণা",
+                    "en": "Structure of Matter: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পদার্থের গঠন: উদাহরণ",
+                    "en": "Structure of Matter: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পদার্থের গঠন: বোর্ড প্রশ্ন",
+                    "en": "Structure of Matter: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "পর্যায় সারণি",
+                "en": "The Periodic Table"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "পর্যায় সারণি: মূল ধারণা",
+                    "en": "The Periodic Table: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পর্যায় সারণি: উদাহরণ",
+                    "en": "The Periodic Table: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "পর্যায় সারণি: বোর্ড প্রশ্ন",
+                    "en": "The Periodic Table: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "biology",
+          "chapters": [
+            {
+              "title": {
+                "bn": "জীবকোষ ও টিস্যু",
+                "en": "Cells and Tissues"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "জীবকোষ ও টিস্যু: মূল ধারণা",
+                    "en": "Cells and Tissues: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "জীবকোষ ও টিস্যু: উদাহরণ",
+                    "en": "Cells and Tissues: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "জীবকোষ ও টিস্যু: বোর্ড প্রশ্ন",
+                    "en": "Cells and Tissues: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "কোষ বিভাজন",
+                "en": "Cell Division"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "কোষ বিভাজন: মূল ধারণা",
+                    "en": "Cell Division: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "কোষ বিভাজন: উদাহরণ",
+                    "en": "Cell Division: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "কোষ বিভাজন: বোর্ড প্রশ্ন",
+                    "en": "Cell Division: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "higher-math",
+          "chapters": [
+            {
+              "title": {
+                "bn": "সেট ও ফাংশন",
+                "en": "Sets and Functions"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "সেট ও ফাংশন: মূল ধারণা",
+                    "en": "Sets and Functions: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "সেট ও ফাংশন: উদাহরণ",
+                    "en": "Sets and Functions: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "সেট ও ফাংশন: বোর্ড প্রশ্ন",
+                    "en": "Sets and Functions: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "বীজগাণিতিক রাশি",
+                "en": "Algebraic Expressions"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "বীজগাণিতিক রাশি: মূল ধারণা",
+                    "en": "Algebraic Expressions: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "বীজগাণিতিক রাশি: উদাহরণ",
+                    "en": "Algebraic Expressions: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "বীজগাণিতিক রাশি: বোর্ড প্রশ্ন",
+                    "en": "Algebraic Expressions: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "math",
+          "chapters": [
+            {
+              "title": {
+                "bn": "বাস্তব সংখ্যা",
+                "en": "Real Numbers"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "বাস্তব সংখ্যা: মূল ধারণা",
+                    "en": "Real Numbers: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "বাস্তব সংখ্যা: উদাহরণ",
+                    "en": "Real Numbers: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "বাস্তব সংখ্যা: বোর্ড প্রশ্ন",
+                    "en": "Real Numbers: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "সূচক ও লগারিদম",
+                "en": "Exponents and Logarithms"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "সূচক ও লগারিদম: মূল ধারণা",
+                    "en": "Exponents and Logarithms: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "সূচক ও লগারিদম: উদাহরণ",
+                    "en": "Exponents and Logarithms: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "সূচক ও লগারিদম: বোর্ড প্রশ্ন",
+                    "en": "Exponents and Logarithms: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "bangla",
+          "chapters": [
+            {
+              "title": {
+                "bn": "গদ্য",
+                "en": "Prose"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "গদ্য: মূল ধারণা",
+                    "en": "Prose: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "গদ্য: উদাহরণ",
+                    "en": "Prose: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "গদ্য: বোর্ড প্রশ্ন",
+                    "en": "Prose: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "কবিতা",
+                "en": "Poetry"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "কবিতা: মূল ধারণা",
+                    "en": "Poetry: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "কবিতা: উদাহরণ",
+                    "en": "Poetry: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "কবিতা: বোর্ড প্রশ্ন",
+                    "en": "Poetry: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "english",
+          "chapters": [
+            {
+              "title": {
+                "bn": "Grammar",
+                "en": "Grammar"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "Grammar: মূল ধারণা",
+                    "en": "Grammar: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "Grammar: উদাহরণ",
+                    "en": "Grammar: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "Grammar: বোর্ড প্রশ্ন",
+                    "en": "Grammar: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "Writing",
+                "en": "Writing"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "Writing: মূল ধারণা",
+                    "en": "Writing: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "Writing: উদাহরণ",
+                    "en": "Writing: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "Writing: বোর্ড প্রশ্ন",
+                    "en": "Writing: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "ict",
+          "chapters": [
+            {
+              "title": {
+                "bn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+                "en": "Information Technology"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি: মূল ধারণা",
+                    "en": "Information Technology: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি: উদাহরণ",
+                    "en": "Information Technology: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "তথ্য ও যোগাযোগ প্রযুক্তি: বোর্ড প্রশ্ন",
+                    "en": "Information Technology: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": {
+                "bn": "কম্পিউটারের নিরাপত্তা",
+                "en": "Computer Security"
+              },
+              "lectures": [
+                {
+                  "title": {
+                    "bn": "কম্পিউটারের নিরাপত্তা: মূল ধারণা",
+                    "en": "Computer Security: Core Ideas"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1440
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "কম্পিউটারের নিরাপত্তা: উদাহরণ",
+                    "en": "Computer Security: Examples"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1800
+                    }
+                  ]
+                },
+                {
+                  "title": {
+                    "bn": "কম্পিউটারের নিরাপত্তা: বোর্ড প্রশ্ন",
+                    "en": "Computer Security: Board Questions"
+                  },
+                  "isFree": false,
+                  "topics": [],
+                  "parts": [
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    },
+                    {
+                      "videoId": "YE7VzlLtp-4",
+                      "durationSeconds": 1080
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mentorSubjects": [
+    {
+      "slug": "physics",
+      "name": {
+        "bn": "পদার্থবিজ্ঞান",
+        "en": "Physics"
+      }
+    },
+    {
+      "slug": "higher-math",
+      "name": {
+        "bn": "উচ্চতর গণিত",
+        "en": "Higher Math"
+      }
+    },
+    {
+      "slug": "chemistry",
+      "name": {
+        "bn": "রসায়ন",
+        "en": "Chemistry"
+      }
+    },
+    {
+      "slug": "biology",
+      "name": {
+        "bn": "জীববিজ্ঞান",
+        "en": "Biology"
+      }
+    },
+    {
+      "slug": "english",
+      "name": {
+        "bn": "ইংরেজি",
+        "en": "English"
+      }
+    }
+  ],
+  "mentors": [
+    {
+      "slug": "tanvir-hasan",
+      "subject": "physics",
+      "name": {
+        "bn": "তানভীর হাসান",
+        "en": "Tanvir Hasan"
+      },
+      "university": {
+        "bn": "বুয়েট",
+        "en": "BUET"
+      },
+      "photo": {
+        "source": "mentors/mentor-1.jpg",
+        "byteSize": 13201,
+        "width": 600,
+        "height": 600
+      },
+      "bio": {
+        "bn": "আট বছর ধরে এসএসসি ও এইচএসসির পদার্থবিজ্ঞান পড়াচ্ছেন। কঠিন বিষয় দৈনন্দিন উদাহরণ দিয়ে সহজ করে বোঝান। প্রতিটি ক্লাসের শেষে প্রশ্নের উত্তর দেন, আর নিয়মিত পরীক্ষা নিয়ে কে কোথায় পিছিয়ে আছে দেখেন। তাঁর ক্লাসে সূত্র মুখস্থের চেয়ে কেন সূত্রটা এমন, সেটা বোঝানোয় জোর বেশি।",
+        "en": "Has taught SSC and HSC Physics for eight years. Makes hard topics simple with everyday examples. Answers questions at the end of every class and uses regular exams to see who is falling behind. His classes focus more on why a formula works than on memorising it."
+      },
+      "teachingSince": 2018,
+      "introVideoId": "YE7VzlLtp-4",
+      "facebookUrl": "https://www.facebook.com/",
+      "youtubeUrl": "https://www.youtube.com/",
+      "education": [
+        {
+          "bn": "বিএসসি, তড়িৎ কৌশল, বুয়েট",
+          "en": "BSc, Electrical Engineering, BUET"
+        },
+        {
+          "bn": "এইচএসসি, নটর ডেম কলেজ",
+          "en": "HSC, Notre Dame College"
+        }
+      ],
+      "experience": [
+        {
+          "bn": "৮ বছর পদার্থবিজ্ঞান পড়াচ্ছেন",
+          "en": "Teaching Physics for 8 years"
+        },
+        {
+          "bn": "৩টি পদার্থবিজ্ঞান বইয়ের লেখক",
+          "en": "Author of 3 Physics books"
+        }
+      ]
+    },
+    {
+      "slug": "nusrat-jahan",
+      "subject": "higher-math",
+      "name": {
+        "bn": "নুসরাত জাহান",
+        "en": "Nusrat Jahan"
+      },
+      "university": {
+        "bn": "ঢাকা বিশ্ববিদ্যালয়",
+        "en": "University of Dhaka"
+      },
+      "photo": {
+        "source": "mentors/mentor-2.jpg",
+        "byteSize": 13677,
+        "width": 600,
+        "height": 600
+      },
+      "bio": {
+        "bn": "ছয় বছর ধরে উচ্চতর গণিত পড়াচ্ছেন। প্রতিটি অধ্যায় ধাপে ধাপে, বোর্ড প্রশ্ন ধরে।",
+        "en": "Has taught Higher Math for six years, chapter by chapter, using board questions."
+      },
+      "teachingSince": 2020,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": "https://www.youtube.com/",
+      "education": [
+        {
+          "bn": "এমএসসি, গণিত, ঢাকা বিশ্ববিদ্যালয়",
+          "en": "MSc, Mathematics, University of Dhaka"
+        }
+      ],
+      "experience": []
+    },
+    {
+      "slug": "ariful-islam",
+      "subject": "chemistry",
+      "name": {
+        "bn": "আরিফুল ইসলাম",
+        "en": "Ariful Islam"
+      },
+      "university": {
+        "bn": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+        "en": "University of Chittagong"
+      },
+      "photo": {
+        "source": "mentors/mentor-3.jpg",
+        "byteSize": 14335,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": 2021,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "sadia-rahman",
+      "subject": "biology",
+      "name": {
+        "bn": "সাদিয়া রহমান",
+        "en": "Sadia Rahman"
+      },
+      "university": {
+        "bn": "রাজশাহী বিশ্ববিদ্যালয়",
+        "en": "University of Rajshahi"
+      },
+      "photo": {
+        "source": "mentors/mentor-4.jpg",
+        "byteSize": 13813,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "mahmudul-karim",
+      "subject": "english",
+      "name": {
+        "bn": "মাহমুদুল করিম",
+        "en": "Mahmudul Karim"
+      },
+      "university": {
+        "bn": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+        "en": "Jahangirnagar University"
+      },
+      "photo": {
+        "source": "mentors/mentor-5.jpg",
+        "byteSize": 13728,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "farhana-akter",
+      "subject": "physics",
+      "name": {
+        "bn": "ফারহানা আক্তার",
+        "en": "Farhana Akter"
+      },
+      "university": {
+        "bn": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+        "en": "SUST"
+      },
+      "photo": {
+        "source": "mentors/mentor-1.jpg",
+        "byteSize": 13201,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "rakib-hossain",
+      "subject": "chemistry",
+      "name": {
+        "bn": "রাকিব হোসেন",
+        "en": "Rakib Hossain"
+      },
+      "university": {
+        "bn": "বুয়েট",
+        "en": "BUET"
+      },
+      "photo": {
+        "source": "mentors/mentor-2.jpg",
+        "byteSize": 13677,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "tasnim-ahmed",
+      "subject": "higher-math",
+      "name": {
+        "bn": "তাসনিম আহমেদ",
+        "en": "Tasnim Ahmed"
+      },
+      "university": {
+        "bn": "কুয়েট",
+        "en": "KUET"
+      },
+      "photo": {
+        "source": "mentors/mentor-3.jpg",
+        "byteSize": 14335,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "imran-kabir",
+      "subject": "biology",
+      "name": {
+        "bn": "ইমরান কবির",
+        "en": "Imran Kabir"
+      },
+      "university": {
+        "bn": "ঢাকা বিশ্ববিদ্যালয়",
+        "en": "University of Dhaka"
+      },
+      "photo": {
+        "source": "mentors/mentor-4.jpg",
+        "byteSize": 13813,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "nabila-chowdhury",
+      "subject": "english",
+      "name": {
+        "bn": "নাবিলা চৌধুরী",
+        "en": "Nabila Chowdhury"
+      },
+      "university": {
+        "bn": "ঢাকা বিশ্ববিদ্যালয়",
+        "en": "University of Dhaka"
+      },
+      "photo": {
+        "source": "mentors/mentor-5.jpg",
+        "byteSize": 13728,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "shafiqul-alam",
+      "subject": "physics",
+      "name": {
+        "bn": "শফিকুল আলম",
+        "en": "Shafiqul Alam"
+      },
+      "university": {
+        "bn": "রুয়েট",
+        "en": "RUET"
+      },
+      "photo": {
+        "source": "mentors/mentor-1.jpg",
+        "byteSize": 13201,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    },
+    {
+      "slug": "mehjabin-sultana",
+      "subject": "chemistry",
+      "name": {
+        "bn": "মেহজাবিন সুলতানা",
+        "en": "Mehjabin Sultana"
+      },
+      "university": {
+        "bn": "জগন্নাথ বিশ্ববিদ্যালয়",
+        "en": "Jagannath University"
+      },
+      "photo": {
+        "source": "mentors/mentor-2.jpg",
+        "byteSize": 13677,
+        "width": 600,
+        "height": 600
+      },
+      "bio": null,
+      "teachingSince": null,
+      "introVideoId": null,
+      "facebookUrl": null,
+      "youtubeUrl": null,
+      "education": [],
+      "experience": []
+    }
+  ],
+  "banners": [
+    {
+      "placement": "home",
+      "image": {
+        "source": "banners/banner-1.jpg",
+        "byteSize": 33225,
+        "width": 1600,
+        "height": 900
+      },
+      "alt": "এসএসসি ২০২৭ ব্যাচে ভর্তি চলছে",
+      "href": "/courses"
+    },
+    {
+      "placement": "home",
+      "image": {
+        "source": "banners/banner-2.jpg",
+        "byteSize": 36090,
+        "width": 1600,
+        "height": 900
+      },
+      "alt": "এইচএসসি পদার্থবিজ্ঞান ফুল কোর্স",
+      "href": "/courses"
+    },
+    {
+      "placement": "home",
+      "image": {
+        "source": "banners/banner-3.jpg",
+        "byteSize": 35585,
+        "width": 1600,
+        "height": 900
+      },
+      "alt": "ফ্রি ক্লাস: গণিতের ভিত্তি",
+      "href": null
+    },
+    {
+      "placement": "courseList",
+      "image": {
+        "source": "course-banners/course-banner-1.jpg",
+        "byteSize": 49713,
+        "width": 1600,
+        "height": 700
+      },
+      "alt": "এসএসসি ২০২৭ ব্যাচে ভর্তি চলছে",
+      "href": null
+    },
+    {
+      "placement": "courseList",
+      "image": {
+        "source": "course-banners/course-banner-2.jpg",
+        "byteSize": 50148,
+        "width": 1600,
+        "height": 700
+      },
+      "course": "hsc-physics-1st-paper"
+    },
+    {
+      "placement": "courseList",
+      "image": {
+        "source": "course-banners/course-banner-3.jpg",
+        "byteSize": 50201,
+        "width": 1600,
+        "height": 700
+      },
+      "alt": "ফ্রি কোর্সে আজই শুরু করো",
+      "href": null
+    }
+  ],
+  "faqs": [
+    {
+      "question": {
+        "bn": "একটি অ্যাকাউন্ট কয়টি ডিভাইসে ব্যবহার করা যাবে?",
+        "en": "How many devices can one account be used on?"
+      },
+      "answer": {
+        "bn": "একই অ্যাকাউন্ট থেকে সর্বোচ্চ ২টি ডিভাইসে লগইন করা যাবে।",
+        "en": "You can log in from at most 2 devices with the same account."
+      }
+    },
+    {
+      "question": {
+        "bn": "পেমেন্ট কীভাবে করব?",
+        "en": "How do I pay?"
+      },
+      "answer": {
+        "bn": "কোর্সটি কার্টে যোগ করে চেকআউট পেজে যান। সেখানে পেমেন্টের সব পদ্ধতি দেখানো থাকবে।",
+        "en": "Add the course to your cart and go to the checkout page. All payment methods are shown there."
+      }
+    },
+    {
+      "question": {
+        "bn": "ম্যানুয়াল পেমেন্টের পর কখন কোর্স পাব?",
+        "en": "When will I get the course after a manual payment?"
+      },
+      "answer": {
+        "bn": "আমাদের টিম পেমেন্ট যাচাই করার পর কোর্সটি আপনার ড্যাশবোর্ডে চালু হয়ে যাবে।",
+        "en": "Once our team verifies the payment, the course will be unlocked in your dashboard."
+      }
+    },
+    {
+      "question": {
+        "bn": "ফ্রি ভিডিও কীভাবে দেখব?",
+        "en": "How do I watch the free videos?"
+      },
+      "answer": {
+        "bn": "কোর্সের বিস্তারিত পেজে \"ফ্রি\" চিহ্ন দেওয়া ভিডিওতে চাপলেই দেখা যাবে।",
+        "en": "On the course details page, tap any video marked \"Free\" to watch it."
+      }
+    }
+  ],
+  "policies": [
+    {
+      "key": "privacy",
+      "isPublished": true,
+      "content": {
+        "summary": [
+          {
+            "bn": "নাম, মোবাইল নম্বর ও পড়াশোনার তথ্য নিই শুধু ক্লাস, পরীক্ষা ও যোগাযোগের জন্য।",
+            "en": "We collect your name, mobile number and study data only for classes, exams and contact."
+          },
+          {
+            "bn": "আপনার তথ্য আমরা বিক্রি করি না।",
+            "en": "We never sell your data."
+          },
+          {
+            "bn": "চাইলে আপনার তথ্য দেখতে, ঠিক করতে বা মুছতে বলতে পারেন।",
+            "en": "You can ask to see, correct or delete your data."
+          }
+        ],
+        "sections": [
+          {
+            "id": "what-we-collect",
+            "title": {
+              "bn": "আমরা কী তথ্য নিই",
+              "en": "What we collect"
+            },
+            "points": [
+              {
+                "bn": "Google থেকে: নাম, email ও ছবি",
+                "en": "From Google: name, email and photo"
+              },
+              {
+                "bn": "আপনার দেওয়া: মোবাইল ও অভিভাবকের মোবাইল নম্বর, ঠিকানা, শ্রেণি, স্কুল বা কলেজ",
+                "en": "From you: your and your guardian's mobile number, address, class, school or college"
+              },
+              {
+                "bn": "পড়াশোনার: ক্লাস দেখা, পরীক্ষা, হোমওয়ার্ক ও রেজাল্ট",
+                "en": "Study data: classes watched, exams, homework and results"
+              },
+              {
+                "bn": "পেমেন্ট ও লগইন করা ডিভাইসের তথ্য",
+                "en": "Payments and the devices you log in from"
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "title": {
+              "bn": "কেন নিই",
+              "en": "Why we collect it"
+            },
+            "points": [
+              {
+                "bn": "ক্লাস, পরীক্ষা ও রেজাল্ট দেখাতে",
+                "en": "To show classes, exams and results"
+              },
+              {
+                "bn": "পেমেন্ট যাচাই করতে",
+                "en": "To verify payments"
+              },
+              {
+                "bn": "পড়াশোনা নিয়ে আপনার বা অভিভাবকের সাথে যোগাযোগ করতে",
+                "en": "To contact you or your guardian about your studies"
+              }
+            ]
+          },
+          {
+            "id": "who-sees",
+            "title": {
+              "bn": "কে দেখতে পারে",
+              "en": "Who can see it"
+            },
+            "points": [
+              {
+                "bn": "আপনার শিক্ষক ও আমাদের অনুমোদিত কর্মী",
+                "en": "Your teachers and our authorised staff"
+              },
+              {
+                "bn": "লিডারবোর্ডে অন্য শিক্ষার্থীরা শুধু [নাম, ছবি ও নম্বর] দেখে",
+                "en": "On the leaderboard other students see only [your name, photo and marks]"
+              },
+              {
+                "bn": "[পেমেন্ট, ভিডিও ও hosting-এর জন্য যে প্রতিষ্ঠানের সেবা নিই]",
+                "en": "[Services we use for payments, video and hosting]"
+              }
+            ]
+          },
+          {
+            "id": "under-18",
+            "title": {
+              "bn": "১৮ বছরের কম বয়সীদের তথ্য",
+              "en": "Data of people under 18"
+            },
+            "points": [
+              {
+                "bn": "[অভিভাবকের সম্মতি নিয়ে account খোলার নিয়ম]",
+                "en": "[Rules for opening an account with a guardian's consent]"
+              },
+              {
+                "bn": "অভিভাবক চাইলে সন্তানের তথ্য দেখতে বা মুছতে বলতে পারেন",
+                "en": "A guardian can ask to see or delete their child's data"
+              }
+            ]
+          },
+          {
+            "id": "how-long",
+            "title": {
+              "bn": "তথ্য কতদিন রাখি",
+              "en": "How long we keep it"
+            },
+            "points": [
+              {
+                "bn": "[account চালু থাকা পর্যন্ত; বন্ধের পর [১] বছর]",
+                "en": "[While the account is active; [1] year after it closes]"
+              }
+            ]
+          },
+          {
+            "id": "your-rights",
+            "title": {
+              "bn": "আপনার অধিকার",
+              "en": "Your rights"
+            },
+            "points": [
+              {
+                "bn": "প্রোফাইল থেকে তথ্য দেখা ও বদলানো",
+                "en": "See and change your data from your profile"
+              },
+              {
+                "bn": "তথ্য বা account মুছতে আমাদের জানানো",
+                "en": "Ask us to delete your data or account"
+              }
+            ]
+          },
+          {
+            "id": "changes",
+            "title": {
+              "bn": "নীতি বদলালে",
+              "en": "If this policy changes"
+            },
+            "points": [
+              {
+                "bn": "এই page-এ নতুন তারিখ বসবে; বড় বদল হলে নোটিশ দেব",
+                "en": "The date on this page will change; for big changes we will post a notice"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "refund",
+      "isPublished": true,
+      "content": {
+        "summary": [
+          {
+            "bn": "কেনার [৭] দিনের মধ্যে আর [২০]%-এর কম ক্লাস দেখলে টাকা ফেরত চাওয়া যায়।",
+            "en": "You can ask for a refund within [7] days of buying if you have watched less than [20]% of the classes."
+          },
+          {
+            "bn": "দুইবার টাকা কাটলে বাড়তি টাকা পুরোটা ফেরত।",
+            "en": "If you were charged twice, the extra amount is refunded in full."
+          },
+          {
+            "bn": "আবেদনের [৭] কর্মদিবসের মধ্যে টাকা ফেরত।",
+            "en": "Refunds are made within [7] working days of the request."
+          }
+        ],
+        "sections": [
+          {
+            "id": "when-refund",
+            "title": {
+              "bn": "কখন টাকা ফেরত পাবেন",
+              "en": "When you get a refund"
+            },
+            "points": [
+              {
+                "bn": "কেনার [৭] দিনের মধ্যে, আর কোর্সের [২০]%-এর কম ক্লাস দেখলে",
+                "en": "Within [7] days of buying, if you have watched less than [20]% of the course"
+              },
+              {
+                "bn": "একই কোর্সের জন্য দুইবার টাকা কাটলে",
+                "en": "If you were charged twice for the same course"
+              },
+              {
+                "bn": "কোর্স আমরা বন্ধ করে দিলে",
+                "en": "If we close the course"
+              }
+            ]
+          },
+          {
+            "id": "when-not",
+            "title": {
+              "bn": "কখন ফেরত পাবেন না",
+              "en": "When there is no refund"
+            },
+            "points": [
+              {
+                "bn": "[৭] দিন পার হয়ে গেলে",
+                "en": "After [7] days"
+              },
+              {
+                "bn": "কোর্সের [২০]% বা বেশি ক্লাস দেখে ফেললে",
+                "en": "If you have watched [20]% or more of the course"
+              },
+              {
+                "bn": "শর্তাবলি ভাঙার কারণে account বন্ধ হলে",
+                "en": "If the account was closed for breaking the terms"
+              }
+            ]
+          },
+          {
+            "id": "how-to-apply",
+            "title": {
+              "bn": "কীভাবে আবেদন করবেন",
+              "en": "How to apply"
+            },
+            "points": [
+              {
+                "bn": "যোগাযোগ page-এর form-এ \"টাকা ফেরত\" বেছে বা WhatsApp-এ জানান",
+                "en": "Choose \"Refund\" in the contact form, or message us on WhatsApp"
+              },
+              {
+                "bn": "অর্ডার নম্বর আর যে নম্বর থেকে টাকা দিয়েছেন তা দিন",
+                "en": "Give the order number and the number you paid from"
+              }
+            ]
+          },
+          {
+            "id": "how-paid",
+            "title": {
+              "bn": "টাকা কীভাবে ও কবে ফেরত যাবে",
+              "en": "How and when the money is returned"
+            },
+            "points": [
+              {
+                "bn": "যে উপায়ে দিয়েছিলেন সেখানেই, আবেদনের [৭] কর্মদিবসের মধ্যে",
+                "en": "To the same method you paid with, within [7] working days"
+              },
+              {
+                "bn": "[bKash-এর charge ফেরত হবে কি না]",
+                "en": "[Whether the bKash charge is refunded]"
+              }
+            ]
+          },
+          {
+            "id": "return",
+            "title": {
+              "bn": "রিটার্ন",
+              "en": "Returns"
+            },
+            "points": [
+              {
+                "bn": "টাকা ফেরতের সাথে সাথে কোর্সটি আপনার account থেকে সরে যাবে",
+                "en": "Once refunded, the course is removed from your account"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "terms",
+      "isPublished": true,
+      "content": {
+        "summary": [
+          {
+            "bn": "একটি account একজনের জন্য, সর্বোচ্চ ২টি ডিভাইসে লগইন।",
+            "en": "One account is for one person, logged in on at most 2 devices."
+          },
+          {
+            "bn": "ভিডিও, নোট বা প্রশ্ন কপি, রেকর্ড বা শেয়ার করা যাবে না।",
+            "en": "Videos, notes and questions must not be copied, recorded or shared."
+          },
+          {
+            "bn": "পরীক্ষায় অসৎ উপায় নিলে পরীক্ষা বাতিল হতে পারে।",
+            "en": "Cheating in an exam can cancel the exam."
+          }
+        ],
+        "sections": [
+          {
+            "id": "account",
+            "title": {
+              "bn": "Account",
+              "en": "Account"
+            },
+            "points": [
+              {
+                "bn": "Google দিয়ে account খোলা হয়; তথ্য সঠিক দিতে হবে",
+                "en": "Accounts are opened with Google; the details you give must be correct"
+              },
+              {
+                "bn": "একটি account একজনের জন্য, সর্বোচ্চ ২টি ডিভাইসে",
+                "en": "One account per person, on at most 2 devices"
+              }
+            ]
+          },
+          {
+            "id": "courses-payment",
+            "title": {
+              "bn": "কোর্স ও পেমেন্ট",
+              "en": "Courses and payment"
+            },
+            "points": [
+              {
+                "bn": "টাকা মিলে গেলে তবেই কোর্স চালু হয়",
+                "en": "A course unlocks only after the payment is confirmed"
+              },
+              {
+                "bn": "[কোর্স কতদিন দেখা যাবে]",
+                "en": "[How long a course stays available]"
+              },
+              {
+                "bn": "টাকা ফেরতের নিয়ম:",
+                "en": "Refund rules:",
+                "linkTo": "refund"
+              }
+            ]
+          },
+          {
+            "id": "content-use",
+            "title": {
+              "bn": "ভিডিও ও নোটের ব্যবহার",
+              "en": "Use of videos and notes"
+            },
+            "points": [
+              {
+                "bn": "শুধু নিজের পড়াশোনার জন্য",
+                "en": "Only for your own studies"
+              },
+              {
+                "bn": "কপি, রেকর্ড, শেয়ার বা বিক্রি করা যাবে না",
+                "en": "No copying, recording, sharing or selling"
+              }
+            ]
+          },
+          {
+            "id": "exams-live",
+            "title": {
+              "bn": "পরীক্ষা ও লাইভ ক্লাস",
+              "en": "Exams and live classes"
+            },
+            "points": [
+              {
+                "bn": "পরীক্ষায় অসৎ উপায় নিলে পরীক্ষা বাতিল হতে পারে",
+                "en": "Cheating can cancel the exam"
+              },
+              {
+                "bn": "লাইভ চ্যাটে ভদ্র থাকতে হবে; নম্বর বা link দেওয়া যাবে না",
+                "en": "Be polite in live chat; no phone numbers or links"
+              }
+            ]
+          },
+          {
+            "id": "account-closing",
+            "title": {
+              "bn": "Account বন্ধ হওয়া",
+              "en": "Closing an account"
+            },
+            "points": [
+              {
+                "bn": "শর্ত ভাঙলে account সাময়িক বা স্থায়ীভাবে বন্ধ হতে পারে",
+                "en": "Breaking the terms can suspend or close the account"
+              },
+              {
+                "bn": "[আপত্তি জানানোর উপায়]",
+                "en": "[How to appeal]"
+              }
+            ]
+          },
+          {
+            "id": "liability",
+            "title": {
+              "bn": "আমাদের দায়",
+              "en": "Our responsibility"
+            },
+            "points": [
+              {
+                "bn": "[server বা ইন্টারনেট সমস্যায় ক্লাস বা পরীক্ষা থামলে কী হবে]",
+                "en": "[What happens if a class or exam stops because of a server or internet problem]"
+              }
+            ]
+          },
+          {
+            "id": "law",
+            "title": {
+              "bn": "আইন",
+              "en": "Law"
+            },
+            "points": [
+              {
+                "bn": "বাংলাদেশের আইন অনুযায়ী",
+                "en": "Governed by the laws of Bangladesh"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "hero": {
+    "eyebrow": {
+      "bn": "এসএসসি ও এইচএসসি",
+      "en": "SSC & HSC"
+    },
+    "title": {
+      "bn": "ঘরে বসেই প্রস্তুতি নাও সেরা মেন্টরদের সাথে",
+      "en": "Prepare from home with the best mentors"
+    },
+    "highlight": {
+      "bn": "সেরা মেন্টরদের",
+      "en": "the best mentors"
+    },
+    "subtitle": {
+      "bn": "ভিডিও লেকচার, পরীক্ষা আর নোট, সব এক জায়গায়।",
+      "en": "Video lectures, exams and notes, all in one place."
+    }
+  }
+}
