@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { mockAddToCart, mockEnrollFree } from "@/lib/mock-data/auth-actions";
 import { useLoginDialog } from "@/components/auth/login-dialog";
+import { useLoginIntent } from "@/components/auth/login-intent";
 
 type CoursePurchaseState = {
   inCart: boolean;
@@ -54,31 +55,33 @@ export function CoursePurchaseProvider({
 
   // Cart-এ যোগ (D-123): card সাথে সাথে বদলায় (optimistic), পেছনে server action cookie-তে সেভ করে,
   // তারপর `router.refresh()` — header-এর cart-এর সংখ্যা বাড়ে (D-122)।
+  const onAddedRef = useRef<(() => void) | undefined>(undefined);
+  const saveToCart = () => {
+    // flushSync: button → link বদল সাথে সাথে DOM-এ, যাতে onAdded-এ নতুন link-এ focus দেওয়া যায় (D-108)
+    flushSync(() => setInCart(true));
+    onAddedRef.current?.();
+    startSaving(async () => {
+      await mockAddToCart(courseSlug);
+      router.refresh();
+    });
+  };
   const addToCart = (onAdded?: () => void) => {
-    const add = () => {
-      // flushSync: button → link বদল সাথে সাথে DOM-এ, যাতে onAdded-এ নতুন link-এ focus দেওয়া যায় (D-108)
-      flushSync(() => setInCart(true));
-      onAdded?.();
-      startSaving(async () => {
-        await mockAddToCart(courseSlug);
-        router.refresh();
-      });
-    };
-    if (isLoggedIn) add();
-    else openLogin({ afterLogin: add });
+    onAddedRef.current = onAdded;
+    if (isLoggedIn) saveToCart();
+    else openLogin({ type: "cart.add", courseSlug });
   };
 
   const [isEnrolling, startEnrolling] = useTransition();
   const enrollFocusRef = useRef(false);
+  const enroll = () =>
+    startEnrolling(async () => {
+      await mockEnrollFree(courseSlug);
+      enrollFocusRef.current = true;
+      router.refresh();
+    });
   const enrollFree = () => {
-    const enroll = () =>
-      startEnrolling(async () => {
-        await mockEnrollFree(courseSlug);
-        enrollFocusRef.current = true;
-        router.refresh();
-      });
     if (isLoggedIn) enroll();
-    else openLogin({ afterLogin: enroll });
+    else openLogin({ type: "course.enrollFree", courseSlug });
   };
   const takeEnrollFocus = () => {
     const pending = enrollFocusRef.current;
@@ -86,15 +89,24 @@ export function CoursePurchaseProvider({
     return pending;
   };
 
+  const goBuy = (href: string) =>
+    startSaving(async () => {
+      await mockAddToCart(courseSlug);
+      router.push(href);
+    });
   const buyNow = (href: string) => {
-    const go = () =>
-      startSaving(async () => {
-        await mockAddToCart(courseSlug);
-        router.push(href);
-      });
-    if (isLoggedIn) go();
-    else openLogin({ afterLogin: go });
+    if (isLoggedIn) goBuy(href);
+    else openLogin({ type: "cart.buy", courseSlug, path: href });
   };
+
+  // Login-এর আগে চাওয়া কাজ (Google থেকে ফিরে এলেও)
+  useLoginIntent((intent) => {
+    if (!("courseSlug" in intent) || intent.courseSlug !== courseSlug) return false;
+    if (intent.type === "cart.add") saveToCart();
+    else if (intent.type === "cart.buy") goBuy(intent.path);
+    else enroll();
+    return true;
+  });
 
   return (
     <CoursePurchaseContext.Provider value={{

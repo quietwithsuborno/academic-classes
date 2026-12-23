@@ -24,6 +24,8 @@ import { daysFromToday } from "@/lib/schedule-format";
 import type { QbReviewQuestion } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-04 অনুমোদন (spec §৬, wireframe Q04-List/Review/Changed/Return/Nibir)।
 // - তালিকা: AI ব্যাচ আগে (এক সারি, ব্যাচের পাতায় যায়), তারপর আলাদা প্রশ্ন, যেটা বেশি দিন অপেক্ষায় সেটা আগে।
 // - ছাঁকা URL-এ (`?view=all|single|batch`, `?subject=`), server-এ; তাই প্রথম HTML-এই ঠিক তালিকা।

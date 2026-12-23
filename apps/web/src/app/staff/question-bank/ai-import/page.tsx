@@ -25,6 +25,8 @@ import { currentYear, formatDayMonth } from "@/lib/schedule-format";
 import type { QbAiJob, QbAiSource, QbBatchCheck, QbBatchItem, StaffUser } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-06 AI দিয়ে প্রশ্ন যোগ (spec §৮, wireframe Q06-*): একই ঠিকানায় চার রূপ, URL দেখে —
 // - কিছু না: পাতা দেওয়া (`?via=images|pdf|scan`), নিচে আগের কাজ;
 // - `?job=`: AI পড়ছে (২ সেকেন্ড পরপর হালনাগাদ) → পড়া যায়নি এমন পাতা থাকলে সেগুলো → না হলে স্টুডিও;

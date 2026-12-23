@@ -12,6 +12,7 @@ import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import { daysFromToday, formatClock, formatDateTime } from "@/lib/schedule-format";
+import { serverApi, usesApi } from "@/lib/api/session";
 import type { DeviceLimitPrompt, RegisteredDevice } from "@/lib/types";
 
 export const MOCK_DEVICE_CHANGES_COOKIE = "mock_device_changes";
@@ -52,32 +53,57 @@ function formatLastUsed(iso: string, locale: Locale, template: (day: string, tim
   return template(day, formatClock(iso, locale));
 }
 
-/** D-12-এর "আমার ডিভাইস" (PF-B08): নমুনার প্রথমটা "এই ডিভাইস", বাকিগুলো শেষ ব্যবহারের সময় সহ */
-export async function getMockProfileDevices(locale: Locale): Promise<{
-  devices: { id: string; kind: RegisteredDevice["kind"]; name: string; current: boolean; lastUsed: string }[];
-  changesLeft: number;
-  changeLimit: number;
-}> {
-  const t = await getTranslations({ locale, namespace: "DeviceLimit" });
+type DeviceChanges = { limit: number; left: number };
+
+/** API থাকলে আসল device; না থাকলে নমুনা, যার প্রথমটা "এই ডিভাইস"। `changes` null = সীমা নেই (staff)। */
+async function getDevices(): Promise<{ devices: (RegisteredDevice & { current: boolean })[]; changes: DeviceChanges | null }> {
+  if (usesApi()) {
+    const { data } = await (await serverApi()).GET("/api/v1/me/devices");
+    return data ?? { devices: [], changes: null };
+  }
   return {
-    devices: getMockDevices().map((device, index) => ({
-      id: device.id,
-      kind: device.kind,
-      name: t("deviceName", { device: t(device.kind, { os: device.os }), browser: device.browser }),
-      current: index === 0,
-      lastUsed: formatLastUsed(device.lastUsedAt, locale, (day, clock) => t("dayTime", { day, time: clock })),
-    })),
-    changesLeft: await getMockDeviceChangesLeft(),
-    changeLimit: DEVICE_CHANGE_LIMIT,
+    devices: getMockDevices().map((device, index) => ({ ...device, current: index === 0 })),
+    changes: { limit: DEVICE_CHANGE_LIMIT, left: await getMockDeviceChangesLeft() },
   };
 }
 
-/** A-05 popup-এর data, চালু ভাষায় লেখা (server action থেকে ডাকা) */
-export async function buildDeviceLimitPrompt(locale: Locale): Promise<DeviceLimitPrompt> {
+/** D-12-এর "আমার ডিভাইস" (PF-B08): এই ডিভাইস, বাকিগুলো শেষ ব্যবহারের সময় সহ */
+export async function getMockProfileDevices(locale: Locale): Promise<{
+  devices: { id: string; kind: RegisteredDevice["kind"]; name: string; current: boolean; lastUsed: string }[];
+  changes: DeviceChanges | null;
+}> {
   const t = await getTranslations({ locale, namespace: "DeviceLimit" });
-  const changesLeft = await getMockDeviceChangesLeft();
+  const { devices, changes } = await getDevices();
   return {
-    devices: getMockDevices().map((device) => {
+    devices: devices.map((device) => ({
+      id: device.id,
+      kind: device.kind,
+      name: t("deviceName", { device: t(device.kind, { os: device.os }), browser: device.browser }),
+      current: device.current,
+      lastUsed: formatLastUsed(device.lastUsedAt, locale, (day, clock) => t("dayTime", { day, time: clock })),
+    })),
+    changes,
+  };
+}
+
+/** Mock-এর A-05 */
+export async function buildMockDeviceLimitPrompt(locale: Locale): Promise<DeviceLimitPrompt> {
+  return buildDeviceLimitPrompt(locale, getMockDevices(), {
+    limit: DEVICE_CHANGE_LIMIT,
+    left: await getMockDeviceChangesLeft(),
+  });
+}
+
+/** A-05 popup-এর data, চালু ভাষায় লেখা (server action থেকে ডাকা) */
+export async function buildDeviceLimitPrompt(
+  locale: Locale,
+  devices: RegisteredDevice[],
+  { limit, left }: DeviceChanges
+): Promise<DeviceLimitPrompt> {
+  const t = await getTranslations({ locale, namespace: "DeviceLimit" });
+  return {
+    title: t("title", { count: devices.length }),
+    devices: devices.map((device) => {
       const name = t("deviceName", { device: t(device.kind, { os: device.os }), browser: device.browser });
       const time = formatLastUsed(device.lastUsedAt, locale, (day, clock) => t("dayTime", { day, time: clock }));
       return {
@@ -88,11 +114,8 @@ export async function buildDeviceLimitPrompt(locale: Locale): Promise<DeviceLimi
         logoutLabel: t("logoutDevice", { device: name }),
       };
     }),
-    changeLimit: DEVICE_CHANGE_LIMIT,
-    changesLeft,
-    changesText:
-      changesLeft > 0
-        ? t("changesLeft", { limit: DEVICE_CHANGE_LIMIT, left: changesLeft })
-        : t("noChangesLeft", { limit: DEVICE_CHANGE_LIMIT }),
+    changeLimit: limit,
+    changesLeft: left,
+    changesText: left > 0 ? t("changesLeft", { limit, left }) : t("noChangesLeft", { limit }),
   };
 }

@@ -17,6 +17,8 @@ import { daysFromToday } from "@/lib/schedule-format";
 import type { QbBatchCheck } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-04 AI ব্যাচ (spec §৬, wireframe Q04-Batch): `?id=` দিয়ে কোন ব্যাচ। লেখা সব এখানে বানানো, কাজ `QbBatchReview`-এ।
 // AI যেগুলো নিয়ে নিশ্চিত না (কোনো মিলানো ঠিক না) সেগুলো "দেখতে হবে"-তে আগে।
 export async function generateMetadata() {

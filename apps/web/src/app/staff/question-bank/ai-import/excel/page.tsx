@@ -7,6 +7,8 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { requireStaff, savesDirectly, getMockQbCatalogForStaff } from "@/lib/mock-data/staff";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-06 Excel থেকে যোগ (spec §৮.৫, wireframe Q06-Upload / Sample / Check): AI ছাড়া, সীমা খরচ হয় না।
 // কাজ সব `QbExcel`-এ (ফাইল পড়া আর যাচাই browser-এ, mock); এখানে লেখা আর অধিকার।
 export async function generateMetadata() {

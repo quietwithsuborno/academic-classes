@@ -6,7 +6,7 @@ import { ChevronDownIcon, LogOutIcon, UserRoundIcon } from "lucide-react";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { cn } from "@/lib/utils";
 import { requestAuthFocus, useAuthFocusTarget } from "./auth-focus";
-import { useMockLogout } from "./use-mock-logout";
+import { useLogout } from "./use-logout";
 
 // Header-এর profile-এর ছবি (user ও student, spec 18 Nov): চাপলে ছোট menu — নাম আর "লগআউট"।
 // Student portal-এ (D-B13) menu-তে "আমার প্রোফাইল"-ও (`profile`), আর desktop-এ ছবির পাশে নাম ও ▾ (`showName`)।
@@ -29,7 +29,7 @@ export function AccountMenu({
   showName?: boolean;
   className?: string;
 }) {
-  const { logout, isPending } = useMockLogout();
+  const { logout, isPending } = useLogout();
   // Login-এর পর এই ছবি focus নেয় ("লগইন" button আর থাকে না, A1-5)
   const triggerRef = useAuthFocusTarget<HTMLButtonElement>("account");
 

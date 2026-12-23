@@ -82,13 +82,13 @@ export function EbookReader({ totalPages, downloadHref, downloadName, isVisitor,
   const download =
     downloadHref === null ? null : isVisitor ? (
       <>
-        <button type="button" aria-haspopup="dialog" onClick={() => openLogin({})} className={cn(iconButton, "lg:hidden")} aria-label={labels.download}>
+        <button type="button" aria-haspopup="dialog" onClick={() => openLogin({ type: "stay" })} className={cn(iconButton, "lg:hidden")} aria-label={labels.download}>
           <DownloadIcon aria-hidden="true" className="size-5" />
         </button>
         <button
           type="button"
           aria-haspopup="dialog"
-          onClick={() => openLogin({})}
+          onClick={() => openLogin({ type: "stay" })}
           className={cn(iconButton, "hidden w-auto gap-2 px-5 font-semibold lg:flex")}
         >
           <DownloadIcon aria-hidden="true" className="size-[18px]" />

@@ -8,7 +8,7 @@ import { MOCK_CART_COOKIE, MOCK_ENROLLED_COOKIE, getMockAccount, mockAccountSeed
 import { getMockCourses } from "./courses";
 import {
   MOCK_DEVICE_CHANGES_COOKIE,
-  buildDeviceLimitPrompt,
+  buildMockDeviceLimitPrompt,
   getMockDeviceChangesLeft,
   isMockDeviceId,
 } from "./devices";
@@ -47,7 +47,7 @@ async function currentLocale() {
  */
 export async function mockLogin(): Promise<LoginResult> {
   if (await isDeviceLimited()) {
-    return { status: "device-limit", prompt: await buildDeviceLimitPrompt(await currentLocale()) };
+    return { status: "device-limit", prompt: await buildMockDeviceLimitPrompt(await currentLocale()) };
   }
   return completeMockLogin();
 }
@@ -61,7 +61,7 @@ export async function mockReplaceDevice(deviceId: string): Promise<LoginResult> 
   if (!(await isDeviceLimited())) return completeMockLogin();
   const changesLeft = await getMockDeviceChangesLeft();
   if (changesLeft <= 0 || !isMockDeviceId(deviceId)) {
-    return { status: "device-limit", prompt: await buildDeviceLimitPrompt(await currentLocale()) };
+    return { status: "device-limit", prompt: await buildMockDeviceLimitPrompt(await currentLocale()) };
   }
   // Logout-এ মোছে না (A-B23), তাই মেয়াদ লম্বা
   (await cookies()).set(MOCK_DEVICE_CHANGES_COOKIE, String(changesLeft - 1), {

@@ -27,6 +27,8 @@ import { filledButton, outlineButton } from "@/components/common/buttons";
 import { getYouTubeId } from "@/lib/youtube";
 import { FocusHeader } from "@/components/common/focus-header";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 type Props = { params: Promise<{ slug: string; lectureId: string }> };
 
 export async function generateMetadata(): Promise<Metadata> {

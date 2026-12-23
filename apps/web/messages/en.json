@@ -235,7 +235,45 @@
     "title": "Welcome!",
     "google": "Continue with Google",
     "terms": "By continuing, you agree to our <terms>Terms</terms> and <privacy>Privacy Policy</privacy>",
-    "close": "Close"
+    "close": "Close",
+    "messages": {
+      "failed": {
+        "title": "Login didn't work",
+        "text": "Something went wrong on the way back from Google, or it took too long. Please try again."
+      },
+      "suspended": {
+        "title": "Your account is suspended",
+        "text": "You can't log in with this Gmail right now. Contact us to find out why or to reopen it."
+      },
+      "deviceRemoved": {
+        "title": "You were logged out from another device",
+        "text": "This device was removed while logging in on a new one."
+      },
+      "accountChanged": {
+        "title": "Please log in again",
+        "text": "Your account was changed, so you were logged out."
+      },
+      "android": {
+        "title": "Open in Chrome to log in",
+        "text": "Google login doesn't work inside Facebook and Messenger."
+      },
+      "iphone": {
+        "title": "Open in Safari to log in",
+        "text": "Google login doesn't work inside Facebook and Messenger."
+      },
+      "tryAgain": "Try again",
+      "loginAgain": "Log in again",
+      "whatsapp": "Contact us on WhatsApp",
+      "failedHelp": "Keeps happening?",
+      "removedHelp": "Wasn't you?",
+      "tellUs": "Tell us on WhatsApp",
+      "openChrome": "Open in Chrome",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "copyFailed": "Couldn't copy. Copy the address above yourself",
+      "safariStep1": "Copy the link with the button below",
+      "safariStep2": "Open Safari and paste it in the address bar"
+    }
   },
   "ProfilePrompt": {
     "title": "Tell us a little about yourself",

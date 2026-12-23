@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 
 /** A-05-এর স্থির লেখা (server-এ চালু ভাষায়, D-32); device আর বাকির লেখা আসে `prompt`-এ */
 export type DeviceLimitLabels = {
-  title: string;
   description: string;
   deviceList: string;
   logout: string;
@@ -51,7 +50,7 @@ export function DeviceLimitView({
     <>
       <div className="flex flex-col gap-1.5 pr-12">
         <Dialog.Title ref={titleRef} tabIndex={-1} className="text-[22px] leading-[1.35] font-bold outline-none">
-          {labels.title}
+          {prompt.title}
         </Dialog.Title>
         <Dialog.Description className="text-[15px] leading-[1.55] text-muted-foreground">
           {labels.description}

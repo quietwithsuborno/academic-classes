@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useRef, useState, type ReactNod
 import { Dialog } from "radix-ui";
 import { XIcon } from "lucide-react";
 import { useLoginDialog } from "@/components/auth/login-dialog";
+import { useLoginIntent } from "@/components/auth/login-intent";
 import { growFromOrigin, shrinkToOrigin } from "@/lib/grow-motion";
 import { YOUTUBE_IFRAME_ALLOW, youTubeEmbedUrl } from "@/lib/youtube";
 
@@ -68,9 +69,14 @@ export function VideoDialogProvider({
   };
   const openVideo: OpenVideo = (next, origin) => {
     // Login popup বন্ধ হলে focus খোলার button-এ ফেরে, তারপর ভিডিও — তাই বন্ধের পরও focus ঠিক জায়গায়
-    if (next.requiresLogin && !isLoggedIn) openLogin({ afterLogin: () => showVideo(next, origin) });
+    if (next.requiresLogin && !isLoggedIn) openLogin({ type: "video.open", videoId: next.videoId, title: next.title });
     else showVideo(next, origin);
   };
+  useLoginIntent((intent) => {
+    if (intent.type !== "video.open") return false;
+    showVideo({ videoId: intent.videoId, title: intent.title });
+    return true;
+  });
 
   // Popup DOM-এ বসার মুহূর্তেই (ref callback) আসল জায়গা মেপে button থেকে বড় হওয়া শুরু
   const attachPanel = useCallback((node: HTMLDivElement | null) => {

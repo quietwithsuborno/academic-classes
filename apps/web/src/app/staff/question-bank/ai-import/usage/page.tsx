@@ -12,6 +12,8 @@ import { requireStaff } from "@/lib/mock-data/staff";
 import { formatDayMonth } from "@/lib/schedule-format";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-06 AI-এর ব্যবহার (wireframe Q06-Cost, spec §৮.৬, Super Admin): এ মাসের সীমার কতটা গেল (৮০%-এ দাগ), বাকি,
 // কত পাতা পড়া / প্রশ্ন তৈরি / সেভ, আর কে কতটা ব্যবহার করেছেন। সীমা শেষে AI থামে, হাতে লেখা আর Excel চলে।
 export async function generateMetadata() {

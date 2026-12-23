@@ -15,6 +15,8 @@ import { QB_MAIN_TYPES, QB_MORE_TYPES } from "@/lib/qb-write";
 import { currentYear } from "@/lib/schedule-format";
 import type { QbQuestionType } from "@/lib/types";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-03 হাতে লিখুন (spec §৫, wireframe Q03-*)। নতুন প্রশ্ন, বা Q-02 থেকে `?edit=` (বদলান) / `?copy=` (এর মতো আরেকটি)।
 // URL পড়া অংশ Suspense-এর ভেতরে (cacheComponents)। লেখা সব server-এ বানিয়ে form-এ পাঠানো।
 export async function generateMetadata() {

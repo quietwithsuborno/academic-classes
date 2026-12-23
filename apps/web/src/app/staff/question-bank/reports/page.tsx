@@ -23,6 +23,8 @@ import { daysFromToday } from "@/lib/schedule-format";
 import type { QbReportedQuestion, StaffRole } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-05 শিক্ষার্থীদের বলা ভুল প্রশ্ন (spec §৭, wireframe Q05-Reports/Fix/No-Error)।
 // - ভাগ URL-এ (`?view=open|mine|done`, `?subject=`), server-এ ছাঁকা; প্রথম HTML-এই ঠিক তালিকা।
 // - "ঠিক করা বাকি" আর "আমার দায়িত্বে"-তে বেশি শিক্ষার্থী জানিয়েছে এমন প্রশ্ন আগে, প্রথম সারি খোলা (wireframe)।

@@ -14,6 +14,8 @@ import { QB_BOARDS, QB_CONTRIBUTORS, canDeleteQbQuestion, canEditQbQuestion, can
 import { hasQbPermission, requireStaff, getMockQbCatalogForStaff } from "@/lib/mock-data/staff";
 import { QB_DIFFICULTIES, QB_NOT_BOARD, QB_SORTS, QB_STATUSES, QB_TYPES, countQbFilters, parseQbFilters, qbFiltersToQuery } from "@/lib/qb-filters";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-02 সব প্রশ্ন (spec §৪, wireframe Q02-List/Q02-Empty), ধাপ Q2-1: তালিকা, filter (URL-এ), সাজানো, পাতা ভাগ, খালি অবস্থা।
 // টপিক বাছলে "ক্রম বদলান" (Q2-5) → `routes.qbOrder`।
 // URL পড়া অংশ Suspense-এর ভেতরে (cacheComponents)। ছাঁকা server-এ, তাই প্রথম HTML-এই সঠিক তালিকা।

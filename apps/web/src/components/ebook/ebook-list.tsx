@@ -281,7 +281,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
                     onClick={() => {
                       setLockedId(null);
                       // কেনা থাকলে login-এর পর page নিজেই নতুন করে আসে, তখন "পড়ুন" দেখায়
-                      openLogin({});
+                      openLogin({ type: "stay" });
                     }}
                     className={cn(textLink, "inline-flex min-h-11 items-center text-foreground")}
                   >

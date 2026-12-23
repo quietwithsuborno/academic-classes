@@ -6,6 +6,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { routes } from "@/config/site";
+import { getSession } from "@/lib/api/session";
 import type { QbCatalog, QbPermission, StaffRole, StaffUser } from "@/lib/types";
 import { getMockQbCatalog } from "./question-bank-catalog";
 
@@ -45,8 +46,21 @@ export const mockStaffUsers: Record<StaffRole, StaffUser> = {
   editor: { id: "stf_004", name: "তাসলিমা খাতুন", avatarUrl: null, role: "editor", permissions: ["addQuestion", "aiImport", "reports"] },
 };
 
-/** Login করা staff (না থাকলে null) */
+/** Login করা staff (না থাকলে null)। API থাকলে role আর permission আসল session থেকে, Mock panel-এর role ধরা হয় না। */
 export async function getMockStaff(): Promise<StaffUser | null> {
+  const session = await getSession();
+  if (session) {
+    const { user } = session;
+    if (!user?.staff) return null;
+    const allowed = new Set<string>(user.staff.permissions);
+    return {
+      id: user.id,
+      name: user.name,
+      avatarUrl: user.avatarUrl,
+      role: user.staff.role,
+      permissions: ALL_PERMISSIONS.filter((permission) => allowed.has(`qb.${permission}`)),
+    };
+  }
   const role = (await cookies()).get(MOCK_STAFF_COOKIE)?.value;
   return isStaffRole(role) ? mockStaffUsers[role] : null;
 }

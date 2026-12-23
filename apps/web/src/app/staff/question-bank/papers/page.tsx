@@ -21,6 +21,8 @@ import { currentTime, dayKey, formatClock, formatDayMonth } from "@/lib/schedule
 import type { QbDifficulty, QbOnlineExam, QbPaper, QbPaperRules, QbQuestionType } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-07 প্রশ্নপত্র (spec §৯, wireframe Q07-Rules / Paper / Pin / Publish / Published)।
 // এক page, তিন রূপ (URL-এ): নিয়ম (`?step=rules`, প্রশ্নপত্র না থাকলে এটাই), প্রশ্নপত্র (সাধারণ),
 // প্রকাশ হয়েছে (`?done=published`)। প্রকাশের পাতার "প্রিন্টও করুন" = `?print=1` (প্রশ্নপত্র খুলেই প্রিন্ট)।

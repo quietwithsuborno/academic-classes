@@ -12,7 +12,7 @@ import {
   ShoppingBagIcon,
   UserRoundIcon,
 } from "lucide-react";
-import { useMockLogout } from "@/components/auth/use-mock-logout";
+import { useLogout } from "@/components/auth/use-logout";
 import { cn } from "@/lib/utils";
 import { PortalIcon } from "./portal-icon";
 import { isPortalLinkActive, type PortalNavLink } from "./portal-sidebar";
@@ -150,7 +150,7 @@ function MoreSheet({
   onClose,
 }: Props["more"] & { homeworkBadge: Props["homeworkBadge"]; onClose: () => void }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const { logout, isPending } = useMockLogout();
+  const { logout, isPending } = useLogout();
   const contentRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
   const isDark = resolvedTheme === "dark";

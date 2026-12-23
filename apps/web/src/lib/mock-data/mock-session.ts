@@ -8,6 +8,7 @@
 // Backend এলে এই file পুরোটা বাদ যাবে।
 
 import { cookies } from "next/headers";
+import { getSession } from "@/lib/api/session";
 import {
   MOCK_AUTH_COOKIE,
   MOCK_CART_COOKIE,
@@ -70,7 +71,10 @@ export async function getMockSettings(): Promise<MockSettings> {
 export async function setMockAccountCookies(account: MockAccount, { profilePopup }: { profilePopup: boolean }) {
   const store = await cookies();
   const seed = mockAccountSeed[account];
-  const profile = mockProfileSeed[account];
+  const { popupPending, ...seedRecord } = mockProfileSeed[account];
+  // API থাকলে নামটা আসল account-এর
+  const realName = (await getSession())?.user?.name;
+  const profile = realName ? { ...seedRecord.profile, fullName: realName } : seedRecord.profile;
   store.set(MOCK_AUTH_COOKIE, account, mockCookieOptions);
   store.set(MOCK_ENROLLED_COOKIE, seed.enrolled.join(","), mockCookieOptions);
   store.set(MOCK_CART_COOKIE, seed.cart.join(","), mockCookieOptions);
@@ -79,10 +83,10 @@ export async function setMockAccountCookies(account: MockAccount, { profilePopup
   store.delete(MOCK_NOTIF_READ_COOKIE);
   store.set(
     MOCK_PROFILE_COOKIE,
-    JSON.stringify({ ...profile, popupPending: profilePopup && profile.popupPending }),
+    JSON.stringify({ profile, popupPending: profilePopup && popupPending }),
     mockCookieOptions
   );
-  return { status: seed.enrolled.length > 0 ? ("student" as const) : ("user" as const), profilePending: profilePopup && profile.popupPending };
+  return { status: seed.enrolled.length > 0 ? ("student" as const) : ("user" as const), profilePending: profilePopup && popupPending };
 }
 
 /** Logout: account-এর cookie মোছে; device-এর বাকি আর setting থাকে (A-B23) */

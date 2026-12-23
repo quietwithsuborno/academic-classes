@@ -4,6 +4,7 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
 import { ChevronDownIcon, LogOutIcon } from "lucide-react";
+import { endApiSession, useUsesApi } from "@/components/auth/api-login";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { focusRing } from "@/components/common/buttons";
 import { routes } from "@/config/site";
@@ -11,7 +12,7 @@ import { staffLogout } from "@/lib/mock-data/staff-actions";
 import { cn } from "@/lib/utils";
 
 // প্রশ্নব্যাংকের উপরের বারের ছবি + "নাম · role ▾" (wireframe Q-01)। চাপলে ছোট menu: নাম, role, লগআউট।
-// Student-এর `AccountMenu` থেকে আলাদা, কারণ logout আলাদা (শুধু staff-এর session; student-এর login থাকে)।
+// Student-এর `AccountMenu` থেকে আলাদা, কারণ mock-এ logout আলাদা (শুধু staff-এর cookie; student-এর login থাকে)।
 // Mobile-এ শুধু ছবি (জায়গা কম)।
 export function StaffAccountMenu({
   userId,
@@ -25,10 +26,12 @@ export function StaffAccountMenu({
   labels: { trigger: string; logout: string };
 }) {
   const router = useRouter();
+  const usesApi = useUsesApi();
   const [isPending, startTransition] = useTransition();
 
   const logout = () => {
     startTransition(async () => {
+      if (usesApi && !(await endApiSession())) return;
       await staffLogout();
       router.push(routes.home);
     });

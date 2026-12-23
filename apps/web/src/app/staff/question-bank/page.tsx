@@ -13,6 +13,8 @@ import { getMockQbCatalog, getMockQbDrafts, getMockQbMyCounts, getMockQbOverview
 import { getMockQbAiJobs } from "@/lib/mock-data/question-bank-ai";
 import { hasQbPermission, requireStaff, savesDirectly } from "@/lib/mock-data/staff";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-01 প্রশ্নব্যাংকের ড্যাশবোর্ড (spec 3)। Shell `layout.tsx`-এ (QB-2)।
 // Editor, Teacher, Sub Admin: শিরোনামের সারি, সংখ্যার ৪টা card, "AI-এর কাজ" (QB-3), ফেরত/খসড়া জায়গায় ঠিক করা (QB-4)।
 // Super Admin: একই শিরোনামের সারি, তারপর পুরো প্রশ্নব্যাংকের overview (QB-5, spec ৩.২)।

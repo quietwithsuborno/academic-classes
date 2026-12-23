@@ -9,7 +9,8 @@ import { formatNumber, getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockAuth, getMockAccount } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
-import { getMockProfileDevices } from "@/lib/mock-data/devices";
+import { getSession } from "@/lib/api/session";
+import { MAX_DEVICES, getMockProfileDevices } from "@/lib/mock-data/devices";
 import { getMockEnrolledCourses } from "@/lib/mock-data/enrolled-courses";
 import { getMockGrades, getMockGroups } from "@/lib/mock-data/grades";
 import { getMockProfile, mockAccountInfo } from "@/lib/mock-data/profile";
@@ -46,7 +47,9 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
   const account = await getMockAccount();
   const record = await getMockProfile();
   const profile = record?.profile ?? { ...emptyProfile, fullName: auth.user.name };
-  const info = mockAccountInfo[account?.account ?? "user"];
+  const info = { ...mockAccountInfo[account?.account ?? "user"] };
+  const session = await getSession();
+  if (session?.user) info.email = session.user.email;
   const grades = getMockGrades();
   const groups = getMockGroups();
   const grade = grades.find((item) => item.slug === profile.gradeSlug) ?? null;
@@ -92,7 +95,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
   // ---------- পাশের box: student-এর ডিভাইস, user-এর "এখনো কোনো কোর্স নেই" ----------
   let side: React.ReactNode;
   if (place === "portal") {
-    const { devices, changesLeft, changeLimit } = await getMockProfileDevices(locale);
+    const { devices, changes } = await getMockProfileDevices(locale);
     side = (
       <section aria-labelledby="profile-devices" className={cn(card, "p-5")}>
         <h2 id="profile-devices" className="text-lg font-bold">
@@ -114,11 +117,13 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
             );
           })}
         </ul>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {changesLeft > 0
-            ? t("devices.rule", { max: n(devices.length), left: n(changesLeft), limit: n(changeLimit) })
-            : t("devices.ruleNone", { max: n(devices.length) })}
-        </p>
+        {changes && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {changes.left > 0
+              ? t("devices.rule", { max: n(MAX_DEVICES), left: n(changes.left), limit: n(changes.limit) })
+              : t("devices.ruleNone", { max: n(MAX_DEVICES) })}
+          </p>
+        )}
       </section>
     );
   } else {

@@ -6,6 +6,7 @@
   ],
   "tasks": {
     "build": {
+      "env": ["API_ORIGIN"],
       "dependsOn": [
         "^build"
       ],
@@ -23,6 +24,7 @@
       ]
     },
     "dev": {
+      "env": ["API_ORIGIN"],
       "dependsOn": [
         "^build"
       ],

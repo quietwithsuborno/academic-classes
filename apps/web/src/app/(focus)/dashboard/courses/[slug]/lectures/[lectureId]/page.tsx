@@ -23,6 +23,8 @@ import { formatDateTime } from "@/lib/schedule-format";
 import type { CourseLearning, LearningLecture } from "@/lib/types";
 import { getYouTubeId } from "@/lib/youtube";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 type Props = {
   params: Promise<{ slug: string; lectureId: string }>;
   searchParams: Promise<{ t?: string }>;

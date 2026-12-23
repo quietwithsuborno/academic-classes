@@ -54,6 +54,8 @@ export interface DeviceLimitItem {
 
 /** তৃতীয় device-এ login আটকালে popup-এর data (A-B17, A-B22) */
 export interface DeviceLimitPrompt {
+  /** "তুমি ২টা ডিভাইসে লগইন করা আছো" */
+  title: string;
   devices: DeviceLimitItem[];
   /** পুরো সময়ে মোট কতবার device বদলানো যায় (২) */
   changeLimit: number;
@@ -65,7 +67,7 @@ export interface DeviceLimitPrompt {
 
 /** Google login-এর ফল: login হয়েছে, নাকি device-এর সীমায় আটকে A-05 popup */
 export type LoginResult =
-  | { status: LoggedInStatus; profilePending: boolean }
+  | { status: LoggedInStatus; profilePending: boolean; isStaff?: boolean }
   | { status: "device-limit"; prompt: DeviceLimitPrompt };
 
 // ---------- Navigation ----------

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOutIcon, MenuIcon, ShoppingCartIcon } from "lucide-react";
 import { useOpenLoginFor } from "@/components/auth/login-dialog";
-import { useMockLogout } from "@/components/auth/use-mock-logout";
+import { useLogout } from "@/components/auth/use-logout";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { isActivePath } from "./nav-link";
@@ -44,7 +44,7 @@ type Props = {
 // চালু page-এর link pink পটভূমিতে, aria-current="page" (D-60)।
 export function MobileMenu({ items, openLabel, title, logoutLabel, cart }: Props) {
   const pathname = usePathname();
-  const { logout, isPending } = useMockLogout();
+  const { logout, isPending } = useLogout();
   const openLoginFor = useOpenLoginFor();
   const [open, setOpen] = useState(false);
   // Visitor-এর "কার্ট": আগে menu পুরো বন্ধ হয়ে focus ☰-এ ফেরে, তারপর login popup খোলে — তাহলে popup

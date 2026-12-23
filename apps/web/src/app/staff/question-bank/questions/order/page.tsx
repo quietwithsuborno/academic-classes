@@ -8,6 +8,8 @@ import { getMockQbCatalog } from "@/lib/mock-data/question-bank";
 import { getMockQbTopicQuestions } from "@/lib/mock-data/question-bank-list";
 import { requireStaff } from "@/lib/mock-data/staff";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-02 টপিকের ভেতরে প্রশ্নের ক্রম (Q2-5, spec §৪, wireframe Q02-Order)। "সব প্রশ্ন"-এ টপিক বাছলে "ক্রম বদলান" দিয়ে আসা।
 // শুধু অনুমোদনের permission (Super Admin-সহ): ক্রম পুরো টপিকের, শিক্ষার্থীর অনুশীলনে সরাসরি দেখায় (canOrderQbTopic)।
 export async function generateMetadata() {

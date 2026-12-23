@@ -14,6 +14,8 @@ import { getMockQbBank } from "@/lib/mock-data/question-bank-list";
 import { requireStaff } from "@/lib/mock-data/staff";
 import { cn } from "@/lib/utils";
 
+export const instant = false; // কে login করা তা API থেকে জানা পর্যন্ত page অপেক্ষা করে (D-142)
+
 // Q-08 অধ্যায়, টপিক ও প্রশ্নের ধরন (spec §১০, wireframe Q08-Topics/Delete/Delete-Forever/Types)। শুধু `topics`
 // permission (শুরুতে Super Admin)। দুই ভাগ URL-এ: অধ্যায় ও টপিক (`?class=&subject=&chapter=`) আর প্রশ্নের ধরন
 // (`?view=types`)। ভাগের tab wireframe-এ নেই — ধরনে যাওয়ার পথ (client-কে দেখাতে হবে, D-259)।
