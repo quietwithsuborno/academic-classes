@@ -1,9 +1,9 @@
 import { baseMigrations, runMigrations } from "@academic-classes/db";
 import { questionBankMigrations } from "@academic-classes/question-bank";
-import { catalogMigrations } from "../modules/catalog/index.js";
-import { identityMigrations } from "../modules/identity/index.js";
-import { learningMigrations } from "../modules/learning/index.js";
-import { siteContentMigrations } from "../modules/site-content/index.js";
+import { catalogMigrations } from "../modules/catalog/setup.js";
+import { identityMigrations } from "../modules/identity/setup.js";
+import { learningMigrations } from "../modules/learning/setup.js";
+import { siteContentMigrations } from "../modules/site-content/setup.js";
 
 const url = process.env.DATABASE_MIGRATION_URL;
 if (!url) {

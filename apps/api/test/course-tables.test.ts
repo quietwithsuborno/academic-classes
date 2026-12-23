@@ -1,10 +1,10 @@
 import { baseMigrations, runMigrations } from "@academic-classes/db";
 import { connectForRules, createTestDatabase } from "@academic-classes/testing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { catalogMigrations } from "../src/modules/catalog/index.js";
-import { identityMigrations } from "../src/modules/identity/index.js";
-import { learningMigrations } from "../src/modules/learning/index.js";
-import { siteContentMigrations } from "../src/modules/site-content/index.js";
+import { catalogMigrations } from "../src/modules/catalog/setup.js";
+import { identityMigrations } from "../src/modules/identity/setup.js";
+import { learningMigrations } from "../src/modules/learning/setup.js";
+import { siteContentMigrations } from "../src/modules/site-content/setup.js";
 
 // The rules the database keeps by itself, tried as the role the running API uses.
 // A name after @ is an id, see connectForRules.

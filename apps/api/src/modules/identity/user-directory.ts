@@ -10,6 +10,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { and, desc, eq, ilike, isNull, lt, or } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
+import { containing } from "../../infrastructure/search.js";
 import { readAccount } from "./accounts.js";
 import { RegisteredDevices } from "./registered-devices.js";
 import { devices, sessions, userIdentities, userPermissions, users } from "./schema.js";
@@ -46,8 +47,7 @@ export class UserDirectory {
   ) {}
 
   async search(search: string): Promise<UserList> {
-    // "%" and "_" mean something to ILIKE. Here they are ordinary letters.
-    const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
+    const pattern = containing(search);
     const rows = await this.db
       .select(summaryColumns)
       .from(users)

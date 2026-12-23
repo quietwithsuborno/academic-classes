@@ -6,14 +6,14 @@ import {
   addSampleGrades,
   type SampleCourse,
   type SampleGrade,
-} from "../modules/catalog/index.js";
-import { addSampleSyllabus, type SampleSyllabus } from "../modules/learning/index.js";
+} from "../modules/catalog/setup.js";
+import { addSampleSyllabus, type SampleSyllabus } from "../modules/learning/setup.js";
 import {
   addSampleMentors,
   addSampleSite,
   type SampleMentor,
   type SampleSite,
-} from "../modules/site-content/index.js";
+} from "../modules/site-content/setup.js";
 
 // Fills an empty local database with the sample classes, courses and mentors of the web app:
 //   pnpm --filter api sample-data

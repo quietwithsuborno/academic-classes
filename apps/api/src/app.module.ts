@@ -1,3 +1,5 @@
+import { academicClassesWorkspaceId } from "@academic-classes/contracts/question-bank";
+import { createQuestionBank } from "@academic-classes/question-bank";
 import { type DynamicModule, Module } from "@nestjs/common";
 import { LoggerModule } from "nestjs-pino";
 import { ConfigModule } from "./config/config.module.js";
@@ -7,7 +9,9 @@ import { HealthModule } from "./health/health.module.js";
 import { HttpModule } from "./http/http.module.js";
 import { DatabaseModule } from "./infrastructure/database.module.js";
 import { ValkeyModule } from "./infrastructure/valkey.module.js";
+import { CatalogModule } from "./modules/catalog/index.js";
 import { IdentityModule } from "./modules/identity/index.js";
+import { QuestionBankModule } from "./question-bank/question-bank.module.js";
 
 @Module({})
 export class AppModule {
@@ -22,6 +26,8 @@ export class AppModule {
         HttpModule,
         HealthModule,
         IdentityModule,
+        QuestionBankModule.forRoot((db) => createQuestionBank(db, academicClassesWorkspaceId)),
+        CatalogModule,
       ],
     };
   }

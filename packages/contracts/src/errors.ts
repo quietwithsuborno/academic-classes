@@ -12,6 +12,15 @@ export const errorCodes = [
   "LOGIN_EXPIRED",
   "LAST_SUPER_ADMIN",
   "INVITATION_EXISTS",
+  /** Someone else saved in between. Nothing of this request was saved. */
+  "VERSION_CONFLICT",
+  "SLUG_TAKEN",
+  "NAME_TAKEN",
+  /** Not possible for a course in this state, such as archiving a draft. */
+  "COURSE_STATE",
+  /** Something is missing before a course can be on the site. "fields" names it. */
+  "COURSE_NOT_READY",
+  "IN_USE",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",
   "INTERNAL",
@@ -25,7 +34,7 @@ export const errorResponseSchema = z.object({
     /** Also in the server log, so a screenshot is enough to find what happened. */
     requestId: z.string(),
     /** Which parts of the request were wrong, for example "items.0.count". */
-    fields: z.array(z.object({ path: z.string(), code: z.enum(["INVALID"]) })).optional(),
+    fields: z.array(z.object({ path: z.string(), code: z.enum(["INVALID", "MISSING"]) })).optional(),
     /** Only with SESSION_REVOKED: why the login was ended. */
     reason: z.enum(sessionEndReasons).optional(),
   }),

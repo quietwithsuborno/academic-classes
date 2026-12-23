@@ -1,4 +1,5 @@
 import type { ErrorResponse } from "@academic-classes/contracts/errors";
+import { QbError } from "@academic-classes/contracts/question-bank";
 import { type ArgumentsHost, Catch, type ExceptionFilter, HttpException, Logger } from "@nestjs/common";
 import type { Request, Response } from "express";
 import { ApiError } from "./api-error.js";
@@ -10,6 +11,7 @@ function isRequestError(error: unknown): error is Error & { statusCode: number }
 
 function toApiError(exception: unknown): ApiError {
   if (exception instanceof ApiError) return exception;
+  if (exception instanceof QbError) return new ApiError(exception.code);
   if (exception instanceof HttpException) return ApiError.fromStatus(exception.getStatus());
   if (isRequestError(exception)) return ApiError.fromStatus(exception.statusCode);
   return new ApiError("INTERNAL");

@@ -3,8 +3,8 @@ import {
   type Permission,
   sessionEndReasons,
   staffRoles,
+  userStatuses,
 } from "@academic-classes/contracts/identity";
-import { userStatuses } from "@academic-classes/contracts/staff";
 import { type SQL, sql } from "drizzle-orm";
 import {
   type AnyPgColumn,

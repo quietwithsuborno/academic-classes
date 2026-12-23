@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "default": "./dist/catalog.js"
+    },
     "./errors": {
       "types": "./dist/errors.d.ts",
       "default": "./dist/errors.js"
@@ -19,6 +23,10 @@
     "./staff": {
       "types": "./dist/staff.d.ts",
       "default": "./dist/staff.js"
+    },
+    "./youtube": {
+      "types": "./dist/youtube.d.ts",
+      "default": "./dist/youtube.js"
     }
   },
   "scripts": {

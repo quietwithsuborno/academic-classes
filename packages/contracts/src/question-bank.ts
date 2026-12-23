@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { localizedText, localizedTextSchema } from "./text.ts";
 
 /** One customer of the Question Bank. Academic Classes is one workspace. */
 export const workspaceIdSchema = z.uuid().brand<"WorkspaceId">();
@@ -21,3 +22,60 @@ export const qbPermissions = [
   "qb.aiUsage",
 ] as const;
 export type QbPermission = (typeof qbPermissions)[number];
+
+/** Who is asking. The Question Bank does not know the roles of the LMS. */
+export type QbActor = { userId: string; permissions: ReadonlySet<QbPermission> };
+
+const qbItemSchema = z.object({
+  id: z.uuid(),
+  name: localizedTextSchema,
+  /** Not offered for new work any more. Courses that already use it keep it. */
+  archived: z.boolean(),
+});
+
+/** Answer of GET /staff/qb/classes, archived ones too. */
+export const qbClassListSchema = z.object({
+  classes: z.array(qbItemSchema.extend({ subjects: z.array(qbItemSchema) })),
+});
+export type QbClassList = z.infer<typeof qbClassListSchema>;
+
+const qbName = localizedText(100);
+
+/** Body of POST /staff/qb/classes, and of a new name for a class or a subject. */
+export const qbNameRequestSchema = z.strictObject({ name: qbName });
+export type QbNameRequest = z.infer<typeof qbNameRequestSchema>;
+
+/** Body of POST /staff/qb/subjects. A subject never moves to another class. */
+export const newQbSubjectRequestSchema = z.strictObject({ classId: z.uuid(), name: qbName });
+export type NewQbSubjectRequest = z.infer<typeof newQbSubjectRequestSchema>;
+
+export const qbItemParamsSchema = z.object({ id: z.uuid() });
+export type QbItemParams = z.infer<typeof qbItemParamsSchema>;
+
+/** Answer of adding a class or a subject. */
+export const newQbItemSchema = z.object({ id: z.uuid() });
+export type NewQbItem = z.infer<typeof newQbItemSchema>;
+
+/** What other code may ask the Question Bank. Changes need "qb.topics" and can throw a QbError. */
+export interface QuestionBank {
+  classesAndSubjects(): Promise<QbClassList>;
+  addClass(actor: QbActor, name: QbNameRequest["name"]): Promise<NewQbItem>;
+  addSubject(actor: QbActor, subject: NewQbSubjectRequest): Promise<NewQbItem>;
+  rename(
+    actor: QbActor,
+    kind: "class" | "subject",
+    id: string,
+    name: QbNameRequest["name"],
+  ): Promise<void>;
+  archive(actor: QbActor, kind: "class" | "subject", id: string): Promise<void>;
+}
+
+export type QbErrorCode = "FORBIDDEN" | "NOT_FOUND" | "NAME_TAKEN";
+
+export class QbError extends Error {
+  readonly code: QbErrorCode;
+  constructor(code: QbErrorCode) {
+    super(code);
+    this.code = code;
+  }
+}

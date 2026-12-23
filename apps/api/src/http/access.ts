@@ -16,7 +16,7 @@ import { Authenticator, type SignedInUser } from "./authenticator.js";
 type Access =
   | { who: "public" }
   | { who: "loggedIn" }
-  | { who: "permission"; permission: Permission }
+  | { who: "permission"; anyOf: Permission[] }
   | { who: "superAdmin" };
 
 const ACCESS = "access";
@@ -25,8 +25,9 @@ const allow = (access: Access) => SetMetadata(ACCESS, access);
 // Every route needs one of these, on the method or on its controller. The method's wins.
 export const Public = () => allow({ who: "public" });
 export const LoggedIn = () => allow({ who: "loggedIn" });
-export const RequirePermission = (permission: Permission) =>
-  allow({ who: "permission", permission });
+/** With several names, one of them is enough. */
+export const RequirePermission = (...anyOf: [Permission, ...Permission[]]) =>
+  allow({ who: "permission", anyOf });
 export const SuperAdminOnly = () => allow({ who: "superAdmin" });
 
 type AuthenticatedRequest = Request & { user?: SignedInUser };
@@ -44,7 +45,7 @@ function isAllowed(access: Access, user: SignedInUser): boolean {
     case "loggedIn":
       return true;
     case "permission":
-      return user.permissions.has(access.permission);
+      return access.anyOf.some((permission) => user.permissions.has(permission));
     case "superAdmin":
       return user.staffRole === "superAdmin";
   }

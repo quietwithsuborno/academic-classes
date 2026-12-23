@@ -8,9 +8,9 @@ module.exports = {
     {
       name: "question-bank-only-from-composition-root",
       comment:
-        "The Question Bank becomes a separate product later. Other code uses its types from packages/contracts; only the files that assemble the API may import the package itself.",
+        "The Question Bank becomes a separate product later. Other code uses its types from packages/contracts; only the files that assemble the API, or its test database, may import the package itself.",
       severity: "error",
-      from: { pathNot: "^(packages/question-bank/|apps/api/src/(app\\.module|cli/(migrate|sample-data))\\.ts$)" },
+      from: { pathNot: "^(packages/question-bank/|apps/api/src/(app\\.module|cli/(migrate|sample-data))\\.ts$|apps/api/test/staff-app\\.ts$)" },
       to: { path: questionBank },
     },
     {
@@ -57,6 +57,14 @@ module.exports = {
         path: "^apps/api/src/modules/[^/]+/",
         pathNot: "^apps/api/src/modules/($1/|[^/]+/index\\.ts$)",
       },
+    },
+    {
+      name: "module-setup-only-in-commands",
+      comment:
+        "setup.ts holds a module's migrations and sample data. It loads no NestJS, so commands start fast.",
+      severity: "error",
+      from: { path: "^apps/api/src/modules/[^/]+/setup\\.ts$" },
+      to: { path: "(^|/)node_modules/@nestjs/", reachable: true },
     },
     {
       name: "no-circular",

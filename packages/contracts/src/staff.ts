@@ -4,24 +4,15 @@ import {
   permissionSchema,
   sessionEndReasons,
   staffRoleSchema,
+  userStatuses,
 } from "./identity.ts";
+import { plainText } from "./text.ts";
 
 // What the admin panel needs to manage users and staff.
 
-/** PostgreSQL cannot store the zero character. */
-const text = (min: number, max: number) =>
-  z
-    .string()
-    .trim()
-    .min(min)
-    .max(max)
-    .refine((value) => !value.includes("\0"));
-
 const time = z.iso.datetime();
 /** Why something was done. Kept in the audit log. */
-const reasonSchema = text(3, 500);
-
-export const userStatuses = ["active", "suspended"] as const;
+const reasonSchema = plainText(3, 500);
 
 export const userSummarySchema = z.object({
   id: z.uuid(),
@@ -36,7 +27,7 @@ export const userSummarySchema = z.object({
 export type UserSummary = z.infer<typeof userSummarySchema>;
 
 /** Query of GET /users: a part of the name or the email address. */
-export const userSearchSchema = z.object({ search: text(2, 100) });
+export const userSearchSchema = z.object({ search: plainText(2, 100) });
 export type UserSearch = z.infer<typeof userSearchSchema>;
 
 /** The people who logged in last come first. `more` means: search more precisely. */
@@ -130,6 +121,20 @@ export const auditActions = [
   "user.unsuspended",
   "user.deviceChangesGranted",
   "device.replaced",
+  "course.created",
+  "course.contentChanged",
+  "course.listingChanged",
+  "course.priceChanged",
+  "course.published",
+  "course.archived",
+  "course.discarded",
+  "course.restored",
+  "course.teacherAssigned",
+  "course.teacherRemoved",
+  "grade.created",
+  "grade.changed",
+  "qb.classChanged",
+  "qb.subjectChanged",
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

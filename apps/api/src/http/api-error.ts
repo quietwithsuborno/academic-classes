@@ -11,6 +11,12 @@ const statusByCode: Record<ErrorCode, number> = {
   LOGIN_EXPIRED: 410,
   LAST_SUPER_ADMIN: 409,
   INVITATION_EXISTS: 409,
+  VERSION_CONFLICT: 409,
+  SLUG_TAKEN: 409,
+  NAME_TAKEN: 409,
+  COURSE_STATE: 409,
+  COURSE_NOT_READY: 409,
+  IN_USE: 409,
   PAYLOAD_TOO_LARGE: 413,
   RATE_LIMITED: 429,
   INTERNAL: 500,
@@ -23,6 +29,11 @@ export class ApiError extends HttpException {
     readonly details: ErrorDetails = {},
   ) {
     super(code, statusByCode[code]);
+  }
+
+  /** The request has a value that cannot be used here. */
+  static invalid(path: string): ApiError {
+    return new ApiError("VALIDATION", { fields: [{ path, code: "INVALID" }] });
   }
 
   /** For errors that NestJS or Express made. Anything unexpected becomes INTERNAL. */

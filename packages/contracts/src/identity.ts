@@ -9,6 +9,8 @@ export const staffRoles = ["superAdmin", "subAdmin", "teacher", "editor"] as con
 export const staffRoleSchema = z.enum(staffRoles);
 export type StaffRole = z.infer<typeof staffRoleSchema>;
 
+export const userStatuses = ["active", "suspended"] as const;
+
 /**
  * Everything a Super Admin can switch on or off for one staff member. The names are stored in the
  * database, so renaming one needs a migration.

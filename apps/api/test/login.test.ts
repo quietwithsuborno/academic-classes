@@ -10,7 +10,7 @@ import { z } from "zod";
 import { LoggedIn, RequirePermission, SuperAdminOnly } from "../src/http/access.js";
 import { accountKey } from "../src/modules/identity/accounts.js";
 import { IdentityCache } from "../src/modules/identity/identity-cache.js";
-import { identityMigrations } from "../src/modules/identity/index.js";
+import { identityMigrations } from "../src/modules/identity/setup.js";
 import {
   devices,
   sessions,

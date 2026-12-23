@@ -4,7 +4,7 @@ import { auditLog, baseMigrations, createDatabase, runMigrations } from "@academ
 import { createTestDatabase } from "@academic-classes/testing";
 import { eq, getTableName, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { identityMigrations } from "../src/modules/identity/index.js";
+import { identityMigrations } from "../src/modules/identity/setup.js";
 import {
   devices,
   rolePermissions,

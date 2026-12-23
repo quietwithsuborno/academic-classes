@@ -4,10 +4,10 @@ import type { Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, desc, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { writeAudit } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { accountKey } from "./accounts.js";
 import { requirePermission, requireSuperAdmin } from "./admin-rights.js";
-import { writeAudit } from "./audit.js";
 import { endSessions } from "./end-sessions.js";
 import { IdentityCache } from "./identity-cache.js";
 import { cancelInvitations } from "./invitations.js";
@@ -23,7 +23,7 @@ import {
 } from "./schema.js";
 import type { Transaction } from "./transaction.js";
 
-const notStaff = () => new ApiError("VALIDATION", { fields: [{ path: "id", code: "INVALID" }] });
+const notStaff = () => ApiError.invalid("id");
 
 /** What an admin can change about a user. Every change is in the audit log. */
 @Injectable()
@@ -66,13 +66,18 @@ export class UserAdmin {
       if (user.staffRole === role) return [];
       if (user.staffRole === "superAdmin") this.keepOneSuperAdmin(superAdmins, userId);
 
-      await tx.update(users).set({ staffRole: role }).where(eq(users.id, userId));
+      const [changed] = await tx
+        .update(users)
+        .set({ staffRole: role })
+        .where(eq(users.id, userId))
+        .returning({ staffRoleGrant: users.staffRoleGrant });
       await tx.delete(userPermissions).where(eq(userPermissions.userId, userId));
       await writeAudit(tx, {
         actorId,
         action: "user.roleChanged",
         target: { type: "user", id: userId },
-        details: { from: user.staffRole, to: role },
+        // The new number shows which course assignments ended here.
+        details: { from: user.staffRole, to: role, ...changed },
       });
       await this.cancelInvitationsOf(tx, actorId, userId);
       const ended = await endSessions(tx, eq(sessions.userId, userId), "roleChanged");

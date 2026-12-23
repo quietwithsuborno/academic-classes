@@ -7,7 +7,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { accountKey } from "../src/modules/identity/accounts.js";
 import { IdentityCache } from "../src/modules/identity/identity-cache.js";
-import { identityMigrations } from "../src/modules/identity/index.js";
+import { identityMigrations } from "../src/modules/identity/setup.js";
 import { devices, userIdentities, users } from "../src/modules/identity/schema.js";
 import { startApp, WEB_ORIGIN } from "./start-app.js";
 import { TestBrowser } from "./test-browser.js";

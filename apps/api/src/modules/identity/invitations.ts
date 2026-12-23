@@ -3,9 +3,9 @@ import type { Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, desc, eq, gt, isNull, or, type SQL, sql } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { writeAudit } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { lockSuperAdmins, requireSuperAdmin } from "./admin-rights.js";
-import { writeAudit } from "./audit.js";
 import { endSessions } from "./end-sessions.js";
 import type { GoogleIdentity } from "./google/google-client.js";
 import { sessions, settings, staffInvitations, userIdentities, users } from "./schema.js";
@@ -138,12 +138,16 @@ export async function acceptInvitation<T extends User>(
   if (!accepted) return { user, changed: [] };
 
   const { id, role: staffRole } = accepted;
-  await tx.update(users).set({ staffRole }).where(eq(users.id, user.id));
+  const [grant] = await tx
+    .update(users)
+    .set({ staffRole })
+    .where(eq(users.id, user.id))
+    .returning({ staffRoleGrant: users.staffRoleGrant });
   await writeAudit(tx, {
     actorId: user.id,
     action: "staff.invitationAccepted",
     target: { type: "user", id: user.id },
-    details: { invitationId: id, email: address, from: null, to: staffRole },
+    details: { invitationId: id, email: address, from: null, to: staffRole, ...grant },
   });
   const changed = await endSessions(tx, eq(sessions.userId, user.id), "roleChanged");
   return { user: { ...user, staffRole }, changed };
