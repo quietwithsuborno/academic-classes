@@ -61,7 +61,7 @@ module.exports = {
     {
       name: "module-setup-only-in-commands",
       comment:
-        "setup.ts holds a module's migrations and sample data. It loads no NestJS, so commands start fast.",
+        "setup.ts holds what the commands need from a module, such as its migrations. It loads no NestJS, so commands start fast.",
       severity: "error",
       from: { path: "^apps/api/src/modules/[^/]+/setup\\.ts$" },
       to: { path: "(^|/)node_modules/@nestjs/", reachable: true },

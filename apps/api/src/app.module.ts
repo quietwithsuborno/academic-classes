@@ -11,6 +11,7 @@ import { DatabaseModule } from "./infrastructure/database.module.js";
 import { ValkeyModule } from "./infrastructure/valkey.module.js";
 import { CatalogModule } from "./modules/catalog/index.js";
 import { IdentityModule } from "./modules/identity/index.js";
+import { LearningModule } from "./modules/learning/index.js";
 import { QuestionBankModule } from "./question-bank/question-bank.module.js";
 
 @Module({})
@@ -28,6 +29,7 @@ export class AppModule {
         IdentityModule,
         QuestionBankModule.forRoot((db) => createQuestionBank(db, academicClassesWorkspaceId)),
         CatalogModule,
+        LearningModule,
       ],
     };
   }

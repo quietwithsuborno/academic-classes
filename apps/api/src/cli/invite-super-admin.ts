@@ -1,6 +1,6 @@
 import { invitationRequestSchema } from "@academic-classes/contracts/staff";
 import { createDatabase } from "@academic-classes/db";
-import { inviteSuperAdmin } from "../modules/identity/index.js";
+import { inviteSuperAdmin } from "../modules/identity/setup.js";
 
 // Run on the server for the first Super Admin, or when every Super Admin is locked out:
 //   pnpm --filter api invite-super-admin someone@gmail.com

@@ -1,10 +1,11 @@
 import { errorResponseSchema } from "@academic-classes/contracts/errors";
 import type { Permission, StaffRole } from "@academic-classes/contracts/identity";
+import type { AuditAction } from "@academic-classes/contracts/staff";
 import { baseMigrations, createDatabase, runMigrations } from "@academic-classes/db";
 import { questionBankMigrations } from "@academic-classes/question-bank";
 import { createTestDatabase, testValkeyUrl } from "@academic-classes/testing";
 import { fakeClient, startFakeGoogle } from "@academic-classes/testing/fake-google";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { Redis } from "ioredis";
 import { VALKEY } from "../src/infrastructure/valkey.module.js";
 import { catalogMigrations } from "../src/modules/catalog/setup.js";
@@ -46,6 +47,20 @@ export async function startStaffApp() {
   const setRole = (id: string, staffRole: StaffRole | null) =>
     db.update(users).set({ staffRole }).where(eq(users.id, id));
 
+  /** While `run` is busy the database refuses this entry, so the change it belongs to fails late. */
+  async function refuseAudit(action: AuditAction, run: () => Promise<void>) {
+    const owner = createDatabase({ url: ownerUrl, onIdleError: () => {} });
+    const change = (what: string) =>
+      owner.db.execute(sql.raw(`alter table platform.audit_log ${what}`));
+    await change(`add constraint refused check (action <> '${action}') not valid`);
+    try {
+      await run();
+    } finally {
+      await change("drop constraint refused");
+      await owner.close();
+    }
+  }
+
   let people = 0;
   /** Someone who is logged in, with this role and these extra permissions. */
   async function person(role: StaffRole | null = null, ...extra: Permission[]) {
@@ -82,6 +97,7 @@ export async function startStaffApp() {
     url,
     person,
     setRole,
+    refuseAudit,
     close: async () => {
       await app.close();
       await connection.close();

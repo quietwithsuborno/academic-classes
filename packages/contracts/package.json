@@ -16,6 +16,10 @@
       "types": "./dist/identity.d.ts",
       "default": "./dist/identity.js"
     },
+    "./learning": {
+      "types": "./dist/learning.d.ts",
+      "default": "./dist/learning.js"
+    },
     "./question-bank": {
       "types": "./dist/question-bank.d.ts",
       "default": "./dist/question-bank.js"

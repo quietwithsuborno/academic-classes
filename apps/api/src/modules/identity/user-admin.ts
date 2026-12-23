@@ -10,7 +10,7 @@ import { accountKey } from "./accounts.js";
 import { requirePermission, requireSuperAdmin } from "./admin-rights.js";
 import { endSessions } from "./end-sessions.js";
 import { IdentityCache } from "./identity-cache.js";
-import { cancelInvitations } from "./invitations.js";
+import { cancelInvitations } from "./invitation-rows.js";
 import {
   devices,
   rolePermissions,

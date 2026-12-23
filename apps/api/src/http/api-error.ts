@@ -16,6 +16,7 @@ const statusByCode: Record<ErrorCode, number> = {
   NAME_TAKEN: 409,
   COURSE_STATE: 409,
   COURSE_NOT_READY: 409,
+  SUBJECTS_UNDECIDED: 409,
   IN_USE: 409,
   PAYLOAD_TOO_LARGE: 413,
   RATE_LIMITED: 429,

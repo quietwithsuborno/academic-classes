@@ -20,6 +20,8 @@ export const errorCodes = [
   "COURSE_STATE",
   /** Something is missing before a course can be on the site. "fields" names it. */
   "COURSE_NOT_READY",
+  /** A change of class leaves out a subject of the course. */
+  "SUBJECTS_UNDECIDED",
   "IN_USE",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",

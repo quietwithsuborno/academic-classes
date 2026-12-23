@@ -16,8 +16,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { z } from "zod";
 import { accountKey } from "../src/modules/identity/accounts.js";
 import { IdentityCache } from "../src/modules/identity/identity-cache.js";
-import { inviteSuperAdmin } from "../src/modules/identity/index.js";
-import { identityMigrations } from "../src/modules/identity/setup.js";
+import { identityMigrations, inviteSuperAdmin } from "../src/modules/identity/setup.js";
 import {
   devices,
   staffInvitations,
