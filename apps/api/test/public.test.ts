@@ -10,6 +10,7 @@ import {
   publicSiteSchema,
   publicSyllabusSchema,
 } from "@academic-classes/contracts/public";
+import { staffMentorsSchema } from "@academic-classes/contracts/site";
 import { type FilePurpose, files } from "@academic-classes/db";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -476,5 +477,24 @@ describe("the video of a lecture", () => {
     expect(answers.filter(({ code }) => code === "RATE_LIMITED")).toHaveLength(1);
     // Someone else can still watch.
     expect(await videoOf(id)).toMatchObject({ status: 200 });
+  });
+});
+
+describe("the mentors staff can pick", () => {
+  it("has everyone in the Admin's order, and says who is hidden and who has an account", async () => {
+    const { data } = await manager.call("GET", "/staff/mentors");
+    const { mentors: all } = staffMentorsSchema.parse(data);
+    expect(all.map((mentor) => [mentor.name.bn, mentor.isHidden, mentor.teacherUserId])).toEqual([
+      [secret, true, null],
+      ["first", false, teacher.id],
+      ["second", false, null],
+    ]);
+    expect(all[1]).toMatchObject({ id: shownMentor, subject: text("পদার্থবিজ্ঞান"), photo: { width: 160 } });
+  });
+
+  it("is not for students, Teachers or visitors", async () => {
+    expect((await get("/staff/mentors")).status).toBe(401);
+    expect((await student.call("GET", "/staff/mentors")).status).toBe(403);
+    expect((await teacher.call("GET", "/staff/mentors")).status).toBe(403);
   });
 });

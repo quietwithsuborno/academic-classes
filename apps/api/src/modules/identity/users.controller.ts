@@ -37,8 +37,8 @@ export class UsersController {
   @RequirePermission("identity.manageUsers")
   @Answers(userListSchema)
   @Get()
-  search(@Query({ schema: userSearchSchema }) { search }: UserSearch): Promise<UserList> {
-    return this.directory.search(search);
+  search(@Query({ schema: userSearchSchema }) query: UserSearch): Promise<UserList> {
+    return this.directory.search(query);
   }
 
   @RequirePermission("identity.manageUsers")

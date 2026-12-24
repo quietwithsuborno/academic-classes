@@ -15,14 +15,3 @@ export const qbNav: { key: QbNavKey; href: string; permission?: QbPermission }[]
   { key: "papers", href: routes.qbPapers, permission: "papers" },
   { key: "topics", href: routes.qbTopics, permission: "topics" },
 ];
-
-/** Sidebar-এ যা যায়: লেখা আর সংখ্যা server-এ তৈরি */
-export type QbNavLink = {
-  key: QbNavKey;
-  href: string;
-  label: string;
-  /** বাকির সংখ্যা (চালু ভাষায়); না থাকলে null */
-  countText: string | null;
-  /** পড়ার নাম, সংখ্যা-সহ ("অনুমোদন, ৩০টি বাকি") */
-  ariaLabel?: string;
-};

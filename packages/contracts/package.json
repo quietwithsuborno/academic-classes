@@ -32,6 +32,10 @@
       "types": "./dist/question-bank.d.ts",
       "default": "./dist/question-bank.js"
     },
+    "./site": {
+      "types": "./dist/site.d.ts",
+      "default": "./dist/site.js"
+    },
     "./staff": {
       "types": "./dist/staff.d.ts",
       "default": "./dist/staff.js"

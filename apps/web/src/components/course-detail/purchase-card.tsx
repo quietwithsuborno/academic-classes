@@ -41,7 +41,8 @@ const cardShadow =
 // ভিডিও (P3-7): ব্যানারে overview (জায়গাতেই চলে), "কীভাবে কিনবেন?" popup-এ (`VideoDialogProvider` page-এ)।
 export function PurchaseCard({ data, className }: { data: PurchaseCardData; className?: string }) {
   // ছবি server-এ তৈরি, ভিডিও থাকলে client-এর `BannerVideo`-তে children হিসেবে যায়
-  const banner = (
+  // ছবি না থাকলে (শুধু admin-এর "যেমন দেখাবে"-তে হতে পারে) ফাঁকা ধূসর জায়গা
+  const banner = data.bannerUrl && (
     <Image
       src={data.bannerUrl}
       alt=""

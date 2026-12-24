@@ -54,10 +54,13 @@ export function useVideoDialog() {
 // থেকে চালু (spec 3.2 "আগে login, তারপর ভিডিও"; A-B03, D-118)। আগের mock বার্তা (D-104) বাদ।
 export function VideoDialogProvider({
   isLoggedIn,
+  lectureVideos,
   labels,
   children,
 }: {
   isLoggedIn: boolean;
+  /** আগে থেকে জানা লেকচারের ভিডিও (admin-এর "যেমন দেখাবে"); বাকিগুলো চাপার পর server থেকে */
+  lectureVideos?: Record<string, string[]>;
   labels: VideoDialogLabels;
   children: ReactNode;
 }) {
@@ -78,6 +81,8 @@ export function VideoDialogProvider({
 
   const loadLecture = async (lectureId: string, title: string) => {
     const load = ++latestLoad.current;
+    const known = lectureVideos?.[lectureId];
+    if (known) return setSource({ state: "ready", videoIds: known });
     setSource({ state: "loading" });
     // Internet না থাকলে action নিজেই ব্যর্থ হয়
     const result = await getLectureVideo(lectureId).catch(() => ({ status: "failed" }) as const);

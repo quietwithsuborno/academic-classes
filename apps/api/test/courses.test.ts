@@ -642,6 +642,10 @@ describe("the list of courses", () => {
     for (const search of ["শতভাগ", "full prep", "১০০%"])
       expect(await find(`search=${encodeURIComponent(search)}`)).toEqual([id]);
     expect(await find(`search=${encodeURIComponent("_____%")}`)).toEqual([]);
+    // "য়" typed as one character and as two: they look the same.
+    await saveListing(id, { title: { bn: "অধ্যা\u09df ধরে" } });
+    for (const search of ["অধ্যা\u09df ধরে", "অধ্যা\u09af\u09bc ধরে"])
+      expect(await find(`search=${encodeURIComponent(search)}`)).toEqual([id]);
     expect(await find(`grade=${gradeId}`)).toContain(id);
     expect(await find(`grade=${otherGradeId}`)).toEqual([]);
     expect(await find("status=published")).not.toContain(id);

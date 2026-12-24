@@ -11,7 +11,8 @@ const claimsSchema = z.object({
   sub: z.string().min(1).max(255),
   email: z.email(),
   email_verified: z.boolean(),
-  name: z.string().trim().min(1).optional().catch(undefined),
+  // Same form as the search (plainText in contracts)
+  name: z.string().trim().normalize("NFC").min(1).optional().catch(undefined),
   picture: z.url({ protocol: /^https$/ }).optional().catch(undefined),
   hd: z.string().optional(),
 });

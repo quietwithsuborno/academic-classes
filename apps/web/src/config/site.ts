@@ -60,7 +60,11 @@ export const routes = {
   terms: "/terms", //                            নীতিমালা (footer)
   contact: "/contact", //                        P-17 যোগাযোগ
   faq: "/#faq-heading", //                       Home-এর সাধারণ জিজ্ঞাসা
-  // প্রশ্নব্যাংক (staff; Q-01–Q-08): পরে admin panel-এর বাকি অংশও `/staff/...`-এর নিচে
+  // Admin (staff): API ছাড়া খোলে না
+  staffCourses: "/staff/courses", //             G-22 কোর্সের তালিকা
+  staffCourse: (id: string) => `/staff/courses/${id}`, // G-23 একটা কোর্স (`?part=`)
+  staffCoursePreview: (id: string) => `/staff/course-preview/${id}`, // G-23 "যেমন দেখাবে"
+  // প্রশ্নব্যাংক (staff; Q-01–Q-08)
   questionBank: "/staff/question-bank", //       Q-01 ড্যাশবোর্ড
   qbQuestions: "/staff/question-bank/questions", // Q-02 সব প্রশ্ন
   qbOrder: "/staff/question-bank/questions/order", // Q-02 টপিকের ভেতরে প্রশ্নের ক্রম (?topic=)
@@ -210,6 +214,8 @@ export const courseDetailSettings = {
     showFeatures: true,
     /** সিলেবাসে লেকচারের সংখ্যা (সারাংশ আর প্রতিটা অধ্যায়ে) */
     showLectureCount: true,
+    showMentors: true,
+    showFaqs: true,
   },
   /** মেন্টর আর রিভিউ tab-এ শুরুতে কয়টা (C-B15, C-B18); বাকিরা "সব দেখুন (+N)"-এ */
   mentorPreview: { mobile: 2, desktop: 4 },

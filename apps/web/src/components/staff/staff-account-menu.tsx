@@ -1,9 +1,10 @@
 "use client";
 
 import { useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
-import { ChevronDownIcon, LogOutIcon } from "lucide-react";
+import { ArrowLeftRightIcon, ChevronDownIcon, LogOutIcon } from "lucide-react";
 import { endApiSession, useUsesApi } from "@/components/auth/api-login";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { focusRing } from "@/components/common/buttons";
@@ -11,18 +12,20 @@ import { routes } from "@/config/site";
 import { staffLogout } from "@/lib/mock-data/staff-actions";
 import { cn } from "@/lib/utils";
 
-// প্রশ্নব্যাংকের উপরের বারের ছবি + "নাম · role ▾" (wireframe Q-01)। চাপলে ছোট menu: নাম, role, লগআউট।
+// Staff-এর উপরের বারের ছবি + "নাম · role ▾" (wireframe Q-01)। চাপলে ছোট menu: নাম, role, লগআউট।
 // Student-এর `AccountMenu` থেকে আলাদা, কারণ mock-এ logout আলাদা (শুধু staff-এর cookie; student-এর login থাকে)।
 // Mobile-এ শুধু ছবি (জায়গা কম)।
 export function StaffAccountMenu({
   userId,
   name,
   roleLabel,
+  otherArea,
   labels,
 }: {
   userId: string;
   name: string;
   roleLabel: string;
+  otherArea: { href: string; label: string } | null;
   labels: { trigger: string; logout: string };
 }) {
   const router = useRouter();
@@ -66,6 +69,17 @@ export function StaffAccountMenu({
             <span className="block text-xs text-muted-foreground">{roleLabel}</span>
           </DropdownMenu.Label>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
+          {otherArea && (
+            <DropdownMenu.Item
+              asChild
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-3 text-[15px] outline-none data-[highlighted]:bg-secondary data-[highlighted]:text-secondary-foreground"
+            >
+              <Link href={otherArea.href}>
+                <ArrowLeftRightIcon aria-hidden="true" className="size-[18px]" />
+                {otherArea.label}
+              </Link>
+            </DropdownMenu.Item>
+          )}
           <DropdownMenu.Item
             disabled={isPending}
             onSelect={logout}

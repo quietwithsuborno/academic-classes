@@ -354,6 +354,10 @@ export interface CourseDetailDisplay {
   showFeatures: boolean;
   /** সিলেবাসে লেকচারের সংখ্যা */
   showLectureCount: boolean;
+  /** "মেন্টর" tab */
+  showMentors: boolean;
+  /** "সাধারণ জিজ্ঞাসা" */
+  showFaqs: boolean;
 }
 
 /**

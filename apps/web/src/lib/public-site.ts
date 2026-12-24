@@ -33,7 +33,9 @@ import { getMockStats } from "./mock-data/stats";
 
 type ApiCourse = paths["/api/v1/courses"]["get"]["responses"]["200"]["content"]["application/json"]["courses"][number];
 type ApiMentor = paths["/api/v1/mentors"]["get"]["responses"]["200"]["content"]["application/json"]["mentors"][number];
-type ApiSyllabus =
+export type ApiCourseDetail =
+  paths["/api/v1/courses/{slug}"]["get"]["responses"]["200"]["content"]["application/json"];
+export type ApiSyllabus =
   paths["/api/v1/courses/{slug}/syllabus"]["get"]["responses"]["200"]["content"]["application/json"];
 
 const dataOf = <T>(loaded: Loaded<T>): T | null => (loaded.state === "ok" ? loaded.data : null);
@@ -118,33 +120,34 @@ export async function getCoursePage(slug: string): Promise<Loaded<CoursePageData
     getMentors(),
   ]);
   if (answer.state !== "ok") return answer;
-  const syllabus = dataOf(syllabusAnswer);
-  const { description, image, overviewVideoId, features, faqs, display, mentorIds } = answer.data;
+  return { state: "ok", data: toCoursePage(answer.data, dataOf(syllabusAnswer), mentors) };
+}
+
+/** API-র উত্তর থেকে page-এর তথ্য; admin-এর "যেমন দেখাবে"-ও এটা দিয়ে, তাই দুটো একই রকম। */
+export function toCoursePage(course: ApiCourseDetail, syllabus: ApiSyllabus | null, mentors: Mentor[] | null): CoursePageData {
+  const { description, image, overviewVideoId, features, faqs, display, mentorIds } = course;
   const chapters = syllabus ? toChapters(syllabus) : [];
   const slugOf = new Map(mentors?.map((mentor) => [mentor.id, mentor.slug]));
   return {
-    state: "ok",
-    data: {
-      course: toCourse(answer.data, chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0)),
-      detail: {
-        courseSlug: answer.data.slug,
-        description,
-        bannerUrl: image.url,
-        overviewVideoUrl: overviewVideoId,
-        deliveryType: (syllabus?.layout ?? 1) <= 2 ? "recorded" : "live",
-        layout: syllabus?.layout ?? 1,
-        features,
-        reviewCount: 0,
-        chapters,
-        mentorSlugs: mentorIds.flatMap((id) => slugOf.get(id) ?? []),
-        ratingBreakdown: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
-        reviews: [],
-        faqs: faqs.map((faq, sortOrder) => ({ ...faq, id: `faq-${sortOrder + 1}`, sortOrder })),
-        display,
-      },
-      getRoutine: () => syllabus && toRoutine(syllabus),
-      syllabusFailed: !syllabus,
+    course: toCourse(course, chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0)),
+    detail: {
+      courseSlug: course.slug,
+      description,
+      bannerUrl: image.url,
+      overviewVideoUrl: overviewVideoId,
+      deliveryType: (syllabus?.layout ?? 1) <= 2 ? "recorded" : "live",
+      layout: syllabus?.layout ?? 1,
+      features,
+      reviewCount: 0,
+      chapters,
+      mentorSlugs: mentorIds.flatMap((id) => slugOf.get(id) ?? []),
+      ratingBreakdown: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      reviews: [],
+      faqs: faqs.map((faq, sortOrder) => ({ ...faq, id: `faq-${sortOrder + 1}`, sortOrder })),
+      display,
     },
+    getRoutine: () => syllabus && toRoutine(syllabus),
+    syllabusFailed: !syllabus,
   };
 }
 

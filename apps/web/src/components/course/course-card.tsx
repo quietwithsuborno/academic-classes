@@ -43,13 +43,16 @@ export function CourseCard({
       )}
     >
       <div className="relative aspect-video bg-muted">
-        <Image
-          src={course.imageUrl}
-          alt=""
-          fill
-          sizes={imageSizes}
-          className="object-cover"
-        />
+        {/* ছবি ছাড়া কোর্স সাইটে যায় না; শুধু admin-এর খসড়ায় ফাঁকা থাকতে পারে */}
+        {course.imageUrl && (
+          <Image
+            src={course.imageUrl}
+            alt=""
+            fill
+            sizes={imageSizes}
+            className="object-cover"
+          />
+        )}
         <span
           className={cn(
             "absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold",

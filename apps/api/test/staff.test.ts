@@ -381,16 +381,37 @@ describe("looking up users", () => {
     const browser = new TestBrowser(running.url, google);
     const login = await browser.approve({ sub: "r", email: "rahim_1@gmail.com", name: "রহিম উদ্দিন" });
     await browser.finish(login);
+    // The letter "য়" as one character here, and as two in the search.
+    const other = new TestBrowser(running.url, google);
+    await other.finish(
+      await other.approve({ sub: "s", email: "saima@gmail.com", name: "সা\u09dfমা" }),
+    );
     const find = async (search: string) => {
       const path = `/users?search=${encodeURIComponent(search)}`;
       return (await read(boss.browser, path, userListSchema)).users.map(({ name }) => name);
     };
     expect(await find("রহিম")).toEqual(["রহিম উদ্দিন"]);
+    expect(await find("সা\u09af\u09bcমা")).toHaveLength(1);
     expect(await find("RAHIM_")).toEqual(["রহিম উদ্দিন"]);
     // Not a wildcard.
     expect(await find("ra%im")).toEqual([]);
     expect((await boss.browser.fetch("/users?search=a")).status).toBe(400);
+    expect((await boss.browser.fetch("/users")).status).toBe(400);
     expect((await boss.browser.fetch("/users?search=ab%00")).status).toBe(400);
+  });
+
+  it("lists the people with one role", async () => {
+    const [boss, teacher] = [await person("superAdmin"), await person("teacher")];
+    await person("editor");
+    const find = async (query: string) =>
+      (await read(boss.browser, `/users?${query}`, userListSchema)).users;
+    const teachers = await find("role=teacher");
+    expect(teachers.map(({ id }) => id)).toContain(teacher.id);
+    expect(new Set(teachers.map(({ staffRole }) => staffRole))).toEqual(new Set(["teacher"]));
+    const email = encodeURIComponent(teacher.email);
+    expect((await find(`role=teacher&search=${email}`)).map(({ id }) => id)).toEqual([teacher.id]);
+    expect(await find(`role=editor&search=${email}`)).toEqual([]);
+    expect((await boss.browser.fetch("/users?role=student")).status).toBe(400);
   });
 
   it("shows devices, logins and extra device changes", async () => {

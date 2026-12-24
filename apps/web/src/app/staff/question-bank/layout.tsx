@@ -1,10 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { qbNav, type QbNavLink } from "@/components/question-bank/qb-nav";
-import { QbNavList } from "@/components/question-bank/qb-nav-list";
-import { StaffTopbar } from "@/components/question-bank/staff-topbar";
+import { QbIcon } from "@/components/question-bank/qb-icon";
+import { qbNav } from "@/components/question-bank/qb-nav";
 import { NibirMascot } from "@/components/question-bank/nibir-mascot";
 import { QbToastRegion } from "@/components/question-bank/qb-toast";
+import type { StaffNavLink } from "@/components/staff/staff-nav";
+import { StaffNavList } from "@/components/staff/staff-nav-list";
+import { StaffTopbar } from "@/components/staff/staff-topbar";
+import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
+import { getSession } from "@/lib/api/session";
 import { formatNumber } from "@/lib/format";
 import { getMockQbMenuCounts } from "@/lib/mock-data/question-bank";
 import { hasQbPermission, requireStaff } from "@/lib/mock-data/staff";
@@ -23,28 +27,45 @@ export default async function QuestionBankLayout({ children }: { children: React
   const counts = await getMockQbMenuCounts(user);
 
   // Permission না থাকলে menu-তে নেই (spec 2.1); সংখ্যা শুধু অনুমোদন আর ভুলে
-  const nav: QbNavLink[] = qbNav
+  const nav: StaffNavLink[] = qbNav
     .filter((item) => !item.permission || hasQbPermission(user, item.permission))
     .map((item) => {
       const label = t(`nav.${item.key}`);
       const count = item.key === "approvals" ? counts.approvals : item.key === "reports" ? counts.reports : 0;
-      if (count === 0) return { key: item.key, href: item.href, label, countText: null };
-      return {
+      const link = {
         key: item.key,
         href: item.href,
         label,
+        icon: <QbIcon name={item.key} />,
+        // ড্যাশবোর্ড শুধু নিজের page-এ চালু, নইলে প্রশ্নব্যাংকের সব page-এ চালু দেখাত
+        exact: item.key === "dashboard",
+      };
+      if (count === 0) return { ...link, countText: null };
+      return {
+        ...link,
         countText: formatNumber(count, locale),
         ariaLabel: t("navCount", { label, count, countText: formatNumber(count, locale) }),
       };
     });
 
+  const managesCourses = (await getSession())?.user?.staff?.permissions.includes("catalog.manageCourses");
+
   return (
     <>
-      <StaffTopbar user={user} locale={locale} nav={nav} />
+      <StaffTopbar
+        user={user}
+        locale={locale}
+        nav={nav}
+        homeHref={routes.questionBank}
+        title={t("title")}
+        menuTitle={t("menu")}
+        openMenuLabel={t("openMenu")}
+        otherArea={managesCourses ? { href: routes.staffCourses, label: (await getTranslations("Admin"))("title") } : null}
+      />
       <div className="lg:flex">
         <nav aria-label={t("menu")} className="hidden w-[230px] shrink-0 border-r px-3.5 py-5 lg:block print:hidden">
           <div className="sticky top-[93px]">
-            <QbNavList items={nav} />
+            <StaffNavList items={nav} />
           </div>
         </nav>
         {/* Portal-এর মতো (D-195): sidebar-এর পাশে content বাঁয়ে লাগানো, ১১৮০px (২xl-এ ১৪০০px) */}

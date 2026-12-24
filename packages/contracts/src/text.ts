@@ -2,11 +2,15 @@ import { z } from "zod";
 
 // Text that people write. It is always plain text: nothing here is ever shown as HTML.
 
-/** PostgreSQL cannot store the zero character. */
+/**
+ * PostgreSQL cannot store the zero character. Some Bangla letters (such as "য়") can be typed as one character or as two that
+ * look the same. Every text gets the same form (NFC), or a search would miss a name that is there.
+ */
 export const plainText = (min: number, max: number) =>
   z
     .string()
     .trim()
+    .normalize("NFC")
     .min(min)
     .max(max)
     .refine((value) => !value.includes("\0"));

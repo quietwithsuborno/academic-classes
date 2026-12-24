@@ -4,12 +4,12 @@ import { useState } from "react";
 import { MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import type { QbNavLink } from "./qb-nav";
-import { QbNavList } from "./qb-nav-list";
+import type { StaffNavLink } from "./staff-nav";
+import { StaffNavList } from "./staff-nav-list";
 
-// Mobile/tablet-এ প্রশ্নব্যাংকের menu: উপরের বারের ☰ চাপলে বাঁ দিক থেকে sheet, ভেতরে sidebar-এর একই তালিকা।
+// Mobile/tablet-এ staff-এর menu: উপরের বারের ☰ চাপলে বাঁ দিক থেকে sheet, ভেতরে sidebar-এর একই তালিকা।
 // Desktop (lg)-এ ☰ লুকানো, তখন বাঁয়ে sidebar। Staff-এর কাজ মূলত desktop-এ (spec 2.2), তাই নিচের tab bar নেই।
-export function QbMobileMenu({ items, openLabel, title }: { items: QbNavLink[]; openLabel: string; title: string }) {
+export function StaffMobileMenu({ items, openLabel, title }: { items: StaffNavLink[]; openLabel: string; title: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -24,7 +24,7 @@ export function QbMobileMenu({ items, openLabel, title }: { items: QbNavLink[]; 
           <SheetTitle>{title}</SheetTitle>
         </SheetHeader>
         <nav aria-label={title} className="px-4 pb-4">
-          <QbNavList items={items} wrapItem={(node) => <SheetClose asChild>{node}</SheetClose>} />
+          <StaffNavList items={items} wrapItem={(node) => <SheetClose asChild>{node}</SheetClose>} />
         </nav>
       </SheetContent>
     </Sheet>

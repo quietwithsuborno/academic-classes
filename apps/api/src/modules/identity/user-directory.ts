@@ -4,6 +4,7 @@ import type {
   AuditLogQuery,
   UserDetails,
   UserList,
+  UserSearch,
 } from "@academic-classes/contracts/staff";
 import { auditLog, type Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
@@ -46,13 +47,20 @@ export class UserDirectory {
     private readonly devices: RegisteredDevices,
   ) {}
 
-  async search(search: string): Promise<UserList> {
-    const pattern = containing(search);
+  async search({ search, role }: UserSearch): Promise<UserList> {
+    const pattern = search === undefined ? undefined : containing(search);
     const rows = await this.db
       .select(summaryColumns)
       .from(users)
       .innerJoin(userIdentities, currentIdentity)
-      .where(or(ilike(userIdentities.name, pattern), ilike(userIdentities.email, pattern)))
+      .where(
+        and(
+          role ? eq(users.staffRole, role) : undefined,
+          pattern
+            ? or(ilike(userIdentities.name, pattern), ilike(userIdentities.email, pattern))
+            : undefined,
+        ),
+      )
       .orderBy(desc(userIdentities.lastLoginAt), desc(users.id))
       .limit(PAGE_SIZE + 1);
     return { users: rows.slice(0, PAGE_SIZE).map(toText), more: rows.length > PAGE_SIZE };

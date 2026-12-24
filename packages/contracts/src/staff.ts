@@ -26,8 +26,14 @@ export const userSummarySchema = z.object({
 });
 export type UserSummary = z.infer<typeof userSummarySchema>;
 
-/** Query of GET /users: a part of the name or the email address. */
-export const userSearchSchema = z.object({ search: plainText(2, 100) });
+/** Query of GET /users. At least one of the two. */
+export const userSearchSchema = z
+  .object({
+    /** A part of the name or the email address. */
+    search: plainText(2, 100).optional(),
+    role: staffRoleSchema.optional(),
+  })
+  .refine(({ search, role }) => search !== undefined || role !== undefined);
 export type UserSearch = z.infer<typeof userSearchSchema>;
 
 /** The people who logged in last come first. `more` means: search more precisely. */
