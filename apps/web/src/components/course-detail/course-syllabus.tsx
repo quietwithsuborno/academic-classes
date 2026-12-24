@@ -25,8 +25,8 @@ export type SyllabusData = {
       /** "৪২ মিনিট" বা "১ ঘণ্টা ২০ মিনিট · ২টি পার্ট · প্র্যাকটিস এক্সাম আছে"; কিছু না থাকলে null */
       meta: string | null;
       state: LectureState;
-      /** ফ্রি লেকচারের YouTube ID ("ফ্রি দেখো" → popup, P3-7); ভিডিও না থাকলে null — তখন button নেই */
-      freeVideoId: string | null;
+      /** "ফ্রি দেখো" button (→ popup, P3-7); ফ্রি লেকচারেও ভিডিও না থাকলে false */
+      canWatchFree: boolean;
       topics: string[];
     }[];
   }[];
@@ -115,7 +115,6 @@ export function CourseSyllabus({ data }: { data: SyllabusData }) {
                 {chapter.lectures.map((lecture) => {
                   const Icon = stateIcon[lecture.state];
                   const hasTopics = lecture.topics.length > 0;
-                  const freeVideoId = lecture.freeVideoId;
                   const topicsOpen = openLectures.has(lecture.id);
                   const topicsId = `syllabus-topics-${lecture.id}`;
                   const titleBlock = (
@@ -171,15 +170,12 @@ export function CourseSyllabus({ data }: { data: SyllabusData }) {
                         )}
 
                         {/* ফ্রি ভিডিওতে login লাগে: visitor হলে popup আগে login চায় (spec 3.2) */}
-                        {lecture.state === "free" && freeVideoId && (
+                        {lecture.canWatchFree && (
                           <button
                             type="button"
                             aria-haspopup="dialog"
                             onClick={(event) =>
-                              playVideo(
-                                { videoId: freeVideoId, title: lecture.title, requiresLogin: true },
-                                event.currentTarget
-                              )
+                              playVideo({ lectureId: lecture.id, title: lecture.title }, event.currentTarget)
                             }
                             className={actionButton}
                           >

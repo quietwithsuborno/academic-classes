@@ -10,10 +10,14 @@ import { MENTOR_LIST_PAGE_SIZE, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMockMentors } from "@/lib/mock-data/mentors";
+import { getMentors } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 import { filledButton } from "@/components/common/buttons";
 import { EmptyState } from "@/components/common/empty-state";
+import { LoadFailed } from "@/components/common/load-failed";
+
+/** পুরো page-ই API-র ৬০ সেকেন্ডের cache থেকে, তাই ফাঁকা কাঠামো না দেখিয়ে তৈরি page-এর জন্য এক মুহূর্ত অপেক্ষা */
+export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Mentors");
@@ -28,7 +32,8 @@ export default async function MentorsPage() {
   const t = await getTranslations("Mentors");
   const n = (value: number) => formatNumber(value, locale);
 
-  const mentors = getMockMentors();
+  const loaded = await getMentors();
+  const mentors = loaded ?? [];
   // যে বিষয়ে মেন্টর আছেন, প্রথম মেন্টরের ক্রমে
   const subjects = [...new Map(mentors.map((mentor) => [mentor.subjectSlug, localize(mentor.subject, locale)]))].map(
     ([slug, name]) => ({ slug, name })
@@ -43,7 +48,9 @@ export default async function MentorsPage() {
     <>
       <main className="mx-auto max-w-page px-4 pt-6 pb-10 lg:px-6 lg:pt-10 lg:pb-16">
         <h1 className="text-[22px] font-bold lg:text-[30px]">{t("title")}</h1>
-        {mentors.length === 0 ? (
+        {loaded === null ? (
+          <LoadFailed className="mt-6" />
+        ) : mentors.length === 0 ? (
           <EmptyState
             className="mt-6"
             icon={<UsersRoundIcon aria-hidden="true" />}

@@ -2,8 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { buildCourseCards, getGradeNames } from "@/components/course/course-card-data";
 import { HOME_COURSE_LIMIT } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { getMockCourses } from "@/lib/mock-data/courses";
-import { getMockGrades } from "@/lib/mock-data/grades";
+import { getCourses, getGrades } from "@/lib/public-site";
+import { LoadFailed } from "@/components/common/load-failed";
 import { CourseBrowser } from "./course-browser";
 import { ViewAllCoursesLink } from "./view-all-courses-link";
 
@@ -15,9 +15,10 @@ export async function CoursesSection() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Courses");
 
-  const grades = getMockGrades();
+  const [loadedGrades, loadedCourses] = await Promise.all([getGrades(), getCourses()]);
+  const grades = loadedGrades ?? [];
   const gradeNames = getGradeNames(grades, locale);
-  const courses = await buildCourseCards(getMockCourses(), gradeNames, locale);
+  const courses = await buildCourseCards(loadedCourses ?? [], gradeNames, locale);
 
   return (
     <section
@@ -38,25 +39,29 @@ export async function CoursesSection() {
         <ViewAllCoursesLink label={t("viewAll")} />
       </div>
 
-      <CourseBrowser
-        courses={courses}
-        gradeNames={gradeNames}
-        limit={HOME_COURSE_LIMIT}
-        labels={{
-          filterGroup: t("filterGroup"),
-          tabs: { all: t("tabs.all"), free: t("tabs.free"), paid: t("tabs.paid") },
-          details: t("details"),
-          empty: t("empty"),
-          showAllGrades: t("showAllGrades"),
-          viewAll: t("viewAll"),
-          resultCount: Array.from({ length: courses.length + 1 }, (_, count) =>
-            t("resultCount", { count })
-          ),
-          clearGrade: Object.fromEntries(
-            grades.map((grade) => [grade.slug, t("clearGrade", { grade: gradeNames[grade.slug] })])
-          ),
-        }}
-      />
+      {loadedCourses === null ? (
+        <LoadFailed />
+      ) : (
+        <CourseBrowser
+          courses={courses}
+          gradeNames={gradeNames}
+          limit={HOME_COURSE_LIMIT}
+          labels={{
+            filterGroup: t("filterGroup"),
+            tabs: { all: t("tabs.all"), free: t("tabs.free"), paid: t("tabs.paid") },
+            details: t("details"),
+            empty: t("empty"),
+            showAllGrades: t("showAllGrades"),
+            viewAll: t("viewAll"),
+            resultCount: Array.from({ length: courses.length + 1 }, (_, count) =>
+              t("resultCount", { count })
+            ),
+            clearGrade: Object.fromEntries(
+              grades.map((grade) => [grade.slug, t("clearGrade", { grade: gradeNames[grade.slug] })])
+            ),
+          }}
+        />
+      )}
     </section>
   );
 }

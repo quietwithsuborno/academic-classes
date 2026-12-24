@@ -5,6 +5,7 @@
 
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { dayKey } from "@/lib/schedule-format";
+import { getYouTubeId } from "@/lib/youtube";
 import type {
   Course,
   CourseChapter,
@@ -38,8 +39,6 @@ function lecture(
     partCount: options.partCount ?? 1,
     hasPracticeExam: options.hasPracticeExam ?? false,
     isFree: options.isFree ?? false,
-    // ফ্রি লেকচারে নমুনা ভিডিও (P3-7)
-    freeVideoUrl: options.isFree ? SAMPLE_VIDEO_URL : null,
     topics: options.topics ?? [],
   };
 }
@@ -493,6 +492,14 @@ export function getMockCourseDetail(
   if (!course) return null;
   const extra = detailedCourses[slug] ?? buildGenericDetail(course);
   return { course, detail: { courseSlug: slug, ...extra } };
+}
+
+/** ফ্রি লেকচারের ভিডিওর ID (সবার একই নমুনা); অন্য লেকচারে null */
+export function getMockLectureVideo(lectureId: string): string | null {
+  const isFree = getMockCourses().some(({ slug }) =>
+    getMockCourseDetail(slug)?.detail.chapters.some(({ lectures }) => lectures.some((item) => item.id === lectureId && item.isFree))
+  );
+  return isFree ? getYouTubeId(SAMPLE_VIDEO_URL) : null;
 }
 
 /**

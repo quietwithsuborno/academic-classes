@@ -6,7 +6,7 @@
   ],
   "tasks": {
     "build": {
-      "env": ["API_ORIGIN"],
+      "env": ["API_ORIGIN", "STORAGE_PUBLIC_URL"],
       "dependsOn": [
         "^build"
       ],
@@ -24,7 +24,7 @@
       ]
     },
     "dev": {
-      "env": ["API_ORIGIN"],
+      "env": ["API_ORIGIN", "STORAGE_PUBLIC_URL"],
       "dependsOn": [
         "^build"
       ],

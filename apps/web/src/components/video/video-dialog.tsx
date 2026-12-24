@@ -2,25 +2,36 @@
 
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
-import { XIcon } from "lucide-react";
+import { LoaderCircleIcon, XIcon } from "lucide-react";
+import { filledButton } from "@/components/common/buttons";
 import { useLoginDialog } from "@/components/auth/login-dialog";
 import { useLoginIntent } from "@/components/auth/login-intent";
+import { getLectureVideo } from "@/lib/api/lecture-video";
 import { growFromOrigin, shrinkToOrigin } from "@/lib/grow-motion";
 import { YOUTUBE_IFRAME_ALLOW, youTubeEmbedUrl } from "@/lib/youtube";
 
 /** কোন ভিডিও চালাতে হবে; লেখা server-এ চালু ভাষায় তৈরি (D-32) */
 export type VideoRequest = {
-  /** YouTube-এর ১১ অক্ষরের ID (`getYouTubeId`) */
-  videoId: string;
   /** Popup-এর শিরোনাম, যেমন "লেকচার ১ · পদার্থবিজ্ঞানের পরিচয়" */
   title: string;
-  /** ফ্রি লেকচার: login ছাড়া দেখা যায় না (spec 3.2, developer-এর সিদ্ধান্ত); কেনার গাইড: লাগে না */
-  requiresLogin?: boolean;
-};
+} & (
+  | {
+      /** সবার জন্য খোলা ভিডিও (ওভারভিউ, কেনার গাইড): YouTube-এর ১১ অক্ষরের ID (`getYouTubeId`) */
+      videoId: string;
+    }
+  | {
+      /** ফ্রি লেকচার: login ছাড়া দেখা যায় না (spec 3.2), আর কোন ভিডিও তা চাপার পর server থেকে আসে */
+      lectureId: string;
+    }
+);
 
 export type VideoDialogLabels = {
   close: string;
+  /** শুধু যে page-এ লেকচার চলে */
+  lecture?: { loading: string; failed: string; retry: string };
 };
+
+type Source = { state: "ready"; videoIds: string[] } | { state: "loading" } | { state: "failed" };
 
 /** `origin`: যে button চাপা হলো — popup সেখান থেকে বড় হয়, বন্ধে সেখানে ফেরে (D-120) */
 export type OpenVideo = (request: VideoRequest, origin?: HTMLElement | null) => void;
@@ -51,6 +62,9 @@ export function VideoDialogProvider({
   children: ReactNode;
 }) {
   const [request, setRequest] = useState<VideoRequest | null>(null);
+  const [source, setSource] = useState<Source>({ state: "loading" });
+  /** কোন চাওয়াটা এখনকার: popup বন্ধ করে আরেকটা খুললে আগেরটার উত্তর আর বসে না */
+  const latestLoad = useRef(0);
   const openLogin = useLoginDialog();
 
   // Radix নিজে focus ফেরায় শুধু তার নিজের Dialog.Trigger-এ; আমাদের button-গুলো page-এর নানা জায়গায়,
@@ -62,19 +76,37 @@ export function VideoDialogProvider({
   const panelRef = useRef<HTMLDivElement | null>(null);
   const closingRef = useRef(false);
 
+  const loadLecture = async (lectureId: string, title: string) => {
+    const load = ++latestLoad.current;
+    setSource({ state: "loading" });
+    // Internet না থাকলে action নিজেই ব্যর্থ হয়
+    const result = await getLectureVideo(lectureId).catch(() => ({ status: "failed" }) as const);
+    if (load !== latestLoad.current) return;
+    if (result.status === "ok") setSource({ state: "ready", videoIds: result.videoIds });
+    else if (result.status === "failed") setSource({ state: "failed" });
+    else {
+      // Page খোলার পর login-এর মেয়াদ শেষ
+      setRequest(null);
+      openLogin({ type: "video.open", lectureId, title });
+    }
+  };
   const showVideo = (next: VideoRequest, origin?: HTMLElement | null) => {
     originRef.current = origin ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     closingRef.current = false;
     setRequest(next);
+    if ("videoId" in next) {
+      latestLoad.current += 1;
+      setSource({ state: "ready", videoIds: [next.videoId] });
+    } else void loadLecture(next.lectureId, next.title);
   };
   const openVideo: OpenVideo = (next, origin) => {
     // Login popup বন্ধ হলে focus খোলার button-এ ফেরে, তারপর ভিডিও — তাই বন্ধের পরও focus ঠিক জায়গায়
-    if (next.requiresLogin && !isLoggedIn) openLogin({ type: "video.open", videoId: next.videoId, title: next.title });
+    if ("lectureId" in next && !isLoggedIn) openLogin({ type: "video.open", lectureId: next.lectureId, title: next.title });
     else showVideo(next, origin);
   };
   useLoginIntent((intent) => {
     if (intent.type !== "video.open") return false;
-    showVideo({ videoId: intent.videoId, title: intent.title });
+    showVideo({ lectureId: intent.lectureId, title: intent.title });
     return true;
   });
 
@@ -88,6 +120,7 @@ export function VideoDialogProvider({
   const close = () => {
     const panel = panelRef.current;
     if (closingRef.current) return;
+    latestLoad.current += 1;
     if (!panel) {
       setRequest(null);
       return;
@@ -135,13 +168,37 @@ export function VideoDialogProvider({
                 {/* ভিডিওর নিজের কোনো বর্ণনা নেই; screen reader-এর জন্য শিরোনামই যথেষ্ট */}
                 <Dialog.Description className="sr-only">{request.title}</Dialog.Description>
                 <div className="aspect-video overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/10">
-                  <iframe
-                    src={youTubeEmbedUrl(request.videoId)}
-                    title={request.title}
-                    allow={YOUTUBE_IFRAME_ALLOW}
-                    allowFullScreen
-                    className="size-full border-0"
-                  />
+                  {source.state === "ready" ? (
+                    <iframe
+                      src={youTubeEmbedUrl(source.videoIds)}
+                      title={request.title}
+                      allow={YOUTUBE_IFRAME_ALLOW}
+                      allowFullScreen
+                      className="size-full border-0"
+                    />
+                  ) : (
+                    <div role="status" className="flex size-full flex-col items-center justify-center gap-4 px-4 text-center text-white">
+                      {source.state === "loading" ? (
+                        <>
+                          <LoaderCircleIcon aria-hidden="true" className="size-8 animate-spin motion-reduce:animate-none" />
+                          <span className="sr-only">{labels.lecture?.loading}</span>
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-[15px]">{labels.lecture?.failed}</p>
+                          {"lectureId" in request && (
+                            <button
+                              type="button"
+                              onClick={() => void loadLecture(request.lectureId, request.title)}
+                              className={filledButton}
+                            >
+                              {labels.lecture?.retry}
+                            </button>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
               </>
             )}

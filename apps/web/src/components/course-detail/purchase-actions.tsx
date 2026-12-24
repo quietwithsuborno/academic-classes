@@ -17,6 +17,8 @@ export type PurchaseActionsData =
       howToBuyVideo: VideoRequest | null;
       labels: { buyNow: string; addToCart: string; inCart: string; viewCart: string; howToBuy: string };
     }
+  /** Admin-এর নতুন কোর্স, কেনার ব্যবস্থা (ধাপ ৩) আসার আগে */
+  | { kind: "soon"; text: string }
   | { kind: "free"; labels: { freeEnroll: string } }
   | { kind: "pending"; title: string; text: string; statusHref: string; statusLabel: string }
   | { kind: "enrolled"; note: string; startLabel: string; startHref: string };
@@ -30,6 +32,13 @@ export function PurchaseActions({ data }: { data: PurchaseActionsData }) {
   return (
     <div className="flex flex-col gap-3 pt-1">
       {data.kind === "paid" && <PaidActions data={data} />}
+
+      {data.kind === "soon" && (
+        <p className="flex min-h-[52px] items-center justify-center gap-2 rounded-[10px] bg-muted px-4 text-center text-[16px] font-semibold text-muted-foreground">
+          <ClockIcon aria-hidden="true" className="size-5 shrink-0" />
+          {data.text}
+        </p>
+      )}
 
       {/* ফ্রি course (UI-29, DEC-06, D-121): এক চাপে enroll → student; visitor-এ আগে login popup */}
       {data.kind === "free" && <FreeEnrollButton label={data.labels.freeEnroll} />}

@@ -11,6 +11,7 @@ import {
   change,
   chaptersOf,
   complete,
+  contentSave,
   dates,
   details,
   fullCourse,
@@ -22,6 +23,9 @@ import {
   ok,
   otherVideo,
   outline,
+  outlineSave,
+  saveContent,
+  saveOutline,
   staff,
   startCourses,
   subject,
@@ -42,12 +46,6 @@ async function published({ dated = false } = {}) {
   return id;
 }
 
-const contentOf = ({ description, overviewVideoId, features, faqs }: CourseDetails) => ({
-  description,
-  overviewVideo: overviewVideoId,
-  features,
-  faqs,
-});
 const listingOf = ({ title, slug, mentorIds, priceTaka, display, image }: CourseDetails) => ({
   title,
   slug,
@@ -56,16 +54,6 @@ const listingOf = ({ title, slug, mentorIds, priceTaka, display, image }: Course
   display,
   imageFileId: image?.id ?? null,
 });
-/** Reads the versions now and saves when it is called, so two people can start from the same ones. */
-async function contentSave(id: string, fields: object, by = manager) {
-  const course = await details(id);
-  const { content, contentVersion: draftVersion } = course.drafts;
-  const body = { ...(content ?? contentOf(course)), ...fields };
-  const request = { version: course.version, draftVersion, ...body };
-  return () => by.call("PUT", `/staff/courses/${id}/content`, request);
-}
-const saveContent = async (id: string, fields: object, by = manager) =>
-  (await contentSave(id, fields, by))();
 async function saveListing(id: string, fields: object, by = manager) {
   const course = await details(id);
   const { listing, listingVersion: draftVersion } = course.drafts;
@@ -76,40 +64,6 @@ async function saveListing(id: string, fields: object, by = manager) {
     ...body,
   });
 }
-/** The syllabus as the page sends it back. */
-const valueOf = ({ layout, schedule, subjects }: Outline): OutlineDraft => ({
-  layout,
-  schedule,
-  subjects: subjects.map(({ id, subjectId, chapters }) => ({
-    id,
-    subjectId,
-    chapters: chapters.map(({ id, title, lectures }) => ({
-      id,
-      title,
-      lectures: lectures.map((lecture) => ({
-        id: lecture.id,
-        title: lecture.title,
-        isFree: lecture.isFree,
-        opensAt: lecture.opensAtByHand ? lecture.opensAt : null,
-        parts: lecture.parts.map(({ videoId, durationSeconds }) => ({
-          video: videoId,
-          durationSeconds,
-        })),
-        topics: lecture.topics,
-      })),
-    })),
-  })),
-});
-async function outlineSave(id: string, edit: (value: OutlineDraft) => void, by = manager) {
-  const current = await outline(id);
-  const value = valueOf(current);
-  edit(value);
-  const { version, draftVersion } = current;
-  return () =>
-    by.call("PUT", `/staff/courses/${id}/outline`, { version, draftVersion, value });
-}
-const saveOutline = async (id: string, edit: (value: OutlineDraft) => void, by = manager) =>
-  (await outlineSave(id, edit, by))();
 async function shown(id: string) {
   const { version, drafts } = await details(id);
   const syllabus = await outline(id);

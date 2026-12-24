@@ -2,14 +2,17 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { buildCourseCards, getGradeNames } from "@/components/course/course-card-data";
+import { LoadFailed } from "@/components/common/load-failed";
 import { CourseList } from "@/components/course-list/course-list";
 import { BannerSlider } from "@/components/home/banner-slider";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { COURSE_LIST_PAGE_SIZE, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { getMockCourseListBanners } from "@/lib/mock-data/banners";
-import { getMockCourses } from "@/lib/mock-data/courses";
-import { getMockGrades } from "@/lib/mock-data/grades";
+import { getBanners, getCourses, getGrades } from "@/lib/public-site";
+import { cn } from "@/lib/utils";
+
+/** পুরো page-ই API-র ৬০ সেকেন্ডের cache থেকে, তাই ফাঁকা কাঠামো না দেখিয়ে তৈরি page-এর জন্য এক মুহূর্ত অপেক্ষা */
+export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("CourseList");
@@ -26,17 +29,21 @@ export default async function CourseListPage() {
   const tc = await getTranslations("Courses");
   const th = await getTranslations("Hero");
 
-  const banners = getMockCourseListBanners();
-  const grades = getMockGrades();
+  const [banners, loadedGrades, loadedCourses] = await Promise.all([
+    getBanners("courseList", locale),
+    getGrades(),
+    getCourses(),
+  ]);
+  const grades = loadedGrades ?? [];
   const gradeNames = getGradeNames(grades, locale);
-  const courses = await buildCourseCards(getMockCourses(), gradeNames, locale);
+  const courses = await buildCourseCards(loadedCourses ?? [], gradeNames, locale);
 
   return (
     <>
       <main>
         {/* ---------- উপরের অংশ: শুধু banner (spec 4.3 #2, Client 17 Nov) ---------- */}
         <section aria-labelledby="course-list-title" className="bg-muted">
-          <div className="mx-auto max-w-page px-4 pt-4 pb-5 lg:px-6 lg:py-6">
+          <div className={cn("mx-auto max-w-page", banners.length > 0 && "px-4 pt-4 pb-5 lg:px-6 lg:py-6")}>
             <h1 id="course-list-title" className="sr-only">
               {t("pageTitle")}
             </h1>
@@ -65,28 +72,32 @@ export default async function CourseListPage() {
         >
           {/* CourseList URL পড়ে (useSearchParams); Next.js চায় এমন component Suspense-এর ভেতরে থাকুক।
               এই page প্রতি request-এ render হয় (D-09), তাই server-এর HTML-এ তালিকা পুরোটাই আসে। */}
-          <Suspense>
-            <CourseList
-              courses={courses}
-              pageSize={COURSE_LIST_PAGE_SIZE}
-              grades={grades.map((grade) => ({ slug: grade.slug, name: gradeNames[grade.slug] }))}
-              labels={{
-                gradeGroup: t("gradeGroup"),
-                allGrades: t("allGrades"),
-                priceGroup: tc("filterGroup"),
-                tabs: { all: tc("tabs.all"), free: tc("tabs.free"), paid: tc("tabs.paid") },
-                details: tc("details"),
-                empty: t("empty"),
-                reset: t("reset"),
-                loadMore: t("loadMore"),
-                share: t("share"),
-                copied: t("copied"),
-                count: Array.from({ length: courses.length + 1 }, (_, count) =>
-                  t("count", { count })
-                ),
-              }}
-            />
-          </Suspense>
+          {loadedCourses === null ? (
+            <LoadFailed />
+          ) : (
+            <Suspense>
+              <CourseList
+                courses={courses}
+                pageSize={COURSE_LIST_PAGE_SIZE}
+                grades={grades.map((grade) => ({ slug: grade.slug, name: gradeNames[grade.slug] }))}
+                labels={{
+                  gradeGroup: t("gradeGroup"),
+                  allGrades: t("allGrades"),
+                  priceGroup: tc("filterGroup"),
+                  tabs: { all: tc("tabs.all"), free: tc("tabs.free"), paid: tc("tabs.paid") },
+                  details: tc("details"),
+                  empty: t("empty"),
+                  reset: t("reset"),
+                  loadMore: t("loadMore"),
+                  share: t("share"),
+                  copied: t("copied"),
+                  count: Array.from({ length: courses.length + 1 }, (_, count) =>
+                    t("count", { count })
+                  ),
+                }}
+              />
+            </Suspense>
+          )}
         </section>
       </main>
       {/* ভাসমান WhatsApp + mobile-এর ৩ button: home-এর মতো, তবে প্রথমবার scroll করলেই (L-B08, D-71) */}

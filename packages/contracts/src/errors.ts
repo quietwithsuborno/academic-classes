@@ -23,6 +23,8 @@ export const errorCodes = [
   "COURSE_NOT_READY",
   /** A change of class leaves out a subject of the course. */
   "SUBJECTS_UNDECIDED",
+  /** A paid lecture of a course this person does not have. */
+  "LECTURE_LOCKED",
   /** The waiting changes hold something a Teacher may not put on the site. */
   "NEEDS_ADMIN",
   /** No such video or playlist, or it is private. */

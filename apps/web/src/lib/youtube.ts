@@ -26,9 +26,11 @@ export function getYouTubeId(url: string | null | undefined): string | null {
  * Embed-এর URL। `youtube-nocookie.com`: ভিডিও চালু না করা পর্যন্ত YouTube cookie বসায় না।
  * `autoplay=1`: user চাপার পরেই iframe বসে, তাই সাথে সাথে চালু (কিছু iPhone-এ আবার চাপতে হতে পারে, C-B12)।
  * `rel=0`: শেষে শুধু একই channel-এর ভিডিও; `playsinline=1`: iPhone-এ পুরো screen-এ লাফ না দিয়ে জায়গাতেই চলে।
+ * কয়েকটা ID দিলে (কয়েক পার্টের লেকচার) একটার পর একটা চলে।
  */
-export function youTubeEmbedUrl(id: string): string {
+export function youTubeEmbedUrl([id, ...next]: string[]): string {
   const params = new URLSearchParams({ autoplay: "1", rel: "0", playsinline: "1" });
+  if (next.length > 0) params.set("playlist", next.join(","));
   return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
 }
 

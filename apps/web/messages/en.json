@@ -220,7 +220,10 @@
       "overviewPlay": "Play the course overview video",
       "overviewTitle": "{title} — overview video",
       "howToBuyTitle": "How to buy — video guide",
-      "close": "Close"
+      "close": "Close",
+      "loading": "Loading the video",
+      "failed": "The video can't be loaded right now. Please try again in a moment.",
+      "retry": "Try again"
     },
     "inCart": "In your cart",
     "viewCart": "View cart",
@@ -229,7 +232,8 @@
     "continueClass": "Continue class",
     "paymentPendingTitle": "Payment under review",
     "paymentPendingText": "We are checking your payment. The course usually unlocks within {hours} hours.",
-    "paymentStatus": "See payment status"
+    "paymentStatus": "See payment status",
+    "buySoon": "You can buy this course soon"
   },
   "Login": {
     "title": "Welcome!",
@@ -387,6 +391,11 @@
     "description": "The link is wrong, or this page isn't ready yet.",
     "home": "Go to home",
     "courses": "Browse courses"
+  },
+  "LoadFailed": {
+    "title": "This can't be loaded right now",
+    "text": "Please try again in a moment.",
+    "retry": "Try again"
   },
   "Portal": {
     "studentMenu": "Student menu",

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BookOpenIcon, CheckIcon, ChevronLeftIcon, ClockIcon, GraduationCapIcon, PlayCircleIcon } from "lucide-react";
 import { buildCourseCards, getGradeNames } from "@/components/course/course-card-data";
@@ -16,15 +17,20 @@ import { VideoButton, VideoDialogProvider } from "@/components/video/video-dialo
 import { MORE_MENTORS_LIMIT, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
+import { currentYear } from "@/lib/schedule-format";
 import { localize } from "@/lib/localized";
 import { getMockAuth } from "@/lib/mock-data/auth";
 import { getMockCourseAccess } from "@/lib/mock-data/course-access";
-import { getMockCourseDetail } from "@/lib/mock-data/course-details";
-import { getMockCourses } from "@/lib/mock-data/courses";
-import { getMockGrades } from "@/lib/mock-data/grades";
-import { getMockMentor, getMockMentors } from "@/lib/mock-data/mentors";
+import { getCoursesOfMentor, getGrades, getMentor, getMentors } from "@/lib/public-site";
 import { getYouTubeId } from "@/lib/youtube";
 import { outlineButton } from "@/components/common/buttons";
+import { LoadFailed } from "@/components/common/load-failed";
+
+/**
+ * ঠিকানা আসলে আছে কি না জেনে তবে উত্তর পাঠানো হয় (আসল 404 আর redirect), তাই আগেভাগে ফাঁকা কাঠামো পাঠানো যায় না।
+ * তথ্য ৬০ সেকেন্ডের cache থেকে আসে, অপেক্ষা সামান্য।
+ */
+export const instant = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,10 +44,12 @@ async function getLocaleSafe() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const mentor = getMockMentor(slug);
+  const mentor = await getMentor(slug);
   // Page-এর লেখা পাঠানো শুরুর আগে, তাই browser আসল 404 status পায় (P-03-এর মতো)
-  if (!mentor) notFound();
-  return { title: `${localize(mentor.name, await getLocaleSafe())} | ${siteConfig.name}` };
+  if (mentor.state === "missing") notFound();
+  // noindex না: নইলে API কয়েক মিনিট বন্ধ থাকলে Google আসল page-টা বাদ দিত
+  if (mentor.state === "failed") return { title: siteConfig.name };
+  return { title: `${localize(mentor.data.name, await getLocaleSafe())} | ${siteConfig.name}` };
 }
 
 // P-12 মেন্টরের বিস্তারিত (spec 27, CR-07; canvas 07–18)। ধূসর পটভূমিতে ছবি আর পরিচয়, তারপর যোগ্যতা ও
@@ -60,8 +68,17 @@ export default function MentorDetailPage({ params }: Props) {
 
 async function MentorDetailContent({ params }: Props) {
   const { slug } = await params;
-  const mentor = getMockMentor(slug);
-  if (!mentor) notFound();
+  const loaded = await getMentor(slug);
+  if (loaded.state === "missing") notFound();
+  if (loaded.state === "failed")
+    return (
+      <main className="mx-auto max-w-page px-4 py-10 lg:px-6 lg:py-16">
+        <LoadFailed />
+      </main>
+    );
+  const mentor = loaded.data;
+  await connection(); // অভিজ্ঞতার বছর এখনকার সাল থেকে গোনা (cacheComponents)
+  const years = mentor.teachingSince ? currentYear() - mentor.teachingSince : mentor.yearsExperience;
 
   const locale = await getLocaleSafe();
   const t = await getTranslations("MentorDetail");
@@ -71,11 +88,12 @@ async function MentorDetailContent({ params }: Props) {
   const name = localize(mentor.name, locale);
 
   // যে কোর্সে পড়ান: কোর্সের মেন্টর-তালিকা থেকে (Teacher account-এর সাথে যুক্ত ধরা, UI-24)
-  const courses = getMockCourses().filter((course) => getMockCourseDetail(course.slug)?.detail.mentorSlugs.includes(mentor.slug));
-  const cards = await buildCourseCards(courses, getGradeNames(getMockGrades(), locale), locale);
+  const [loadedCourses, grades, mentors] = await Promise.all([getCoursesOfMentor(mentor), getGrades(), getMentors()]);
+  const courses = loadedCourses ?? [];
+  const cards = await buildCourseCards(courses, getGradeNames(grades ?? [], locale), locale);
   const enrolled = await Promise.all(courses.map(async (course) => (await getMockCourseAccess(course.slug)).enrolled));
 
-  const moreMentors = getMockMentors()
+  const moreMentors = (mentors ?? [])
     .filter((item) => item.slug !== mentor.slug)
     .slice(0, MORE_MENTORS_LIMIT);
 
@@ -90,8 +108,8 @@ async function MentorDetailContent({ params }: Props) {
 
   const chips = [
     { key: "university", icon: GraduationCapIcon, text: localize(mentor.university, locale) },
-    mentor.yearsExperience
-      ? { key: "years", icon: ClockIcon, text: t("years", { count: n(mentor.yearsExperience) }) }
+    years
+      ? { key: "years", icon: ClockIcon, text: t("years", { count: n(years) }) }
       : null,
     courses.length > 0 ? { key: "courses", icon: BookOpenIcon, text: t("courseCount", { count: n(courses.length) }) } : null,
   ].filter((item) => item !== null);
@@ -202,7 +220,9 @@ async function MentorDetailContent({ params }: Props) {
             <h2 id="mentor-courses" className={sectionTitle}>
               {t("courses")}
             </h2>
-            {cards.length > 0 ? (
+            {loadedCourses === null ? (
+              <LoadFailed className="mt-4" />
+            ) : cards.length > 0 ? (
               <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
                 {cards.map((card, index) => (
                   <li key={card.id} className="flex">

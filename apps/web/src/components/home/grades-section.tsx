@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getMockGrades } from "@/lib/mock-data/grades";
+import { getGrades } from "@/lib/public-site";
 import { GradeCard } from "./grade-card";
 
 // "তোমার শ্রেণি বেছে নাও" (Spec section 6, B-08)।
@@ -11,9 +11,9 @@ export async function GradesSection() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Grades");
-  const grades = getMockGrades();
+  const grades = await getGrades();
 
-  if (grades.length === 0) return null;
+  if (!grades || grades.length === 0) return null;
 
   return (
     <section

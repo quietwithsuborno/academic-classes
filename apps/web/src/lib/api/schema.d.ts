@@ -612,6 +612,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/grades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicCoursesController_grades"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicCoursesController_courses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicCoursesController_course"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{slug}/syllabus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSyllabusController_syllabus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/course-totals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSyllabusController_totals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lectures/{id}/video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSyllabusController_video"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/courses/{id}/copy": {
         parameters: {
             query?: never;
@@ -916,6 +1012,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSiteController_site"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSiteController_mentors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentors/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSiteController_mentor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/policies/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSiteController_policy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -923,7 +1083,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
+                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "LECTURE_LOCKED" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
                 requestId: string;
                 fields?: {
                     path: string;
@@ -3067,6 +3227,324 @@ export interface operations {
             };
         };
     };
+    PublicCoursesController_grades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        grades: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            description: {
+                                bn: string;
+                                en?: string;
+                            };
+                            icon: {
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
+                            /** @enum {string} */
+                            institution: "school" | "college";
+                            hasGroups: boolean;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicCoursesController_courses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            grade: {
+                                slug: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            };
+                            priceTaka: number;
+                            image: {
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            };
+                            mentorIds: string[];
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicCoursesController_course: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        title: {
+                            bn: string;
+                            en?: string;
+                        };
+                        grade: {
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                        };
+                        priceTaka: number;
+                        image: {
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        };
+                        mentorIds: string[];
+                        description: {
+                            bn: string;
+                            en?: string;
+                        };
+                        overviewVideoId: string | null;
+                        features: {
+                            bn: string;
+                            en?: string;
+                        }[];
+                        faqs: {
+                            question: {
+                                bn: string;
+                                en?: string;
+                            };
+                            answer: {
+                                bn: string;
+                                en?: string;
+                            };
+                        }[];
+                        display: {
+                            showGradeTag?: boolean;
+                            showPriceBadge?: boolean;
+                            showFeatures?: boolean;
+                            showLectureCount?: boolean;
+                            showRating?: boolean;
+                            showEnrolledCount?: boolean;
+                            showMentors?: boolean;
+                            showFaqs?: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSyllabusController_syllabus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        layout: 1 | 2 | 3 | 4;
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            chapters: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                lectures: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    isFree: boolean;
+                                    /** Format: date-time */
+                                    opensAt: string | null;
+                                    parts: number;
+                                    durationSeconds: number | null;
+                                    topics: {
+                                        bn: string;
+                                        en?: string;
+                                    }[];
+                                }[];
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSyllabusController_totals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            courseId: string;
+                            layout: 1 | 2 | 3 | 4;
+                            lectures: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSyllabusController_video: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        videoIds: string[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     SyllabusController_copy: {
         parameters: {
             query?: never;
@@ -4039,6 +4517,257 @@ export interface operations {
                         videoId: string;
                         title: string;
                         durationSeconds: number | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSiteController_site: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        hero: {
+                            eyebrow: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            highlight: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            subtitle: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                        } | null;
+                        banners: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            placement: "home" | "courseList";
+                            image: {
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            };
+                            /** Format: uuid */
+                            courseId: string | null;
+                            alt: string | null;
+                            href: string | null;
+                        }[];
+                        faqs: {
+                            /** Format: uuid */
+                            id: string;
+                            question: {
+                                bn: string;
+                                en?: string;
+                            };
+                            answer: {
+                                bn: string;
+                                en?: string;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSiteController_mentors: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mentors: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            subject: {
+                                slug: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            photo: {
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSiteController_mentor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        name: {
+                            bn: string;
+                            en?: string;
+                        };
+                        subject: {
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                        };
+                        university: {
+                            bn: string;
+                            en?: string;
+                        };
+                        photo: {
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        };
+                        bio: {
+                            bn: string;
+                            en?: string;
+                        } | null;
+                        teachingSince: number | null;
+                        introVideoId: string | null;
+                        facebookUrl: string | null;
+                        youtubeUrl: string | null;
+                        education: {
+                            bn: string;
+                            en?: string;
+                        }[];
+                        experience: {
+                            bn: string;
+                            en?: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSiteController_policy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: "privacy" | "refund" | "terms";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: date-time */
+                        updatedAt: string;
+                        summary: {
+                            bn: string;
+                            en?: string;
+                        }[];
+                        sections: {
+                            id: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            points: {
+                                bn: string;
+                                en?: string;
+                                /** @enum {string} */
+                                linkTo?: "privacy" | "refund" | "terms";
+                            }[];
+                        }[];
                     };
                 };
             };

@@ -24,6 +24,10 @@
       "types": "./dist/learning.d.ts",
       "default": "./dist/learning.js"
     },
+    "./public": {
+      "types": "./dist/public.d.ts",
+      "default": "./dist/public.js"
+    },
     "./question-bank": {
       "types": "./dist/question-bank.d.ts",
       "default": "./dist/question-bank.js"

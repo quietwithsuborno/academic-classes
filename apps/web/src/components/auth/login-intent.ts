@@ -10,7 +10,7 @@ export type LoginIntent =
   | { type: "cart.add"; courseSlug: string }
   | { type: "cart.buy"; courseSlug: string; path: string }
   | { type: "course.enrollFree"; courseSlug: string }
-  | { type: "video.open"; videoId: string; title: string }
+  | { type: "video.open"; lectureId: string; title: string }
   | { type: "goTo"; path: string }
   /** শুধু একই page-এ থাকা */
   | { type: "stay" };
@@ -53,7 +53,7 @@ function isLoginIntent(value: unknown): value is LoginIntent {
     case "cart.buy":
       return isText("courseSlug") && isPath();
     case "video.open":
-      return isText("videoId") && isText("title");
+      return isText("lectureId") && isText("title");
     case "goTo":
       return isPath();
     case "stay":

@@ -22,7 +22,6 @@ const archived = (id: string, recordedYear: number, title: LocalizedText, durati
   partCount: 1,
   hasPracticeExam: false,
   isFree: false,
-  freeVideoUrl: null,
   topics: [],
 });
 

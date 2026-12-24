@@ -23,8 +23,8 @@ type RoutineDay = {
 
 /** রুটিনের সব লেখা server-এ চালু ভাষায় আর আজকের হিসাবে তৈরি (D-32, D-94) */
 export type RoutineData = {
-  /** "আপডেট: ২ ডিসেম্বর, রাত ৯:৩০" */
-  updatedText: string;
+  /** "আপডেট: ২ ডিসেম্বর, রাত ৯:৩০"; জানা না থাকলে null */
+  updatedText: string | null;
   /** ৭ দিনের মধ্যে বদল হলে নোটিশ, নইলে null */
   notice: string | null;
   pdf: { href: string; label: string; text: string } | null;
@@ -87,7 +87,7 @@ export function CourseRoutineView({ data, heading }: { data: RoutineData; headin
       <div className="flex items-start justify-between gap-2.5">
         <div>
           <h2 className="text-[22px] font-bold lg:text-[26px]">{heading}</h2>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">{data.updatedText}</p>
+          {data.updatedText && <p className="mt-0.5 text-[13px] text-muted-foreground">{data.updatedText}</p>}
         </div>
         {data.pdf && (
           <a

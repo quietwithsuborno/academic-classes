@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
-import { buildCourseCards, getGradeNames } from "@/components/course/course-card-data";
+import { LoadFailed } from "@/components/common/load-failed";
+import { buildCourseCards, getGradeName, getGradeNames } from "@/components/course/course-card-data";
 import { CourseDescription } from "@/components/course-detail/course-description";
 import { CourseFloatingDock } from "@/components/course-detail/course-floating-dock";
 import { CoursePurchaseProvider } from "@/components/course-detail/course-purchase-state";
@@ -29,14 +30,18 @@ import { formatTimeAgo } from "@/lib/time-ago";
 import { getYouTubeId } from "@/lib/youtube";
 import { getMockAuth } from "@/lib/mock-data/auth";
 import { getMockCourseAccess } from "@/lib/mock-data/course-access";
-import { getMockCourseDetail, getMockCourseRoutine, getMockRelatedCourses } from "@/lib/mock-data/course-details";
-import { getMockGrades } from "@/lib/mock-data/grades";
-import { getMockMentors } from "@/lib/mock-data/mentors";
 import { getMockMyReview } from "@/lib/mock-data/reviews";
+import { canBuy, getCoursePage, getGrades, getMentors, getRelatedCourses, showsReviews } from "@/lib/public-site";
 import { hideContacts } from "@/lib/review-text";
 import { getReviewLabels, ReviewStars } from "@/components/review/review-data";
 import { ReviewManager } from "@/components/review/review-manager";
 import type { CourseRoutine } from "@/lib/types";
+
+/**
+ * ঠিকানা আসলে আছে কি না জেনে তবে উত্তর পাঠানো হয় (আসল 404 আর redirect), তাই আগেভাগে ফাঁকা কাঠামো পাঠানো যায় না।
+ * তথ্য ৬০ সেকেন্ডের cache থেকে আসে, অপেক্ষা সামান্য।
+ */
+export const instant = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,6 +52,18 @@ function getInitial(name: string): string {
   return first.done ? "" : first.value.segment;
 }
 
+/**
+ * নেই এমন কোর্সে 404, আর কোর্সের পুরোনো ঠিকানায় এলে এখনকারটায়। Redirect স্থায়ী (308) না: Admin আগের ঠিকানা ফিরিয়ে
+ * আনলে browser মনে রাখা দুটো redirect-এ ঘুরতে থাকত। API-র উত্তর না এলে null।
+ */
+async function loadCourse(slug: string) {
+  const loaded = await getCoursePage(slug);
+  if (loaded.state === "failed") return null;
+  if (loaded.state === "missing") notFound();
+  if (loaded.data.course.slug !== slug) redirect(routes.courseDetail(loaded.data.course.slug));
+  return loaded.data;
+}
+
 async function getLocaleSafe() {
   const rawLocale = await getLocale();
   return isLocale(rawLocale) ? rawLocale : defaultLocale;
@@ -54,10 +71,11 @@ async function getLocaleSafe() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const data = getMockCourseDetail(slug);
-  // Metadata page-এর লেখা পাঠানো শুরুর আগেই তৈরি হয়, তাই এখানে notFound() দিলে
-  // browser আসল 404 status পায় (page-এর ভেতরের notFound() Suspense-এর পরে চলে)।
-  if (!data) notFound();
+  // Metadata page-এর লেখা পাঠানো শুরুর আগেই তৈরি হয়, তাই এখানে notFound() বা redirect() দিলে
+  // browser আসল status পায় (page-এর ভেতরেরটা Suspense-এর পরে চলে)।
+  const data = await loadCourse(slug);
+  // noindex না: নইলে API কয়েক মিনিট বন্ধ থাকলে Google আসল page-টা বাদ দিত
+  if (!data) return { title: siteConfig.name };
   const locale = await getLocaleSafe();
   return { title: `${localize(data.course.title, locale)} | ${siteConfig.name}` };
 }
@@ -91,14 +109,24 @@ function CourseDetailSkeleton() {
 
 async function CourseDetailContent({ params }: Props) {
   const { slug } = await params;
-  const data = getMockCourseDetail(slug);
-  if (!data) notFound();
-  const { course, detail } = data;
+  const data = await loadCourse(slug);
+  if (!data)
+    return (
+      <main className="mx-auto max-w-page px-4 py-10 lg:px-6 lg:py-16">
+        <LoadFailed />
+      </main>
+    );
+  const { course, detail, syllabusFailed } = data;
 
   // এরপরের কয়েকটা হিসাব এখনকার সময় পড়ে (রিভিউর "কত দিন আগে", রুটিন)। connection() Next.js-কে
   // জানায় page প্রতি request-এ তৈরি হবে; সময় পড়ার আগেই ডাকতে হয় (cacheComponents, D-93, D-96)।
   await connection();
-  const routine = getMockCourseRoutine(detail);
+  const routine = data.getRoutine();
+  const [grades, allMentors, related] = await Promise.all([
+    getGrades(),
+    getMentors(),
+    getRelatedCourses(course, courseDetailSettings.relatedCourseLimit),
+  ]);
 
   const locale = await getLocaleSafe();
   const t = await getTranslations("CourseDetail");
@@ -107,7 +135,7 @@ async function CourseDetailContent({ params }: Props) {
 
   const title = localize(course.title, locale);
   const description = localize(detail.description, locale);
-  const gradeNames = getGradeNames(getMockGrades(), locale);
+  const gradeNames = getGradeNames(grades ?? [], locale);
   const isFree = course.price === 0;
 
   // কেনার card-এর কোন অংশ দেখাবে: course-এর নিজের setting, না থাকলে সাধারণ setting (Admin, D-91)
@@ -123,7 +151,7 @@ async function CourseDetailContent({ params }: Props) {
   // Login করা (user বা student, D-115) হলেই কিনতে/cart-এ নিতে পারে
   const isLoggedIn = auth.status !== "visitor";
   const access = await getMockCourseAccess(course.slug);
-  const purchaseState = access.enrolled ? "enrolled" : access.paymentPending ? "pending" : isFree ? "free" : "paid";
+  const purchaseState = access.enrolled ? "enrolled" : access.paymentPending ? "pending" : !canBuy(course.slug) ? "soon" : isFree ? "free" : "paid";
   // শুরু করা থাকলে "ক্লাস চালিয়ে যাও" → D-09, শেষ দেখা লেকচার নিয়ে
   const startLabelKey = access.watchedLectureIds.length > 0 ? "continueClass" : "startClass";
 
@@ -138,7 +166,9 @@ async function CourseDetailContent({ params }: Props) {
             statusHref: openQuestionConfig.paymentStatusHref,
             statusLabel: t("paymentStatus"),
           }
-        : purchaseState === "free"
+        : purchaseState === "soon"
+          ? { kind: "soon", text: t("buySoon") }
+          : purchaseState === "free"
           ? { kind: "free", labels: { freeEnroll: t("freeEnroll") } }
           : {
               kind: "paid",
@@ -160,10 +190,10 @@ async function CourseDetailContent({ params }: Props) {
     overviewVideo: overviewVideoId
       ? { videoId: overviewVideoId, title: t("video.overviewTitle", { title }), playLabel: t("video.overviewPlay") }
       : null,
-    gradeName: display.showGradeTag ? (gradeNames[course.gradeSlug] ?? course.gradeSlug) : null,
+    gradeName: display.showGradeTag ? getGradeName(course, gradeNames, locale) : null,
     isFree,
     badgeText: display.showPriceBadge ? (isFree ? tc("badgeFree") : tc("badgePaid")) : null,
-    deliveryText: display.showDeliveryType ? t(`delivery.${detail.deliveryType}`) : null,
+    deliveryText: display.showDeliveryType && !syllabusFailed ? t(`delivery.${detail.deliveryType}`) : null,
     rating:
       display.showRating && detail.reviewCount > 0
         ? {
@@ -176,7 +206,7 @@ async function CourseDetailContent({ params }: Props) {
           }
         : null,
     priceText: isFree ? tc("priceFree") : formatPrice(course.price, locale),
-    enrolledText: display.showEnrolledCount ? tc("enrolled", { count: course.enrolledCount }) : null,
+    enrolledText: display.showEnrolledCount && course.enrolledCount > 0 ? tc("enrolled", { count: course.enrolledCount }) : null,
     featuresTitle: t("featuresTitle"),
     features: display.showFeatures ? detail.features.map((feature) => localize(feature, locale)) : [],
     actions,
@@ -186,7 +216,7 @@ async function CourseDetailContent({ params }: Props) {
   // ---------- সিলেবাস (C-B14) ----------
   const watched = new Set(access.watchedLectureIds);
   const lectureTotal = detail.chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0);
-  const showLectureCount = courseDetailSettings.showLectureCount;
+  const showLectureCount = display.showLectureCount;
 
   /** ৯৫ → "১ ঘণ্টা ৩৫ মিনিট", ৪২ → "৪২ মিনিট" */
   const duration = (minutes: number) => {
@@ -239,7 +269,7 @@ async function CourseDetailContent({ params }: Props) {
           }),
           meta: meta.length > 0 ? meta.join(" · ") : null,
           state,
-          freeVideoId: state === "free" ? getYouTubeId(lecture.freeVideoUrl) : null,
+          canWatchFree: state === "free" && lecture.partCount > 0,
           topics: lecture.topics.map((topic) => localize(topic, locale)),
         };
       }),
@@ -266,16 +296,16 @@ async function CourseDetailContent({ params }: Props) {
   // "ফ্রি ক্লাস দেখো" = সিলেবাসের প্রথম ফ্রি লেকচার, একই popup-এ (C-B05); visitor-এ আগে login-এর বার্তা
   const firstFreeLecture = syllabus.chapters
     .flatMap((chapter) => chapter.lectures)
-    .find((lecture) => lecture.freeVideoId !== null);
+    .find((lecture) => lecture.canWatchFree);
   const freeClassAction: FloatingDockAction[] =
-    firstFreeLecture?.freeVideoId
+    firstFreeLecture
       ? [
           {
             key: "freeClass",
             href: null,
             emphasis: "outline",
             label: tq("freeClass"),
-            video: { videoId: firstFreeLecture.freeVideoId, title: firstFreeLecture.title, requiresLogin: true },
+            video: { lectureId: firstFreeLecture.id, title: firstFreeLecture.title },
           },
         ]
       : [];
@@ -301,7 +331,9 @@ async function CourseDetailContent({ params }: Props) {
             { key: "paymentStatus", href: openQuestionConfig.paymentStatusHref, emphasis: "primary", label: tq("paymentStatus") },
             ...dashboardActions,
           ]
-        : purchaseState === "free"
+        : purchaseState === "soon"
+          ? [{ key: "courses", href: routes.courses, emphasis: "primary", label: tq("courses") }, ...freeClassAction]
+          : purchaseState === "free"
           ? [
               // চাপলে enroll (visitor-এ আগে login) — কাজটা `CourseFloatingDock` বসায় (D-121)
               { key: "freeEnroll", href: null, emphasis: "primary", label: tq("freeEnroll") },
@@ -322,9 +354,8 @@ async function CourseDetailContent({ params }: Props) {
       : null;
 
   // ---------- মেন্টর (C-B15) ----------
-  const allMentors = getMockMentors();
   const mentors = detail.mentorSlugs
-    .map((mentorSlug) => allMentors.find((mentor) => mentor.slug === mentorSlug))
+    .map((mentorSlug) => allMentors?.find((mentor) => mentor.slug === mentorSlug))
     .filter((mentor) => mentor !== undefined)
     .map((mentor) => ({
       id: mentor.id,
@@ -445,10 +476,10 @@ async function CourseDetailContent({ params }: Props) {
     };
 
     return {
-      updatedText: t("routine.updated", { date: formatDateTime(routine.updatedAt, locale) }),
+      updatedText: routine.updatedAt && t("routine.updated", { date: formatDateTime(routine.updatedAt, locale) }),
       // ৭ দিনের মধ্যে বদল হলে নোটিশ (C-B16)
       notice:
-        daysAgo(routine.updatedAt) < 7
+        routine.updatedAt && daysAgo(routine.updatedAt) < 7
           ? t("routine.notice", { date: formatWeekdayDate(routine.updatedAt, locale) })
           : null,
       pdf: routine.pdfUrl ? { href: routine.pdfUrl, label: t("routine.pdfLabel"), text: t("routine.pdf") } : null,
@@ -464,11 +495,7 @@ async function CourseDetailContent({ params }: Props) {
   const routineData = routine ? buildRoutineData(routine) : null;
 
   // ---------- এই শ্রেণির আরো কোর্স আর সাধারণ জিজ্ঞাসা (P3-6) ----------
-  const relatedCourses = await buildCourseCards(
-    getMockRelatedCourses(course, courseDetailSettings.relatedCourseLimit),
-    gradeNames,
-    locale
-  );
+  const relatedCourses = await buildCourseCards(related, gradeNames, locale);
   const faqItems = [...detail.faqs]
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((faq) => ({
@@ -500,7 +527,9 @@ async function CourseDetailContent({ params }: Props) {
       content: (
         <>
           {panelTitle(t("syllabusTitle"))}
-          {detail.chapters.length > 0 ? (
+          {syllabusFailed ? (
+            <LoadFailed className="mt-2" />
+          ) : detail.chapters.length > 0 ? (
             <CourseSyllabus data={syllabus} />
           ) : (
             <p className="text-sm text-muted-foreground">{t("syllabus.empty")}</p>
@@ -541,22 +570,26 @@ async function CourseDetailContent({ params }: Props) {
           },
         ]
       : []),
-    {
-      id: "reviews",
-      label: t("tabs.reviews"),
-      content: (
-        <>
-          {panelTitle(t("reviewsTitle"))}
-          {reviewCount > 0 && (detail.reviews.length > 0 || myReview) ? (
-            <div className="mt-2">
-              <CourseReviews data={reviewsData} mine={myReviewNode} />
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t("reviews.empty")}</p>
-          )}
-        </>
-      ),
-    },
+    ...(showsReviews()
+      ? [
+          {
+            id: "reviews" as const,
+            label: t("tabs.reviews"),
+            content: (
+              <>
+                {panelTitle(t("reviewsTitle"))}
+                {reviewCount > 0 && (detail.reviews.length > 0 || myReview) ? (
+                  <div className="mt-2">
+                    <CourseReviews data={reviewsData} mine={myReviewNode} />
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">{t("reviews.empty")}</p>
+                )}
+              </>
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -566,6 +599,7 @@ async function CourseDetailContent({ params }: Props) {
       isLoggedIn={isLoggedIn}
       labels={{
         close: t("video.close"),
+        lecture: { loading: t("video.loading"), failed: t("video.failed"), retry: t("video.retry") },
       }}
     >
       <CoursePurchaseProvider courseSlug={course.slug} initialInCart={access.inCart} isLoggedIn={isLoggedIn}>

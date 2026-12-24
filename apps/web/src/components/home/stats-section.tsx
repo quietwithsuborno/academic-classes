@@ -9,7 +9,8 @@ import {
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { CountUp } from "@/components/common/count-up";
 import { getNumberLocale } from "@/lib/format";
-import { getMockStats } from "@/lib/mock-data/stats";
+import { getStats } from "@/lib/public-site";
+import { cn } from "@/lib/utils";
 import type { StatKey } from "@/lib/types";
 
 const icons: Record<StatKey, LucideIcon> = {
@@ -18,6 +19,9 @@ const icons: Record<StatKey, LucideIcon> = {
   mentors: PresentationIcon,
   videoLectures: VideoIcon,
 };
+
+/** Desktop-এ যতগুলো সংখ্যা, তত কলাম */
+const columns: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
 // "সংখ্যায় আমরা" (Spec section 5) — wireframe 01 ও 02।
 // Mobile: ২×২ আলাদা card, শুধু সংখ্যা আর লেখা।
@@ -28,7 +32,10 @@ export async function StatsSection() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Stats");
-  const stats = getMockStats();
+  const stats = await getStats();
+
+  // সংখ্যা না থাকলেও দাগটা থাকে: ভাসমান button এটা দেখেই ওঠে
+  if (stats.length === 0) return <div id="stats" />;
 
   return (
     <section
@@ -36,13 +43,18 @@ export async function StatsSection() {
       aria-label={t("sectionLabel")}
       className="relative z-10 mx-auto max-w-page px-4 pt-5 lg:-mt-7 lg:px-6 lg:pt-0"
     >
-      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-0 lg:rounded-[10px] lg:border lg:bg-card lg:shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
+      <ul
+        className={cn(
+          "grid grid-cols-2 gap-2.5 lg:gap-0 lg:rounded-[10px] lg:border lg:bg-card lg:shadow-[0_8px_24px_rgb(0_0_0/0.08)]",
+          columns[stats.length] ?? "lg:grid-cols-1"
+        )}
+      >
         {stats.map((stat) => {
           const Icon = icons[stat.key];
           return (
             <li
               key={stat.key}
-              className="flex rounded-[10px] border bg-card p-3.5 lg:items-center lg:gap-3.5 lg:rounded-none lg:border-0 lg:border-r lg:bg-transparent lg:p-6 lg:last:border-r-0"
+              className="flex rounded-[10px] border bg-card p-3.5 max-lg:last:odd:col-span-2 lg:items-center lg:gap-3.5 lg:rounded-none lg:border-0 lg:border-r lg:bg-transparent lg:p-6 lg:last:border-r-0"
             >
               <span
                 aria-hidden="true"

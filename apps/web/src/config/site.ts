@@ -200,8 +200,6 @@ export const courseCardSettings = {
 // Admin panel থেকে বদলাবে। কেনার card-এর অংশগুলো course ধরেও বদলানো যায়
 // (`CourseDetail.display`), সেটা না থাকলে এই সাধারণ মান (D-91)।
 export const courseDetailSettings = {
-  /** সিলেবাসে লেকচারের সংখ্যা (সারাংশ আর প্রতিটা অধ্যায়ে) */
-  showLectureCount: true,
   /** কেনার card: শ্রেণির tag, Paid/Free badge, রেকর্ডেড/লাইভ, রেটিং, এনরোল্ড, "কোর্সে যা থাকছে" */
   display: {
     showGradeTag: true,
@@ -210,6 +208,8 @@ export const courseDetailSettings = {
     showRating: true,
     showEnrolledCount: true,
     showFeatures: true,
+    /** সিলেবাসে লেকচারের সংখ্যা (সারাংশ আর প্রতিটা অধ্যায়ে) */
+    showLectureCount: true,
   },
   /** মেন্টর আর রিভিউ tab-এ শুরুতে কয়টা (C-B15, C-B18); বাকিরা "সব দেখুন (+N)"-এ */
   mentorPreview: { mobile: 2, desktop: 4 },

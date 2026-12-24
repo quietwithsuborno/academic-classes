@@ -4,12 +4,13 @@ import { getTranslations } from "next-intl/server";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { focusRing, textLink } from "@/components/purchase/purchase-parts";
 import { filledButtonLg } from "@/components/common/buttons";
+import { LoadFailed } from "@/components/common/load-failed";
 import { routes } from "@/config/site";
 import { formatNumber } from "@/lib/format";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { localize } from "@/lib/localized";
 import { getMockPageSettings } from "@/lib/mock-data/pages";
-import { getMockPolicy } from "@/lib/mock-data/policies";
+import { getPolicy } from "@/lib/public-site";
 import { formatFullDate } from "@/lib/schedule-format";
 import type { PolicyKey } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -30,9 +31,10 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Policy");
   const mockPages = await getMockPageSettings();
-  const policy = getMockPolicy(policyKey, { refundPublished: !mockPages.refundDraft });
+  const loaded = await getPolicy(policyKey, { refundPublished: !mockPages.refundDraft });
   const title = t(`titles.${policyKey}`);
-  const sections = policy.sections.map((section, index) => ({
+  const policy = loaded.state === "ok" ? loaded.data : null;
+  const sections = (policy?.sections ?? []).map((section, index) => ({
     id: section.id,
     label: `${formatNumber(index + 1, locale)}. ${localize(section.title, locale)}`,
     points: section.points,
@@ -75,7 +77,9 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
 
         <h1 className="text-[22px] font-bold lg:text-[30px]">{title}</h1>
 
-        {!policy.published ? (
+        {loaded.state === "failed" ? (
+          <LoadFailed className="mt-5 lg:mt-6" />
+        ) : !policy ? (
           <section className="mt-5 flex max-w-[640px] flex-col items-start gap-3 rounded-[10px] border bg-card p-5 lg:mt-6 lg:p-7">
             <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
               <FileClockIcon aria-hidden="true" className="size-6" />

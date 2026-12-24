@@ -199,11 +199,14 @@ export interface Course {
   slug: string;
   /** কোন শ্রেণির (Grade.slug) */
   gradeSlug: string;
+  /** শ্রেণিটা site-এ লুকানো থাকলেও কোর্সের card-এ তার নাম লাগে; না থাকলে `getGrades`-এর তালিকা থেকে */
+  gradeName?: LocalizedText;
   /** Admin-এর লেখা নাম, দুই ভাষায় (D-30; client-এর সিদ্ধান্ত বাকি) */
   title: LocalizedText;
   imageUrl: string;
   /** টাকায়; ০ মানে ফ্রি কোর্স */
   price: number;
+  /** ০ = জানা নেই বা এখনো নেই; তখন দেখায় না (নিচের দুটোও) */
   lectureCount: number;
   /** ৫-এর মধ্যে, যেমন 4.8 */
   rating: number;
@@ -233,8 +236,10 @@ export interface Mentor {
   // ----- P-12-এর ঐচ্ছিক তথ্য (MD-B08): না থাকলে সেই অংশ নেই -----
   /** পরিচিতি; বড় হলে "আরো দেখুন" (MD-B02) */
   bio?: LocalizedText;
-  /** কত বছর পড়াচ্ছেন */
+  /** কত বছর পড়াচ্ছেন (mock) */
   yearsExperience?: number;
+  /** কোন সাল থেকে পড়াচ্ছেন (API); বছরের সংখ্যা page হিসাব করে */
+  teachingSince?: number;
   /** শিক্ষাগত যোগ্যতা, এক লাইনে একটা (MD-B05) */
   education?: LocalizedText[];
   /** অভিজ্ঞতা, এক লাইনে একটা */
@@ -347,6 +352,8 @@ export interface CourseDetailDisplay {
   showRating: boolean;
   showEnrolledCount: boolean;
   showFeatures: boolean;
+  /** সিলেবাসে লেকচারের সংখ্যা */
+  showLectureCount: boolean;
 }
 
 /**
@@ -355,8 +362,8 @@ export interface CourseDetailDisplay {
  * Admin না দিলে null → রুটিন tab নেই।
  */
 export interface CourseRoutine {
-  /** Admin শেষ কবে বদলেছেন (ISO); ৭ দিনের মধ্যে হলে উপরে নোটিশ */
-  updatedAt: string;
+  /** Admin শেষ কবে বদলেছেন (ISO); ৭ দিনের মধ্যে হলে উপরে নোটিশ। null = জানা নেই */
+  updatedAt: string | null;
   /** পুরো রুটিনের PDF; না থাকলে PDF button নেই */
   pdfUrl: string | null;
   items: RoutineItem[];
@@ -401,13 +408,8 @@ export interface CourseLecture {
   /** একটা লেকচার কয়েকটা ভিডিওতে ভাগ হলে (১ হলে দেখায় না) */
   partCount: number;
   hasPracticeExam: boolean;
-  /** Admin-এর বাছা ফ্রি লেকচার: কেনা ছাড়াই দেখা যায় (C-B05) */
+  /** Admin-এর বাছা ফ্রি লেকচার: কেনা ছাড়াই দেখা যায় (C-B05)। ভিডিও আসে চাপার পর, `getLectureVideo` দিয়ে */
   isFree: boolean;
-  /**
-   * ফ্রি লেকচারের ভিডিওর YouTube link — "ফ্রি দেখো" চাপলে popup-এ চলে (P3-7)। পেইড লেকচারে null
-   * (তার ভিডিও শুধু enrolled শিক্ষার্থী course-এর ভেতরের page-এ পায়, D-09 screen)।
-   */
-  freeVideoUrl: string | null;
   /** "এই লেকচারে যা পড়ানো হয়েছে" (ঐচ্ছিক; ফাঁকা হলে লেকচার খোলা যায় না) */
   topics: LocalizedText[];
 }

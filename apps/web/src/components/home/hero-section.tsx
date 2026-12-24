@@ -5,8 +5,7 @@ import { BookOpenIcon, FileTextIcon, PlayIcon } from "lucide-react";
 import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getMockBanners } from "@/lib/mock-data/banners";
-import { getMockHeroContent } from "@/lib/mock-data/hero";
+import { getBanners, getHero } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 import { BannerSlider } from "./banner-slider";
 
@@ -22,8 +21,7 @@ export async function HeroSection() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Hero");
-  const banners = getMockBanners();
-  const content = getMockHeroContent();
+  const [banners, content] = await Promise.all([getBanners("home", locale), getHero()]);
 
   const eyebrow = content.eyebrow ? localize(content.eyebrow, locale) : null;
   const subtitle = content.subtitle ? localize(content.subtitle, locale) : null;
@@ -44,7 +42,13 @@ export async function HeroSection() {
         style={notebookGridStyle}
       />
 
-      <div className="relative mx-auto flex max-w-page flex-col gap-5 px-4 pt-5 pb-7 md:gap-6 md:px-6 md:pt-8 md:pb-10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-12 lg:pt-10 lg:pb-14">
+      <div
+        className={cn(
+          "relative mx-auto flex max-w-page flex-col gap-5 px-4 pt-5 pb-7 md:gap-6 md:px-6 md:pt-8 md:pb-10 lg:gap-12 lg:pt-10 lg:pb-14",
+          // Banner না থাকলে ডান পাশ ফাঁকা থাকত, তাই তখন এক কলাম
+          banners.length > 0 && "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center"
+        )}
+      >
         {/* ---------- বাম অংশ (desktop-এ এক কলাম, নিচে contents) ---------- */}
         <div className="contents lg:flex lg:flex-col lg:gap-7">
           {/* লেখা: mobile-এ banner-এর পরে, tablet ও desktop-এ সবার আগে */}
@@ -101,7 +105,7 @@ export async function HeroSection() {
         </div>
 
         {/* ---------- Banner: mobile-এ সবার আগে, tablet-এ লেখার পরে, desktop-এ ডানে ---------- */}
-        <div className="order-1 min-w-0 md:order-2 lg:order-none">
+        <div className={cn("order-1 min-w-0 md:order-2 lg:order-none", banners.length === 0 && "hidden")}>
           <BannerSlider
             banners={banners}
             decorated

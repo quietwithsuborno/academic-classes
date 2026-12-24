@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getMockFaqs } from "@/lib/mock-data/faqs";
+import { getFaqs } from "@/lib/public-site";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
 
 // "সাধারণ জিজ্ঞাসা" (Spec 2.3 #10; wireframe 01, 02)।
@@ -11,7 +11,7 @@ export async function FaqSection() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Faq");
 
-  const faqs = getMockFaqs();
+  const faqs = await getFaqs();
   if (faqs.length === 0) return null;
 
   return (

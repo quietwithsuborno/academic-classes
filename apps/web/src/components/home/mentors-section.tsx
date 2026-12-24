@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { HOME_MENTOR_LIMIT, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getMockMentors } from "@/lib/mock-data/mentors";
+import { getMentors } from "@/lib/public-site";
 import { MentorCard } from "@/components/mentor/mentor-card";
 import { cn } from "@/lib/utils";
 import { outlineButtonLg } from "@/components/common/buttons";
@@ -16,7 +16,7 @@ export async function MentorsSection() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Mentors");
 
-  const mentors = getMockMentors().slice(0, HOME_MENTOR_LIMIT);
+  const mentors = ((await getMentors()) ?? []).slice(0, HOME_MENTOR_LIMIT);
   if (mentors.length === 0) return null;
 
   return (

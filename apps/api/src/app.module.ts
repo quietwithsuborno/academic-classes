@@ -13,6 +13,7 @@ import { CatalogModule } from "./modules/catalog/index.js";
 import { FilesModule } from "./modules/files/index.js";
 import { IdentityModule } from "./modules/identity/index.js";
 import { LearningModule } from "./modules/learning/index.js";
+import { SiteContentModule } from "./modules/site-content/index.js";
 import { QuestionBankModule } from "./question-bank/question-bank.module.js";
 
 @Module({})
@@ -32,6 +33,7 @@ export class AppModule {
         QuestionBankModule.forRoot((db) => createQuestionBank(db, academicClassesWorkspaceId)),
         CatalogModule,
         LearningModule,
+        SiteContentModule,
       ],
     };
   }

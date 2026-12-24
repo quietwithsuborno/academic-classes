@@ -17,6 +17,9 @@ export function getGradeNames(grades: Grade[], locale: Locale): Record<string, s
   );
 }
 
+export const getGradeName = (course: Course, gradeNames: Record<string, string>, locale: Locale): string =>
+  gradeNames[course.gradeSlug] ?? (course.gradeName ? localize(course.gradeName, locale) : course.gradeSlug);
+
 export async function buildCourseCards(
   courses: Course[],
   gradeNames: Record<string, string>,
@@ -27,13 +30,13 @@ export async function buildCourseCards(
   return courses.map((course) => {
     const isFree = course.price === 0;
     const meta: string[] = [];
-    if (courseCardSettings.showLectureCount) {
+    if (courseCardSettings.showLectureCount && course.lectureCount > 0) {
       meta.push(t("lectures", { count: course.lectureCount }));
     }
-    if (courseCardSettings.showRating) {
+    if (courseCardSettings.showRating && course.rating > 0) {
       meta.push(t("rating", { rating: formatDecimal(course.rating, locale) }));
     }
-    if (courseCardSettings.showEnrolledCount) {
+    if (courseCardSettings.showEnrolledCount && course.enrolledCount > 0) {
       meta.push(t("enrolled", { count: course.enrolledCount }));
     }
 
@@ -42,7 +45,7 @@ export async function buildCourseCards(
       gradeSlug: course.gradeSlug,
       isFree,
       title: localize(course.title, locale),
-      gradeName: gradeNames[course.gradeSlug] ?? course.gradeSlug,
+      gradeName: getGradeName(course, gradeNames, locale),
       imageUrl: course.imageUrl,
       href: routes.courseDetail(course.slug),
       badgeText: isFree ? t("badgeFree") : t("badgePaid"),
