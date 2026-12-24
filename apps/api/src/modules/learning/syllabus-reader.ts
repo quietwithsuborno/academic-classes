@@ -8,10 +8,13 @@ import type { SignedInUser } from "../../http/authenticator.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { QUESTION_BANK } from "../../infrastructure/question-bank.js";
 import { courseAccess, findCourseClass } from "../catalog/index.js";
+import { openSince } from "./course-outline.js";
+import { asDraft, draftDates } from "./outline-draft.js";
+import { readOutlineDraft } from "./outline-drafts.js";
 import { courseOutlines } from "./schema.js";
-import { readLectureLists, readSyllabus, scheduleOf, subjectNames } from "./syllabus.js";
+import { readLectureLists, readSyllabus, subjectNames } from "./syllabus.js";
 
-/** The syllabus as staff see it, with the videos. */
+/** The syllabus as staff see it, with the videos and with the changes that wait. */
 @Injectable()
 export class SyllabusReader {
   constructor(
@@ -25,36 +28,60 @@ export class SyllabusReader {
     return this.db.transaction(
       async (tx) => {
         await courseAccess(tx, user, courseId);
-        const qbClassId = await findCourseClass(tx, courseId);
-        if (!qbClassId) throw new ApiError("NOT_FOUND");
+        const course = await findCourseClass(tx, courseId);
+        if (!course) throw new ApiError("NOT_FOUND");
+        const { qbClassId } = course;
         const [outline] = await tx
           .select()
           .from(courseOutlines)
           .where(eq(courseOutlines.courseId, courseId));
-        if (!outline) return { version: 0, layout: 1, schedule: null, qbClassId, subjects: [] };
+        if (!outline) {
+          return {
+            version: 0,
+            draftVersion: 0,
+            hasDraft: false,
+            layout: 1,
+            schedule: null,
+            qbClassId,
+            subjects: [],
+          };
+        }
 
         const syllabus = await readSyllabus(tx, courseId);
         const listsOf = await readLectureLists(
           tx,
           syllabus.lectures.map(({ id }) => id),
         );
-        const lecturesOf = Map.groupBy(syllabus.lectures, ({ chapterId }) => chapterId);
-        const chaptersOf = Map.groupBy(syllabus.chapters, (chapter) => chapter.courseSubjectId);
+        const draft = await readOutlineDraft(tx, courseId);
+        const value = draft.value ?? asDraft(outline, syllabus, listsOf);
+        const dates = draft.value
+          ? draftDates(value, syllabus, openSince(course, outline))
+          : new Map(syllabus.lectures.map((lecture) => [lecture.id, lecture]));
+        const versions = new Map(
+          [...syllabus.chapters, ...syllabus.lectures].map(({ id, version }) => [id, version]),
+        );
         return {
           version: outline.version,
-          layout: outline.layout,
-          schedule: scheduleOf(outline),
+          draftVersion: draft.version,
+          hasDraft: draft.value !== null,
+          layout: value.layout,
+          schedule: value.schedule,
           qbClassId,
-          subjects: syllabus.subjects.map(({ id, subjectId }) => ({
-            id,
-            subjectId,
-            name: nameOf(subjectId),
-            chapters: (chaptersOf.get(id) ?? []).map((chapter) => ({
+          subjects: value.subjects.map((subject) => ({
+            ...subject,
+            name: nameOf(subject.subjectId),
+            chapters: subject.chapters.map((chapter) => ({
               ...chapter,
-              lectures: (lecturesOf.get(chapter.id) ?? []).map((lecture) => ({
+              version: versions.get(chapter.id) ?? 0,
+              lectures: chapter.lectures.map(({ parts, ...lecture }) => ({
                 ...lecture,
-                ...listsOf(lecture.id),
-                opensAt: lecture.opensAt?.toISOString() ?? null,
+                version: versions.get(lecture.id) ?? 0,
+                opensAt: dates.get(lecture.id)?.opensAt?.toISOString() ?? null,
+                opensAtByHand: dates.get(lecture.id)?.opensAtByHand ?? false,
+                parts: parts.map(({ video, durationSeconds }) => ({
+                  videoId: video,
+                  durationSeconds,
+                })),
               })),
             })),
           })),

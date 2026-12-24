@@ -22,10 +22,20 @@ const envSchema = z
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     /** Tests and local development can point this at a fake Google. */
     GOOGLE_ISSUER: z.url({ protocol: /^https?$/ }).default("https://accounts.google.com"),
+    /** Brings the names and lengths of videos. Without it staff type them, and the rest works. */
+    YOUTUBE_API_KEY: z.string().default(""),
+    /** Tests can point this at a fake YouTube. */
+    YOUTUBE_API_URL: z
+      .url({ protocol: /^https?$/ })
+      .default("https://www.googleapis.com/youtube/v3"),
   })
   .refine(
     (env) => env.NODE_ENV !== "production" || env.GOOGLE_ISSUER.startsWith("https:"),
     { path: ["GOOGLE_ISSUER"], message: "must use https in production" },
+  )
+  .refine(
+    (env) => env.NODE_ENV !== "production" || env.YOUTUBE_API_URL.startsWith("https:"),
+    { path: ["YOUTUBE_API_URL"], message: "must use https in production" },
   );
 
 export type Env = z.infer<typeof envSchema>;

@@ -1,6 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
 import type { Version } from "@academic-classes/contracts/catalog";
-import type { Permission } from "@academic-classes/contracts/identity";
 import type {
   ChapterRequest,
   LayoutRequest,
@@ -22,7 +21,9 @@ import type { SignedInUser } from "../../http/authenticator.js";
 import { writeAudit, writeAuditOfFields } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { QUESTION_BANK } from "../../infrastructure/question-bank.js";
-import { lockDraft, readOutline, startOutline } from "./draft-outline.js";
+import { openCourse, openSince, readOutline, startOutline } from "./course-outline.js";
+import { withoutRemoved } from "./outline-draft.js";
+import { readLive, readOutlineDraft, writeOutlineDraft } from "./outline-drafts.js";
 import {
   chapters,
   courseOutlines,
@@ -32,6 +33,9 @@ import {
   lectureTopics,
 } from "./schema.js";
 import {
+  addTopics,
+  addVideos,
+  offeredSubjects,
   placeIn,
   readLectureLists,
   readSyllabus,
@@ -44,7 +48,6 @@ import {
 
 type Outline = typeof courseOutlines.$inferSelect;
 type Part = "subject" | "chapter" | "lecture";
-type Video = { video: string; durationSeconds: number | null };
 
 const course = (id: string) => ({ type: "course", id }) as const;
 
@@ -74,7 +77,7 @@ export class SyllabusEditor {
         });
         return { layout };
       },
-      "catalog.manageCourses",
+      { permissions: ["catalog.manageCourses"] },
     );
   }
 
@@ -99,9 +102,8 @@ export class SyllabusEditor {
       courseId,
       version,
       async (tx, { outline: { qbClassId }, syllabus }) => {
-        const offered = classes.find(({ id }) => id === qbClassId)?.subjects ?? [];
         if (
-          !offered.some(({ id, archived }) => id === subjectId && !archived) ||
+          !offeredSubjects(classes, qbClassId).has(subjectId) ||
           syllabus.subjects.some((subject) => subject.subjectId === subjectId)
         ) {
           throw ApiError.invalid("subjectId");
@@ -119,7 +121,7 @@ export class SyllabusEditor {
           details: { added: "subject", subjectId },
         });
       },
-      "catalog.manageCourses",
+      { permissions: ["catalog.manageCourses"] },
     );
   }
 
@@ -205,19 +207,30 @@ export class SyllabusEditor {
     });
   }
 
-  /** With everything in it. The rows stay in the database. */
+  /**
+   * With everything in it. The rows stay in the database. On the site it is gone at once: this
+   * never waits with the other changes.
+   */
   remove(user: SignedInUser, courseId: string, part: Part, id: string, version: number) {
     return this.changeOutline(
       user,
       courseId,
       version,
-      async (tx, { syllabus }) => {
+      async (tx, { outline, syllabus }) => {
         const list = `${part}s` as const;
         const removed = find<{ id: string; title?: LocalizedText; subjectId?: string }>(
           syllabus[list],
           id,
         );
         const count = await removeParts(tx, syllabus, { [list]: [id] });
+        // The waiting changes must not bring it back.
+        const draft = await readOutlineDraft(tx, courseId);
+        if (draft.value) {
+          const after = await readLive(tx, outline);
+          const left = withoutRemoved(draft.value, syllabus, after.syllabus);
+          const value = isDeepStrictEqual(after.live, left) ? null : left;
+          await writeOutlineDraft(tx, user.id, courseId, draft.version, value);
+        }
         await writeAudit(tx, {
           actorId: user.id,
           action: "syllabus.removed",
@@ -225,14 +238,17 @@ export class SyllabusEditor {
           details: { part, id, title: removed.title, subjectId: removed.subjectId, ...count },
         });
       },
-      "catalog.deleteCourses",
+      {
+        permissions: ["catalog.deleteCourses"],
+        statuses: ["draft", "published", "archived"],
+      },
     );
   }
 
   saveChapter(user: SignedInUser, courseId: string, chapterId: string, request: ChapterRequest) {
     const { version, title } = request;
     return this.db.transaction(async (tx): Promise<Version> => {
-      await lockDraft(tx, user, courseId);
+      await openCourse(tx, user, courseId);
       const chapter = find((await readSyllabus(tx, courseId)).chapters, chapterId);
       if (chapter.version !== version) throw new ApiError("VERSION_CONFLICT");
       if (isDeepStrictEqual(chapter.title, title)) return { version };
@@ -249,7 +265,7 @@ export class SyllabusEditor {
   saveLecture(user: SignedInUser, courseId: string, lectureId: string, request: LectureRequest) {
     const { version, title, topics } = request;
     return this.db.transaction(async (tx): Promise<Version> => {
-      const { firstPublishedAt } = await lockDraft(tx, user, courseId);
+      await openCourse(tx, user, courseId);
       const lecture = find((await readSyllabus(tx, courseId)).lectures, lectureId);
       if (lecture.version !== version) throw new ApiError("VERSION_CONFLICT");
       const lists = (await readLectureLists(tx, [lectureId]))(lectureId);
@@ -271,11 +287,7 @@ export class SyllabusEditor {
       const target = course(courseId);
       if (changed.topics) {
         await tx.delete(lectureTopics).where(eq(lectureTopics.lectureId, lectureId));
-        if (topics.length > 0) {
-          await tx
-            .insert(lectureTopics)
-            .values(topics.map((text, position) => ({ lectureId, position, text })));
-        }
+        await addTopics(tx, [{ lectureId, topics }]);
       }
       if (changed.parts) {
         await tx.delete(lectureParts).where(eq(lectureParts.lectureId, lectureId));
@@ -308,7 +320,7 @@ export class SyllabusEditor {
           .from(courseOutlines)
           .where(eq(courseOutlines.courseId, courseId));
         const schedule = outline ? scheduleOf(outline) : null;
-        await setClassDates(tx, courseId, schedule, seen(firstPublishedAt));
+        await setClassDates(tx, courseId, schedule, null);
       }
       await this.auditText(tx, user, courseId, [
         ...(changed.title ? [`lecture ${lectureId} title`] : []),
@@ -322,7 +334,7 @@ export class SyllabusEditor {
   setFree(user: SignedInUser, courseId: string, lectureId: string, request: LectureFreeRequest) {
     const { version, isFree } = request;
     return this.db.transaction(async (tx): Promise<Version> => {
-      await lockDraft(tx, user, courseId, "catalog.manageCourses");
+      await openCourse(tx, user, courseId, { permissions: ["catalog.manageCourses"] });
       const lecture = find((await readSyllabus(tx, courseId)).lectures, lectureId);
       if (lecture.version !== version) throw new ApiError("VERSION_CONFLICT");
       if (lecture.isFree === isFree) return { version };
@@ -350,10 +362,10 @@ export class SyllabusEditor {
       tx: Transaction,
       current: { outline: Outline; syllabus: Syllabus },
     ) => Promise<Partial<Outline> | void>,
-    ...permissions: Permission[]
+    allowed?: Parameters<typeof openCourse>[3],
   ): Promise<Version> {
     return this.db.transaction(async (tx) => {
-      const { firstPublishedAt } = await lockDraft(tx, user, courseId, ...permissions);
+      const { course: open } = await openCourse(tx, user, courseId, allowed);
       const outline =
         (await readOutline(tx, courseId, version)) ?? (await startOutline(tx, courseId));
       const values = await run(tx, { outline, syllabus: await readSyllabus(tx, courseId) });
@@ -362,7 +374,7 @@ export class SyllabusEditor {
         .set({ ...values, version: version + 1 })
         .where(eq(courseOutlines.courseId, courseId));
       const schedule = scheduleOf({ ...outline, ...values });
-      await setClassDates(tx, courseId, schedule, seen(firstPublishedAt));
+      await setClassDates(tx, courseId, schedule, openSince(open, outline));
       return { version: version + 1 };
     });
   }
@@ -389,9 +401,6 @@ export class SyllabusEditor {
   }
 }
 
-/** Only for a course that has been on the site: see classDates(). */
-const seen = (firstPublishedAt: Date | null) => (firstPublishedAt ? new Date() : null);
-
 /** An id of another course is not found either. */
 function find<T extends { id: string }>(items: T[], id: string): T {
   const item = items.find((one) => one.id === id);
@@ -406,18 +415,4 @@ function expectAll(ids: string[], needed: { id: string }[], allowed = needed) {
   if (!needed.every(({ id }) => given.has(id)) || !ids.every((id) => known.has(id))) {
     throw ApiError.invalid("ids");
   }
-}
-
-async function addVideos(tx: Transaction, items: { lectureId: string; parts: Video[] }[]) {
-  const rows = items.flatMap(({ lectureId, parts }) =>
-    parts.map(({ video, durationSeconds }, position) => ({
-      lectureId,
-      position,
-      provider: "youtube" as const,
-      videoRef: video,
-      durationSeconds,
-    })),
-  );
-  // Drizzle refuses an empty list.
-  if (rows.length > 0) await tx.insert(lectureParts).values(rows);
 }

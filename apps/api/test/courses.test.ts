@@ -72,6 +72,7 @@ async function details(id: string, by = manager): Promise<CourseDetails> {
 }
 const contentOf = (course: CourseDetails) => ({
   version: course.version,
+  draftVersion: course.drafts.contentVersion,
   description: course.description,
   overviewVideo: course.overviewVideoId,
   features: course.features,
@@ -79,6 +80,7 @@ const contentOf = (course: CourseDetails) => ({
 });
 const listingOf = (course: CourseDetails) => ({
   version: course.version,
+  draftVersion: course.drafts.listingVersion,
   title: course.title,
   slug: course.slug,
   mentorIds: course.mentorIds,
@@ -163,6 +165,11 @@ describe("who may do what", () => {
     ["PUT", "/staff/courses/ID/teachers/ID", []],
     ["DELETE", "/staff/courses/ID/teachers/ID", []],
     ["GET", "/staff/courses/ID/outline", ["manager", "teacher"]],
+    ["PUT", "/staff/courses/ID/outline", ["manager", "teacher"]],
+    ["POST", "/staff/courses/ID/apply", ["manager", "teacher"]],
+    ["POST", "/staff/courses/ID/reset", ["manager", "teacher"]],
+    ["GET", "/staff/youtube/playlist", ["manager", "teacher"]],
+    ["GET", "/staff/youtube/video", ["manager", "teacher"]],
     ["PUT", "/staff/courses/ID/outline/layout", ["manager"]],
     ["PUT", "/staff/courses/ID/outline/schedule", ["manager", "teacher"]],
     ["PUT", "/staff/courses/ID/outline/order", ["manager", "teacher"]],
@@ -368,12 +375,19 @@ describe("assigning a Teacher", () => {
     expect((await details(id)).mentorIds).toEqual([first, own]);
   });
 
-  it("does not change what is on the site", async () => {
+  it("lets the mentor page wait when the course is on the site", async () => {
     const person = await staff.person("teacher");
-    await newMentor(person.id);
+    const own = await newMentor(person.id);
     const id = await publishedCourse();
+    const { version } = await details(id);
+    await saveListing(id, { priceTaka: 700 });
     expect((await assign(id, person)).status).toBe(200);
-    expect((await details(id)).mentorIds).toEqual([]);
+    expect(await details(id)).toMatchObject({
+      version,
+      mentorIds: [],
+      priceTaka: 0,
+      drafts: { listing: { mentorIds: [own], priceTaka: 700 }, listingVersion: 2 },
+    });
   });
 });
 
@@ -430,7 +444,7 @@ describe("saving", () => {
       faqs: [{ question: text("কবে শুরু?"), answer: text("জানুয়ারিতে") }],
     };
     const overviewVideo = "https://youtu.be/dQw4w9WgXcQ?si=abc";
-    expect((await saveContent(id, { ...change, overviewVideo })).data).toEqual({ version: 2 });
+    expect((await saveContent(id, { ...change, overviewVideo })).data).toEqual({ version: 2, draftVersion: 0 });
     expect(await details(id)).toMatchObject({ ...change, overviewVideoId: "dQw4w9WgXcQ" });
 
     await saveContent(id, { features: [text("পরীক্ষা")], faqs: [], overviewVideo: null });
@@ -446,8 +460,14 @@ describe("saving", () => {
     const id = await newCourse();
     await saveContent(id, { description: { bn: "ক", en: "a" }, features: [text("খ")] });
     const before = await details(id);
-    expect((await saveContent(id, {})).data).toEqual({ version: before.version });
-    expect((await saveListing(id, {})).data).toEqual({ version: before.version });
+    expect((await saveContent(id, {})).data).toEqual({
+      version: before.version,
+      draftVersion: 0,
+    });
+    expect((await saveListing(id, {})).data).toEqual({
+      version: before.version,
+      draftVersion: 0,
+    });
     expect(await details(id)).toEqual(before);
   });
 
@@ -556,12 +576,17 @@ describe("the life of a course", () => {
     ]);
   });
 
-  it("does not let a save reach the site directly", async () => {
+  it("keeps a save away from the site", async () => {
     const id = await publishedCourse();
-    const before = await details(id);
-    expect((await saveContent(id, { description: text("অন্য") })).code).toBe("COURSE_STATE");
-    expect((await saveListing(id, { priceTaka: 1 })).code).toBe("COURSE_STATE");
-    expect(await details(id)).toEqual(before);
+    const { description, priceTaka, version } = await details(id);
+    expect((await saveContent(id, { description: text("অন্য") })).status).toBe(200);
+    expect((await saveListing(id, { priceTaka: 1 })).status).toBe(200);
+    expect(await details(id)).toMatchObject({
+      description,
+      priceTaka,
+      version,
+      drafts: { content: { description: text("অন্য") }, listing: { priceTaka: 1 } },
+    });
   });
 
   it("discards a draft and brings it back under a new address", async () => {

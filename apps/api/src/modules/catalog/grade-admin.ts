@@ -109,12 +109,7 @@ export class GradeAdmin {
 
       const result = gradeContentSchema.safeParse(draft.value);
       if (!result.success) {
-        throw new ApiError("VALIDATION", {
-          fields: result.error.issues.map(({ path }) => ({
-            path: path.join("."),
-            code: "MISSING",
-          })),
-        });
+        throw ApiError.missing(result.error.issues.map(({ path }) => path.join(".")));
       }
       const from = contentOf(grade);
       const to = result.data;

@@ -2370,6 +2370,223 @@
                       },
                       "additionalProperties": false
                     },
+                    "drafts": {
+                      "type": "object",
+                      "properties": {
+                        "content": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "description": {
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "bn": {
+                                  "type": "string",
+                                  "minLength": 0,
+                                  "maxLength": 5000
+                                },
+                                "en": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 5000
+                                }
+                              },
+                              "required": [
+                                "bn"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "overviewVideo": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "features": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "bn": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "en": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  }
+                                },
+                                "required": [
+                                  "bn"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "faqs": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "question": {
+                                    "type": "object",
+                                    "properties": {
+                                      "bn": {
+                                        "type": "string",
+                                        "minLength": 0,
+                                        "maxLength": 300
+                                      },
+                                      "en": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 300
+                                      }
+                                    },
+                                    "required": [
+                                      "bn"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "answer": {
+                                    "type": "object",
+                                    "properties": {
+                                      "bn": {
+                                        "type": "string",
+                                        "minLength": 0,
+                                        "maxLength": 2000
+                                      },
+                                      "en": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 2000
+                                      }
+                                    },
+                                    "required": [
+                                      "bn"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "question",
+                                  "answer"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "description",
+                            "overviewVideo",
+                            "features",
+                            "faqs"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "contentVersion": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 2147483647
+                        },
+                        "listing": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "object",
+                              "properties": {
+                                "bn": {
+                                  "type": "string",
+                                  "minLength": 0,
+                                  "maxLength": 150
+                                },
+                                "en": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 150
+                                }
+                              },
+                              "required": [
+                                "bn"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "slug": {
+                              "type": "string",
+                              "maxLength": 80,
+                              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                            },
+                            "mentorIds": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              }
+                            },
+                            "priceTaka": {
+                              "nullable": true,
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000
+                            },
+                            "display": {
+                              "type": "object",
+                              "properties": {
+                                "showGradeTag": {
+                                  "type": "boolean"
+                                },
+                                "showPriceBadge": {
+                                  "type": "boolean"
+                                },
+                                "showFeatures": {
+                                  "type": "boolean"
+                                },
+                                "showLectureCount": {
+                                  "type": "boolean"
+                                },
+                                "showRating": {
+                                  "type": "boolean"
+                                },
+                                "showEnrolledCount": {
+                                  "type": "boolean"
+                                },
+                                "showMentors": {
+                                  "type": "boolean"
+                                },
+                                "showFaqs": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "title",
+                            "slug",
+                            "mentorIds",
+                            "priceTaka",
+                            "display"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "listingVersion": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 2147483647
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "contentVersion",
+                        "listing",
+                        "listingVersion"
+                      ],
+                      "additionalProperties": false
+                    },
                     "missing": {
                       "type": "array",
                       "items": {
@@ -2413,6 +2630,7 @@
                     "mentorIds",
                     "priceTaka",
                     "display",
+                    "drafts",
                     "missing",
                     "firstPublishedAt",
                     "createdAt",
@@ -2466,13 +2684,18 @@
                     "minimum": 1,
                     "maximum": 2147483647
                   },
+                  "draftVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
                   "description": {
                     "nullable": true,
                     "type": "object",
                     "properties": {
                       "bn": {
                         "type": "string",
-                        "minLength": 1,
+                        "minLength": 0,
                         "maxLength": 5000
                       },
                       "en": {
@@ -2525,7 +2748,7 @@
                           "properties": {
                             "bn": {
                               "type": "string",
-                              "minLength": 1,
+                              "minLength": 0,
                               "maxLength": 300
                             },
                             "en": {
@@ -2544,7 +2767,7 @@
                           "properties": {
                             "bn": {
                               "type": "string",
-                              "minLength": 1,
+                              "minLength": 0,
                               "maxLength": 2000
                             },
                             "en": {
@@ -2569,6 +2792,7 @@
                 },
                 "required": [
                   "version",
+                  "draftVersion",
                   "description",
                   "overviewVideo",
                   "features",
@@ -2591,10 +2815,16 @@
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 2147483647
+                    },
+                    "draftVersion": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
                     }
                   },
                   "required": [
-                    "version"
+                    "version",
+                    "draftVersion"
                   ],
                   "additionalProperties": false
                 }
@@ -2644,12 +2874,17 @@
                     "minimum": 1,
                     "maximum": 2147483647
                   },
+                  "draftVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
                   "title": {
                     "type": "object",
                     "properties": {
                       "bn": {
                         "type": "string",
-                        "minLength": 1,
+                        "minLength": 0,
                         "maxLength": 150
                       },
                       "en": {
@@ -2716,6 +2951,7 @@
                 },
                 "required": [
                   "version",
+                  "draftVersion",
                   "title",
                   "slug",
                   "mentorIds",
@@ -2739,10 +2975,16 @@
                       "type": "integer",
                       "minimum": 1,
                       "maximum": 2147483647
+                    },
+                    "draftVersion": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
                     }
                   },
                   "required": [
-                    "version"
+                    "version",
+                    "draftVersion"
                   ],
                   "additionalProperties": false
                 }
@@ -4493,6 +4735,14 @@
                       "minimum": 0,
                       "maximum": 2147483647
                     },
+                    "draftVersion": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "hasDraft": {
+                      "type": "boolean"
+                    },
                     "layout": {
                       "anyOf": [
                         {
@@ -4606,7 +4856,7 @@
                                 },
                                 "version": {
                                   "type": "integer",
-                                  "minimum": 1,
+                                  "minimum": 0,
                                   "maximum": 2147483647
                                 },
                                 "title": {
@@ -4636,7 +4886,7 @@
                                       },
                                       "version": {
                                         "type": "integer",
-                                        "minimum": 1,
+                                        "minimum": 0,
                                         "maximum": 2147483647
                                       },
                                       "title": {
@@ -4743,6 +4993,8 @@
                   },
                   "required": [
                     "version",
+                    "draftVersion",
+                    "hasDraft",
                     "layout",
                     "schedule",
                     "qbClassId",
@@ -4752,6 +5004,490 @@
                 }
               }
             }
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Syllabus"
+        ]
+      },
+      "put": {
+        "operationId": "SyllabusController_saveOutline",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "draftVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "layout": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "enum": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "number",
+                            "enum": [
+                              2
+                            ]
+                          },
+                          {
+                            "type": "number",
+                            "enum": [
+                              3
+                            ]
+                          },
+                          {
+                            "type": "number",
+                            "enum": [
+                              4
+                            ]
+                          }
+                        ]
+                      },
+                      "schedule": {
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "startsOn": {
+                            "type": "string",
+                            "format": "date",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                          },
+                          "time": {
+                            "type": "string",
+                            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                          },
+                          "days": {
+                            "minItems": 1,
+                            "maxItems": 7,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "saturday",
+                                "sunday",
+                                "monday",
+                                "tuesday",
+                                "wednesday",
+                                "thursday",
+                                "friday"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "startsOn",
+                          "time",
+                          "days"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "subjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "subjectId": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "chapters": {
+                              "maxItems": 200,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "title": {
+                                    "type": "object",
+                                    "properties": {
+                                      "bn": {
+                                        "type": "string",
+                                        "minLength": 0,
+                                        "maxLength": 200
+                                      },
+                                      "en": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 200
+                                      }
+                                    },
+                                    "required": [
+                                      "bn"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "lectures": {
+                                    "maxItems": 1000,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "format": "uuid",
+                                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                        },
+                                        "title": {
+                                          "type": "object",
+                                          "properties": {
+                                            "bn": {
+                                              "type": "string",
+                                              "minLength": 0,
+                                              "maxLength": 200
+                                            },
+                                            "en": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            }
+                                          },
+                                          "required": [
+                                            "bn"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "isFree": {
+                                          "type": "boolean"
+                                        },
+                                        "opensAt": {
+                                          "nullable": true,
+                                          "type": "string",
+                                          "format": "date-time",
+                                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                        },
+                                        "parts": {
+                                          "maxItems": 20,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "video": {
+                                                "type": "string",
+                                                "maxLength": 300
+                                              },
+                                              "durationSeconds": {
+                                                "nullable": true,
+                                                "type": "integer",
+                                                "minimum": 1,
+                                                "maximum": 86400
+                                              }
+                                            },
+                                            "required": [
+                                              "video",
+                                              "durationSeconds"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "topics": {
+                                          "maxItems": 50,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "bn": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              },
+                                              "en": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              }
+                                            },
+                                            "required": [
+                                              "bn"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "title",
+                                        "isFree",
+                                        "opensAt",
+                                        "parts",
+                                        "topics"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "title",
+                                  "lectures"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "subjectId",
+                            "chapters"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "layout",
+                      "schedule",
+                      "subjects"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "version",
+                  "draftVersion",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    },
+                    "draftVersion": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "draftVersion"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Syllabus"
+        ]
+      }
+    },
+    "/api/v1/staff/courses/{id}/apply": {
+      "post": {
+        "operationId": "SyllabusController_apply",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  },
+                  "contentVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "listingVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "outlineVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "outlineDraftVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "version",
+                  "contentVersion",
+                  "listingVersion",
+                  "outlineVersion",
+                  "outlineDraftVersion"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Syllabus"
+        ]
+      }
+    },
+    "/api/v1/staff/courses/{id}/reset": {
+      "post": {
+        "operationId": "SyllabusController_reset",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  },
+                  "contentVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "listingVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "outlineVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "outlineDraftVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "version",
+                  "contentVersion",
+                  "listingVersion",
+                  "outlineVersion",
+                  "outlineDraftVersion"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
           },
           "default": {
             "description": "Every error",
@@ -6356,6 +7092,150 @@
           "Syllabus"
         ]
       }
+    },
+    "/api/v1/staff/youtube/playlist": {
+      "get": {
+        "operationId": "YoutubeController_playlist",
+        "parameters": [
+          {
+            "name": "link",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "videos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "videoId": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "durationSeconds": {
+                            "nullable": true,
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "videoId",
+                          "title",
+                          "durationSeconds"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "skipped": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "hasMore": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "videos",
+                    "skipped",
+                    "hasMore"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Youtube"
+        ]
+      }
+    },
+    "/api/v1/staff/youtube/video": {
+      "get": {
+        "operationId": "YoutubeController_video",
+        "parameters": [
+          {
+            "name": "link",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "videoId": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "durationSeconds": {
+                      "nullable": true,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "videoId",
+                    "title",
+                    "durationSeconds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Youtube"
+        ]
+      }
     }
   },
   "info": {
@@ -6392,6 +7272,9 @@
                   "COURSE_STATE",
                   "COURSE_NOT_READY",
                   "SUBJECTS_UNDECIDED",
+                  "NEEDS_ADMIN",
+                  "YOUTUBE_NOT_FOUND",
+                  "YOUTUBE_UNAVAILABLE",
                   "IN_USE",
                   "PAYLOAD_TOO_LARGE",
                   "RATE_LIMITED",

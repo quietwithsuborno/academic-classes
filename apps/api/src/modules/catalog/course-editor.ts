@@ -1,11 +1,13 @@
-import { isDeepStrictEqual } from "node:util";
-import type {
-  CourseContentRequest,
-  CourseListingRequest,
-  NewCourse,
-  NewCourseRequest,
-  RestoreCourseRequest,
-  Version,
+import {
+  type CourseContentRequest,
+  courseContentSchema,
+  type CourseListingRequest,
+  courseListingSchema,
+  type CourseSaved,
+  type NewCourse,
+  type NewCourseRequest,
+  type RestoreCourseRequest,
+  type Version,
 } from "@academic-classes/contracts/catalog";
 import type { Permission } from "@academic-classes/contracts/identity";
 import type { AuditAction } from "@academic-classes/contracts/staff";
@@ -19,14 +21,18 @@ import { DATABASE } from "../../infrastructure/database.module.js";
 import { authorize } from "../identity/index.js";
 import { findMentorIds } from "../site-content/index.js";
 import { courseAccess, lockCourse } from "./course-access.js";
+import { missingForSite, readLists } from "./course-content.js";
+import { saveForLater } from "./course-drafts.js";
 import {
-  missingForSite,
-  readLists,
-  saveFaqs,
-  saveFeatures,
-  saveMentors,
-} from "./course-content.js";
-import { courses, courseSlugs, grades } from "./schema.js";
+  complete,
+  contentOf,
+  dropSlugs,
+  listingOf,
+  takeSlug,
+  writeContent,
+  writeListing,
+} from "./course-writer.js";
+import { courses, grades } from "./schema.js";
 
 type Course = typeof courses.$inferSelect;
 type Values = Partial<typeof courses.$inferInsert>;
@@ -50,7 +56,7 @@ export class CourseEditor {
         .values({ title, slug, gradeId, createdBy: actorId })
         .returning({ id: courses.id, version: courses.version });
       if (!course) throw new Error("The course was not saved");
-      await this.takeSlug(tx, course.id, slug);
+      await takeSlug(tx, course.id, slug);
       await writeAudit(tx, {
         actorId,
         action: "course.created",
@@ -62,79 +68,53 @@ export class CourseEditor {
   }
 
   /** The part a Teacher may change too, in an assigned course. */
-  saveContent(user: SignedInUser, id: string, request: CourseContentRequest): Promise<Version> {
-    const { version, overviewVideo: overviewVideoId, description, features, faqs } = request;
+  saveContent(user: SignedInUser, id: string, request: CourseContentRequest): Promise<CourseSaved> {
+    const { version, draftVersion, ...next } = request;
     return this.db.transaction(async (tx) => {
       const course = await lockCourse(tx, id);
       // After the lock: a Teacher who was just taken off the course must not get through.
-      await courseAccess(tx, user, id);
-      this.expect(course, version, "draft");
+      const access = await courseAccess(tx, user, id);
+      if (access === "teach") this.expect(course, version, "draft", "published");
+      else this.expect(course, version, "draft", "published", "archived");
+      const live = contentOf(course, await readLists(tx, id));
+      if (course.status !== "draft") {
+        return { version, ...(await saveForLater(tx, user.id, id, "content", draftVersion, live, next)) };
+      }
 
-      const lists = await readLists(tx, id);
-      const changed = differences(
-        { ...lists, description: course.description, overviewVideoId: course.overviewVideoId },
-        { description, overviewVideoId, features, faqs },
-      );
-      if (changed.length === 0) return { version };
-
-      if (changed.includes("features")) await saveFeatures(tx, id, features);
-      if (changed.includes("faqs")) await saveFaqs(tx, id, faqs);
+      const { changed, values } = await writeContent(tx, id, live, complete(courseContentSchema, next));
+      if (changed.length === 0) return { version, draftVersion };
       await writeAuditOfFields(
         tx,
-        {
-          actorId: user.id,
-          action: "course.contentChanged",
-          target: { type: "course", id },
-        },
+        { actorId: user.id, action: "course.contentChanged", target: { type: "course", id } },
         changed,
       );
-      return this.update(tx, course, { description, overviewVideoId });
+      return { ...(await this.update(tx, course, values)), draftVersion };
     });
   }
 
-  saveListing(actorId: string, id: string, request: CourseListingRequest): Promise<Version> {
-    const { version, title, slug, mentorIds, priceTaka, display } = request;
+  saveListing(actorId: string, id: string, request: CourseListingRequest): Promise<CourseSaved> {
+    const { version, draftVersion, ...next } = request;
     return this.db.transaction(async (tx) => {
       await authorize(tx, actorId, "catalog.manageCourses");
       const course = await lockCourse(tx, id);
-      this.expect(course, version, "draft");
+      this.expect(course, version, "draft", "published", "archived");
+      const live = listingOf(course, await readLists(tx, id));
+      const known = await findMentorIds(tx, next.mentorIds);
+      if (known.length < next.mentorIds.length) throw ApiError.invalid("mentorIds");
+      if (course.status !== "draft") {
+        return { version, ...(await saveForLater(tx, actorId, id, "listing", draftVersion, live, next)) };
+      }
 
-      const lists = await readLists(tx, id);
-      const next = { title, slug, mentorIds, priceTaka, display };
-      const changed = differences({ ...course, ...lists }, next);
-      if (changed.length === 0) return { version };
-
-      const target = { type: "course", id } as const;
-      if (changed.includes("mentorIds")) {
-        const known = await findMentorIds(tx, mentorIds);
-        if (known.length < mentorIds.length) throw ApiError.invalid("mentorIds");
-        await saveMentors(tx, id, mentorIds);
-      }
-      if (changed.includes("slug")) {
-        // Nobody has seen the address of a draft, so the old one is free again.
-        await this.dropSlugs(tx, id);
-        await this.takeSlug(tx, id, slug);
-        await writeAudit(tx, {
-          actorId,
-          action: "course.listingChanged",
-          target,
-          details: { fields: ["slug"], from: course.slug, to: slug },
-        });
-      }
-      if (changed.includes("priceTaka")) {
-        await writeAudit(tx, {
-          actorId,
-          action: "course.priceChanged",
-          target,
-          details: { from: course.priceTaka, to: priceTaka },
-        });
-      }
+      const listing = complete(courseListingSchema, next);
+      const { changed, values } = await writeListing(tx, actorId, course, live, listing);
+      if (changed.length === 0) return { version, draftVersion };
       await writeAuditOfFields(
         tx,
-        { actorId, action: "course.listingChanged", target },
+        { actorId, action: "course.listingChanged", target: { type: "course", id } },
+        // These two have entries of their own.
         changed.filter((field) => field !== "slug" && field !== "priceTaka"),
       );
-      return this.update(tx, course, { title, slug, priceTaka, display });
+      return { ...(await this.update(tx, course, values)), draftVersion };
     });
   }
 
@@ -176,7 +156,7 @@ export class CourseEditor {
       from: ["draft"],
       action: "course.discarded",
       run: async (tx) => {
-        await this.dropSlugs(tx, id);
+        await dropSlugs(tx, id);
         return { status: "discarded", slug: null };
       },
     });
@@ -189,7 +169,7 @@ export class CourseEditor {
       from: ["discarded"],
       action: "course.restored",
       run: async (tx) => {
-        await this.takeSlug(tx, id, slug);
+        await takeSlug(tx, id, slug);
         return { status: "draft", slug };
       },
     });
@@ -239,26 +219,4 @@ export class CourseEditor {
       .where(eq(courses.id, course.id));
     return { version };
   }
-
-  private async takeSlug(tx: Transaction, courseId: string, slug: string) {
-    // Waits for someone who is taking the same address right now, then adds nothing.
-    const taken = await tx
-      .insert(courseSlugs)
-      .values({ slug, courseId })
-      .onConflictDoNothing()
-      .returning({ slug: courseSlugs.slug });
-    if (taken.length === 0) throw new ApiError("SLUG_TAKEN");
-  }
-
-  /** Only for a course that never was on the site. The database refuses it for any other. */
-  private async dropSlugs(tx: Transaction, courseId: string) {
-    await tx.delete(courseSlugs).where(eq(courseSlugs.courseId, courseId));
-  }
-}
-
-/** The names of the fields that are different in `next`. */
-function differences<T extends object>(current: T, next: Partial<T>): string[] {
-  return Object.entries(next)
-    .filter(([name, value]) => !isDeepStrictEqual(current[name as keyof T], value))
-    .map(([name]) => name);
 }

@@ -20,6 +20,8 @@ import {
   classChangeRequestSchema,
   type CourseSubjectParams,
   courseSubjectParamsSchema,
+  type CourseVersions,
+  courseVersionsSchema,
   type LayoutRequest,
   layoutRequestSchema,
   type LectureFreeRequest,
@@ -37,6 +39,10 @@ import {
   type OrderRequest,
   orderRequestSchema,
   type Outline,
+  type OutlineDraftRequest,
+  outlineDraftRequestSchema,
+  type OutlineSaved,
+  outlineSavedSchema,
   outlineSchema,
   type ScheduleRequest,
   scheduleRequestSchema,
@@ -46,6 +52,7 @@ import { CurrentUser, RequirePermission } from "../../http/access.js";
 import { Answers } from "../../http/answers.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { ClassChanger } from "./class-changer.js";
+import { CoursePublisher } from "./course-publisher.js";
 import { SyllabusEditor } from "./syllabus-editor.js";
 import { SyllabusReader } from "./syllabus-reader.js";
 
@@ -65,6 +72,7 @@ export class SyllabusController {
     private readonly reader: SyllabusReader,
     private readonly editor: SyllabusEditor,
     private readonly classChanger: ClassChanger,
+    private readonly publisher: CoursePublisher,
   ) {}
 
   @RequirePermission("catalog.manageCourses", "catalog.editOwnCourse")
@@ -72,6 +80,39 @@ export class SyllabusController {
   @Get("outline")
   read(@CurrentUser() user: SignedInUser, @Param(course) { id }: CourseParams): Promise<Outline> {
     return this.reader.read(user, id);
+  }
+
+  @RequirePermission("catalog.manageCourses", "catalog.editOwnCourse")
+  @Answers(outlineSavedSchema)
+  @Put("outline")
+  saveOutline(
+    @CurrentUser() user: SignedInUser,
+    @Param(course) { id }: CourseParams,
+    @Body({ schema: outlineDraftRequestSchema }) request: OutlineDraftRequest,
+  ): Promise<OutlineSaved> {
+    return this.publisher.saveOutline(user, id, request);
+  }
+
+  @RequirePermission("catalog.manageCourses", "catalog.editOwnCourse")
+  @Post("apply")
+  @HttpCode(204)
+  async apply(
+    @CurrentUser() user: SignedInUser,
+    @Param(course) { id }: CourseParams,
+    @Body({ schema: courseVersionsSchema }) versions: CourseVersions,
+  ) {
+    await this.publisher.apply(user, id, versions);
+  }
+
+  @RequirePermission("catalog.manageCourses", "catalog.editOwnCourse")
+  @Post("reset")
+  @HttpCode(204)
+  async reset(
+    @CurrentUser() user: SignedInUser,
+    @Param(course) { id }: CourseParams,
+    @Body({ schema: courseVersionsSchema }) versions: CourseVersions,
+  ) {
+    await this.publisher.reset(user, id, versions);
   }
 
   @RequirePermission("catalog.manageCourses")

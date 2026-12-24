@@ -572,8 +572,40 @@ export interface paths {
             cookie?: never;
         };
         get: operations["SyllabusController_read"];
-        put?: never;
+        put: operations["SyllabusController_saveOutline"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/courses/{id}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SyllabusController_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/courses/{id}/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SyllabusController_reset"];
         delete?: never;
         options?: never;
         head?: never;
@@ -788,6 +820,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/staff/youtube/playlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["YoutubeController_playlist"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/youtube/video": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["YoutubeController_video"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -795,7 +859,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
+                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
                 requestId: string;
                 fields?: {
                     path: string;
@@ -1891,6 +1955,50 @@ export interface operations {
                             showMentors?: boolean;
                             showFaqs?: boolean;
                         };
+                        drafts: {
+                            content: {
+                                description: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                overviewVideo: string | null;
+                                features: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                faqs: {
+                                    question: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    answer: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                }[];
+                            } | null;
+                            contentVersion: number;
+                            listing: {
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                slug: string;
+                                mentorIds: string[];
+                                priceTaka: number | null;
+                                display: {
+                                    showGradeTag?: boolean;
+                                    showPriceBadge?: boolean;
+                                    showFeatures?: boolean;
+                                    showLectureCount?: boolean;
+                                    showRating?: boolean;
+                                    showEnrolledCount?: boolean;
+                                    showMentors?: boolean;
+                                    showFaqs?: boolean;
+                                };
+                            } | null;
+                            listingVersion: number;
+                        };
                         missing: ("description" | "image" | "priceTaka")[];
                         /** Format: date-time */
                         firstPublishedAt: string | null;
@@ -1925,6 +2033,7 @@ export interface operations {
             content: {
                 "application/json": {
                     version: number;
+                    draftVersion: number;
                     description: {
                         bn: string;
                         en?: string;
@@ -1955,6 +2064,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         version: number;
+                        draftVersion: number;
                     };
                 };
             };
@@ -1982,6 +2092,7 @@ export interface operations {
             content: {
                 "application/json": {
                     version: number;
+                    draftVersion: number;
                     title: {
                         bn: string;
                         en?: string;
@@ -2010,6 +2121,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         version: number;
+                        draftVersion: number;
                     };
                 };
             };
@@ -2678,6 +2790,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         version: number;
+                        draftVersion: number;
+                        hasDraft: boolean;
                         layout: 1 | 2 | 3 | 4;
                         schedule: {
                             /** Format: date */
@@ -2729,6 +2843,164 @@ export interface operations {
                         }[];
                     };
                 };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SyllabusController_saveOutline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    draftVersion: number;
+                    value: {
+                        layout: 1 | 2 | 3 | 4;
+                        schedule: {
+                            /** Format: date */
+                            startsOn: string;
+                            time: string;
+                            days: ("saturday" | "sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday")[];
+                        } | null;
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            subjectId: string;
+                            chapters: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                lectures: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    isFree: boolean;
+                                    /** Format: date-time */
+                                    opensAt: string | null;
+                                    parts: {
+                                        video: string;
+                                        durationSeconds: number | null;
+                                    }[];
+                                    topics: {
+                                        bn: string;
+                                        en?: string;
+                                    }[];
+                                }[];
+                            }[];
+                        }[];
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        draftVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SyllabusController_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    contentVersion: number;
+                    listingVersion: number;
+                    outlineVersion: number;
+                    outlineDraftVersion: number;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SyllabusController_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    contentVersion: number;
+                    listingVersion: number;
+                    outlineVersion: number;
+                    outlineDraftVersion: number;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Every error */
             default: {
@@ -3355,6 +3627,78 @@ export interface operations {
                     "application/json": {
                         version: number;
                         outlineVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    YoutubeController_playlist: {
+        parameters: {
+            query: {
+                link: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        videos: {
+                            videoId: string;
+                            title: string;
+                            durationSeconds: number | null;
+                        }[];
+                        skipped: number;
+                        hasMore: boolean;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    YoutubeController_video: {
+        parameters: {
+            query: {
+                link: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        videoId: string;
+                        title: string;
+                        durationSeconds: number | null;
                     };
                 };
             };

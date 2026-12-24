@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import type { IncomingMessage } from "node:http";
 import {
   type DynamicModule,
   type NestApplicationOptions,
@@ -20,6 +21,10 @@ function prepareRequest(request: Request & { id?: string }, response: Response, 
   next();
 }
 
+const isSyllabus = ({ url = "", headers }: IncomingMessage) =>
+  /^\/api\/v1\/staff\/courses\/[^/]+\/outline$/.test(url) &&
+  headers["content-type"]?.startsWith("application/json") === true;
+
 const fieldPath = (path: readonly (PropertyKey | { key: PropertyKey })[] = []) =>
   path.map((part) => String(typeof part === "object" ? part.key : part)).join(".");
 
@@ -33,6 +38,8 @@ export async function createApp(module: DynamicModule, env: Env, options?: NestA
   app.set("trust proxy", env.TRUSTED_PROXIES);
   app.use(prepareRequest);
   // JSON only. A form on another site can send the other types without asking the browser first.
+  // A whole syllabus is much larger than anything else. Every other address keeps the usual limit.
+  app.useBodyParser("json", { limit: "2mb", type: isSyllabus });
   app.useBodyParser("json");
   // Health checks come from the hosting platform, not from the web app, so they have no version.
   app.setGlobalPrefix("api/v1", { exclude: ["health/live", "health/ready"] });

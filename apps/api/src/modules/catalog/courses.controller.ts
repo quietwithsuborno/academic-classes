@@ -11,6 +11,8 @@ import {
   courseListSchema,
   type CourseParams,
   courseParamsSchema,
+  type CourseSaved,
+  courseSavedSchema,
   type CourseTeacherParams,
   courseTeacherParamsSchema,
   type CourseTeachers,
@@ -87,24 +89,24 @@ export class CoursesController {
   }
 
   @RequirePermission("catalog.manageCourses", "catalog.editOwnCourse")
-  @Answers(versionSchema)
+  @Answers(courseSavedSchema)
   @Put(":id/content")
   saveContent(
     @CurrentUser() user: SignedInUser,
     @Param(course) { id }: CourseParams,
     @Body({ schema: courseContentRequestSchema }) request: CourseContentRequest,
-  ): Promise<Version> {
+  ): Promise<CourseSaved> {
     return this.editor.saveContent(user, id, request);
   }
 
   @RequirePermission("catalog.manageCourses")
-  @Answers(versionSchema)
+  @Answers(courseSavedSchema)
   @Put(":id/listing")
   saveListing(
     @CurrentUser() user: SignedInUser,
     @Param(course) { id }: CourseParams,
     @Body({ schema: courseListingRequestSchema }) request: CourseListingRequest,
-  ): Promise<Version> {
+  ): Promise<CourseSaved> {
     return this.editor.saveListing(user.id, id, request);
   }
 

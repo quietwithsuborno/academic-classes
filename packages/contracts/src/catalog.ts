@@ -15,6 +15,8 @@ import { youtubeVideoSchema } from "./youtube.ts";
 const time = z.iso.datetime();
 /** The number the page last saw. When someone else saved in between, nothing is saved. */
 const version = z.int32().min(1);
+/** The same for changes that wait. 0 when nothing was ever saved for later. */
+const draftVersion = z.int32().min(0);
 const unique = (ids: string[]) => new Set(ids).size === ids.length;
 
 /** Answer of every change. The page sends this number with its next one. */
@@ -79,6 +81,34 @@ export const courseListSchema = z.object({
 });
 export type CourseList = z.infer<typeof courseListSchema>;
 
+const courseTitle = localizedText(150);
+
+const contentFields = <Video extends z.ZodType>(text: typeof unfinishedText, video: Video) => ({
+  description: text(5000).nullable(),
+  overviewVideo: video.nullable(),
+  features: z.array(localizedText(200)).max(30),
+  faqs: z.array(z.strictObject({ question: text(300), answer: text(2000) })).max(30),
+});
+/** What a Teacher may change too, as it can be on the site. */
+export const courseContentSchema = z.strictObject(contentFields(localizedText, youtubeVideoSchema));
+export type CourseContent = z.infer<typeof courseContentSchema>;
+/** The same while someone is still writing it. The video is a YouTube link or id. */
+export const courseContentDraftSchema = z.strictObject(
+  contentFields(unfinishedText, youtubeVideoSchema),
+);
+
+const listingFields = (title: ReturnType<typeof unfinishedText>) => ({
+  title,
+  slug: slugSchema,
+  mentorIds: z.array(z.uuid()).max(30).refine(unique),
+  priceTaka: z.int().min(0).max(1_000_000).nullable(),
+  display: courseDisplaySchema,
+});
+/** What only the people who run courses may change, as it can be on the site. */
+export const courseListingSchema = z.strictObject(listingFields(courseTitle));
+export type CourseListing = z.infer<typeof courseListingSchema>;
+export const courseListingDraftSchema = z.strictObject(listingFields(unfinishedText(150)));
+
 /** What a course needs before it can be on the site. */
 export const publishNeeds = ["description", "image", "priceTaka"] as const;
 export type PublishNeed = (typeof publishNeeds)[number];
@@ -101,6 +131,16 @@ export const courseDetailsSchema = z.object({
   mentorIds: z.array(z.uuid()),
   priceTaka: z.int().nullable(),
   display: courseDisplaySchema,
+  /**
+   * Saved, but not on the site yet. Only for a course that has been on the site: everything above
+   * is what the site shows. The listing stays empty for a Teacher.
+   */
+  drafts: z.object({
+    content: z.strictObject(contentFields(unfinishedText, z.string())).nullable(),
+    contentVersion: draftVersion,
+    listing: courseListingDraftSchema.nullable(),
+    listingVersion: draftVersion,
+  }),
   /** What is still missing for the site. */
   missing: z.array(z.enum(publishNeeds)),
   firstPublishedAt: time.nullable(),
@@ -111,8 +151,6 @@ export type CourseDetails = z.infer<typeof courseDetailsSchema>;
 
 export const courseParamsSchema = z.object({ id: z.uuid() });
 export type CourseParams = z.infer<typeof courseParamsSchema>;
-
-const courseTitle = localizedText(150);
 
 /** Body of POST /staff/courses. */
 export const newCourseRequestSchema = z.strictObject({
@@ -126,29 +164,30 @@ export type NewCourseRequest = z.infer<typeof newCourseRequestSchema>;
 export const newCourseSchema = z.object({ id: z.uuid(), version });
 export type NewCourse = z.infer<typeof newCourseSchema>;
 
-/** Body of PUT /staff/courses/:id/content: what a Teacher may change too. */
+/**
+ * Body of PUT /staff/courses/:id/content. In a draft it is saved at once and must be complete. In a
+ * course that has been on the site it waits until someone puts it there.
+ */
 export const courseContentRequestSchema = z.strictObject({
   version,
-  description: localizedText(5000).nullable(),
-  /** A YouTube link or id. */
-  overviewVideo: youtubeVideoSchema.nullable(),
-  features: z.array(localizedText(200)).max(30),
-  faqs: z
-    .array(z.strictObject({ question: localizedText(300), answer: localizedText(2000) }))
-    .max(30),
+  /** "contentVersion" of the course. */
+  draftVersion,
+  ...courseContentDraftSchema.shape,
 });
 export type CourseContentRequest = z.infer<typeof courseContentRequestSchema>;
 
-/** Body of PUT /staff/courses/:id/listing. */
+/** Body of PUT /staff/courses/:id/listing. It works the same way. */
 export const courseListingRequestSchema = z.strictObject({
   version,
-  title: courseTitle,
-  slug: slugSchema,
-  mentorIds: z.array(z.uuid()).max(30).refine(unique),
-  priceTaka: z.int().min(0).max(1_000_000).nullable(),
-  display: courseDisplaySchema,
+  /** "listingVersion" of the course. */
+  draftVersion,
+  ...courseListingDraftSchema.shape,
 });
 export type CourseListingRequest = z.infer<typeof courseListingRequestSchema>;
+
+/** Answer of both: the numbers for the next save. */
+export const courseSavedSchema = z.object({ version, draftVersion });
+export type CourseSaved = z.infer<typeof courseSavedSchema>;
 
 /** Body of POST /staff/courses/:id/restore. The old address may belong to another course by now. */
 export const restoreCourseRequestSchema = z.strictObject({ version, slug: slugSchema });
@@ -202,8 +241,6 @@ export const gradeDraftSchema = z.strictObject({
   description: unfinishedText(gradeDescription),
 });
 export type GradeDraft = z.infer<typeof gradeDraftSchema>;
-
-const draftVersion = z.int32().min(0);
 
 /** Answer of GET /staff/grades. */
 export const gradeListSchema = z.object({

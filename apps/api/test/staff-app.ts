@@ -21,7 +21,7 @@ import { TestBrowser } from "./test-browser.js";
 export type Answer = { status: number; code?: string; fields?: string[]; data: unknown };
 
 /** The real app with every table, and people who really log in. */
-export async function startStaffApp() {
+export async function startStaffApp(settings: Record<string, string> = {}) {
   const google = await startFakeGoogle();
   const { ownerUrl, appUrl } = await createTestDatabase();
   await runMigrations(ownerUrl, [
@@ -41,6 +41,7 @@ export async function startStaffApp() {
     GOOGLE_CLIENT_ID: fakeClient.id,
     GOOGLE_CLIENT_SECRET: fakeClient.secret,
     LOGIN_RATE_LIMIT_PER_MINUTE: "10000",
+    ...settings,
   });
 
   /** Without telling the cache, as when Valkey was down at that moment. */

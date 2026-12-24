@@ -1,6 +1,6 @@
 import { type Schedule, weekDays } from "@academic-classes/contracts/learning";
 import type { QbClassList } from "@academic-classes/contracts/question-bank";
-import type { Database, Transaction } from "@academic-classes/db";
+import type { Database, LocalizedText, Transaction } from "@academic-classes/db";
 import { and, eq, inArray, isNull, type SQL, sql } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { classDates } from "./class-dates.js";
@@ -81,6 +81,14 @@ export async function readLectureLists(db: Pick<Database, "select">, lectureIds:
     topics: (topicsOf.get(lectureId) ?? []).map(({ text }) => text),
   });
 }
+
+/** The subjects that can be added to a course of this class. */
+export const offeredSubjects = (classes: QbClassList["classes"], qbClassId: string) =>
+  new Set(
+    (classes.find(({ id }) => id === qbClassId)?.subjects ?? [])
+      .filter(({ archived }) => !archived)
+      .map(({ id }) => id),
+  );
 
 /** Gives the name of a Question Bank subject, archived ones too. */
 export function subjectNames({ classes }: QbClassList) {
@@ -170,4 +178,30 @@ export async function removeParts(
   await tx.update(chapters).set(removed).where(inArray(chapters.id, [...chapterIds]));
   await tx.update(courseSubjects).set(removed).where(inArray(courseSubjects.id, [...subjectIds]));
   return { chapters: chapterIds.size, lectures: lectureIds.size };
+}
+
+type Video = { video: string; durationSeconds: number | null };
+
+export async function addVideos(tx: Transaction, items: { lectureId: string; parts: Video[] }[]) {
+  const rows = items.flatMap(({ lectureId, parts }) =>
+    parts.map(({ video, durationSeconds }, position) => ({
+      lectureId,
+      position,
+      provider: "youtube" as const,
+      videoRef: video,
+      durationSeconds,
+    })),
+  );
+  // Drizzle refuses an empty list.
+  if (rows.length > 0) await tx.insert(lectureParts).values(rows);
+}
+
+export async function addTopics(
+  tx: Transaction,
+  items: { lectureId: string; topics: LocalizedText[] }[],
+) {
+  const rows = items.flatMap(({ lectureId, topics }) =>
+    topics.map((text, position) => ({ lectureId, position, text })),
+  );
+  if (rows.length > 0) await tx.insert(lectureTopics).values(rows);
 }

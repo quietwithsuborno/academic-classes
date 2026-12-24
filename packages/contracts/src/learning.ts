@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { localizedText, localizedTextSchema } from "./text.ts";
+import { localizedText, localizedTextSchema, unfinishedText } from "./text.ts";
 import { youtubeVideoSchema } from "./youtube.ts";
 
 // The syllabus of a course: subjects, chapters and lectures. Answers of these routes are for staff
 // only: they hold the videos of paid lectures.
 
 const version = z.int32().min(1);
-/** 0 when nobody has worked on this syllabus yet. */
+/** 0 when there is nothing yet. */
 const outlineVersion = z.int32().min(0);
 const unique = (ids: string[]) => new Set(ids).size === ids.length;
 
@@ -37,9 +37,12 @@ export const scheduleSchema = z.strictObject({
 });
 export type Schedule = z.infer<typeof scheduleSchema>;
 
+/** 0: only among the waiting changes, not on the site yet. */
+const partVersion = z.int32().min(0);
+
 const outlineLectureSchema = z.object({
   id: z.uuid(),
-  version,
+  version: partVersion,
   title: localizedTextSchema,
   isFree: z.boolean(),
   /** Layout 3: when it opens. Without a time it stays closed. */
@@ -50,9 +53,15 @@ const outlineLectureSchema = z.object({
   topics: z.array(localizedTextSchema),
 });
 
-/** Answer of GET /staff/courses/:id/outline. */
+/**
+ * Answer of GET /staff/courses/:id/outline. With waiting changes it is the syllabus as it will be,
+ * with the dates it would get now.
+ */
 export const outlineSchema = z.object({
   version: outlineVersion,
+  /** Goes up with every change that waits. 0 when nothing was ever saved for later. */
+  draftVersion: outlineVersion,
+  hasDraft: z.boolean(),
   layout: layoutSchema,
   schedule: scheduleSchema.nullable(),
   /** The Question Bank class. Only its subjects can be added. */
@@ -67,7 +76,7 @@ export const outlineSchema = z.object({
       chapters: z.array(
         z.object({
           id: z.uuid(),
-          version,
+          version: partVersion,
           title: localizedTextSchema,
           lectures: z.array(outlineLectureSchema),
         }),
@@ -111,7 +120,21 @@ export const newSubjectRequestSchema = z.strictObject({
 });
 export type NewSubjectRequest = z.infer<typeof newSubjectRequestSchema>;
 
+
+const parts = z
+  .array(
+    z.strictObject({
+      /** A YouTube link or id. */
+      video: youtubeVideoSchema,
+      durationSeconds: z.int().min(1).max(86_400).nullable(),
+    }),
+  )
+  .max(20);
+const topics = z.array(localizedText(200)).max(50);
+/** A time typed by hand. Empty: the weekly classes decide. */
+const typedTime = z.iso.datetime().refine(inThisCentury).nullable();
 const chapterTitle = localizedText(200);
+const lectureText = { title: localizedText(200), parts };
 
 /** Body of POST /staff/courses/:id/chapters. */
 export const newChaptersRequestSchema = z.strictObject({
@@ -125,19 +148,6 @@ export type NewChaptersRequest = z.infer<typeof newChaptersRequestSchema>;
 export const chapterRequestSchema = z.strictObject({ version, title: chapterTitle });
 export type ChapterRequest = z.infer<typeof chapterRequestSchema>;
 
-const lectureText = {
-  title: localizedText(200),
-  parts: z
-    .array(
-      z.strictObject({
-        /** A YouTube link or id. */
-        video: youtubeVideoSchema,
-        durationSeconds: z.int().min(1).max(86_400).nullable(),
-      }),
-    )
-    .max(20),
-};
-
 /** Body of POST /staff/courses/:id/lectures. New lectures are paid ones. */
 export const newLecturesRequestSchema = z.strictObject({
   version,
@@ -150,9 +160,8 @@ export type NewLecturesRequest = z.infer<typeof newLecturesRequestSchema>;
 export const lectureRequestSchema = z.strictObject({
   version,
   ...lectureText,
-  topics: z.array(localizedText(200)).max(50),
-  /** A time typed by hand. Empty: the weekly classes decide. */
-  opensAt: z.iso.datetime().refine(inThisCentury).nullable(),
+  topics,
+  opensAt: typedTime,
 });
 export type LectureRequest = z.infer<typeof lectureRequestSchema>;
 
@@ -166,6 +175,78 @@ export const chapterParamsSchema = z.object({ id: z.uuid(), chapterId: z.uuid() 
 export type ChapterParams = z.infer<typeof chapterParamsSchema>;
 export const lectureParamsSchema = z.object({ id: z.uuid(), lectureId: z.uuid() });
 export type LectureParams = z.infer<typeof lectureParamsSchema>;
+
+// ---------- A course that has been on the site ----------
+
+/**
+ * The whole syllabus as someone wants it. Everything that is on the site has to be in it: removing
+ * has routes of its own. Something new gets any new id from the page, to recognise it at the next
+ * save. The database gives it its real one.
+ */
+export const outlineDraftSchema = z
+  .strictObject({
+    layout: layoutSchema,
+    schedule: scheduleSchema.nullable(),
+    subjects: z
+      .array(
+        z.strictObject({
+          id: z.uuid(),
+          subjectId: z.uuid(),
+          chapters: z
+            .array(
+              z.strictObject({
+                id: z.uuid(),
+                title: unfinishedText(200),
+                lectures: z
+                  .array(
+                    z.strictObject({
+                      id: z.uuid(),
+                      title: unfinishedText(200),
+                      isFree: z.boolean(),
+                      opensAt: typedTime,
+                      parts,
+                      topics,
+                    }),
+                  )
+                  .max(1000),
+              }),
+            )
+            .max(200),
+        }),
+      )
+      .max(50),
+  })
+  .refine(({ subjects }) => {
+    const chapters = subjects.flatMap((subject) => subject.chapters);
+    const lectures = chapters.flatMap((chapter) => chapter.lectures);
+    return unique([...subjects, ...chapters, ...lectures].map(({ id }) => id));
+  });
+export type OutlineDraft = z.infer<typeof outlineDraftSchema>;
+
+/** Body of PUT /staff/courses/:id/outline. It waits until someone puts it on the site. */
+export const outlineDraftRequestSchema = z.strictObject({
+  version: outlineVersion,
+  draftVersion: outlineVersion,
+  value: outlineDraftSchema,
+});
+export type OutlineDraftRequest = z.infer<typeof outlineDraftRequestSchema>;
+
+/** Answer of PUT /staff/courses/:id/outline: the numbers for the next save. */
+export const outlineSavedSchema = z.object({ version, draftVersion: outlineVersion });
+export type OutlineSaved = z.infer<typeof outlineSavedSchema>;
+
+/**
+ * Body of POST /staff/courses/:id/apply and /reset: exactly what the page is showing. For a Teacher
+ * the listing stays as it is, whatever its number.
+ */
+export const courseVersionsSchema = z.strictObject({
+  version,
+  contentVersion: outlineVersion,
+  listingVersion: outlineVersion,
+  outlineVersion,
+  outlineDraftVersion: outlineVersion,
+});
+export type CourseVersions = z.infer<typeof courseVersionsSchema>;
 
 // ---------- Another class for a draft ----------
 

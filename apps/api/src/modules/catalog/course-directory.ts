@@ -12,6 +12,7 @@ import { DATABASE } from "../../infrastructure/database.module.js";
 import { containing } from "../../infrastructure/search.js";
 import { courseAccess, openCourses } from "./course-access.js";
 import { missingForSite, readLists } from "./course-content.js";
+import { readDrafts } from "./course-drafts.js";
 import { courses, grades } from "./schema.js";
 
 const PAGE_SIZE = 60;
@@ -75,11 +76,19 @@ export class CourseDirectory {
           .where(eq(courses.id, id));
         if (!row) throw new ApiError("NOT_FOUND");
         const { course, grade } = row;
+        const { content, listing } = await readDrafts(tx, id);
         return {
           ...course,
           ...(await readLists(tx, id)),
           access,
           grade,
+          drafts: {
+            content: content.value,
+            contentVersion: content.version,
+            // A new price is not for a Teacher before it is on the site.
+            listing: access === "manage" ? listing.value : null,
+            listingVersion: listing.version,
+          },
           missing: missingForSite(course),
           firstPublishedAt: course.firstPublishedAt?.toISOString() ?? null,
           createdAt: course.createdAt.toISOString(),

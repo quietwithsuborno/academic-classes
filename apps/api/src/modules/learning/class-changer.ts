@@ -13,7 +13,7 @@ import { writeAudit } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { QUESTION_BANK } from "../../infrastructure/question-bank.js";
 import { changeGrade, findGradeClass } from "../catalog/index.js";
-import { lockDraft, readOutline } from "./draft-outline.js";
+import { openCourse, readOutline } from "./course-outline.js";
 import { courseOutlines, courseSubjects } from "./schema.js";
 import { matchSubjects } from "./subject-match.js";
 import {
@@ -38,7 +38,9 @@ export class ClassChanger {
   async plan(user: SignedInUser, courseId: string, gradeId: string): Promise<ClassChangePlan> {
     const { choices, nameOf } = await this.newClass(gradeId);
     return this.db.transaction(async (tx) => {
-      const course = await lockDraft(tx, user, courseId, "catalog.manageCourses");
+      const { course } = await openCourse(tx, user, courseId, {
+        permissions: ["catalog.manageCourses"],
+      });
       if (course.gradeId === gradeId) throw ApiError.invalid("gradeId");
       const [outline] = await tx
         .select({ version: courseOutlines.version })
@@ -88,13 +90,12 @@ export class ClassChanger {
     }
 
     return this.db.transaction(async (tx) => {
-      const course = await lockDraft(
-        tx,
-        user,
-        courseId,
-        "catalog.manageCourses",
-        ...(removed.length > 0 ? (["catalog.deleteCourses"] as const) : []),
-      );
+      const { course } = await openCourse(tx, user, courseId, {
+        permissions: [
+          "catalog.manageCourses",
+          ...(removed.length > 0 ? (["catalog.deleteCourses"] as const) : []),
+        ],
+      });
       if (course.version !== version) throw new ApiError("VERSION_CONFLICT");
       if (course.gradeId === gradeId) throw ApiError.invalid("gradeId");
       const outline = await readOutline(tx, courseId, outlineVersion);

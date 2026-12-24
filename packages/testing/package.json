@@ -11,6 +11,10 @@
     "./fake-google": {
       "types": "./dist/fake-google.d.ts",
       "default": "./dist/fake-google.js"
+    },
+    "./fake-youtube": {
+      "types": "./dist/fake-youtube.d.ts",
+      "default": "./dist/fake-youtube.js"
     }
   },
   "scripts": {

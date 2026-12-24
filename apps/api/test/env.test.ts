@@ -21,11 +21,14 @@ describe("parseEnv", () => {
     expect(read).not.toThrow(/secret-pw/);
   });
 
-  it("refuses a login server without HTTPS in production", () => {
-    const local = { ...valid, GOOGLE_ISSUER: "http://127.0.0.1:9000" };
-    expect(parseEnv(local).GOOGLE_ISSUER).toBe("http://127.0.0.1:9000");
-    expect(() => parseEnv({ ...local, NODE_ENV: "production" })).toThrow(/GOOGLE_ISSUER/);
-  });
+  it.each(["GOOGLE_ISSUER", "YOUTUBE_API_URL"] as const)(
+    "refuses a %s without HTTPS in production",
+    (name) => {
+      const local = { ...valid, [name]: "http://127.0.0.1:9000" };
+      expect(parseEnv(local)[name]).toBe("http://127.0.0.1:9000");
+      expect(() => parseEnv({ ...local, NODE_ENV: "production" })).toThrow(name);
+    },
+  );
 
   it.each(["https://example.com/", "https://example.com/login", "example.com"])(
     "refuses %s as the web origin, because browsers never send it like that",

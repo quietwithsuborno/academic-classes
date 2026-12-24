@@ -17,6 +17,9 @@ const statusByCode: Record<ErrorCode, number> = {
   COURSE_STATE: 409,
   COURSE_NOT_READY: 409,
   SUBJECTS_UNDECIDED: 409,
+  NEEDS_ADMIN: 403,
+  YOUTUBE_NOT_FOUND: 422,
+  YOUTUBE_UNAVAILABLE: 503,
   IN_USE: 409,
   PAYLOAD_TOO_LARGE: 413,
   RATE_LIMITED: 429,
@@ -37,11 +40,15 @@ export class ApiError extends HttpException {
     return new ApiError("VALIDATION", { fields: [{ path, code: "INVALID" }] });
   }
 
+  /** Something still has to be written here before the site can show it. */
+  static missing(paths: string[]): ApiError {
+    return new ApiError("VALIDATION", { fields: paths.map((path) => ({ path, code: "MISSING" })) });
+  }
+
   /** For errors that NestJS or Express made. Anything unexpected becomes INTERNAL. */
   static fromStatus(status: number): ApiError {
-    const [code] =
-      Object.entries(statusByCode).find(([, value]) => value === status) ??
-      (status >= 400 && status < 500 ? ["VALIDATION"] : ["INTERNAL"]);
+    if (status >= 500) return new ApiError("INTERNAL");
+    const [code] = Object.entries(statusByCode).find(([, value]) => value === status) ?? ["VALIDATION"];
     return new ApiError(code as ErrorCode);
   }
 }

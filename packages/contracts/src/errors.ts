@@ -22,6 +22,12 @@ export const errorCodes = [
   "COURSE_NOT_READY",
   /** A change of class leaves out a subject of the course. */
   "SUBJECTS_UNDECIDED",
+  /** The waiting changes hold something a Teacher may not put on the site. */
+  "NEEDS_ADMIN",
+  /** No such video or playlist, or it is private. */
+  "YOUTUBE_NOT_FOUND",
+  /** YouTube does not answer, or the key for it is missing. */
+  "YOUTUBE_UNAVAILABLE",
   "IN_USE",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",
