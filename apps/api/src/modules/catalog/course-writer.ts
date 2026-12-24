@@ -29,6 +29,7 @@ export const listingOf = (course: Course, { mentorIds }: Lists): CourseListing =
   mentorIds,
   priceTaka: course.priceTaka,
   display: course.display,
+  imageFileId: course.imageFileId,
 });
 
 /** Refuses text that is still unfinished, and says where. */
@@ -84,8 +85,8 @@ export async function writeListing(
       details: { from: live.priceTaka, to: next.priceTaka },
     });
   }
-  const { title, slug, priceTaka, display } = next;
-  return { changed, values: { title, slug, priceTaka, display } };
+  const { title, slug, priceTaka, display, imageFileId } = next;
+  return { changed, values: { title, slug, priceTaka, display, imageFileId } };
 }
 
 export async function takeSlug(tx: Transaction, courseId: string, slug: string) {

@@ -38,6 +38,20 @@ export function testValkeyUrl(): string {
   return inject("valkeyUrl");
 }
 
+/** The settings of the storage, with a bucket of its own for each test file. */
+export function testStorage() {
+  const endpoint = inject("storageUrl");
+  const bucket = `test-${randomUUID()}`;
+  return {
+    STORAGE_ENDPOINT: endpoint,
+    STORAGE_REGION: "us-east-1",
+    STORAGE_BUCKET: bucket,
+    STORAGE_ACCESS_KEY: "local",
+    STORAGE_SECRET_KEY: "local_storage",
+    STORAGE_PUBLIC_URL: `${endpoint}/${bucket}`,
+  };
+}
+
 /** The same name always gives the same id. */
 export function idOf(name: string): string {
   const hex = createHash("sha256").update(name).digest("hex");

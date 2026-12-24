@@ -1,5 +1,7 @@
 import { Module } from "@nestjs/common";
+import { FilesModule } from "../files/index.js";
 import { ClassChanger } from "./class-changer.js";
+import { CourseCopier } from "./course-copier.js";
 import { CoursePublisher } from "./course-publisher.js";
 import { SyllabusController } from "./syllabus.controller.js";
 import { SyllabusEditor } from "./syllabus-editor.js";
@@ -8,7 +10,8 @@ import { YoutubeClient } from "./youtube-client.js";
 import { YoutubeController } from "./youtube.controller.js";
 
 @Module({
+  imports: [FilesModule],
   controllers: [SyllabusController, YoutubeController],
-  providers: [ClassChanger, CoursePublisher, SyllabusEditor, SyllabusReader, YoutubeClient],
+  providers: [ClassChanger, CourseCopier, CoursePublisher, SyllabusEditor, SyllabusReader, YoutubeClient],
 })
 export class LearningModule {}

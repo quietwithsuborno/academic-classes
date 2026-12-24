@@ -86,6 +86,7 @@ const listingOf = (course: CourseDetails) => ({
   mentorIds: course.mentorIds,
   priceTaka: course.priceTaka,
   display: course.display,
+  imageFileId: course.image?.id ?? null,
 });
 const saveContent = async (id: string, change: object, by = manager) =>
   by.call("PUT", `/staff/courses/${id}/content`, { ...contentOf(await details(id)), ...change });
@@ -101,7 +102,7 @@ const assign = (id: string, who: Person, by = boss) =>
 const unassign = (id: string, who: Person, by = boss) =>
   by.call("DELETE", `/staff/courses/${id}/teachers/${who.id}`);
 
-/** Uploading comes later, so the test puts the image there itself. */
+/** Uploading has tests of its own, so here the image just appears. */
 async function giveImage(id: string) {
   const [file] = await staff.db
     .insert(files)
@@ -184,6 +185,11 @@ describe("who may do what", () => {
     ["POST", "/staff/courses/ID/lectures/ID/remove", ["deleter"]],
     ["GET", "/staff/courses/ID/class-change", ["manager"]],
     ["POST", "/staff/courses/ID/class-change", ["manager"]],
+    ["POST", "/staff/courses/ID/copy", ["manager"]],
+    // What the image is for decides the rest.
+    ["POST", "/staff/files", ["manager"]],
+    ["POST", "/staff/files/ID/finish", ["manager"]],
+    ["POST", "/staff/files/ID/copy", ["manager"]],
     ["GET", "/staff/grades", ["manager"]],
     ["POST", "/staff/grades", ["manager"]],
     ["PUT", "/staff/grades/ID", ["manager"]],

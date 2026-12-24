@@ -1,12 +1,13 @@
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createDatabase } from "@academic-classes/db";
-import { createTestDatabase, type TestDatabase } from "@academic-classes/testing";
+import { createTestDatabase, type TestDatabase, testStorage } from "@academic-classes/testing";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 // Runs the built commands the way a developer does. "pnpm test" builds them first.
 let urls: TestDatabase;
+let storage: Record<string, string>;
 let admin: ReturnType<typeof createDatabase>;
 
 function run(command: string, env: Record<string, string>) {
@@ -30,6 +31,13 @@ beforeAll(async () => {
   admin = createDatabase({ url: urls.superuserUrl, onIdleError: () => {} });
   const migrated = await run("migrate", { DATABASE_MIGRATION_URL: urls.ownerUrl });
   expect(migrated).toEqual({ ok: true, output: "Migrations are up to date.\n" });
+  storage = { ...testStorage(), WEB_ORIGIN: "http://localhost:3000" };
+  // Running it again changes nothing.
+  for (let time = 0; time < 2; time++)
+    expect(await run("setup-storage", storage)).toEqual({
+      ok: true,
+      output: "The storage is ready.\n",
+    });
 });
 afterAll(() => admin?.close());
 
@@ -48,8 +56,15 @@ describe("the sample-data command", () => {
     expect(await count("catalog.courses")).toBe(0);
   });
 
+  it("refuses a storage that is not on this computer", async () => {
+    const remote = { ...storage, STORAGE_ENDPOINT: "https://storage.example.com" };
+    const { ok, output } = await run("sample-data", { ...remote, DATABASE_URL: urls.appUrl });
+    expect(ok).toBe(false);
+    expect(output).toBe("Sample data is only for a storage on your own computer.\n");
+  });
+
   it("adds everything once", async () => {
-    const env = { DATABASE_URL: urls.appUrl };
+    const env = { ...storage, DATABASE_URL: urls.appUrl };
     expect(await run("sample-data", env)).toEqual({
       ok: true,
       output: "Added 23 sample courses and 12 mentors.\n",
@@ -62,6 +77,18 @@ describe("the sample-data command", () => {
     expect(again.output).toBe("This database already has these classes. Nothing was added.\n");
     expect(await count("catalog.courses")).toBe(23);
     expect(await count("platform.files")).toBe(23 + 12 + 6);
+    // It starts the command twice, and each time that draws 41 images.
+  }, 60_000);
+
+  it("puts every image where a browser can read it", async () => {
+    const { rows } = await admin.db.execute<{ object_key: string }>(
+      sql`select object_key from platform.files`,
+    );
+    const answers = await Promise.all(
+      rows.map(({ object_key }) => fetch(`${storage.STORAGE_PUBLIC_URL}/${object_key}`)),
+    );
+    expect(new Set(answers.map(({ status }) => status))).toEqual(new Set([200]));
+    expect(answers[0]?.headers.get("content-type")).toBe("image/webp");
   });
 
   it("points only at things that exist in the other modules", async () => {

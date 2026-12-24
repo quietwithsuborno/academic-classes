@@ -1,4 +1,8 @@
 import {
+  type CopiedCourse,
+  copiedCourseSchema,
+  type CopyCourseRequest,
+  copyCourseRequestSchema,
   type CourseParams,
   courseParamsSchema,
   type Version,
@@ -52,6 +56,7 @@ import { CurrentUser, RequirePermission } from "../../http/access.js";
 import { Answers } from "../../http/answers.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { ClassChanger } from "./class-changer.js";
+import { CourseCopier } from "./course-copier.js";
 import { CoursePublisher } from "./course-publisher.js";
 import { SyllabusEditor } from "./syllabus-editor.js";
 import { SyllabusReader } from "./syllabus-reader.js";
@@ -73,7 +78,20 @@ export class SyllabusController {
     private readonly editor: SyllabusEditor,
     private readonly classChanger: ClassChanger,
     private readonly publisher: CoursePublisher,
+    private readonly copier: CourseCopier,
   ) {}
+
+  @RequirePermission("catalog.manageCourses")
+  @Answers(copiedCourseSchema)
+  @Post("copy")
+  @HttpCode(200)
+  copy(
+    @CurrentUser() user: SignedInUser,
+    @Param(course) { id }: CourseParams,
+    @Body({ schema: copyCourseRequestSchema }) request: CopyCourseRequest,
+  ): Promise<CopiedCourse> {
+    return this.copier.copy(user, id, request);
+  }
 
   @RequirePermission("catalog.manageCourses", "catalog.editOwnCourse")
   @Answers(outlineSchema)

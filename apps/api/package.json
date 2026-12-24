@@ -12,6 +12,7 @@
     "migrate": "node --env-file-if-exists=../../.env dist/cli/migrate.js",
     "invite-super-admin": "node --env-file-if-exists=../../.env dist/cli/invite-super-admin.js",
     "sample-data": "node --env-file-if-exists=../../.env dist/cli/sample-data.js",
+    "storage:setup": "node --env-file-if-exists=../../.env dist/cli/setup-storage.js",
     "openapi": "node dist/cli/write-openapi.js",
     "generate:identity": "drizzle-kit generate --config drizzle/identity.config.ts",
     "generate:catalog": "drizzle-kit generate --config drizzle/catalog.config.ts",
@@ -22,6 +23,8 @@
     "@academic-classes/contracts": "workspace:*",
     "@academic-classes/db": "workspace:*",
     "@academic-classes/question-bank": "workspace:*",
+    "@aws-sdk/client-s3": "3.1196.0",
+    "@aws-sdk/s3-request-presigner": "3.1196.0",
     "@nestjs/common": "12.7.4",
     "@nestjs/core": "12.7.4",
     "@nestjs/platform-express": "12.7.4",
@@ -35,6 +38,7 @@
     "pino-http": "11.0.0",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
+    "sharp": "0.35.6",
     "zod": "4.6.7"
   },
   "devDependencies": {

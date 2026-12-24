@@ -49,7 +49,10 @@ export class RateLimitGuard implements CanActivate {
   }
 }
 
-/** Limits how often one person may call the routes of a controller each minute, all together. */
+/**
+ * Limits how often one person may call a route each minute. On a controller: all of its routes
+ * together.
+ */
 export const RateLimitPerPerson = (perMinute: number) =>
   applyDecorators(SetMetadata(PER_PERSON, perMinute), UseGuards(PersonRateLimitGuard));
 
@@ -62,9 +65,11 @@ export class PersonRateLimitGuard implements CanActivate {
   ) {}
 
   canActivate(context: ExecutionContext): Promise<boolean> {
-    const perMinute = this.reflector.get<number>(PER_PERSON, context.getClass());
+    const onRoute = this.reflector.get<number | undefined>(PER_PERSON, context.getHandler());
+    const perMinute = onRoute ?? this.reflector.get<number>(PER_PERSON, context.getClass());
+    const what = context.getClass().name + (onRoute ? `.${context.getHandler().name}` : "");
     const { user } = context.switchToHttp().getRequest<{ user: SignedInUser }>();
-    return allow(context, this.valkey, `${context.getClass().name}:${user.id}`, perMinute);
+    return allow(context, this.valkey, `${what}:${user.id}`, perMinute);
   }
 }
 

@@ -244,6 +244,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/staff/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FilesController_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/files/{id}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FilesController_finish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/files/{id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FilesController_copy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/qb/classes": {
         parameters: {
             query?: never;
@@ -564,6 +612,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/staff/courses/{id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SyllabusController_copy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/courses/{id}/outline": {
         parameters: {
             query?: never;
@@ -859,7 +923,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
+                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
                 requestId: string;
                 fields?: {
                     path: string;
@@ -868,6 +932,8 @@ export interface components {
                 }[];
                 /** @enum {string} */
                 reason?: "logout" | "newLogin" | "deviceRemoved" | "roleChanged" | "suspended" | "identityChanged";
+                /** @enum {string} */
+                rejected?: "missing" | "type" | "tooLarge" | "tooManyPixels" | "broken";
             };
         };
     };
@@ -1527,6 +1593,123 @@ export interface operations {
             };
         };
     };
+    FilesController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    purpose: "courseImage" | "gradeIcon" | "mentorPhoto" | "banner";
+                    /** @enum {string} */
+                    contentType: "image/jpeg" | "image/png" | "image/webp";
+                    byteSize: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uri */
+                        uploadUrl: string;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    FilesController_finish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uri */
+                        url: string;
+                        width: number;
+                        height: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    FilesController_copy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uri */
+                        url: string;
+                        width: number;
+                        height: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     QbClassesController_list: {
         parameters: {
             query?: never;
@@ -1955,6 +2138,14 @@ export interface operations {
                             showMentors?: boolean;
                             showFaqs?: boolean;
                         };
+                        image: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
                         drafts: {
                             content: {
                                 description: {
@@ -1996,6 +2187,16 @@ export interface operations {
                                     showMentors?: boolean;
                                     showFaqs?: boolean;
                                 };
+                                /** Format: uuid */
+                                imageFileId: string | null;
+                            } | null;
+                            image: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
                             } | null;
                             listingVersion: number;
                         };
@@ -2110,6 +2311,8 @@ export interface operations {
                         showMentors?: boolean;
                         showFaqs?: boolean;
                     };
+                    /** Format: uuid */
+                    imageFileId: string | null;
                 };
             };
         };
@@ -2427,10 +2630,20 @@ export interface operations {
                             isHidden: boolean;
                             /** Format: uuid */
                             qbClassId: string;
+                            icon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
                             draft: {
                                 /** @enum {string} */
                                 institution: "school" | "college";
                                 hasGroups: boolean;
+                                /** Format: uuid */
+                                iconFileId: string | null;
                                 name: {
                                     bn: string;
                                     en?: string;
@@ -2440,6 +2653,14 @@ export interface operations {
                                     en?: string;
                                 };
                                 isHidden: boolean;
+                            } | null;
+                            draftIcon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
                             } | null;
                             draftVersion: number;
                         }[];
@@ -2510,10 +2731,20 @@ export interface operations {
                             isHidden: boolean;
                             /** Format: uuid */
                             qbClassId: string;
+                            icon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
                             draft: {
                                 /** @enum {string} */
                                 institution: "school" | "college";
                                 hasGroups: boolean;
+                                /** Format: uuid */
+                                iconFileId: string | null;
                                 name: {
                                     bn: string;
                                     en?: string;
@@ -2523,6 +2754,14 @@ export interface operations {
                                     en?: string;
                                 };
                                 isHidden: boolean;
+                            } | null;
+                            draftIcon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
                             } | null;
                             draftVersion: number;
                         }[];
@@ -2557,6 +2796,8 @@ export interface operations {
                         /** @enum {string} */
                         institution: "school" | "college";
                         hasGroups: boolean;
+                        /** Format: uuid */
+                        iconFileId: string | null;
                         name: {
                             bn: string;
                             en?: string;
@@ -2596,10 +2837,20 @@ export interface operations {
                             isHidden: boolean;
                             /** Format: uuid */
                             qbClassId: string;
+                            icon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
                             draft: {
                                 /** @enum {string} */
                                 institution: "school" | "college";
                                 hasGroups: boolean;
+                                /** Format: uuid */
+                                iconFileId: string | null;
                                 name: {
                                     bn: string;
                                     en?: string;
@@ -2609,6 +2860,14 @@ export interface operations {
                                     en?: string;
                                 };
                                 isHidden: boolean;
+                            } | null;
+                            draftIcon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
                             } | null;
                             draftVersion: number;
                         }[];
@@ -2669,10 +2928,20 @@ export interface operations {
                             isHidden: boolean;
                             /** Format: uuid */
                             qbClassId: string;
+                            icon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
                             draft: {
                                 /** @enum {string} */
                                 institution: "school" | "college";
                                 hasGroups: boolean;
+                                /** Format: uuid */
+                                iconFileId: string | null;
                                 name: {
                                     bn: string;
                                     en?: string;
@@ -2682,6 +2951,14 @@ export interface operations {
                                     en?: string;
                                 };
                                 isHidden: boolean;
+                            } | null;
+                            draftIcon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
                             } | null;
                             draftVersion: number;
                         }[];
@@ -2742,10 +3019,20 @@ export interface operations {
                             isHidden: boolean;
                             /** Format: uuid */
                             qbClassId: string;
+                            icon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
                             draft: {
                                 /** @enum {string} */
                                 institution: "school" | "college";
                                 hasGroups: boolean;
+                                /** Format: uuid */
+                                iconFileId: string | null;
                                 name: {
                                     bn: string;
                                     en?: string;
@@ -2756,8 +3043,61 @@ export interface operations {
                                 };
                                 isHidden: boolean;
                             } | null;
+                            draftIcon: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
                             draftVersion: number;
                         }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SyllabusController_copy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title: {
+                        bn: string;
+                        en?: string;
+                    };
+                    slug: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        version: number;
+                        imageFailed: boolean;
                     };
                 };
             };

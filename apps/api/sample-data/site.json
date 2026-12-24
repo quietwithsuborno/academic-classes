@@ -213,10 +213,7 @@
       },
       "priceTaka": 1500,
       "image": {
-        "source": "courses/physics.jpg",
-        "byteSize": 13870,
-        "width": 800,
-        "height": 450
+        "source": "courses/physics.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -560,10 +557,7 @@
       },
       "priceTaka": 1800,
       "image": {
-        "source": "courses/biology.jpg",
-        "byteSize": 14650,
-        "width": 800,
-        "height": 450
+        "source": "courses/biology.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -688,10 +682,7 @@
       },
       "priceTaka": 2500,
       "image": {
-        "source": "courses/physics.jpg",
-        "byteSize": 13870,
-        "width": 800,
-        "height": 450
+        "source": "courses/physics.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -857,10 +848,7 @@
       },
       "priceTaka": 0,
       "image": {
-        "source": "courses/math.jpg",
-        "byteSize": 17107,
-        "width": 800,
-        "height": 450
+        "source": "courses/math.jpg"
       },
       "overviewVideoId": null,
       "features": [
@@ -972,10 +960,7 @@
       },
       "priceTaka": 1200,
       "image": {
-        "source": "courses/chemistry.jpg",
-        "byteSize": 14636,
-        "width": 800,
-        "height": 450
+        "source": "courses/chemistry.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -1100,10 +1085,7 @@
       },
       "priceTaka": 2200,
       "image": {
-        "source": "courses/higher-math.jpg",
-        "byteSize": 15924,
-        "width": 800,
-        "height": 450
+        "source": "courses/higher-math.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -1228,10 +1210,7 @@
       },
       "priceTaka": 0,
       "image": {
-        "source": "courses/english.jpg",
-        "byteSize": 13454,
-        "width": 800,
-        "height": 450
+        "source": "courses/english.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -1356,10 +1335,7 @@
       },
       "priceTaka": 900,
       "image": {
-        "source": "courses/ict.jpg",
-        "byteSize": 11114,
-        "width": 800,
-        "height": 450
+        "source": "courses/ict.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -1481,10 +1457,7 @@
       },
       "priceTaka": 0,
       "image": {
-        "source": "courses/bangla.jpg",
-        "byteSize": 19016,
-        "width": 800,
-        "height": 450
+        "source": "courses/bangla.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -1606,10 +1579,7 @@
       },
       "priceTaka": 1400,
       "image": {
-        "source": "courses/math.jpg",
-        "byteSize": 17107,
-        "width": 800,
-        "height": 450
+        "source": "courses/math.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -1977,10 +1947,7 @@
       },
       "priceTaka": 2300,
       "image": {
-        "source": "courses/chemistry.jpg",
-        "byteSize": 14636,
-        "width": 800,
-        "height": 450
+        "source": "courses/chemistry.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2105,10 +2072,7 @@
       },
       "priceTaka": 1600,
       "image": {
-        "source": "courses/higher-math.jpg",
-        "byteSize": 15924,
-        "width": 800,
-        "height": 450
+        "source": "courses/higher-math.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2233,10 +2197,7 @@
       },
       "priceTaka": 2500,
       "image": {
-        "source": "courses/physics.jpg",
-        "byteSize": 13870,
-        "width": 800,
-        "height": 450
+        "source": "courses/physics.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2361,10 +2322,7 @@
       },
       "priceTaka": 1300,
       "image": {
-        "source": "courses/biology.jpg",
-        "byteSize": 14650,
-        "width": 800,
-        "height": 450
+        "source": "courses/biology.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2489,10 +2447,7 @@
       },
       "priceTaka": 2300,
       "image": {
-        "source": "courses/chemistry.jpg",
-        "byteSize": 14636,
-        "width": 800,
-        "height": 450
+        "source": "courses/chemistry.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2617,10 +2572,7 @@
       },
       "priceTaka": 0,
       "image": {
-        "source": "courses/ict.jpg",
-        "byteSize": 11114,
-        "width": 800,
-        "height": 450
+        "source": "courses/ict.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2742,10 +2694,7 @@
       },
       "priceTaka": 1500,
       "image": {
-        "source": "courses/english.jpg",
-        "byteSize": 13454,
-        "width": 800,
-        "height": 450
+        "source": "courses/english.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2870,10 +2819,7 @@
       },
       "priceTaka": 1100,
       "image": {
-        "source": "courses/accounting.jpg",
-        "byteSize": 21517,
-        "width": 800,
-        "height": 450
+        "source": "courses/accounting.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -2995,10 +2941,7 @@
       },
       "priceTaka": 1200,
       "image": {
-        "source": "courses/bangla.jpg",
-        "byteSize": 19016,
-        "width": 800,
-        "height": 450
+        "source": "courses/bangla.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -3120,10 +3063,7 @@
       },
       "priceTaka": 1000,
       "image": {
-        "source": "courses/english.jpg",
-        "byteSize": 13454,
-        "width": 800,
-        "height": 450
+        "source": "courses/english.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -3248,10 +3188,7 @@
       },
       "priceTaka": 2400,
       "image": {
-        "source": "courses/higher-math.jpg",
-        "byteSize": 15924,
-        "width": 800,
-        "height": 450
+        "source": "courses/higher-math.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -3376,10 +3313,7 @@
       },
       "priceTaka": 1900,
       "image": {
-        "source": "courses/accounting.jpg",
-        "byteSize": 21517,
-        "width": 800,
-        "height": 450
+        "source": "courses/accounting.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -3501,10 +3435,7 @@
       },
       "priceTaka": 4500,
       "image": {
-        "source": "courses/chemistry.jpg",
-        "byteSize": 14636,
-        "width": 800,
-        "height": 450
+        "source": "courses/chemistry.jpg"
       },
       "overviewVideoId": "YE7VzlLtp-4",
       "features": [
@@ -4513,10 +4444,7 @@
         "en": "BUET"
       },
       "photo": {
-        "source": "mentors/mentor-1.jpg",
-        "byteSize": 13201,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-1.jpg"
       },
       "bio": {
         "bn": "আট বছর ধরে এসএসসি ও এইচএসসির পদার্থবিজ্ঞান পড়াচ্ছেন। কঠিন বিষয় দৈনন্দিন উদাহরণ দিয়ে সহজ করে বোঝান। প্রতিটি ক্লাসের শেষে প্রশ্নের উত্তর দেন, আর নিয়মিত পরীক্ষা নিয়ে কে কোথায় পিছিয়ে আছে দেখেন। তাঁর ক্লাসে সূত্র মুখস্থের চেয়ে কেন সূত্রটা এমন, সেটা বোঝানোয় জোর বেশি।",
@@ -4559,10 +4487,7 @@
         "en": "University of Dhaka"
       },
       "photo": {
-        "source": "mentors/mentor-2.jpg",
-        "byteSize": 13677,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-2.jpg"
       },
       "bio": {
         "bn": "ছয় বছর ধরে উচ্চতর গণিত পড়াচ্ছেন। প্রতিটি অধ্যায় ধাপে ধাপে, বোর্ড প্রশ্ন ধরে।",
@@ -4592,10 +4517,7 @@
         "en": "University of Chittagong"
       },
       "photo": {
-        "source": "mentors/mentor-3.jpg",
-        "byteSize": 14335,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-3.jpg"
       },
       "bio": null,
       "teachingSince": 2021,
@@ -4617,10 +4539,7 @@
         "en": "University of Rajshahi"
       },
       "photo": {
-        "source": "mentors/mentor-4.jpg",
-        "byteSize": 13813,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-4.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4642,10 +4561,7 @@
         "en": "Jahangirnagar University"
       },
       "photo": {
-        "source": "mentors/mentor-5.jpg",
-        "byteSize": 13728,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-5.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4667,10 +4583,7 @@
         "en": "SUST"
       },
       "photo": {
-        "source": "mentors/mentor-1.jpg",
-        "byteSize": 13201,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-1.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4692,10 +4605,7 @@
         "en": "BUET"
       },
       "photo": {
-        "source": "mentors/mentor-2.jpg",
-        "byteSize": 13677,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-2.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4717,10 +4627,7 @@
         "en": "KUET"
       },
       "photo": {
-        "source": "mentors/mentor-3.jpg",
-        "byteSize": 14335,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-3.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4742,10 +4649,7 @@
         "en": "University of Dhaka"
       },
       "photo": {
-        "source": "mentors/mentor-4.jpg",
-        "byteSize": 13813,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-4.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4767,10 +4671,7 @@
         "en": "University of Dhaka"
       },
       "photo": {
-        "source": "mentors/mentor-5.jpg",
-        "byteSize": 13728,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-5.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4792,10 +4693,7 @@
         "en": "RUET"
       },
       "photo": {
-        "source": "mentors/mentor-1.jpg",
-        "byteSize": 13201,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-1.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4817,10 +4715,7 @@
         "en": "Jagannath University"
       },
       "photo": {
-        "source": "mentors/mentor-2.jpg",
-        "byteSize": 13677,
-        "width": 600,
-        "height": 600
+        "source": "mentors/mentor-2.jpg"
       },
       "bio": null,
       "teachingSince": null,
@@ -4835,10 +4730,7 @@
     {
       "placement": "home",
       "image": {
-        "source": "banners/banner-1.jpg",
-        "byteSize": 33225,
-        "width": 1600,
-        "height": 900
+        "source": "banners/banner-1.jpg"
       },
       "alt": "এসএসসি ২০২৭ ব্যাচে ভর্তি চলছে",
       "href": "/courses"
@@ -4846,10 +4738,7 @@
     {
       "placement": "home",
       "image": {
-        "source": "banners/banner-2.jpg",
-        "byteSize": 36090,
-        "width": 1600,
-        "height": 900
+        "source": "banners/banner-2.jpg"
       },
       "alt": "এইচএসসি পদার্থবিজ্ঞান ফুল কোর্স",
       "href": "/courses"
@@ -4857,10 +4746,7 @@
     {
       "placement": "home",
       "image": {
-        "source": "banners/banner-3.jpg",
-        "byteSize": 35585,
-        "width": 1600,
-        "height": 900
+        "source": "banners/banner-3.jpg"
       },
       "alt": "ফ্রি ক্লাস: গণিতের ভিত্তি",
       "href": null
@@ -4868,10 +4754,7 @@
     {
       "placement": "courseList",
       "image": {
-        "source": "course-banners/course-banner-1.jpg",
-        "byteSize": 49713,
-        "width": 1600,
-        "height": 700
+        "source": "course-banners/course-banner-1.jpg"
       },
       "alt": "এসএসসি ২০২৭ ব্যাচে ভর্তি চলছে",
       "href": null
@@ -4879,20 +4762,14 @@
     {
       "placement": "courseList",
       "image": {
-        "source": "course-banners/course-banner-2.jpg",
-        "byteSize": 50148,
-        "width": 1600,
-        "height": 700
+        "source": "course-banners/course-banner-2.jpg"
       },
       "course": "hsc-physics-1st-paper"
     },
     {
       "placement": "courseList",
       "image": {
-        "source": "course-banners/course-banner-3.jpg",
-        "byteSize": 50201,
-        "width": 1600,
-        "height": 700
+        "source": "course-banners/course-banner-3.jpg"
       },
       "alt": "ফ্রি কোর্সে আজই শুরু করো",
       "href": null

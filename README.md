@@ -26,14 +26,15 @@ For the database, start Docker Desktop, copy `.env.example` to `.env`, then:
 ```
 pnpm services:up
 pnpm db:migrate
+pnpm storage:setup
 pnpm --filter api sample-data
 ```
 
-The last command adds sample classes, courses and mentors. It works once, and only on a database on your own computer. The images are not stored yet, only listed.
+The last command adds sample classes, courses and mentors. It works once, and only on a database on your own computer.
 
 `pnpm dev` starts the web app on port 3000 and the API on port 4000 (`/health/ready` shows whether it is working).
 
-PostgreSQL listens on port 5433 and Valkey on 6379. `pnpm services:down` stops them and keeps the data.
+PostgreSQL listens on port 5433, Valkey on 6379 and the image storage on 9000. `pnpm services:down` stops them and keeps the data.
 
 ## The API client of the web app
 

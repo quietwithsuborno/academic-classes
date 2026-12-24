@@ -3,10 +3,11 @@ import type { Permission, StaffRole } from "@academic-classes/contracts/identity
 import type { AuditAction } from "@academic-classes/contracts/staff";
 import { baseMigrations, createDatabase, runMigrations } from "@academic-classes/db";
 import { questionBankMigrations } from "@academic-classes/question-bank";
-import { createTestDatabase, testValkeyUrl } from "@academic-classes/testing";
+import { createTestDatabase, testStorage, testValkeyUrl } from "@academic-classes/testing";
 import { fakeClient, startFakeGoogle } from "@academic-classes/testing/fake-google";
 import { eq, sql } from "drizzle-orm";
 import type { Redis } from "ioredis";
+import { setupStorage } from "../src/infrastructure/storage-client.js";
 import { VALKEY } from "../src/infrastructure/valkey.module.js";
 import { catalogMigrations } from "../src/modules/catalog/setup.js";
 import { accountKey } from "../src/modules/identity/accounts.js";
@@ -18,7 +19,7 @@ import { startApp, WEB_ORIGIN } from "./start-app.js";
 import { TestBrowser } from "./test-browser.js";
 
 /** The answer of the API: its status, and the error code or the data. */
-export type Answer = { status: number; code?: string; fields?: string[]; data: unknown };
+export type Answer = { status: number; code?: string; fields?: string[]; rejected?: string; data: unknown };
 
 /** The real app with every table, and people who really log in. */
 export async function startStaffApp(settings: Record<string, string> = {}) {
@@ -32,6 +33,8 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     learningMigrations,
     siteContentMigrations,
   ]);
+  const storage = testStorage();
+  await setupStorage(storage, WEB_ORIGIN);
   const connection = createDatabase({ url: appUrl, onIdleError: () => {} });
   const { db } = connection;
   const { app, url } = await startApp({
@@ -41,6 +44,7 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     GOOGLE_CLIENT_ID: fakeClient.id,
     GOOGLE_CLIENT_SECRET: fakeClient.secret,
     LOGIN_RATE_LIMIT_PER_MINUTE: "10000",
+    ...storage,
     ...settings,
   });
 
@@ -86,8 +90,8 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
       const text = await response.text();
       const data: unknown = text ? JSON.parse(text) : undefined;
       if (response.ok) return { status: response.status, data };
-      const { code, fields } = errorResponseSchema.parse(data).error;
-      return { status: response.status, code, fields: fields?.map(({ path }) => path), data };
+      const { code, fields, rejected } = errorResponseSchema.parse(data).error;
+      return { status: response.status, code, fields: fields?.map(({ path }) => path), rejected, data };
     };
     return { id, email: `${sub}@gmail.com`, call };
   }
@@ -96,6 +100,7 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     app,
     db,
     url,
+    storage,
     person,
     setRole,
     refuseAudit,

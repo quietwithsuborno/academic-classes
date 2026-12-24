@@ -119,7 +119,7 @@ export async function saveLecture(id: string, index: number, more: object, by = 
 }
 export const assign = (id: string, who = teacher) =>
   ok(boss.call("PUT", `/staff/courses/${id}/teachers/${who.id}`));
-/** Everything publishing needs. Uploading an image comes later, so the test puts it there itself. */
+/** Everything publishing needs. The image just appears; uploading has tests of its own. */
 export const complete = (id: string) =>
   staff.db.execute(sql`
     with image as (
@@ -144,3 +144,39 @@ export const audit = async (id: string, action: string) => {
   return rows;
 };
 export const weekly = { startsOn: "2027-01-02", time: "19:00", days: ["saturday", "tuesday"] };
+
+/** Until some query of this database waits for a lock. */
+export async function waitForLock() {
+  await expect
+    .poll(async () => {
+      const { rows } = await staff.db.execute(
+        sql`select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock'`,
+      );
+      return rows.length;
+    })
+    .toBeGreaterThan(0);
+}
+
+/** What the page sends back when someone changes the listing of a course. */
+export async function saveListing(id: string, fields: object, by = manager) {
+  const { version, drafts, title, slug, mentorIds, priceTaka, display, image } = await details(id);
+  const live = { title, slug, mentorIds, priceTaka, display, imageFileId: image?.id ?? null };
+  return by.call("PUT", `/staff/courses/${id}/listing`, {
+    ...(drafts.listing ?? live),
+    ...fields,
+    version,
+    draftVersion: drafts.listingVersion,
+  });
+}
+/** "apply" or "reset", with everything the page shows now. */
+export async function press(id: string, button: "apply" | "reset", by = manager) {
+  const { version, drafts } = await details(id);
+  const { version: outlineVersion, draftVersion: outlineDraftVersion } = await outline(id);
+  return by.call("POST", `/staff/courses/${id}/${button}`, {
+    version,
+    contentVersion: drafts.contentVersion,
+    listingVersion: drafts.listingVersion,
+    outlineVersion,
+    outlineDraftVersion,
+  });
+}

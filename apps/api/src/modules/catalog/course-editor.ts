@@ -18,6 +18,7 @@ import { ApiError } from "../../http/api-error.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { writeAudit, writeAuditOfFields } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
+import { releaseFile, useFile } from "../files/index.js";
 import { authorize } from "../identity/index.js";
 import { findMentorIds } from "../site-content/index.js";
 import { courseAccess, lockCourse } from "./course-access.js";
@@ -106,6 +107,10 @@ export class CourseEditor {
       }
 
       const listing = complete(courseListingSchema, next);
+      const [old, image] = [live.imageFileId, listing.imageFileId];
+      if (image && image !== old) {
+        await useFile(tx, actorId, "courseImage", image, "imageFileId");
+      }
       const { changed, values } = await writeListing(tx, actorId, course, live, listing);
       if (changed.length === 0) return { version, draftVersion };
       await writeAuditOfFields(
@@ -114,7 +119,9 @@ export class CourseEditor {
         // These two have entries of their own.
         changed.filter((field) => field !== "slug" && field !== "priceTaka"),
       );
-      return { ...(await this.update(tx, course, values)), draftVersion };
+      const saved = await this.update(tx, course, values);
+      if (old && image !== old) await releaseFile(tx, old);
+      return { ...saved, draftVersion };
     });
   }
 

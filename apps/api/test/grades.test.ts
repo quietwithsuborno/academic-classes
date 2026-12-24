@@ -100,13 +100,14 @@ describe("the classes of the site", () => {
     if (!grade) throw new Error("Expected the new class in the list");
     return grade;
   }
-  const value = {
+  const shown = {
     name: { bn: "ক্লাস এইট", en: "Class 8" },
     description: text("নতুন বর্ণনা"),
     institution: "school",
     hasGroups: false,
     isHidden: false,
   };
+  const value = { ...shown, iconFileId: null };
   const save = (id: string, draftVersion: number, draft: object = value) =>
     boss.call("PUT", `/staff/grades/${id}`, { draftVersion, value: draft });
   const press = (id: string, button: string, version: number, draftVersion: number) =>
@@ -134,7 +135,8 @@ describe("the classes of the site", () => {
 
     expect((await press(id, "apply", 1, 1)).status).toBe(200);
     expect(find(await list(), id)).toMatchObject({
-      ...value,
+      ...shown,
+      icon: null,
       version: 2,
       draft: null,
       draftVersion: 2,
@@ -145,6 +147,7 @@ describe("the classes of the site", () => {
       institution: "school",
       hasGroups: false,
       isHidden: true,
+      iconFileId: null,
     };
     expect((await audit(id)).at(-1)).toEqual(["grade.changed", { from, to: value }]);
   });

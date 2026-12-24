@@ -102,8 +102,8 @@ export class CoursePublisher {
   /** Throws away what waits. The site stays as it is. */
   async reset(user: SignedInUser, courseId: string, versions: CourseVersions) {
     await this.db.transaction(async (tx) => {
-      const { draft, courseVersions } = await this.open(tx, user, courseId, versions);
-      await resetCourseDrafts(tx, user.id, courseId, courseVersions);
+      const { course, draft, courseVersions } = await this.open(tx, user, courseId, versions);
+      await resetCourseDrafts(tx, user.id, course, courseVersions);
       if (draft.value) await writeOutlineDraft(tx, user.id, courseId, draft.version, null);
     });
   }

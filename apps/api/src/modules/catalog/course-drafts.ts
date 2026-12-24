@@ -1,13 +1,16 @@
 import { isDeepStrictEqual } from "node:util";
 import {
+  type CourseContentDraft,
   courseContentDraftSchema,
   courseContentSchema,
+  type CourseListingDraft,
   courseListingDraftSchema,
   courseListingSchema,
 } from "@academic-classes/contracts/catalog";
 import type { Database, Transaction } from "@academic-classes/db";
 import { eq } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { releaseFile, useWaitingFile } from "../files/index.js";
 import { findMentorIds } from "../site-content/index.js";
 import { readLists } from "./course-content.js";
 import { complete, contentOf, listingOf, writeContent, writeListing } from "./course-writer.js";
@@ -44,12 +47,17 @@ export async function saveForLater(
   courseId: string,
   part: Part,
   version: number,
-  live: object,
-  next: object,
+  live: CourseContentDraft | CourseListingDraft,
+  next: CourseContentDraft | CourseListingDraft,
 ) {
   const draft = (await readDrafts(tx, courseId))[part];
   if (draft.version !== version) throw new ApiError("VERSION_CONFLICT");
   if (isDeepStrictEqual(draft.value ?? live, next)) return { draftVersion: version };
+  await useWaitingFile(tx, actorId, "courseImage", "imageFileId", {
+    live: imageOf(live),
+    waiting: imageOf(draft.value),
+    next: imageOf(next),
+  });
   // Written back to what the site shows already: then nothing waits.
   const value = isDeepStrictEqual(live, next) ? null : next;
   return { draftVersion: await writeDraft(tx, actorId, courseId, part, version, value) };
@@ -77,7 +85,11 @@ export async function applyCourseDrafts(
   }
   if (drafts.listing.value && versions.listing !== undefined) {
     const next = complete(courseListingSchema, drafts.listing.value, "listing");
-    if (next.priceTaka === null) throw ApiError.missing(["listing.priceTaka"]);
+    const missing = [
+      ...(next.priceTaka === null ? ["listing.priceTaka"] : []),
+      ...(next.imageFileId === null ? ["listing.imageFileId"] : []),
+    ];
+    if (missing.length > 0) throw ApiError.missing(missing);
     // It may have waited for weeks.
     const known = await findMentorIds(tx, next.mentorIds);
     if (known.length < next.mentorIds.length) throw ApiError.invalid("listing.mentorIds");
@@ -92,6 +104,9 @@ export async function applyCourseDrafts(
       .set({ ...values, version: course.version + 1 })
       .where(eq(courses.id, course.id));
   }
+  if (course.imageFileId && changed.includes("imageFileId")) {
+    await releaseFile(tx, course.imageFileId);
+  }
   return changed;
 }
 
@@ -99,13 +114,21 @@ export async function applyCourseDrafts(
 export async function resetCourseDrafts(
   tx: Transaction,
   actorId: string,
-  courseId: string,
+  course: Course,
   versions: DraftVersions,
 ) {
-  const drafts = await readDrafts(tx, courseId);
+  const drafts = await readDrafts(tx, course.id);
   expectVersions(drafts, versions);
-  await clearDrafts(tx, actorId, courseId, drafts, versions);
+  if (versions.listing !== undefined) {
+    const live = course.imageFileId;
+    const waiting = imageOf(drafts.listing.value);
+    await useWaitingFile(tx, actorId, "courseImage", "imageFileId", { live, waiting, next: live });
+  }
+  await clearDrafts(tx, actorId, course.id, drafts, versions);
 }
+
+const imageOf = (value: object | null): string | null =>
+  value && "imageFileId" in value ? (value as CourseListingDraft).imageFileId : null;
 
 type Drafts = Awaited<ReturnType<typeof readDrafts>>;
 

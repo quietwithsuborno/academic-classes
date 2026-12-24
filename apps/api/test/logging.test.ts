@@ -5,6 +5,7 @@ import { pinoHttp } from "pino-http";
 import { expect, it } from "vitest";
 import { parseEnv } from "../src/config/env.js";
 import { loggingOptions } from "../src/config/logging.js";
+import { unusedServices } from "./start-app.js";
 
 it("logs a failed query without the values it was sent with", async () => {
   const env = parseEnv({
@@ -12,8 +13,7 @@ it("logs a failed query without the values it was sent with", async () => {
     DATABASE_URL: "postgres://x@localhost/x",
     VALKEY_URL: "redis://localhost",
     WEB_ORIGIN: "http://localhost:3000",
-    GOOGLE_CLIENT_ID: "id",
-    GOOGLE_CLIENT_SECRET: "secret",
+    ...unusedServices,
   });
   const { appUrl } = await createTestDatabase();
   const { db, close } = createDatabase({ url: appUrl, onIdleError: () => {} });

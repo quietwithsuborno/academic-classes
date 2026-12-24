@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fileSchema } from "./files.ts";
 import { userStatuses } from "./identity.ts";
 import {
   localizedText,
@@ -96,6 +97,7 @@ export type CourseContent = z.infer<typeof courseContentSchema>;
 export const courseContentDraftSchema = z.strictObject(
   contentFields(unfinishedText, youtubeVideoSchema),
 );
+export type CourseContentDraft = z.infer<typeof courseContentDraftSchema>;
 
 const listingFields = (title: ReturnType<typeof unfinishedText>) => ({
   title,
@@ -103,11 +105,14 @@ const listingFields = (title: ReturnType<typeof unfinishedText>) => ({
   mentorIds: z.array(z.uuid()).max(30).refine(unique),
   priceTaka: z.int().min(0).max(1_000_000).nullable(),
   display: courseDisplaySchema,
+  /** From POST /staff/files, for "courseImage". Only who uploaded an image can put it here. */
+  imageFileId: z.uuid().nullable(),
 });
 /** What only the people who run courses may change, as it can be on the site. */
 export const courseListingSchema = z.strictObject(listingFields(courseTitle));
 export type CourseListing = z.infer<typeof courseListingSchema>;
 export const courseListingDraftSchema = z.strictObject(listingFields(unfinishedText(150)));
+export type CourseListingDraft = z.infer<typeof courseListingDraftSchema>;
 
 /** What a course needs before it can be on the site. */
 export const publishNeeds = ["description", "image", "priceTaka"] as const;
@@ -131,6 +136,7 @@ export const courseDetailsSchema = z.object({
   mentorIds: z.array(z.uuid()),
   priceTaka: z.int().nullable(),
   display: courseDisplaySchema,
+  image: fileSchema.nullable(),
   /**
    * Saved, but not on the site yet. Only for a course that has been on the site: everything above
    * is what the site shows. The listing stays empty for a Teacher.
@@ -139,6 +145,8 @@ export const courseDetailsSchema = z.object({
     content: z.strictObject(contentFields(unfinishedText, z.string())).nullable(),
     contentVersion: draftVersion,
     listing: courseListingDraftSchema.nullable(),
+    /** The image of the waiting listing. */
+    image: fileSchema.nullable(),
     listingVersion: draftVersion,
   }),
   /** What is still missing for the site. */
@@ -163,6 +171,21 @@ export type NewCourseRequest = z.infer<typeof newCourseRequestSchema>;
 /** Answer of POST /staff/courses. */
 export const newCourseSchema = z.object({ id: z.uuid(), version });
 export type NewCourse = z.infer<typeof newCourseSchema>;
+
+/**
+ * Body of POST /staff/courses/:id/copy. The class, text, image, mentors and syllabus come along.
+ * The price, the dates and the Teachers do not.
+ */
+export const copyCourseRequestSchema = z.strictObject({ title: courseTitle, slug: slugSchema });
+export type CopyCourseRequest = z.infer<typeof copyCourseRequestSchema>;
+
+/** Answer of POST /staff/courses/:id/copy. */
+export const copiedCourseSchema = z.object({
+  ...newCourseSchema.shape,
+  /** The course had an image, but it could not be copied. Everything else is there. */
+  imageFailed: z.boolean(),
+});
+export type CopiedCourse = z.infer<typeof copiedCourseSchema>;
 
 /**
  * Body of PUT /staff/courses/:id/content. In a draft it is saved at once and must be complete. In a
@@ -228,6 +251,8 @@ const gradeDescription = 200;
 /** What "put it on the site" needs. */
 export const gradeContentSchema = z.strictObject({
   ...gradeFields,
+  /** From POST /staff/files, for "gradeIcon". */
+  iconFileId: z.uuid().nullable(),
   name: localizedText(gradeName),
   description: localizedText(gradeDescription),
   isHidden: z.boolean(),
@@ -254,8 +279,10 @@ export const gradeListSchema = z.object({
       description: localizedTextSchema,
       isHidden: z.boolean(),
       qbClassId: z.uuid(),
+      icon: fileSchema.nullable(),
       /** Saved, but not on the site yet. */
       draft: gradeDraftSchema.nullable(),
+      draftIcon: fileSchema.nullable(),
       /** 0 when nobody has written a draft yet. */
       draftVersion,
     }),

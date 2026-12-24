@@ -18,6 +18,7 @@ import { writeAudit } from "../../infrastructure/audit.js";
 import { brokenRule } from "../../infrastructure/broken-rule.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { QUESTION_BANK } from "../../infrastructure/question-bank.js";
+import { FileStore, releaseFile, useWaitingFile } from "../files/index.js";
 import { authorize } from "../identity/index.js";
 import { gradeDrafts, grades } from "./schema.js";
 
@@ -27,6 +28,7 @@ const contentOf = (grade: typeof grades.$inferSelect): GradeContent => ({
   institution: grade.institution,
   hasGroups: grade.hasGroups,
   isHidden: grade.isHidden,
+  iconFileId: grade.iconFileId,
 });
 
 /** The classes as the site shows them. A change waits as a draft until someone applies it. */
@@ -35,6 +37,7 @@ export class GradeAdmin {
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     @Inject(QUESTION_BANK) private readonly questionBank: QuestionBank,
+    private readonly fileStore: FileStore,
   ) {}
 
   async list(): Promise<GradeList> {
@@ -43,11 +46,21 @@ export class GradeAdmin {
       .from(grades)
       .leftJoin(gradeDrafts, eq(gradeDrafts.gradeId, grades.id))
       .orderBy(grades.position, grades.id);
+    const all = rows.map(({ grades: grade, grade_drafts: draft }) => ({
+      ...grade,
+      draft: draft?.value ? gradeDraftSchema.parse(draft.value) : null,
+      draftVersion: draft?.version ?? 0,
+    }));
+    const icons = await this.fileStore.views(
+      this.db,
+      all.flatMap(({ iconFileId, draft }) => [iconFileId, draft?.iconFileId]),
+    );
+    const icon = (fileId?: string | null) => (fileId && icons.get(fileId)) || null;
     return {
-      grades: rows.map(({ grades: grade, grade_drafts: draft }) => ({
+      grades: all.map((grade) => ({
         ...grade,
-        draft: draft?.value ? gradeDraftSchema.parse(draft.value) : null,
-        draftVersion: draft?.version ?? 0,
+        icon: icon(grade.iconFileId),
+        draftIcon: icon(grade.draft?.iconFileId),
       })),
     };
   }
@@ -86,7 +99,8 @@ export class GradeAdmin {
   }
 
   async saveDraft(actorId: string, id: string, { draftVersion, value }: GradeDraftRequest) {
-    await this.change(actorId, id, async (tx) => {
+    await this.change(actorId, id, async (tx, grade) => {
+      await this.useIcon(tx, actorId, grade, value.iconFileId);
       await this.writeDraft(tx, actorId, id, draftVersion, value);
     });
   }
@@ -95,6 +109,7 @@ export class GradeAdmin {
   async reset(actorId: string, id: string, { version, draftVersion }: GradeVersions) {
     await this.change(actorId, id, async (tx, grade) => {
       if (grade.version !== version) throw new ApiError("VERSION_CONFLICT");
+      await this.useIcon(tx, actorId, grade, grade.iconFileId);
       await this.writeDraft(tx, actorId, id, draftVersion, null);
     });
   }
@@ -119,12 +134,31 @@ export class GradeAdmin {
         .update(grades)
         .set({ ...to, version: version + 1 })
         .where(eq(grades.id, id));
+      if (from.iconFileId && from.iconFileId !== to.iconFileId) {
+        await releaseFile(tx, from.iconFileId);
+      }
       await writeAudit(tx, {
         actorId,
         action: "grade.changed",
         target: { type: "grade", id },
         details: { from, to },
       });
+    });
+  }
+
+  /** The icon of the waiting changes. If the version turns out to be old, all of it is undone. */
+  private async useIcon(
+    tx: Transaction,
+    actorId: string,
+    grade: typeof grades.$inferSelect,
+    next: string | null,
+  ) {
+    const [draft] = await tx.select().from(gradeDrafts).where(eq(gradeDrafts.gradeId, grade.id));
+    const waiting = draft?.value ? gradeDraftSchema.parse(draft.value).iconFileId : null;
+    await useWaitingFile(tx, actorId, "gradeIcon", "value.iconFileId", {
+      live: grade.iconFileId,
+      waiting,
+      next,
     });
   }
 

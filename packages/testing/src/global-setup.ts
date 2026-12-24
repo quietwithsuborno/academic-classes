@@ -7,6 +7,7 @@ declare module "vitest" {
   export interface ProvidedContext {
     postgres: { host: string; port: number };
     valkeyUrl: string;
+    storageUrl: string;
   }
 }
 
@@ -21,11 +22,11 @@ function imageFromCompose(name: string): string {
 }
 
 /**
- * Starts one PostgreSQL and one Valkey for the whole test run, on free ports, and removes them
+ * Starts one PostgreSQL, one Valkey and one storage for the whole test run, on free ports, and removes them
  * afterwards. The development containers and their data are never touched.
  */
 export default async function setup(project: TestProject) {
-  const [postgres, valkey] = await Promise.all([
+  const [postgres, valkey, storage] = await Promise.all([
     new GenericContainer(imageFromCompose("postgres"))
       .withEnvironment({ POSTGRES_PASSWORD: "test" })
       .withCopyFilesToContainer([
@@ -45,12 +46,18 @@ export default async function setup(project: TestProject) {
       .withExposedPorts(6379)
       .withWaitStrategy(Wait.forLogMessage(/Ready to accept connections/))
       .start(),
+    new GenericContainer(imageFromCompose("rustfs/rustfs"))
+      .withEnvironment({ RUSTFS_ACCESS_KEY: "local", RUSTFS_SECRET_KEY: "local_storage" })
+      .withExposedPorts(9000)
+      .withWaitStrategy(Wait.forHttp("/health", 9000))
+      .start(),
   ]);
 
   project.provide("postgres", { host: postgres.getHost(), port: postgres.getMappedPort(5432) });
   project.provide("valkeyUrl", `redis://${valkey.getHost()}:${valkey.getMappedPort(6379)}`);
+  project.provide("storageUrl", `http://${storage.getHost()}:${storage.getMappedPort(9000)}`);
 
   return async () => {
-    await Promise.all([postgres.stop(), valkey.stop()]);
+    await Promise.all([postgres.stop(), valkey.stop(), storage.stop()]);
   };
 }

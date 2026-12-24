@@ -48,6 +48,11 @@ async function startReady() {
     GOOGLE_ISSUER: "https://127.0.0.1:1",
     GOOGLE_CLIENT_ID: "id",
     GOOGLE_CLIENT_SECRET: "secret-client",
+    STORAGE_ENDPOINT: "https://127.0.0.1:1",
+    STORAGE_BUCKET: "images",
+    STORAGE_ACCESS_KEY: "key",
+    STORAGE_SECRET_KEY: "secret-storage",
+    STORAGE_PUBLIC_URL: "https://127.0.0.1:1/images",
   });
   const url = `http://127.0.0.1:${port}`;
   await vi.waitFor(async () => expect((await fetch(`${url}/health/ready`)).status).toBe(200), {

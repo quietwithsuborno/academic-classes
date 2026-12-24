@@ -10,6 +10,7 @@ import { HttpModule } from "./http/http.module.js";
 import { DatabaseModule } from "./infrastructure/database.module.js";
 import { ValkeyModule } from "./infrastructure/valkey.module.js";
 import { CatalogModule } from "./modules/catalog/index.js";
+import { FilesModule } from "./modules/files/index.js";
 import { IdentityModule } from "./modules/identity/index.js";
 import { LearningModule } from "./modules/learning/index.js";
 import { QuestionBankModule } from "./question-bank/question-bank.module.js";
@@ -27,6 +28,7 @@ export class AppModule {
         HttpModule,
         HealthModule,
         IdentityModule,
+        FilesModule,
         QuestionBankModule.forRoot((db) => createQuestionBank(db, academicClassesWorkspaceId)),
         CatalogModule,
         LearningModule,

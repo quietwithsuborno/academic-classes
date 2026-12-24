@@ -10,6 +10,7 @@ import { ApiError } from "../../http/api-error.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { containing } from "../../infrastructure/search.js";
+import { FileStore } from "../files/index.js";
 import { courseAccess, openCourses } from "./course-access.js";
 import { missingForSite, readLists } from "./course-content.js";
 import { readDrafts } from "./course-drafts.js";
@@ -20,7 +21,10 @@ const PAGE_SIZE = 60;
 /** What staff can look up about courses. */
 @Injectable()
 export class CourseDirectory {
-  constructor(@Inject(DATABASE) private readonly db: Database) {}
+  constructor(
+    @Inject(DATABASE) private readonly db: Database,
+    private readonly fileStore: FileStore,
+  ) {}
 
   async list(user: SignedInUser, query: CourseListQuery): Promise<CourseList> {
     const { status, grade, search, after } = query;
@@ -77,16 +81,21 @@ export class CourseDirectory {
         if (!row) throw new ApiError("NOT_FOUND");
         const { course, grade } = row;
         const { content, listing } = await readDrafts(tx, id);
+        const waiting = access === "manage" ? listing.value : null;
+        const images = await this.fileStore.views(tx, [course.imageFileId, waiting?.imageFileId]);
+        const image = (fileId?: string | null) => (fileId && images.get(fileId)) || null;
         return {
           ...course,
           ...(await readLists(tx, id)),
           access,
           grade,
+          image: image(course.imageFileId),
           drafts: {
             content: content.value,
             contentVersion: content.version,
             // A new price is not for a Teacher before it is on the site.
-            listing: access === "manage" ? listing.value : null,
+            listing: waiting,
+            image: image(waiting?.imageFileId),
             listingVersion: listing.version,
           },
           missing: missingForSite(course),

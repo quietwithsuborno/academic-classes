@@ -48,12 +48,13 @@ const contentOf = ({ description, overviewVideoId, features, faqs }: CourseDetai
   features,
   faqs,
 });
-const listingOf = ({ title, slug, mentorIds, priceTaka, display }: CourseDetails) => ({
+const listingOf = ({ title, slug, mentorIds, priceTaka, display, image }: CourseDetails) => ({
   title,
   slug,
   mentorIds,
   priceTaka,
   display,
+  imageFileId: image?.id ?? null,
 });
 /** Reads the versions now and saves when it is called, so two people can start from the same ones. */
 async function contentSave(id: string, fields: object, by = manager) {
@@ -224,6 +225,9 @@ describe("changes to a course on the site", () => {
     await press(id, "reset");
     await ok(saveListing(id, { priceTaka: null }));
     expect((await press(id, "apply")).fields).toEqual(["listing.priceTaka"]);
+    await ok(saveListing(id, { priceTaka: 0, imageFileId: null }));
+    expect((await press(id, "apply")).fields).toEqual(["listing.imageFileId"]);
+    await press(id, "reset");
     expect(await onSite(id)).toEqual(before);
   });
 

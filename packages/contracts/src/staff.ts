@@ -126,6 +126,7 @@ export const auditActions = [
   "course.listingChanged",
   "course.priceChanged",
   "course.applied",
+  "course.copied",
   "course.published",
   "course.archived",
   "course.discarded",

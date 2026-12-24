@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { fileRejections } from "./files.ts";
 import { sessionEndReasons } from "./identity.ts";
 
 /** The web app picks its Bangla or English text by this code, so a code never changes its meaning. */
@@ -28,6 +29,10 @@ export const errorCodes = [
   "YOUTUBE_NOT_FOUND",
   /** YouTube does not answer, or the key for it is missing. */
   "YOUTUBE_UNAVAILABLE",
+  /** The uploaded file was not taken. "rejected" says why. */
+  "FILE_REJECTED",
+  /** The place where images are kept does not answer. */
+  "STORAGE_UNAVAILABLE",
   "IN_USE",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",
@@ -45,7 +50,9 @@ export const errorResponseSchema = z.object({
     fields: z.array(z.object({ path: z.string(), code: z.enum(["INVALID", "MISSING"]) })).optional(),
     /** Only with SESSION_REVOKED: why the login was ended. */
     reason: z.enum(sessionEndReasons).optional(),
+    /** Only with FILE_REJECTED. */
+    rejected: z.enum(fileRejections).optional(),
   }),
 });
 export type ErrorResponse = z.infer<typeof errorResponseSchema>;
-export type ErrorDetails = Pick<ErrorResponse["error"], "fields" | "reason">;
+export type ErrorDetails = Pick<ErrorResponse["error"], "fields" | "reason" | "rejected">;
