@@ -169,6 +169,19 @@ export type LectureRequest = z.infer<typeof lectureRequestSchema>;
 export const lectureFreeRequestSchema = z.strictObject({ version, isFree: z.boolean() });
 export type LectureFreeRequest = z.infer<typeof lectureFreeRequestSchema>;
 
+/** Answer of GET /staff/subject-usage. A subject that no course uses is left out. */
+export const subjectUsageSchema = z.object({
+  subjects: z.array(
+    z.object({
+      /** Id of a Question Bank subject. */
+      subjectId: z.uuid(),
+      /** Courses with it in their syllabus. Discarded ones do not count. */
+      courses: z.int().min(1),
+    }),
+  ),
+});
+export type SubjectUsage = z.infer<typeof subjectUsageSchema>;
+
 export const courseSubjectParamsSchema = z.object({ id: z.uuid(), courseSubjectId: z.uuid() });
 export type CourseSubjectParams = z.infer<typeof courseSubjectParamsSchema>;
 export const chapterParamsSchema = z.object({ id: z.uuid(), chapterId: z.uuid() });

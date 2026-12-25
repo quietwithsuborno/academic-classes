@@ -10,11 +10,12 @@ import { showQbToast } from "@/components/question-bank/qb-toast";
 import { StaffCard } from "@/components/staff/staff-card";
 import { StaffConfirm } from "@/components/staff/staff-confirm";
 import { StaffTextField } from "@/components/staff/staff-field";
+import { useImageUpload } from "@/components/staff/use-image-upload";
 import { routes } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { api } from "@/lib/api/client";
 import { answerTime, ask } from "@/lib/api/staff-call";
-import type { CourseTeacher, StaffCourse, StaffMentor, StaffOutline } from "@/lib/api/staff-types";
+import type { CourseTeacher, QbClass, StaffCourse, StaffGrade, StaffMentor, StaffOutline } from "@/lib/api/staff-types";
 import type { FormField } from "@/lib/course-editor/course-form";
 import { type ActionResult, CourseSaver, type EditorState, viewOf } from "@/lib/course-editor/course-saver";
 import { localize } from "@/lib/localized";
@@ -28,15 +29,17 @@ import { ListingPanel } from "./listing-panel";
 import { PeoplePanel } from "./people-panel";
 import { PricePanel } from "./price-panel";
 import { SaveStatus } from "./save-status";
-import { useImageUpload } from "./use-image-upload";
+import { SyllabusPanel } from "./syllabus-panel";
 
 // G-23 কোর্স বদলের page। সব অংশ এক client component-এ, তাই অংশ বদলালে লেখা হারায় না; কোন অংশ খোলা তা ঠিকানায় (`?part=`)।
-// "সিলেবাস" আসবে ধাপ ২-৫খ-এ।
+// Teacher শুধু বর্ণনা আর সিলেবাস দেখেন (AS-B16); আসল পাহারা API-তে।
 
-const parts = ["listing", "content", "people", "price"] as const;
-const fieldsOf: Record<(typeof parts)[number], FormField[]> = {
+const allParts = ["listing", "content", "syllabus", "people", "price"] as const;
+const teacherParts = ["content", "syllabus"] as const;
+const fieldsOf: Record<(typeof allParts)[number], FormField[]> = {
   listing: ["title"],
   content: ["description", "video", "features", "faqs"],
+  syllabus: [],
   people: [],
   price: ["price"],
 };
@@ -55,22 +58,42 @@ export type CourseEditorProps = {
   outline: StaffOutline;
   mentors: StaffMentor[] | null;
   teachers: CourseTeacher[] | null;
+  /** শ্রেণি বদলের জন্য; Teacher-এর লাগে না, না এলে null */
+  grades: StaffGrade[] | null;
+  /** বিষয় বাছার জন্য */
+  qbClasses: QbClass[] | null;
   /** Super Admin */
   canAssign: boolean;
-  canDiscard: boolean;
+  canRemove: boolean;
 };
 
-export function CourseEditor({ userId, course, outline, mentors, teachers: firstTeachers, canAssign, canDiscard }: CourseEditorProps) {
+export function CourseEditor({
+  userId,
+  course,
+  outline,
+  mentors,
+  teachers: firstTeachers,
+  grades,
+  qbClasses,
+  canAssign,
+  canRemove,
+}: CourseEditorProps) {
   const t = useTranslations("CourseAdmin");
   const locale = useLocale() as Locale;
   const [saver] = useState(() => new CourseSaver(userId, course, outline));
   const state = useSyncExternalStore(saver.subscribe, saver.getState, saver.getState);
   useEffect(() => saver.start(), [saver]);
-  const image = useImageUpload(saver);
+  const image = useImageUpload({
+    purpose: "courseImage",
+    currentId: () => saver.getState().form.imageFileId,
+    setImage: saver.setImage,
+  });
   const [teachers, setTeachers] = useState(firstTeachers);
   const [conflictHidden, setConflictHidden] = useState(false);
   const asked = useSearchParams().get("part");
-  const part = parts.find((name) => name === asked) ?? "listing";
+  const can = { manage: state.course.access === "manage", remove: canRemove };
+  const parts = can.manage ? allParts : teacherParts;
+  const part = parts.find((name) => name === asked) ?? parts[0];
   const view = viewOf(state);
 
   const explain = (result: ActionResult) => {
@@ -78,8 +101,10 @@ export function CourseEditor({ userId, course, outline, mentors, teachers: first
     const key = `results.${result}` as const;
     return t.has(key) ? t(key) : t("results.failed");
   };
-  const editor: Editor = { saver, state, view, explain, edit: (change) => saver.edit(() => change) };
+  const editor: Editor = { saver, state, view, can, explain, edit: (change) => saver.edit(() => change) };
   const { status } = state.course;
+  // আর্কাইভ করা কোর্স Teacher শুধু দেখেন
+  const isReadOnly = !can.manage && status === "archived";
 
   return (
     <EditorContext value={editor}>
@@ -100,6 +125,9 @@ export function CourseEditor({ userId, course, outline, mentors, teachers: first
           <RestoreCard />
         ) : (
           <>
+            {!can.manage && status !== "draft" && (
+              <p className="rounded-[10px] border bg-muted px-3.5 py-3 text-[15px]">{t(isReadOnly ? "teacherArchived" : "teacherNote")}</p>
+            )}
             <SaveStatus onOpenConflict={() => setConflictHidden(false)} />
             {state.restored && (
               <p role="status" className="flex flex-wrap items-center gap-3 rounded-[10px] border bg-muted px-3.5 py-2 text-[15px]">
@@ -112,10 +140,12 @@ export function CourseEditor({ userId, course, outline, mentors, teachers: first
             <nav aria-label={t("parts.label")} className="overflow-x-auto border-b [scrollbar-width:none]">
               <ul className="flex">
                 {parts.map((name) => {
-                  const hasProblem = fieldsOf[name].some((field) => {
-                    const problem = view.problems[field];
-                    return problem && !(field === "price" && problem === "missing");
-                  });
+                  const hasProblem =
+                    (name === "syllabus" && view.outlineProblems > 0) ||
+                    fieldsOf[name].some((field) => {
+                      const problem = view.problems[field];
+                      return problem && !(field === "price" && problem === "missing");
+                    });
                   return (
                     <li key={name}>
                       <a
@@ -141,12 +171,15 @@ export function CourseEditor({ userId, course, outline, mentors, teachers: first
                 })}
               </ul>
             </nav>
-            {part === "listing" && <ListingPanel image={image} />}
-            {part === "content" && <ContentPanel />}
+            {part === "listing" && <ListingPanel image={image} grades={grades} />}
+            <fieldset disabled={isReadOnly} className="contents">
+              {part === "content" && <ContentPanel />}
+              {part === "syllabus" && <SyllabusPanel qbClasses={qbClasses} />}
+            </fieldset>
             {part === "people" && (
               <PeoplePanel mentors={mentors} teachers={teachers} onTeachers={setTeachers} canAssign={canAssign} />
             )}
-            {part === "price" && <PricePanel canDiscard={canDiscard} />}
+            {part === "price" && <PricePanel canDiscard={canRemove} />}
           </>
         )}
       </div>
@@ -160,12 +193,12 @@ function HeaderActions() {
   const t = useTranslations("CourseAdmin");
   const ta = useTranslations("Admin");
   const editor = useEditor();
-  const { saver, state, view, explain } = editor;
+  const { saver, state, view, can, explain } = editor;
   const [isDropping, setIsDropping] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const { id } = state.course;
-  const canApply = state.course.status !== "draft" && (view.waiting || view.unsaved);
+  const canApply = state.course.status !== "draft" && (can.manage || state.course.status === "published") && (view.waiting || view.unsaved);
 
   // Click-এর সাথে সাথে tab না খুললে browser আটকে দেয়; লেখা জমা হলে তবে page-টা খোলে
   const preview = async () => {
@@ -177,7 +210,7 @@ function HeaderActions() {
   };
   const apply = () => {
     const { listing, content } = view.parts;
-    if (Object.entries(view.problems).some(([field, problem]) => !(field === "price" && problem === "missing"))) {
+    if (view.outlineProblems > 0 || Object.entries(view.problems).some(([field, problem]) => !(field === "price" && problem === "missing"))) {
       return setError(t("applyFirst"));
     }
     if (!readinessOf(editor).isReady || !listing.title.bn || !content.description) return setError(t("applyNeeds"));
@@ -300,7 +333,7 @@ function LeaveGuard() {
   const { state, view } = useEditor();
   const [target, setTarget] = useState<string | null>(null);
   const isStuck =
-    view.unsaved && (view.held.content || view.held.listing || state.sync !== "idle");
+    view.unsaved && (Object.values(view.held).includes(true) || state.sync !== "idle");
 
   useEffect(() => {
     if (!isStuck) return;

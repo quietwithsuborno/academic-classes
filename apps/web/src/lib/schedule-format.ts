@@ -5,6 +5,8 @@ import type { Locale } from "@/i18n/config";
 // এখনকার সময় (`Date.now()`) এখানে পড়া হয়, component-এ না (lint `react-hooks/purity`, D-93)।
 
 const TIME_ZONE = "Asia/Dhaka";
+/** ঢাকা সবসময় UTC থেকে ছয় ঘণ্টা এগিয়ে */
+const DHAKA_AHEAD = 6 * 60 * 60 * 1000;
 
 const intlLocale = (locale: Locale) => (locale === "bn" ? "bn-BD" : "en");
 
@@ -39,6 +41,22 @@ export function formatWeekdayDate(iso: string, locale: Locale): string {
   return locale === "bn"
     ? `${get("weekday")}, ${get("day")} ${get("month")}`
     : `${get("weekday")}, ${get("month")} ${get("day")}`;
+}
+
+/** "শনি, ২ জানুয়ারি" / "Sat, January 2" (সিলেবাসের সারি) */
+export function formatShortDate(iso: string, locale: Locale): string {
+  return `${formatDayParts(iso, locale).weekday}, ${formatDayMonth(iso, locale)}`;
+}
+
+/** `datetime-local` ঘরের মান, বাংলাদেশের সময়ে ("2027-01-02T19:00") */
+export function toDhakaInput(iso: string): string {
+  return new Date(Date.parse(iso) + DHAKA_AHEAD).toISOString().slice(0, 16);
+}
+
+/** উল্টোটা; অসম্পূর্ণ তারিখে null */
+export function fromDhakaInput(value: string): string | null {
+  const time = Date.parse(`${value}:00Z`);
+  return Number.isNaN(time) ? null : new Date(time - DHAKA_AHEAD).toISOString();
 }
 
 /** "৩ ডিসেম্বর, সন্ধ্যা ৭:০০" */

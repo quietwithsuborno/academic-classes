@@ -1,4 +1,4 @@
-import { BookOpenIcon, LibraryIcon } from "lucide-react";
+import { BookOpenIcon, GraduationCapIcon, LibraryIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QbToastRegion } from "@/components/question-bank/qb-toast";
 import type { StaffNavLink } from "@/components/staff/staff-nav";
@@ -6,19 +6,22 @@ import { StaffNavList } from "@/components/staff/staff-nav-list";
 import { StaffTopbar } from "@/components/staff/staff-topbar";
 import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { requireCourseManager } from "@/lib/api/staff";
+import { requireCourseStaff } from "@/lib/api/staff";
 
-// Admin-এর shell (wireframe G-22): প্রশ্নব্যাংকের মতোই উপরের বার আর বাঁয়ে sidebar। "শ্রেণি ও বিষয়", "মেন্টর" আর
-// "সাইটের লেখা" menu-তে আসবে তাদের page তৈরি হলে (ধাপ ২-৫খ, ২-৬)।
+// Admin-এর shell (wireframe G-22): প্রশ্নব্যাংকের মতোই উপরের বার আর বাঁয়ে sidebar। Teacher শুধু নিজের কোর্স পান।
+// "মেন্টর" আর "সাইটের লেখা" menu-তে আসবে তাদের page তৈরি হলে (ধাপ ২-৬)।
 export const instant = false;
 
 export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
-  const user = await requireCourseManager();
+  const user = await requireCourseStaff();
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Admin");
   const nav: StaffNavLink[] = [
     { key: "courses", href: routes.staffCourses, label: t("nav.courses"), icon: <BookOpenIcon aria-hidden="true" />, countText: null },
+    ...(user.manages
+      ? [{ key: "grades", href: routes.staffGrades, label: t("nav.grades"), icon: <GraduationCapIcon aria-hidden="true" />, countText: null }]
+      : []),
     { key: "questionBank", href: routes.questionBank, label: t("nav.questionBank"), icon: <LibraryIcon aria-hidden="true" />, countText: null },
   ];
 

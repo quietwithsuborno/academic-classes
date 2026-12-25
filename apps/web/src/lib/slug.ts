@@ -4,7 +4,7 @@
 const MAX = 80;
 
 const words: Record<string, string> = {
-  এসএসসি: "ssc", এইচএসসি: "hsc", জেএসসি: "jsc", ষষ্ঠ: "class-6", সপ্তম: "class-7", অষ্টম: "class-8", নবম: "class-9",
+  ক্লাস: "class", এসএসসি: "ssc", এইচএসসি: "hsc", জেএসসি: "jsc", ষষ্ঠ: "class-6", সপ্তম: "class-7", অষ্টম: "class-8", নবম: "class-9",
   দশম: "class-10", একাদশ: "class-11", দ্বাদশ: "class-12", শ্রেণি: "", শ্রেণী: "",
   পদার্থবিজ্ঞান: "physics", পদার্থ: "physics", রসায়ন: "chemistry", জীববিজ্ঞান: "biology", উচ্চতর: "higher", গণিত: "math",
   সাধারণ: "general", বিজ্ঞান: "science", বাংলা: "bangla", ইংরেজি: "english", ব্যাকরণ: "grammar", আইসিটি: "ict",

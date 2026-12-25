@@ -1,27 +1,30 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronDownIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Popover } from "radix-ui";
 import { CourseCard } from "@/components/course/course-card";
-import { qbInputClass, QbTick } from "@/components/qb-papers/qb-paper-fields";
+import { qbInputClass, QbSelect, QbTick } from "@/components/qb-papers/qb-paper-fields";
+import { ImageBox } from "@/components/staff/image-box";
 import { StaffCard } from "@/components/staff/staff-card";
 import { StaffTextField } from "@/components/staff/staff-field";
+import type { ImageUpload } from "@/components/staff/use-image-upload";
 import { courseCardSettings, courseDetailSettings } from "@/config/site";
 import type { Locale } from "@/i18n/config";
+import type { StaffGrade } from "@/lib/api/staff-types";
 import { type DisplayKey, displayKeys } from "@/lib/course-editor/course-form";
 import { localize } from "@/lib/localized";
 import { cn } from "@/lib/utils";
+import { ClassChangeDialog } from "./class-change-dialog";
 import { ReadinessList, readinessOf, usePriceText } from "./course-readiness";
 import { useEditor } from "./editor-context";
-import { ImageBox } from "./image-box";
-import type { ImageUpload } from "./use-image-upload";
 
-// G-23 "পরিচয়": নাম, শ্রেণি, page-এ যা দেখাবে, ছবি। শ্রেণি বদলানো সিলেবাসের সাথে আসবে (ধাপ ২-৫খ)।
-export function ListingPanel({ image }: { image: ImageUpload }) {
+// G-23 "পরিচয়": নাম, শ্রেণি, page-এ যা দেখাবে, ছবি। শ্রেণি শুধু খসড়ায় বদলানো যায়।
+export function ListingPanel({ image, grades }: { image: ImageUpload; grades: StaffGrade[] | null }) {
   const t = useTranslations("CourseAdmin.listing");
   const tp = useTranslations("CourseAdmin.problems");
-  const locale = useLocale() as Locale;
+  const ti = useTranslations("CourseAdmin.image");
   const { state, view, edit } = useEditor();
   const { title } = state.form;
   const titleError =
@@ -33,15 +36,15 @@ export function ListingPanel({ image }: { image: ImageUpload }) {
         <div className="grid gap-3.5 md:grid-cols-2">
           <StaffTextField label={t("nameBn")} value={title.bn} onChange={(bn) => edit({ title: { ...title, bn } })} error={titleError} lang="bn" />
           <StaffTextField label={t("nameEn")} value={title.en} onChange={(en) => edit({ title: { ...title, en } })} lang="en" />
-          <div className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
-            {t("grade")}
-            <p className="flex min-h-11 items-center rounded-[10px] border bg-muted px-3 text-[15px] font-normal">
-              {localize(state.course.grade.name, locale)}
-            </p>
-          </div>
+          <GradeField grades={grades} />
           <DisplayPicker />
         </div>
-        <ImageBox image={image} />
+        <ImageBox
+          image={image}
+          url={state.form.imageFileId ? (state.images[state.form.imageFileId]?.url ?? null) : null}
+          title={ti("title")}
+          hint={ti("hint")}
+        />
       </StaffCard>
       <div className="grid items-start gap-5 md:grid-cols-2">
         <StaffCard title={t("cardTitle")}>
@@ -55,6 +58,35 @@ export function ListingPanel({ image }: { image: ImageUpload }) {
         )}
       </div>
     </div>
+  );
+}
+
+function GradeField({ grades }: { grades: StaffGrade[] | null }) {
+  const t = useTranslations("CourseAdmin.listing");
+  const locale = useLocale() as Locale;
+  const { state } = useEditor();
+  const [next, setNext] = useState<{ id: string; name: string } | null>(null);
+  const { grade, status } = state.course;
+  if (status !== "draft" || !grades) {
+    return (
+      <div className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
+        {t("grade")}
+        <p className="flex min-h-11 items-center rounded-[10px] border bg-muted px-3 text-[15px] font-normal">{localize(grade.name, locale)}</p>
+      </div>
+    );
+  }
+  const options = grades.map(({ id, name }) => ({ value: id, label: localize(name, locale) }));
+  return (
+    <>
+      <QbSelect
+        label={t("grade")}
+        // বদলানো শেষ না হওয়া পর্যন্ত আগের শ্রেণিই দেখায়
+        value={grade.id}
+        onChange={(id) => id !== grade.id && setNext({ id, name: options.find(({ value }) => value === id)?.label ?? "" })}
+        options={options}
+      />
+      {next && <ClassChangeDialog gradeId={next.id} gradeName={next.name} onClose={() => setNext(null)} />}
+    </>
   );
 }
 

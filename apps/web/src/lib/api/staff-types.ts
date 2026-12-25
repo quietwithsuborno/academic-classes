@@ -9,11 +9,20 @@ type Answer<Path extends GetPath> = paths[Path] extends { get: { responses: { 20
 export type StaffCourse = Answer<"/api/v1/staff/courses/{id}">;
 export type StaffCourseRow = Answer<"/api/v1/staff/courses">["courses"][number];
 export type StaffOutline = Answer<"/api/v1/staff/courses/{id}/outline">;
+/** পুরো সিলেবাস একসাথে, যেভাবে প্রকাশিত কোর্সে জমা থাকে */
+export type OutlineValue = Json<paths["/api/v1/staff/courses/{id}/outline"]["put"]["requestBody"]>["value"];
+export type ClassChangePlan = Answer<"/api/v1/staff/courses/{id}/class-change">;
+export type YoutubeVideo = Answer<"/api/v1/staff/youtube/video">;
+export type YoutubePlaylist = Answer<"/api/v1/staff/youtube/playlist">;
+/** কোন বিষয় কয়টা কোর্সে */
+export type SubjectUsage = Answer<"/api/v1/staff/subject-usage">["subjects"];
+export type QbClass = Answer<"/api/v1/staff/qb/classes">["classes"][number];
 export type StaffGrade = Answer<"/api/v1/staff/grades">["grades"][number];
 export type StaffMentor = Answer<"/api/v1/staff/mentors">["mentors"][number];
 export type CourseTeacher = Answer<"/api/v1/staff/courses/{id}/teachers">["teachers"][number];
 export type StaffPerson = Answer<"/api/v1/users">["users"][number];
 export type StoredImage = NonNullable<StaffCourse["image"]>;
+export type ImagePurpose = Json<paths["/api/v1/staff/files"]["post"]["requestBody"]>["purpose"];
 
 type Numbers = "version" | "draftVersion";
 /** একটা কোর্সের দুই ভাগ, যেভাবে save হয়: বর্ণনা (Teacher-ও বদলান) আর বাকিটা (শুধু Admin) */

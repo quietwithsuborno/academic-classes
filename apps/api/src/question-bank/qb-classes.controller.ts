@@ -11,6 +11,8 @@ import {
   type QbNameRequest,
   qbNameRequestSchema,
   qbPermissions,
+  type QbSubjectOrderRequest,
+  qbSubjectOrderRequestSchema,
   type QuestionBank,
 } from "@academic-classes/contracts/question-bank";
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, Put } from "@nestjs/common";
@@ -74,6 +76,15 @@ export class QbClassesController {
     @Body({ schema: newQbSubjectRequestSchema }) request: NewQbSubjectRequest,
   ): Promise<NewQbItem> {
     return this.questionBank.addSubject(toActor(user), request);
+  }
+
+  @Put("subjects/order")
+  @HttpCode(204)
+  async orderSubjects(
+    @CurrentUser() user: SignedInUser,
+    @Body({ schema: qbSubjectOrderRequestSchema }) request: QbSubjectOrderRequest,
+  ) {
+    await this.questionBank.orderSubjects(toActor(user), request);
   }
 
   @Put("subjects/:id")

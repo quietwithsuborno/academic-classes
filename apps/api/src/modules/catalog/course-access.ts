@@ -50,6 +50,14 @@ export async function courseAccess(
   return access;
 }
 
+export async function discardedCourseIds(db: Pick<Database, "select">): Promise<string[]> {
+  const rows = await db
+    .select({ id: courses.id })
+    .from(courses)
+    .where(eq(courses.status, "discarded"));
+  return rows.map(({ id }) => id);
+}
+
 /** Changes to one course wait for each other. Read what depends on the course only after this. */
 export async function lockCourse(tx: Transaction, id: string) {
   const [course] = await tx.select().from(courses).where(eq(courses.id, id)).for("update");

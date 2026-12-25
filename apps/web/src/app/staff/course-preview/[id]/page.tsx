@@ -7,7 +7,7 @@ import { outlineButton } from "@/components/common/buttons";
 import { CourseDetailView } from "@/components/course-detail/course-detail-view";
 import { StaffLoadFailed } from "@/components/staff/staff-load-failed";
 import { routes } from "@/config/site";
-import { loadCourseForStaff, requireCourseManager } from "@/lib/api/staff";
+import { loadCourseForStaff, requireCourseStaff } from "@/lib/api/staff";
 import { toCoursePreview } from "@/lib/api/staff-preview";
 
 export const instant = false;
@@ -16,7 +16,7 @@ type Props = PageProps<"/staff/course-preview/[id]">;
 
 export async function generateMetadata({ params }: Props) {
   // এখানেও পাহারা: নিচের Suspense-এর ভেতরে শুধু থাকলে 404 বা redirect-এর আগেই 200 চলে যেত
-  await requireCourseManager();
+  await requireCourseStaff();
   if ((await loadCourseForStaff((await params).id)).state === "missing") notFound();
   const t = await getTranslations("CourseAdmin");
   return { title: `${t("preview")} | Academic Classes` };
@@ -32,7 +32,7 @@ export default function CoursePreviewPage({ params }: Props) {
 }
 
 async function CoursePreviewContent({ params }: Pick<Props, "params">) {
-  await requireCourseManager();
+  await requireCourseStaff();
   const { id } = await params;
   const loaded = await loadCourseForStaff(id);
   if (loaded.state === "missing") notFound();

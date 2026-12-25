@@ -2,18 +2,30 @@ import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { routes } from "@/config/site";
 import { getSession, serverApi, usesApi } from "./session";
-import type { CourseTeacher, StaffCourse, StaffGrade, StaffMentor, StaffOutline } from "./staff-types";
+import type { CourseTeacher, QbClass, StaffCourse, StaffGrade, StaffMentor, StaffOutline, SubjectUsage } from "./staff-types";
 
 // Admin-এর page-গুলোর পাহারা আর server-এ আনা তথ্য (ধাপ ২-৫)। এগুলোর mock নেই: API ছাড়া (Vercel-এর demo) page নেই।
 // এখানকার পাহারা শুধু ঠিক page দেখানোর জন্য; কে কী পারেন তা প্রতিবার API নিজে দেখে।
 
-/** যিনি কোর্স চালান। Layout আর প্রতিটা page নিজে ডাকে (layout নতুন page-এ আবার চলে না)। */
-export async function requireCourseManager() {
+/**
+ * যিনি কোর্সে কাজ করেন: কোর্স চালান (`manages`), বা নিজের কোর্সের Teacher। Layout আর প্রতিটা page নিজে ডাকে (layout নতুন
+ * page-এ আবার চলে না)। কোন কোর্স কার, তা API দেখে।
+ */
+export async function requireCourseStaff() {
   if (!usesApi()) notFound();
   const user = (await getSession())?.user;
   if (!user?.staff) redirect(routes.home);
-  if (!user.staff.permissions.includes("catalog.manageCourses")) redirect(routes.questionBank);
-  return { ...user, staff: user.staff };
+  const { permissions } = user.staff;
+  const manages = permissions.includes("catalog.manageCourses");
+  if (!manages && !permissions.includes("catalog.editOwnCourse")) redirect(routes.questionBank);
+  return { ...user, staff: user.staff, manages };
+}
+
+/** শুধু যিনি কোর্স চালান */
+export async function requireCourseManager() {
+  const user = await requireCourseStaff();
+  if (!user.manages) redirect(routes.staffCourses);
+  return user;
 }
 
 const timeLimit = () => AbortSignal.timeout(8000);
@@ -56,6 +68,13 @@ async function load<T>(what: string, run: () => Promise<T | undefined>): Promise
 
 export const loadStaffGrades = (): Promise<StaffGrade[] | null> =>
   load("the classes", async () => (await (await serverApi()).GET("/api/v1/staff/grades", { signal: timeLimit() })).data?.grades);
+
+/** প্রশ্নব্যাংকের শ্রেণি আর বিষয়, আর্কাইভ করাগুলোও */
+export const loadQbClasses = (): Promise<QbClass[] | null> =>
+  load("the subjects", async () => (await (await serverApi()).GET("/api/v1/staff/qb/classes", { signal: timeLimit() })).data?.classes);
+
+export const loadSubjectUsage = (): Promise<SubjectUsage | null> =>
+  load("the courses of the subjects", async () => (await (await serverApi()).GET("/api/v1/staff/subject-usage", { signal: timeLimit() })).data?.subjects);
 
 export const loadStaffMentors = (): Promise<StaffMentor[] | null> =>
   load("the mentors", async () => (await (await serverApi()).GET("/api/v1/staff/mentors", { signal: timeLimit() })).data?.mentors);

@@ -18,6 +18,9 @@ export type GradeCardData = {
   iconUrl: string | null;
 };
 
+export const gradeCardFrame =
+  "group flex min-h-[140px] flex-col gap-2.5 rounded-[10px] border-[1.5px] bg-card p-4 text-card-foreground lg:min-h-[120px] lg:flex-row lg:items-center lg:gap-[18px] lg:p-6";
+
 export function GradeCard({ grade }: { grade: GradeCardData }) {
   const { selectedGrade, setSelectedGrade } = useGradeFilter();
   const isSelected = selectedGrade === grade.slug;
@@ -43,15 +46,23 @@ export function GradeCard({ grade }: { grade: GradeCardData }) {
       href="#courses"
       onClick={handleClick}
       className={cn(
-        "group flex min-h-[140px] flex-col gap-2.5 rounded-[10px] border-[1.5px] bg-card p-4 text-card-foreground",
+        gradeCardFrame,
         cardHover,
         "transition-[translate,border-color,background-color,box-shadow]",
         "focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        "lg:min-h-[120px] lg:flex-row lg:items-center lg:gap-[18px] lg:rounded-[10px] lg:p-6",
         isSelected ? "border-primary bg-secondary" : "border-input"
       )}
     >
+      <GradeCardFace grade={grade} />
+    </a>
+  );
+}
+
+/** Card-এর ভেতরটা; admin-এর "সাইটে যেমন দেখাবে"-ও (G-08) এটাই, শুধু চাপা যায় না */
+export function GradeCardFace({ grade }: { grade: Omit<GradeCardData, "slug"> }) {
+  return (
+    <>
       <span
         aria-hidden="true"
         className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-secondary text-primary lg:size-[52px]"
@@ -72,6 +83,6 @@ export function GradeCard({ grade }: { grade: GradeCardData }) {
         </span>
       </span>
       <ChevronRightIcon aria-hidden="true" className="hidden size-5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:block" />
-    </a>
+    </>
   );
 }

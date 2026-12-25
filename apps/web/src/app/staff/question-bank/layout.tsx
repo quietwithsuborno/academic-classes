@@ -48,7 +48,9 @@ export default async function QuestionBankLayout({ children }: { children: React
       };
     });
 
-  const managesCourses = (await getSession())?.user?.staff?.permissions.includes("catalog.manageCourses");
+  const worksOnCourses = (await getSession())?.user?.staff?.permissions.some(
+    (permission) => permission === "catalog.manageCourses" || permission === "catalog.editOwnCourse",
+  );
 
   return (
     <>
@@ -60,7 +62,7 @@ export default async function QuestionBankLayout({ children }: { children: React
         title={t("title")}
         menuTitle={t("menu")}
         openMenuLabel={t("openMenu")}
-        otherArea={managesCourses ? { href: routes.staffCourses, label: (await getTranslations("Admin"))("title") } : null}
+        otherArea={worksOnCourses ? { href: routes.staffCourses, label: (await getTranslations("Admin"))("title") } : null}
       />
       <div className="lg:flex">
         <nav aria-label={t("menu")} className="hidden w-[230px] shrink-0 border-r px-3.5 py-5 lg:block print:hidden">

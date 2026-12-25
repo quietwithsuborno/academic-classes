@@ -76,6 +76,48 @@ describe("Question Bank classes and subjects", () => {
   });
 });
 
+describe("the order of subjects", () => {
+  const setOrder = (classId: string, ids: string[], by = boss) =>
+    by.call("PUT", "/staff/qb/subjects/order", { classId, ids });
+  async function threeSubjects() {
+    const classId = await newClass();
+    const ids: string[] = [];
+    for (const name of ["ক", "খ", "গ"]) {
+      const body = { classId, name: text(name) };
+      ids.push(newQbItemSchema.parse((await boss.call("POST", "/staff/qb/subjects", body)).data).id);
+    }
+    return { classId, ids };
+  }
+  const saved = async (classId: string) =>
+    (await classes()).find(({ id }) => id === classId)?.subjects.map(({ id }) => id);
+
+  it("changes, and is written down", async () => {
+    const { classId, ids } = await threeSubjects();
+    const next = [...ids].reverse();
+    expect((await setOrder(classId, next)).status).toBe(204);
+    expect(await saved(classId)).toEqual(next);
+    expect((await audit(classId)).at(-1)).toEqual(["qb.classChanged", { subjectOrder: next }]);
+  });
+
+  it("has to name every subject of that class and nothing else", async () => {
+    const { classId, ids } = await threeSubjects();
+    const other = await threeSubjects();
+    const [first = "", second = "", third = ""] = ids;
+    for (const wrong of [[first, second], [...ids, nobody], [first, second, other.ids[0] ?? ""]]) {
+      expect((await setOrder(classId, wrong)).code).toBe("VERSION_CONFLICT");
+    }
+    expect((await setOrder(classId, [first, first, second])).code).toBe("VALIDATION");
+    expect((await setOrder(nobody, ids)).code).toBe("NOT_FOUND");
+    expect(await saved(classId)).toEqual([first, second, third]);
+  });
+
+  it("is only for people with qb.topics", async () => {
+    const { classId, ids } = await threeSubjects();
+    const manager = await staff.person("subAdmin", "catalog.manageCourses");
+    expect((await setOrder(classId, ids, manager)).code).toBe("FORBIDDEN");
+  });
+});
+
 describe("the classes of the site", () => {
   const list = async () =>
     gradeListSchema.parse((await boss.call("GET", "/staff/grades")).data).grades;

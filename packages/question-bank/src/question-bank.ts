@@ -98,6 +98,24 @@ export function createQuestionBank(db: Database, workspaceId: WorkspaceId): Ques
         return row;
       }),
 
+    orderSubjects: (actor, { classId, ids }) =>
+      change(actor, async (tx) => {
+        // Adding a subject takes the same lock, so none can come in between.
+        await lock(tx, "class", classId);
+        const own = await tx
+          .select({ id: subjects.id })
+          .from(subjects)
+          .where(eq(subjects.classId, classId));
+        const given = new Set(ids);
+        if (own.length !== given.size || !own.every(({ id }) => given.has(id))) {
+          throw new QbError("VERSION_CONFLICT");
+        }
+        for (const [position, id] of ids.entries()) {
+          await tx.update(subjects).set({ position }).where(eq(subjects.id, id));
+        }
+        await write(tx, actor, "class", classId, { subjectOrder: ids });
+      }),
+
     rename: (actor, kind, id, name) =>
       change(actor, async (tx) => {
         const { name: from } = await lock(tx, kind, id);

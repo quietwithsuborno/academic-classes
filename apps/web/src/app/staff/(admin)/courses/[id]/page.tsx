@@ -6,7 +6,7 @@ import { CourseEditor } from "@/components/course-admin/course-editor";
 import { StaffLoadFailed } from "@/components/staff/staff-load-failed";
 import { StaffLoading } from "@/components/staff/staff-loading";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { loadCourseForStaff, loadCourseTeachers, loadStaffMentors, requireCourseManager } from "@/lib/api/staff";
+import { loadCourseForStaff, loadCourseTeachers, loadQbClasses, loadStaffGrades, loadStaffMentors, requireCourseStaff } from "@/lib/api/staff";
 import { localize } from "@/lib/localized";
 
 export const instant = false;
@@ -14,7 +14,7 @@ export const instant = false;
 type Props = PageProps<"/staff/courses/[id]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await requireCourseManager();
+  await requireCourseStaff();
   const loaded = await loadCourseForStaff((await params).id);
   if (loaded.state === "missing") notFound();
   const locale = await getLocale();
@@ -33,9 +33,13 @@ export default function StaffCoursePage({ params }: Props) {
 }
 
 async function StaffCourseContent({ params }: Pick<Props, "params">) {
-  const { id: userId, staff } = await requireCourseManager();
+  const { id: userId, staff, manages } = await requireCourseStaff();
   const { id } = await params;
-  const [loaded, mentors, teachers] = await Promise.all([loadCourseForStaff(id), loadStaffMentors(), loadCourseTeachers(id)]);
+  const [loaded, mentors, teachers, grades, qbClasses] = await Promise.all([
+    loadCourseForStaff(id),
+    // বাকিগুলো Teacher-এর লাগে না, আর API তাঁকে দেয়ও না
+    ...(manages ? ([loadStaffMentors(), loadCourseTeachers(id), loadStaffGrades(), loadQbClasses()] as const) : ([null, null, null, null] as const)),
+  ]);
   if (loaded.state === "missing") notFound();
   if (loaded.state === "failed") return <StaffLoadFailed />;
   return (
@@ -45,8 +49,10 @@ async function StaffCourseContent({ params }: Pick<Props, "params">) {
       {...loaded.data}
       mentors={mentors}
       teachers={teachers}
+      grades={grades}
+      qbClasses={qbClasses}
       canAssign={staff.role === "superAdmin"}
-      canDiscard={staff.permissions.includes("catalog.deleteCourses")}
+      canRemove={staff.permissions.includes("catalog.deleteCourses")}
     />
   );
 }

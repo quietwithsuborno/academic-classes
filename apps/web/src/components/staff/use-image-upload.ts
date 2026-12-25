@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { copyImage, type ImageRejection, uploadCourseImage } from "@/lib/api/image-upload";
-import type { CourseSaver } from "@/lib/course-editor/course-saver";
+import { copyImage, type ImageRejection, uploadImage } from "@/lib/api/image-upload";
+import type { ImagePurpose, StoredImage } from "@/lib/api/staff-types";
 
 export type ImageUploadState =
   | { state: "idle" }
@@ -13,8 +13,11 @@ export type ImageUploadState =
   | { state: "failed" | "loggedOut"; file: File }
   | { state: "undoFailed" };
 
+/** ছবিটা যে form-এর */
+export type ImageOwner = { purpose: ImagePurpose; currentId: () => string | null; setImage: (image: StoredImage) => void };
+
 /** Editor-এর গোড়ায় ডাকা, তাই ছবি ওঠার মাঝে অন্য অংশে গেলেও চলতে থাকে। */
-export function useImageUpload(saver: CourseSaver) {
+export function useImageUpload({ purpose, currentId, setImage }: ImageOwner) {
   const [upload, setUpload] = useState<ImageUploadState>({ state: "idle" });
   const running = useRef<AbortController | null>(null);
   useEffect(() => () => running.current?.abort(), []);
@@ -24,8 +27,9 @@ export function useImageUpload(saver: CourseSaver) {
     const stop = new AbortController();
     running.current = stop;
     setUpload({ state: "uploading", part: 0 });
-    const result = await uploadCourseImage(
+    const result = await uploadImage(
       file,
+      purpose,
       (part) => {
         if (!stop.signal.aborted) setUpload({ state: "uploading", part });
       },
@@ -35,8 +39,8 @@ export function useImageUpload(saver: CourseSaver) {
     if (running.current !== stop) return;
     running.current = null;
     if (result.state === "done") {
-      const before = saver.getState().form.imageFileId;
-      saver.setImage(result.image);
+      const before = currentId();
+      setImage(result.image);
       setUpload({ state: "done", before });
     } else if (result.state === "rejected") setUpload(result);
     else if (result.state === "stopped") setUpload({ state: "idle" });
@@ -52,7 +56,7 @@ export function useImageUpload(saver: CourseSaver) {
   const undo = async (id: string) => {
     setUpload({ state: "uploading", part: 1 });
     const image = await copyImage(id);
-    if (image) saver.setImage(image);
+    if (image) setImage(image);
     setUpload(image ? { state: "idle" } : { state: "undoFailed" });
   };
 

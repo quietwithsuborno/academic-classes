@@ -8,6 +8,12 @@ export type Editor = {
   state: EditorState;
   view: ReturnType<typeof viewOf>;
   edit: (change: Partial<CourseForm>) => void;
+  can: {
+    /** কোর্স চালান; false হলে Teacher, শুধু বর্ণনা আর সিলেবাস */
+    manage: boolean;
+    /** অধ্যায়, লেকচার বা খসড়া সরানো (`catalog.deleteCourses`) */
+    remove: boolean;
+  };
   /** কাজ না হলে কেন, মানুষের ভাষায়; হলে null */
   explain: (result: ActionResult) => string | null;
 };

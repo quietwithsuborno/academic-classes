@@ -1,6 +1,6 @@
 import { api } from "./client";
 import { answerTime, ask } from "./staff-call";
-import type { StoredImage } from "./staff-types";
+import type { ImagePurpose, StoredImage } from "./staff-types";
 
 // ছবি তোলা: API থেকে জায়গা নেওয়া, file সরাসরি storage-এ পাঠানো, তারপর API সেটা যাচাই করে সাইটের মাপে বানায়।
 
@@ -14,8 +14,9 @@ export type UploadResult =
   | { state: "failed" | "loggedOut" | "stopped" };
 
 /** `onProgress`: ০ থেকে ১; ১ মানে file গেছে, এখন ছবি তৈরি হচ্ছে */
-export async function uploadCourseImage(
+export async function uploadImage(
   file: File,
+  purpose: ImagePurpose,
   onProgress: (part: number) => void,
   stop: AbortSignal,
 ): Promise<UploadResult> {
@@ -29,7 +30,7 @@ export async function uploadCourseImage(
   });
   const place = await ask(
     api.POST("/api/v1/staff/files", {
-      body: { purpose: "courseImage", contentType, byteSize: file.size },
+      body: { purpose, contentType, byteSize: file.size },
       signal: AbortSignal.any([stop, answerTime()]),
     }),
   );

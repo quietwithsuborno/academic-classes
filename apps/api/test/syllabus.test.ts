@@ -1,4 +1,8 @@
-import { type ClassChangePlan, classChangePlanSchema } from "@academic-classes/contracts/learning";
+import {
+  type ClassChangePlan,
+  classChangePlanSchema,
+  subjectUsageSchema,
+} from "@academic-classes/contracts/learning";
 import { eq, sql } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { courses, courseTeachers } from "../src/modules/catalog/schema.js";
@@ -42,6 +46,34 @@ import {
 import type { Person } from "./staff-app.js";
 
 beforeAll(() => startCourses());
+
+describe("the courses that use a subject", () => {
+  const usage = async (name: string) => {
+    const answer = await manager.call("GET", "/staff/subject-usage");
+    const { subjects } = subjectUsageSchema.parse(answer.data);
+    return subjects.find(({ subjectId }) => subjectId === subject[name])?.courses ?? 0;
+  };
+
+  it("are counted without discarded courses and removed subjects", async () => {
+    const name = "পদার্থবিজ্ঞান ২য় পত্র";
+    const before = await usage(name);
+    const [kept, removed, discarded] = [await newCourse(), await newCourse(), await newCourse()];
+    for (const id of [kept, removed, discarded]) {
+      await ok(change("POST", id, "subjects", { subjectId: subject[name] }));
+    }
+    expect(await usage(name)).toBe(before + 3);
+
+    const [part] = (await outline(removed)).subjects;
+    await ok(change("POST", removed, `subjects/${part?.id}/remove`, {}, boss));
+    const { version } = await details(discarded);
+    await boss.call("POST", `/staff/courses/${discarded}/discard`, { version });
+    expect(await usage(name)).toBe(before + 1);
+  });
+
+  it("are not for Teachers", async () => {
+    expect((await teacher.call("GET", "/staff/subject-usage")).code).toBe("FORBIDDEN");
+  });
+});
 
 describe("a syllabus", () => {
   it("is empty at first, and version 0", async () => {

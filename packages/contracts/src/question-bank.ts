@@ -49,6 +49,17 @@ export type QbNameRequest = z.infer<typeof qbNameRequestSchema>;
 export const newQbSubjectRequestSchema = z.strictObject({ classId: z.uuid(), name: qbName });
 export type NewQbSubjectRequest = z.infer<typeof newQbSubjectRequestSchema>;
 
+/** Body of PUT /staff/qb/subjects/order: every subject of the class, archived ones too, once each. */
+export const qbSubjectOrderRequestSchema = z.strictObject({
+  classId: z.uuid(),
+  ids: z
+    .array(z.uuid())
+    .min(1)
+    .max(200)
+    .refine((ids) => new Set(ids).size === ids.length),
+});
+export type QbSubjectOrderRequest = z.infer<typeof qbSubjectOrderRequestSchema>;
+
 export const qbItemParamsSchema = z.object({ id: z.uuid() });
 export type QbItemParams = z.infer<typeof qbItemParamsSchema>;
 
@@ -61,6 +72,8 @@ export interface QuestionBank {
   classesAndSubjects(): Promise<QbClassList>;
   addClass(actor: QbActor, name: QbNameRequest["name"]): Promise<NewQbItem>;
   addSubject(actor: QbActor, subject: NewQbSubjectRequest): Promise<NewQbItem>;
+  /** Throws VERSION_CONFLICT when the list has changed: a subject is missing or new. */
+  orderSubjects(actor: QbActor, order: QbSubjectOrderRequest): Promise<void>;
   rename(
     actor: QbActor,
     kind: "class" | "subject",
@@ -70,7 +83,7 @@ export interface QuestionBank {
   archive(actor: QbActor, kind: "class" | "subject", id: string): Promise<void>;
 }
 
-export type QbErrorCode = "FORBIDDEN" | "NOT_FOUND" | "NAME_TAKEN";
+export type QbErrorCode = "FORBIDDEN" | "NOT_FOUND" | "NAME_TAKEN" | "VERSION_CONFLICT";
 
 export class QbError extends Error {
   readonly code: QbErrorCode;

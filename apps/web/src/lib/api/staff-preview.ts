@@ -8,7 +8,7 @@ export async function toCoursePreview({ course, outline }: CourseForStaff): Prom
   hasPrice: boolean;
   lectureVideos: Record<string, string[]>;
 }> {
-  const [mentors, grades] = await Promise.all([getMentors(), loadStaffGrades()]);
+  const [mentors, grades] = await Promise.all([getMentors(), course.access === "manage" ? loadStaffGrades() : null]);
   const { content, listing, image } = course.drafts;
   const { title, priceTaka, mentorIds, display } = listing ?? course;
   const { description, features, faqs } = content ?? course;

@@ -1,12 +1,12 @@
 import type { CourseContent, CourseListing, StaffCourse } from "@/lib/api/staff-types";
 import { getYouTubeId } from "@/lib/youtube";
+import { isBlank, readLines, textOf, tidyText, tooLong, type Words, wordsOf } from "./text";
 
 // G-23-এর ঘরগুলো আর API-র রূপের মাঝের হিসাব। এখানে কোনো React নেই।
 //
 // ঘরে যা লেখা হয় তা হুবহু থাকে (`CourseForm`); পাঠানোর সময় সাজানো হয় (`readForm`)। যে ঘরের লেখা এখন পাঠানো যায় না
 // (যেমন উত্তর ছাড়া প্রশ্ন), সেখানে আগের জমা মানটাই যায় আর ঘরটা `problems`-এ থাকে: বাকি ঘরগুলো তাতে আটকায় না।
 
-export type Words = { bn: string; en: string };
 export type FaqRow = { id: string; question: Words; answer: Words };
 
 export const displayKeys = [
@@ -52,26 +52,10 @@ export type Problems = Partial<Record<FormField, Problem>>;
 /** API-র সীমা (packages/contracts/src/catalog.ts) */
 export const limits = { title: 150, description: 5000, feature: 200, question: 300, answer: 2000, rows: 30, price: 1_000_000 };
 
-type ApiText = { bn: string; en?: string };
-
-const wordsOf = (text: ApiText | null): Words => ({ bn: text?.bn ?? "", en: text?.en ?? "" });
-/** API-ও একই রূপে জমা রাখে: "য়" এক অক্ষরে বা দুই অক্ষরে লেখা যায়, দেখতে এক। নইলে নিজের লেখাই অন্যের বদল মনে হতো। */
-const cleaned = (text: string) => text.trim().normalize("NFC");
-const isBlank = ({ bn, en }: Words) => bn.trim() === "" && en.trim() === "";
-const tooLong = ({ bn, en }: Words, max: number) => cleaned(bn).length > max || cleaned(en).length > max;
-function textOf({ bn, en }: Words): ApiText {
-  const [bangla, english] = [cleaned(bn), cleaned(en)];
-  return english ? { bn: bangla, en: english } : { bn: bangla };
-}
-
 // ---------- তুলনা ----------
 
-/** ঘরের ক্রম সবসময় এক, তাই লেখা মিলিয়েই বলা যায় দুটো এক কি না */
-const tidyText = ({ bn, en }: ApiText): ApiText => textOf({ bn, en: en ?? "" });
 const tidyDisplay = (display: CourseListing["display"]) =>
   Object.fromEntries(displayKeys.flatMap((key) => (display[key] === undefined ? [] : [[key, display[key]]])));
-
-export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 const tidyContent = ({ description, overviewVideo, features, faqs }: CourseContent): CourseContent => ({
   description: description && tidyText(description),
@@ -160,22 +144,6 @@ export function readPrice(isFree: boolean, amount: string): { value: number | nu
   return { value };
 }
 
-function readFeatures({ bn, en }: Words) {
-  const [bangla, english] = [bn.split("\n"), en.split("\n")];
-  const lines = Array.from({ length: Math.max(bangla.length, english.length) }, (_, index) => ({
-    bn: bangla[index] ?? "",
-    en: english[index] ?? "",
-  })).filter((line) => !isBlank(line));
-  return {
-    value: lines.map(textOf),
-    problem: problemOf([
-      ["tooMany", lines.length > limits.rows],
-      ["tooLong", lines.some((line) => tooLong(line, limits.feature))],
-      ["missing", lines.some((line) => line.bn.trim() === "")],
-    ]),
-  };
-}
-
 export const faqProblem = ({ question, answer }: FaqRow): Problem | undefined =>
   isBlank(question) && isBlank(answer)
     ? undefined
@@ -203,7 +171,7 @@ export function readForm(form: CourseForm, saved: CourseParts, { unfinished }: {
   };
 
   const videoId = getYouTubeId(form.video.trim());
-  const features = readFeatures(form.features);
+  const features = readLines(form.features, limits.feature, limits.rows);
   const faqs = form.faqs.filter(({ question, answer }) => !isBlank(question) || !isBlank(answer));
   const faqIssues = faqs.map(faqProblem).filter((problem) => problem !== undefined);
   const { description, title } = form;
