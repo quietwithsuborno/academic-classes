@@ -15,6 +15,7 @@ import type { Database, Transaction } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { eq } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { complete } from "../../http/complete.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { writeAudit, writeAuditOfFields } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
@@ -25,7 +26,6 @@ import { courseAccess, lockCourse } from "./course-access.js";
 import { missingForSite, readLists } from "./course-content.js";
 import { saveForLater } from "./course-drafts.js";
 import {
-  complete,
   contentOf,
   dropSlugs,
   listingOf,

@@ -2,7 +2,6 @@ import { isDeepStrictEqual } from "node:util";
 import type { CourseContent, CourseListing } from "@academic-classes/contracts/catalog";
 import type { Transaction } from "@academic-classes/db";
 import { eq } from "drizzle-orm";
-import type { z } from "zod";
 import { ApiError } from "../../http/api-error.js";
 import { writeAudit } from "../../infrastructure/audit.js";
 import { type readLists, saveFaqs, saveFeatures, saveMentors } from "./course-content.js";
@@ -31,15 +30,6 @@ export const listingOf = (course: Course, { mentorIds }: Lists): CourseListing =
   display: course.display,
   imageFileId: course.imageFileId,
 });
-
-/** Refuses text that is still unfinished, and says where. */
-export function complete<T>(schema: z.ZodType<T>, value: unknown, part?: string): T {
-  const result = schema.safeParse(value);
-  if (result.success) return result.data;
-  throw ApiError.missing(
-    result.error.issues.map(({ path }) => [...(part ? [part] : []), ...path].join(".")),
-  );
-}
 
 /** Returns the values for the course's own row. The caller saves them with the new version. */
 export async function writeContent(

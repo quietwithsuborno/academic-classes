@@ -1,5 +1,4 @@
 import {
-  heroSchema,
   policyContentSchema,
   type PolicyParams,
   type PublicMentorDetails,
@@ -20,8 +19,8 @@ import {
   mentors,
   mentorSubjects,
   policies,
-  settings,
 } from "./schema.js";
+import { readSettings } from "./site-tabs.js";
 
 /** What everyone may read of the site's own text. Nothing here reads the changes that wait. */
 @Injectable()
@@ -32,7 +31,7 @@ export class PublicSiteReader {
   ) {}
 
   async site(): Promise<PublicSite> {
-    const [hero] = await this.db.select().from(settings).where(eq(settings.key, "hero"));
+    const settings = await readSettings(this.db);
     const bannerRows = await this.db
       .select()
       .from(banners)
@@ -49,7 +48,7 @@ export class PublicSiteReader {
     );
     const faqRows = await this.db.select().from(faqs).orderBy(faqs.position, faqs.id);
     return {
-      hero: hero ? heroSchema.parse(hero.value) : null,
+      ...settings,
       banners: bannerRows.map((banner) => ({ ...banner, image: imageOf(banner.fileId, images) })),
       faqs: faqRows,
     };

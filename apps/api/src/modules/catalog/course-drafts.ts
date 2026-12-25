@@ -10,10 +10,11 @@ import {
 import type { Database, Transaction } from "@academic-classes/db";
 import { eq } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { complete } from "../../http/complete.js";
 import { releaseFile, useWaitingFile } from "../files/index.js";
 import { findMentorIds } from "../site-content/index.js";
 import { readLists } from "./course-content.js";
-import { complete, contentOf, listingOf, writeContent, writeListing } from "./course-writer.js";
+import { contentOf, listingOf, writeContent, writeListing } from "./course-writer.js";
 import { courseDrafts, courses } from "./schema.js";
 
 // Changes to a course that has been on the site. They wait in course_drafts until someone puts

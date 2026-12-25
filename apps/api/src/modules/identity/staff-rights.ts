@@ -30,8 +30,11 @@ async function lockAccount(tx: Transaction, userId: string): Promise<Account | u
   return account?.status === "active" ? account : undefined;
 }
 
-/** The people among these ids who are Teachers now, also when their account is suspended. */
-export function findTeachers(db: Pick<Database, "select">, ids: string[]) {
+/**
+ * The people among these ids who are Teachers now, also when their account is suspended. Without
+ * ids: all of them.
+ */
+export function findTeachers(db: Pick<Database, "select">, ids?: string[]) {
   return db
     .select({
       id: users.id,
@@ -47,5 +50,5 @@ export function findTeachers(db: Pick<Database, "select">, ids: string[]) {
       userIdentities,
       and(eq(userIdentities.userId, users.id), isNull(userIdentities.retiredAt)),
     )
-    .where(and(inArray(users.id, ids), eq(users.staffRole, "teacher")));
+    .where(and(ids && inArray(users.id, ids), eq(users.staffRole, "teacher")));
 }

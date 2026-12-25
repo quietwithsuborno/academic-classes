@@ -1117,7 +1117,375 @@ export interface paths {
         };
         get: operations["StaffMentorsController_list"];
         put?: never;
+        post: operations["StaffMentorsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentor-accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaffMentorsController_accounts"];
+        put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentors/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["StaffMentorsController_order"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaffMentorsController_read"];
+        put: operations["StaffMentorsController_saveDraft"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentors/{id}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaffMentorsController_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentors/{id}/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StaffMentorsController_reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentor-subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MentorSubjectsController_list"];
+        put?: never;
+        post: operations["MentorSubjectsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentor-subjects/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["MentorSubjectsController_order"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/mentor-subjects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["MentorSubjectsController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SiteDraft_home_Controller_read"];
+        put: operations["SiteDraft_home_Controller_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/home/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_home_Controller_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/home/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_home_Controller_reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/faqs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SiteDraft_faqs_Controller_read"];
+        put: operations["SiteDraft_faqs_Controller_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/faqs/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_faqs_Controller_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/faqs/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_faqs_Controller_reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SiteDraft_policies_Controller_read"];
+        put: operations["SiteDraft_policies_Controller_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/policies/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_policies_Controller_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/policies/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_policies_Controller_reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SiteDraft_contact_Controller_read"];
+        put: operations["SiteDraft_contact_Controller_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/contact/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_contact_Controller_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/contact/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_contact_Controller_reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/display": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SiteDraft_display_Controller_read"];
+        put: operations["SiteDraft_display_Controller_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/display/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_display_Controller_apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/site-drafts/display/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SiteDraft_display_Controller_reset"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4709,6 +5077,154 @@ export interface operations {
                                 en?: string;
                             };
                         }[];
+                        contact: {
+                            whatsapp: string | null;
+                            phone: string | null;
+                            email: string | null;
+                            address: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            officeHours: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            tradeLicenseNumber: string | null;
+                        };
+                        socialLinks: {
+                            facebookPage: string | null;
+                            facebookGroup: string | null;
+                            youtube: string | null;
+                        };
+                        externalLinks: {
+                            booksAndStationery: string | null;
+                        };
+                        display: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        };
                     };
                 };
             };
@@ -4936,6 +5452,4106 @@ export interface operations {
                             isHidden: boolean;
                             /** Format: uuid */
                             teacherUserId: string | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    slug: string;
+                    name: {
+                        bn: string;
+                        en?: string;
+                    };
+                    university: {
+                        bn: string;
+                        en?: string;
+                    };
+                    /** Format: uuid */
+                    subjectId: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        version: number;
+                        live: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        };
+                        photo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draft: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        } | null;
+                        draftPhoto: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draftVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_accounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        teachers: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_order: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    ids: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        mentors: {
+                            /** Format: uuid */
+                            id: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            subject: {
+                                bn: string;
+                                en?: string;
+                            };
+                            photo: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            } | null;
+                            isHidden: boolean;
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        version: number;
+                        live: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        };
+                        photo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draft: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        } | null;
+                        draftPhoto: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draftVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_saveDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    draftVersion: number;
+                    value: {
+                        name: {
+                            bn: string;
+                            en?: string;
+                        };
+                        university: {
+                            bn: string;
+                            en?: string;
+                        };
+                        /** Format: uuid */
+                        subjectId: string;
+                        /** Format: uuid */
+                        photoFileId: string | null;
+                        teachingSince: number | null;
+                        bio: {
+                            bn: string;
+                            en?: string;
+                        } | null;
+                        introVideo: string | null;
+                        facebookUrl: string | null;
+                        youtubeUrl: string | null;
+                        education: {
+                            bn: string;
+                            en?: string;
+                        }[];
+                        experience: {
+                            bn: string;
+                            en?: string;
+                        }[];
+                        /** Format: uuid */
+                        teacherUserId: string | null;
+                        isHidden: boolean;
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        version: number;
+                        live: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        };
+                        photo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draft: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        } | null;
+                        draftPhoto: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draftVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    draftVersion: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        version: number;
+                        live: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        };
+                        photo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draft: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        } | null;
+                        draftPhoto: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draftVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMentorsController_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    draftVersion: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        version: number;
+                        live: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        };
+                        photo: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draft: {
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            university: {
+                                bn: string;
+                                en?: string;
+                            };
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            photoFileId: string | null;
+                            teachingSince: number | null;
+                            bio: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            introVideo: string | null;
+                            facebookUrl: string | null;
+                            youtubeUrl: string | null;
+                            education: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            experience: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            /** Format: uuid */
+                            teacherUserId: string | null;
+                            isHidden: boolean;
+                        } | null;
+                        draftPhoto: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        } | null;
+                        draftVersion: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MentorSubjectsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            mentors: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MentorSubjectsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    slug: string;
+                    name: {
+                        bn: string;
+                        en?: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            mentors: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MentorSubjectsController_order: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    ids: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            mentors: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MentorSubjectsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                            mentors: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_home_Controller_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        };
+                        draft: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_home_Controller_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    value: {
+                        banners: {
+                            /** @enum {string} */
+                            placement: "home" | "courseList";
+                            /** Format: uuid */
+                            fileId: string;
+                            /** Format: uuid */
+                            courseId: string | null;
+                            alt: string | null;
+                            href: (string) | null;
+                            /** Format: date */
+                            lastDay: string | null;
+                            isHidden: boolean;
+                        }[];
+                        hero: {
+                            eyebrow: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            highlight: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            subtitle: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        };
+                        draft: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_home_Controller_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        };
+                        draft: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_home_Controller_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        };
+                        draft: {
+                            banners: {
+                                /** @enum {string} */
+                                placement: "home" | "courseList";
+                                /** Format: uuid */
+                                fileId: string;
+                                /** Format: uuid */
+                                courseId: string | null;
+                                alt: string | null;
+                                href: (string) | null;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isHidden: boolean;
+                            }[];
+                            hero: {
+                                eyebrow: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                highlight: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                subtitle: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                            } | null;
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_faqs_Controller_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        };
+                        draft: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_faqs_Controller_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    value: {
+                        faqs: {
+                            question: {
+                                bn: string;
+                                en?: string;
+                            };
+                            answer: {
+                                bn: string;
+                                en?: string;
+                            };
+                        }[];
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        };
+                        draft: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_faqs_Controller_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        };
+                        draft: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_faqs_Controller_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        };
+                        draft: {
+                            faqs: {
+                                question: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                answer: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_policies_Controller_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        };
+                        draft: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_policies_Controller_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    value: {
+                        privacy: {
+                            isPublished: boolean;
+                            summary: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            sections: {
+                                id?: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                points: {
+                                    bn: string;
+                                    en?: string;
+                                    /** @enum {string} */
+                                    linkTo?: "privacy" | "refund" | "terms";
+                                }[];
+                            }[];
+                        };
+                        refund: {
+                            isPublished: boolean;
+                            summary: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            sections: {
+                                id?: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                points: {
+                                    bn: string;
+                                    en?: string;
+                                    /** @enum {string} */
+                                    linkTo?: "privacy" | "refund" | "terms";
+                                }[];
+                            }[];
+                        };
+                        terms: {
+                            isPublished: boolean;
+                            summary: {
+                                bn: string;
+                                en?: string;
+                            }[];
+                            sections: {
+                                id?: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                points: {
+                                    bn: string;
+                                    en?: string;
+                                    /** @enum {string} */
+                                    linkTo?: "privacy" | "refund" | "terms";
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        };
+                        draft: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_policies_Controller_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        };
+                        draft: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_policies_Controller_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        };
+                        draft: {
+                            privacy: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            refund: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                            terms: {
+                                isPublished: boolean;
+                                summary: {
+                                    bn: string;
+                                    en?: string;
+                                }[];
+                                sections: {
+                                    id?: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    points: {
+                                        bn: string;
+                                        en?: string;
+                                        /** @enum {string} */
+                                        linkTo?: "privacy" | "refund" | "terms";
+                                    }[];
+                                }[];
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_contact_Controller_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        };
+                        draft: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_contact_Controller_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    value: {
+                        contact: {
+                            whatsapp: string | null;
+                            phone: string | null;
+                            email: string | null;
+                            address: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            officeHours: {
+                                bn: string;
+                                en?: string;
+                            } | null;
+                            tradeLicenseNumber: string | null;
+                        };
+                        socialLinks: {
+                            facebookPage: string | null;
+                            facebookGroup: string | null;
+                            youtube: string | null;
+                        };
+                        externalLinks: {
+                            booksAndStationery: string | null;
+                        };
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        };
+                        draft: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_contact_Controller_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        };
+                        draft: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_contact_Controller_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        };
+                        draft: {
+                            contact: {
+                                whatsapp: string | null;
+                                phone: string | null;
+                                /** Format: email */
+                                email: string | null;
+                                address: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                officeHours: {
+                                    bn: string;
+                                    en?: string;
+                                } | null;
+                                tradeLicenseNumber: string | null;
+                            };
+                            socialLinks: {
+                                facebookPage: string | null;
+                                facebookGroup: string | null;
+                                youtube: string | null;
+                            };
+                            externalLinks: {
+                                booksAndStationery: string | null;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_display_Controller_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        };
+                        draft: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_display_Controller_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                    value: {
+                        /** @default {} */
+                        everyPage?: {
+                            /** @default true */
+                            showMentorsLink?: boolean;
+                            /** @default true */
+                            showBooksLink?: boolean;
+                            /** @default true */
+                            showEbooksLink?: boolean;
+                            /** @default true */
+                            showWhatsappButton?: boolean;
+                            /** @default true */
+                            showBottomBar?: boolean;
+                            /** @default true */
+                            showFooterIntro?: boolean;
+                            /** @default true */
+                            showLanguageSwitch?: boolean;
+                            /** @default true */
+                            showThemeSwitch?: boolean;
+                        };
+                        /** @default {} */
+                        home?: {
+                            /** @default true */
+                            showBanners?: boolean;
+                            /** @default true */
+                            showHeroTexts?: boolean;
+                            /** @default true */
+                            showGradeDescriptions?: boolean;
+                            /** @default true */
+                            showStudentCount?: boolean;
+                            /** @default true */
+                            showCourseCount?: boolean;
+                            /** @default true */
+                            showMentorCount?: boolean;
+                            /** @default true */
+                            showLectureCount?: boolean;
+                            /** @default true */
+                            showMentors?: boolean;
+                            /** @default true */
+                            showReviews?: boolean;
+                            /** @default true */
+                            showReviewPhotos?: boolean;
+                            /** @default true */
+                            showFaqs?: boolean;
+                        };
+                        /** @default {} */
+                        courseList?: {
+                            /** @default true */
+                            showGradeTag?: boolean;
+                            /** @default true */
+                            showPriceBadge?: boolean;
+                            /** @default true */
+                            showLectureCount?: boolean;
+                            /** @default true */
+                            showRating?: boolean;
+                            /** @default true */
+                            showEnrolledCount?: boolean;
+                            /** @default false */
+                            showDeliveryType?: boolean;
+                            /** @default true */
+                            showBanners?: boolean;
+                            /** @default true */
+                            showResultCount?: boolean;
+                            /** @default true */
+                            showShareButton?: boolean;
+                        };
+                        /** @default {} */
+                        course?: {
+                            /** @default true */
+                            showGradeTag?: boolean;
+                            /** @default true */
+                            showPriceBadge?: boolean;
+                            /** @default true */
+                            showRating?: boolean;
+                            /** @default true */
+                            showEnrolledCount?: boolean;
+                            /** @default true */
+                            showFeatures?: boolean;
+                            /** @default true */
+                            showLectureCount?: boolean;
+                            /** @default true */
+                            showLectureMinutes?: boolean;
+                            /** @default true */
+                            showLectureTopics?: boolean;
+                            /** @default true */
+                            showMentors?: boolean;
+                            /** @default true */
+                            showRoutine?: boolean;
+                            /** @default true */
+                            showRoutinePdf?: boolean;
+                            /** @default true */
+                            showFaqs?: boolean;
+                            /** @default true */
+                            showBuyingVideo?: boolean;
+                            /** @default true */
+                            showMoreCourses?: boolean;
+                        };
+                        /** @default {} */
+                        mentor?: {
+                            /** @default true */
+                            showUniversity?: boolean;
+                            /** @default true */
+                            showYearsOfTeaching?: boolean;
+                            /** @default true */
+                            showCourseCount?: boolean;
+                            /** @default true */
+                            showBio?: boolean;
+                            /** @default true */
+                            showIntroVideo?: boolean;
+                            /** @default true */
+                            showEducation?: boolean;
+                            /** @default true */
+                            showExperience?: boolean;
+                            /** @default true */
+                            showSocialLinks?: boolean;
+                            /** @default true */
+                            showCourses?: boolean;
+                            /** @default true */
+                            showMoreMentors?: boolean;
+                            /** @default true */
+                            showSubjectFilter?: boolean;
+                        };
+                        /** @default {} */
+                        contact?: {
+                            /** @default true */
+                            showForm?: boolean;
+                            /** @default true */
+                            showMap?: boolean;
+                            /** @default true */
+                            showOfficeHours?: boolean;
+                        };
+                    };
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        };
+                        draft: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_display_Controller_apply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        };
+                        draft: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    SiteDraft_display_Controller_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: number;
+                        live: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        };
+                        draft: {
+                            everyPage: {
+                                /** @default true */
+                                showMentorsLink: boolean;
+                                /** @default true */
+                                showBooksLink: boolean;
+                                /** @default true */
+                                showEbooksLink: boolean;
+                                /** @default true */
+                                showWhatsappButton: boolean;
+                                /** @default true */
+                                showBottomBar: boolean;
+                                /** @default true */
+                                showFooterIntro: boolean;
+                                /** @default true */
+                                showLanguageSwitch: boolean;
+                                /** @default true */
+                                showThemeSwitch: boolean;
+                            };
+                            home: {
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showHeroTexts: boolean;
+                                /** @default true */
+                                showGradeDescriptions: boolean;
+                                /** @default true */
+                                showStudentCount: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showMentorCount: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showReviews: boolean;
+                                /** @default true */
+                                showReviewPhotos: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                            };
+                            courseList: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default false */
+                                showDeliveryType: boolean;
+                                /** @default true */
+                                showBanners: boolean;
+                                /** @default true */
+                                showResultCount: boolean;
+                                /** @default true */
+                                showShareButton: boolean;
+                            };
+                            course: {
+                                /** @default true */
+                                showGradeTag: boolean;
+                                /** @default true */
+                                showPriceBadge: boolean;
+                                /** @default true */
+                                showRating: boolean;
+                                /** @default true */
+                                showEnrolledCount: boolean;
+                                /** @default true */
+                                showFeatures: boolean;
+                                /** @default true */
+                                showLectureCount: boolean;
+                                /** @default true */
+                                showLectureMinutes: boolean;
+                                /** @default true */
+                                showLectureTopics: boolean;
+                                /** @default true */
+                                showMentors: boolean;
+                                /** @default true */
+                                showRoutine: boolean;
+                                /** @default true */
+                                showRoutinePdf: boolean;
+                                /** @default true */
+                                showFaqs: boolean;
+                                /** @default true */
+                                showBuyingVideo: boolean;
+                                /** @default true */
+                                showMoreCourses: boolean;
+                            };
+                            mentor: {
+                                /** @default true */
+                                showUniversity: boolean;
+                                /** @default true */
+                                showYearsOfTeaching: boolean;
+                                /** @default true */
+                                showCourseCount: boolean;
+                                /** @default true */
+                                showBio: boolean;
+                                /** @default true */
+                                showIntroVideo: boolean;
+                                /** @default true */
+                                showEducation: boolean;
+                                /** @default true */
+                                showExperience: boolean;
+                                /** @default true */
+                                showSocialLinks: boolean;
+                                /** @default true */
+                                showCourses: boolean;
+                                /** @default true */
+                                showMoreMentors: boolean;
+                                /** @default true */
+                                showSubjectFilter: boolean;
+                            };
+                            contact: {
+                                /** @default true */
+                                showForm: boolean;
+                                /** @default true */
+                                showMap: boolean;
+                                /** @default true */
+                                showOfficeHours: boolean;
+                            };
+                        } | null;
+                        images: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uri */
+                            url: string;
+                            width: number;
+                            height: number;
                         }[];
                     };
                 };

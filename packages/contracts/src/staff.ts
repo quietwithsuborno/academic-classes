@@ -146,6 +146,11 @@ export const auditActions = [
   "lecture.videoChanged",
   "grade.created",
   "grade.changed",
+  "mentor.changed",
+  "banner.changed",
+  "faq.changed",
+  "policy.changed",
+  "settings.changed",
   "qb.classChanged",
   "qb.subjectChanged",
 ] as const;

@@ -14,6 +14,7 @@ import type { Database, Transaction } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, eq, sql } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { complete } from "../../http/complete.js";
 import { writeAudit } from "../../infrastructure/audit.js";
 import { brokenRule } from "../../infrastructure/broken-rule.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
@@ -122,12 +123,8 @@ export class GradeAdmin {
       if (draft?.version !== draftVersion) throw new ApiError("VERSION_CONFLICT");
       if (!draft.value) return;
 
-      const result = gradeContentSchema.safeParse(draft.value);
-      if (!result.success) {
-        throw ApiError.missing(result.error.issues.map(({ path }) => path.join(".")));
-      }
       const from = contentOf(grade);
-      const to = result.data;
+      const to = complete(gradeContentSchema, draft.value);
       await this.writeDraft(tx, actorId, id, draftVersion, null);
       if (isDeepStrictEqual(from, to)) return;
       await tx

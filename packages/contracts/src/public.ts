@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { courseDisplaySchema, institutions } from "./catalog.ts";
+import { displaySchema } from "./display.ts";
 import { fileSchema } from "./files.ts";
 import { layoutSchema } from "./learning.ts";
 import { localizedTextSchema, slugSchema } from "./text.ts";
@@ -147,6 +148,22 @@ export const heroSchema = z.object({
 });
 export type Hero = z.infer<typeof heroSchema>;
 
+/** How to reach the people behind the site. Whatever is empty is not shown. */
+export const siteContactSchema = z.object({
+  whatsapp: z.string().nullable(),
+  phone: z.string().nullable(),
+  email: z.string().nullable(),
+  address: localizedTextSchema.nullable(),
+  officeHours: localizedTextSchema.nullable(),
+  tradeLicenseNumber: z.string().nullable(),
+});
+export const socialLinksSchema = z.object({
+  facebookPage: z.string().nullable(),
+  facebookGroup: z.string().nullable(),
+  youtube: z.string().nullable(),
+});
+export const externalLinksSchema = z.object({ booksAndStationery: z.string().nullable() });
+
 /** Answer of GET /site. */
 export const publicSiteSchema = z.object({
   /** Empty until someone writes it: the page then uses its own words. */
@@ -165,11 +182,17 @@ export const publicSiteSchema = z.object({
   faqs: z.array(
     z.object({ id: z.uuid(), question: localizedTextSchema, answer: localizedTextSchema }),
   ),
+  contact: siteContactSchema,
+  socialLinks: socialLinksSchema,
+  externalLinks: externalLinksSchema,
+  /** Everything a page can show or leave out, with the defaults filled in. */
+  display: displaySchema,
 });
 export type PublicSite = z.infer<typeof publicSiteSchema>;
 
 export const policyKeys = ["privacy", "refund", "terms"] as const;
-export const policyParamsSchema = z.object({ key: z.enum(policyKeys) });
+export const policyKeySchema = z.enum(policyKeys);
+export const policyParamsSchema = z.object({ key: policyKeySchema });
 export type PolicyParams = z.infer<typeof policyParamsSchema>;
 
 export const policyContentSchema = z.object({
@@ -181,7 +204,7 @@ export const policyContentSchema = z.object({
       id: z.string(),
       title: localizedTextSchema,
       points: z.array(
-        localizedTextSchema.extend({ linkTo: z.enum(policyKeys).optional() }),
+        localizedTextSchema.extend({ linkTo: policyKeySchema.optional() }),
       ),
     }),
   ),
