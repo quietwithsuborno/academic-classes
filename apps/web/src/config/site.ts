@@ -1,7 +1,7 @@
 // Site-এর সব setting এক জায়গায়: route, logo, link, খোলা প্রশ্নের অস্থায়ী মান।
 // কোনো link বা নম্বর বদলাতে হলে শুধু এই file বদলালেই হবে।
 
-import type { AuthStatus, CourseDetailDisplay, LocalizedText, NavItem, PortalNavKey, QuestionKind, QuickAction } from "@/lib/types";
+import type { AuthStatus, LocalizedText, NavItem, PortalNavKey, QuestionKind, QuickAction, SiteDisplay } from "@/lib/types";
 
 // ---------- Route (Screen Inventory-র ID সহ) ----------
 // নিচের সব route-এর page বানানো আছে (mock data দিয়ে)।
@@ -137,6 +137,8 @@ export const openQuestionConfig = {
   examCqPhotoWarningMinutes: 10,
   // UI-20: "এক্সাম ও লিডারবোর্ড" কোথায় যাবে এখনো ঠিক হয়নি
   examLeaderboardHref: "#",
+  // OI-01: কেনার পরে কতদিন দেখা যাবে, যেমন { bn: "পরীক্ষা পর্যন্ত দেখা যাবে" }। Client না জানানো পর্যন্ত null, তখন লেখা নেই (D-291)
+  courseAccessNote: null as LocalizedText | null,
   // P-03 (spec 3.4): ম্যানুয়াল পেমেন্ট কত ঘণ্টায় যাচাই হয় — client জানাবেন
   paymentReviewHours: 24,
   // P-03-এর "পেমেন্টের অবস্থা দেখো" কোথায় যাবে — C-04 আমার পেমেন্ট (D-178)
@@ -188,31 +190,77 @@ export const quickActions: Record<AuthStatus, QuickAction[]> = {
   ],
 };
 
-// ---------- Course card-এর ঐচ্ছিক তথ্য (Spec 2.5, D-31) ----------
-// Admin panel থেকে চালু/বন্ধ হবে; আপাতত এখানে। তিনটাই false হলে card-এ পুরো লাইনটা সরে যায়।
-export const courseCardSettings = {
-  showLectureCount: true,
-  showRating: true,
-  showEnrolledCount: true,
-};
-
-// ---------- Course details-এর ঐচ্ছিক তথ্য (P-03, C-B14) ----------
-// Admin panel থেকে বদলাবে। কেনার card-এর অংশগুলো course ধরেও বদলানো যায়
-// (`CourseDetail.display`), সেটা না থাকলে এই সাধারণ মান (D-91)।
-export const courseDetailSettings = {
-  /** কেনার card: শ্রেণির tag, Paid/Free badge, রেকর্ডেড/লাইভ, রেটিং, এনরোল্ড, "কোর্সে যা থাকছে" */
-  display: {
+// ---------- "যা দেখাবে" (G-25, D-291) ----------
+/** Admin-এর কোনো সুইচ বদলানো না থাকলে, API ছাড়া (demo), আর API থেকে আনা না গেলে। Page-এ পড়ার পথ `getDisplay()`। */
+export const displayDefaults: SiteDisplay = {
+  everyPage: {
+    showMentorsLink: true,
+    showBooksLink: true,
+    showEbooksLink: true,
+    showWhatsappButton: true,
+    showBottomBar: true,
+    showFooterIntro: true,
+    showLanguageSwitch: true,
+    showThemeSwitch: true,
+  },
+  home: {
+    showBanners: true,
+    showHeroTexts: true,
+    showGradeDescriptions: true,
+    showStudentCount: true,
+    showCourseCount: true,
+    showMentorCount: true,
+    showLectureCount: true,
+    showMentors: true,
+    showReviews: true,
+    showReviewPhotos: true,
+    showFaqs: true,
+  },
+  courseList: {
     showGradeTag: true,
     showPriceBadge: true,
-    showDeliveryType: true,
+    showLectureCount: true,
+    showRating: true,
+    showEnrolledCount: true,
+    showDeliveryType: false,
+    showBanners: true,
+    showResultCount: true,
+    showShareButton: true,
+  },
+  course: {
+    showGradeTag: true,
+    showPriceBadge: true,
     showRating: true,
     showEnrolledCount: true,
     showFeatures: true,
-    /** সিলেবাসে লেকচারের সংখ্যা (সারাংশ আর প্রতিটা অধ্যায়ে) */
     showLectureCount: true,
+    showLectureMinutes: true,
+    showLectureTopics: true,
     showMentors: true,
+    showRoutine: true,
+    showRoutinePdf: true,
     showFaqs: true,
+    showBuyingVideo: true,
+    showMoreCourses: true,
   },
+  mentor: {
+    showUniversity: true,
+    showYearsOfTeaching: true,
+    showCourseCount: true,
+    showBio: true,
+    showIntroVideo: true,
+    showEducation: true,
+    showExperience: true,
+    showSocialLinks: true,
+    showCourses: true,
+    showMoreMentors: true,
+    showSubjectFilter: true,
+  },
+  contact: { showForm: true, showMap: true, showOfficeHours: true },
+};
+
+// ---------- Course details (P-03) ----------
+export const courseDetailSettings = {
   /** মেন্টর আর রিভিউ tab-এ শুরুতে কয়টা (C-B15, C-B18); বাকিরা "সব দেখুন (+N)"-এ */
   mentorPreview: { mobile: 2, desktop: 4 },
   reviewPreview: { mobile: 2, desktop: 2 },
@@ -223,7 +271,7 @@ export const courseDetailSettings = {
    * TODO: আসল YouTube link। এখন নমুনা: Blender-এর "Big Buck Bunny" (CC-BY)।
    */
   howToBuyVideoUrl: "https://www.youtube.com/watch?v=YE7VzlLtp-4" as string | null,
-} satisfies { display: CourseDetailDisplay } & Record<string, unknown>;
+};
 
 // ---------- Student portal (D-01, D-02) ----------
 /** D-18 আমার অগ্রগতি (D-241): অধ্যায়ের তালিকা স্থির, বাকি admin-এর */
@@ -278,6 +326,8 @@ export const marksheetSettings = {
 
 /** D-07 লিডারবোর্ড (D-239) */
 export const leaderboardSettings = {
+  /** অন্যদের পুরো নাম; বন্ধ থাকলে "রা. হাসান"। শিক্ষার্থীরা বেশিরভাগ অপ্রাপ্তবয়স্ক, তাই শুরুতে বন্ধ (D-293) */
+  showFullNames: false,
   /** সেরা ৩ জনের মঞ্চ */
   showPodium: true,
   /** "২৫তম হতে আর ৪ নম্বর" */
@@ -335,29 +385,19 @@ export const examSettings = {
   practiceRows: 2,
 } as const;
 
-// D-08 পরীক্ষা দেওয়ার "শুরুর আগে" page (XM-B02, D-204): পরীক্ষার নাম, দেরির বার্তা আর "পরীক্ষা শুরু করো" স্থির;
-// বাকিগুলো admin চাইলে বন্ধ করবেন।
+// D-08 পরীক্ষা দেওয়ার "শুরুর আগে" page (XM-B02)। এখানে নেই মানে বন্ধ করা যায় না (D-292): সময়সীমা, প্রশ্ন, নম্বর, সময়,
+// ভুলে কত কাটা, নিয়ম। না জেনে পরীক্ষায় বসলে অন্যায় হয়।
 export const examStartSettings = {
   /** "● লাইভ" আর MCQ / CQ tag */
   showTags: true,
-  /** পরীক্ষার সময়সীমা, যেমন "সকাল ৮:০০ – ৯:০০" */
-  showWindow: true,
   /** বিষয় · কোর্সের নাম */
   showSubject: true,
-  /** প্রশ্ন, মোট নম্বর, সময়ের ঘর */
-  showFacts: true,
-  /** "প্রতি ভুলে" ঘর (নেগেটিভ মার্ক) */
-  showNegative: true,
-  /** "শুরুর আগে পড়ে নাও" নিয়মের তালিকা */
-  showRules: true,
 } as const;
 
-// D-08 পরীক্ষা চলার সময় (D-204): প্রশ্ন, option, "পরে দেখব", প্রশ্নের তালিকা, সময়, "জমা দাও" স্থির।
+// D-08 পরীক্ষা চলার সময় (D-204): প্রশ্ন, option, "পরে দেখব", প্রশ্নের তালিকা, সময়, "উত্তর সেভ হয়েছে" (D-292), "জমা দাও" স্থির।
 export const examTakeSettings = {
   /** প্রতিটি প্রশ্নের পাশে "[১] নম্বর" */
   showQuestionMarks: true,
-  /** "উত্তর সেভ হয়েছে" লেখা */
-  showSaveStatus: true,
 } as const;
 
 /** D-08 জমার পরের page (XM-B12, B13): "জমা হয়েছে", সময় আর ফেরার পথ স্থির; বাকি admin-এর (D-204) */

@@ -12,10 +12,13 @@ export type CourseCardData = {
   isFree: boolean;
   /** দেখানোর জন্য */
   title: string;
-  gradeName: string;
+  /** এই তিনটা Admin বন্ধ রাখলে null */
+  gradeName: string | null;
+  /** রেকর্ডেড না লাইভ */
+  deliveryText: string | null;
   imageUrl: string;
   href: string;
-  badgeText: string;
+  badgeText: string | null;
   priceText: string;
   /** ঐচ্ছিক তথ্য (লেকচার, রেটিং, এনরোল্ড); ফাঁকা হলে পুরো লাইন সরে যায় (Spec 2.5) */
   meta: string[];
@@ -53,22 +56,27 @@ export function CourseCard({
             className="object-cover"
           />
         )}
-        <span
-          className={cn(
-            "absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold",
-            course.isFree
-              ? "bg-success text-success-foreground"
-              : "bg-primary text-primary-foreground"
-          )}
-        >
-          {course.badgeText}
-        </span>
+        {course.badgeText && (
+          <span
+            className={cn(
+              "absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold",
+              course.isFree
+                ? "bg-success text-success-foreground"
+                : "bg-primary text-primary-foreground"
+            )}
+          >
+            {course.badgeText}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-3.5 lg:gap-2 lg:p-4">
-        <span className="self-start rounded bg-secondary px-2 py-px text-[13px] text-secondary-foreground">
-          {course.gradeName}
-        </span>
+        {(course.gradeName || course.deliveryText) && (
+          <span className="flex flex-wrap gap-1.5 text-[13px]">
+            {course.gradeName && <span className="rounded bg-secondary px-2 py-px text-secondary-foreground">{course.gradeName}</span>}
+            {course.deliveryText && <span className="rounded bg-muted px-2 py-px text-muted-foreground">{course.deliveryText}</span>}
+          </span>
+        )}
         <h3 className="text-lg leading-snug font-semibold">{course.title}</h3>
         {course.meta.length > 0 && (
           <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-muted-foreground">

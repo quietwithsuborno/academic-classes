@@ -31,10 +31,11 @@ type Props = {
     description: string;
     /** প্রথম ভাগ: হোমওয়ার্ক, রেজাল্ট, অগ্রগতি, ভুলের খাতা, লিডারবোর্ড */
     pages: PortalNavLink[];
+    /** এই তিনটা Admin বন্ধ রাখলে null (G-25) */
     books: { href: string; label: string; externalLabel: string } | null;
-    ebook: { href: string; label: string };
+    ebook: { href: string; label: string } | null;
     profile: { href: string; label: string };
-    darkMode: string;
+    darkMode: string | null;
     logout: string;
   };
 };
@@ -221,7 +222,7 @@ function MoreSheet({
             </li>
           ))}
         </ul>
-        <ul className={groupClass}>
+        <ul className={cn(groupClass, "empty:hidden")}>
           {books && (
             <li>
               <a href={books.href} target="_blank" rel="noopener noreferrer" aria-label={books.externalLabel} className={rowClass}>
@@ -231,14 +232,16 @@ function MoreSheet({
               </a>
             </li>
           )}
-          <li>
-            <Dialog.Close asChild>
-              <Link href={ebook.href} className={rowClass}>
-                <BookMarkedIcon aria-hidden="true" className={iconClass} />
-                <span className="flex-1">{ebook.label}</span>
-              </Link>
-            </Dialog.Close>
-          </li>
+          {ebook && (
+            <li>
+              <Dialog.Close asChild>
+                <Link href={ebook.href} className={rowClass}>
+                  <BookMarkedIcon aria-hidden="true" className={iconClass} />
+                  <span className="flex-1">{ebook.label}</span>
+                </Link>
+              </Dialog.Close>
+            </li>
+          )}
         </ul>
         <ul className={groupClass}>
           <li>
@@ -249,33 +252,35 @@ function MoreSheet({
               </Link>
             </Dialog.Close>
           </li>
-          <li>
-            {/* ডার্ক মোড on/off switch: sheet খোলার পরেই render হয়, তাই theme জানা — hydration-এর অমিল নেই */}
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isDark}
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className={cn(rowClass, "w-full text-left")}
-            >
-              <MoonIcon aria-hidden="true" className={iconClass} />
-              <span className="flex-1">{darkMode}</span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "relative h-[26px] w-11 shrink-0 rounded-full transition-colors",
-                  isDark ? "bg-primary" : "bg-input"
-                )}
+          {darkMode && (
+            <li>
+              {/* ডার্ক মোড on/off switch: sheet খোলার পরেই render হয়, তাই theme জানা — hydration-এর অমিল নেই */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                onClick={() => setTheme(isDark ? "light" : "dark")}
+                className={cn(rowClass, "w-full text-left")}
               >
+                <MoonIcon aria-hidden="true" className={iconClass} />
+                <span className="flex-1">{darkMode}</span>
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "absolute top-[3px] left-[3px] size-5 rounded-full bg-white shadow-sm transition-transform motion-reduce:transition-none",
-                    isDark && "translate-x-[18px]"
+                    "relative h-[26px] w-11 shrink-0 rounded-full transition-colors",
+                    isDark ? "bg-primary" : "bg-input"
                   )}
-                />
-              </span>
-            </button>
-          </li>
+                >
+                  <span
+                    className={cn(
+                      "absolute top-[3px] left-[3px] size-5 rounded-full bg-white shadow-sm transition-transform motion-reduce:transition-none",
+                      isDark && "translate-x-[18px]"
+                    )}
+                  />
+                </span>
+              </button>
+            </li>
+          )}
           <li>
             <button
               type="button"

@@ -9,7 +9,8 @@ export type MentorCardData = {
   id: string;
   name: string;
   subject: string;
-  university: string;
+  /** Admin বন্ধ রাখলে null */
+  university: string | null;
   photoUrl: string;
   href: string;
 };
@@ -51,7 +52,9 @@ export function MentorCard({ mentor, compact = false }: { mentor: MentorCardData
           />
         </h3>
         <p className={cn("text-[13px] text-muted-foreground", !compact && "lg:text-[15px]")}>{mentor.subject}</p>
-        <p className={cn("text-[13px] text-muted-foreground", !compact && "lg:text-sm")}>{mentor.university}</p>
+        {mentor.university && (
+          <p className={cn("text-[13px] text-muted-foreground", !compact && "lg:text-sm")}>{mentor.university}</p>
+        )}
       </div>
     </Link>
   );

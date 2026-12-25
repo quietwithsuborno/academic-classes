@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getGrades } from "@/lib/public-site";
+import { getDisplay, getGrades } from "@/lib/public-site";
 import { GradeCard } from "./grade-card";
 
 // "তোমার শ্রেণি বেছে নাও" (Spec section 6, B-08)।
@@ -11,7 +11,7 @@ export async function GradesSection() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Grades");
-  const grades = await getGrades();
+  const [grades, { home }] = await Promise.all([getGrades(), getDisplay()]);
 
   if (!grades || grades.length === 0) return null;
 
@@ -33,7 +33,7 @@ export async function GradesSection() {
             grade={{
               slug: grade.slug,
               name: localize(grade.name, locale),
-              description: localize(grade.description, locale),
+              description: home.showGradeDescriptions ? localize(grade.description, locale) : null,
               iconUrl: grade.iconUrl,
             }}
           />

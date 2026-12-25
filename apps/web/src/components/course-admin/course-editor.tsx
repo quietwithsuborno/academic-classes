@@ -22,6 +22,7 @@ import type { FormField } from "@/lib/course-editor/course-form";
 import { type ActionResult, CourseSaver, type EditorState, viewOf } from "@/lib/course-editor/course-saver";
 import { localize } from "@/lib/localized";
 import { isSlug, slugFrom } from "@/lib/slug";
+import type { SiteDisplay } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ContentPanel } from "./content-panel";
 import { CourseStatusBadge } from "./course-status-badge";
@@ -67,6 +68,8 @@ export type CourseEditorProps = {
   /** Super Admin */
   canAssign: boolean;
   canRemove: boolean;
+  /** সাইটের সাধারণ নিয়ম; কোর্সে শুধু তার থেকে আলাদাটা জমা হয় */
+  siteDisplay: SiteDisplay;
 };
 
 export function CourseEditor({
@@ -79,6 +82,7 @@ export function CourseEditor({
   qbClasses,
   canAssign,
   canRemove,
+  siteDisplay,
 }: CourseEditorProps) {
   const t = useTranslations("CourseAdmin");
   const locale = useLocale() as Locale;
@@ -154,7 +158,7 @@ export function CourseEditor({
                   }),
               }))}
             />
-            {part === "listing" && <ListingPanel image={image} grades={grades} />}
+            {part === "listing" && <ListingPanel image={image} grades={grades} siteDisplay={siteDisplay} />}
             <fieldset disabled={isReadOnly} className="contents">
               {part === "content" && <ContentPanel />}
               {part === "syllabus" && <SyllabusPanel qbClasses={qbClasses} />}

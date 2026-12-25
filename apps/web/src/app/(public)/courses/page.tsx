@@ -8,7 +8,7 @@ import { BannerSlider } from "@/components/home/banner-slider";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { COURSE_LIST_PAGE_SIZE, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { getBanners, getCourses, getGrades } from "@/lib/public-site";
+import { getBanners, getCourses, getDisplay, getGrades } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 
 /** পুরো page-ই API-র ৬০ সেকেন্ডের cache থেকে, তাই ফাঁকা কাঠামো না দেখিয়ে তৈরি page-এর জন্য এক মুহূর্ত অপেক্ষা */
@@ -29,10 +29,11 @@ export default async function CourseListPage() {
   const tc = await getTranslations("Courses");
   const th = await getTranslations("Hero");
 
-  const [banners, loadedGrades, loadedCourses] = await Promise.all([
+  const [banners, loadedGrades, loadedCourses, { courseList }] = await Promise.all([
     getBanners("courseList", locale),
     getGrades(),
     getCourses(),
+    getDisplay(),
   ]);
   const grades = loadedGrades ?? [];
   const gradeNames = getGradeNames(grades, locale);
@@ -79,6 +80,8 @@ export default async function CourseListPage() {
               <CourseList
                 courses={courses}
                 pageSize={COURSE_LIST_PAGE_SIZE}
+                showCount={courseList.showResultCount}
+                showShare={courseList.showShareButton}
                 grades={grades.map((grade) => ({ slug: grade.slug, name: gradeNames[grade.slug] }))}
                 labels={{
                   gradeGroup: t("gradeGroup"),

@@ -11,14 +11,17 @@ export type PurchaseCardData = {
   bannerUrl: string;
   /** ব্যানারের overview ভিডিও (C-B12); link না থাকলে null — তখন শুধু ছবি */
   overviewVideo: { videoId: string; title: string; playLabel: string } | null;
-  /** Admin বন্ধ রাখলে null (D-91) */
+  /** এটা আর badge: Admin বন্ধ রাখলে null (D-91) */
   gradeName: string | null;
   isFree: boolean;
   badgeText: string | null;
+  /** রেকর্ডেড না লাইভ: টাকা দেওয়ার আগে জানা দরকার, তাই বন্ধ করা যায় না (D-292); সিলেবাস আনা না গেলে null */
   deliveryText: string | null;
   /** রিভিউ না থাকলে null: রেটিং দেখায় না (3.3 #2) */
   rating: { value: string; count: string; label: string } | null;
   priceText: string;
+  /** কেনার পরে কতদিন দেখা যাবে; client না জানানো পর্যন্ত null (OI-01) */
+  accessText: string | null;
   /** Admin-এর setting বন্ধ থাকলে null (UI-23, D-31) */
   enrolledText: string | null;
   featuresTitle: string;
@@ -139,6 +142,8 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
               </span>
             )}
           </div>
+
+          {data.accessText && <p className="text-[15px] text-muted-foreground">{data.accessText}</p>}
 
           {/* কোর্সে যা থাকছে (C-B11): ফাঁকা হলে পুরো অংশ লুকানো */}
           {data.features.length > 0 && (

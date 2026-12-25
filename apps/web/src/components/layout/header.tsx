@@ -6,9 +6,10 @@ import { LoginButton } from "@/components/auth/login-dialog";
 import { Button } from "@/components/ui/button";
 import { mainNav, routes } from "@/config/site";
 import { isLocale, defaultLocale } from "@/i18n/config";
+import { showsLanguageSwitch } from "@/lib/display";
 import { formatNumber } from "@/lib/format";
 import { getMockAuth, getMockCartCount } from "@/lib/mock-data/auth";
-import { getSiteContact } from "@/lib/public-site";
+import { getDisplay, getSiteContact } from "@/lib/public-site";
 import { CartNavLink } from "./cart-nav-link";
 import { LanguageToggle } from "./language-toggle";
 import { Logo } from "./logo";
@@ -52,9 +53,11 @@ export async function Header() {
     />
   ) : null;
 
-  const booksHref = (await getSiteContact())?.booksHref;
+  const [contact, { everyPage }] = await Promise.all([getSiteContact(), getDisplay()]);
+  const booksHref = contact?.booksHref;
+  const showLanguageSwitch = showsLanguageSwitch(everyPage, locale);
 
-  const navItems = mainNav.map((item) => ({
+  const navItems = mainNav.filter((item) => item.labelKey !== "mentors" || everyPage.showMentorsLink).map((item) => ({
     href: item.href,
     label: t(`nav.${item.labelKey}`),
   }));
@@ -109,12 +112,8 @@ export async function Header() {
             </Link>
           </Button>
         )}
-        <LanguageToggle
-          locale={locale}
-          variant="compact"
-          label={t("switchLanguage")}
-        />
-        <ThemeToggle label={t("toggleTheme")} />
+        {showLanguageSwitch && <LanguageToggle locale={locale} variant="compact" label={t("switchLanguage")} />}
+        {everyPage.showThemeSwitch && <ThemeToggle label={t("toggleTheme")} />}
         {/* Cart: tablet থেকে header-এ; phone-এ ☰-এর ভেতরে, যাতে এখানে "লগইন"-এর জায়গা হয় (D-127) */}
         <div className="hidden md:flex">
           <CartLink label={t("cart")} isLoggedIn={isLoggedIn} cart={cart} />
@@ -142,17 +141,13 @@ export async function Header() {
           {/* Home ছাড়া সব page-এ: বই ও স্টেশনারি ↗, ই-বুক (L-B13, D-72) */}
           <ExtraNavLinks
             books={booksHref ? { href: booksHref, label: th("booksAndStationery"), externalLabel: th("booksExternalLabel") } : null}
-            ebook={{ href: routes.ebooks, label: th("ebook") }}
+            ebook={everyPage.showEbooksLink ? { href: routes.ebooks, label: th("ebook") } : null}
           />
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageToggle
-            locale={locale}
-            variant="full"
-            label={t("switchLanguage")}
-          />
-          <ThemeToggle label={t("toggleTheme")} />
+          {showLanguageSwitch && <LanguageToggle locale={locale} variant="full" label={t("switchLanguage")} />}
+          {everyPage.showThemeSwitch && <ThemeToggle label={t("toggleTheme")} />}
           <CartLink label={t("cart")} isLoggedIn={isLoggedIn} cart={cart} />
 
           {/* Student: ড্যাশবোর্ড + profile ছবি; user (কোর্স নেই): শুধু profile ছবি (spec 18 Nov, D-B17) */}

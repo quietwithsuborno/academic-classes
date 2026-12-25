@@ -38,8 +38,7 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
     setup.cqCount > 0 && { value: t("facts.count", { count: n(setup.cqCount) }), label: t("facts.cq") },
     { value: n(setup.totalMarks), label: t("facts.marks") },
     { value: t("facts.minutes", { minutes: n(setup.durationMinutes) }), label: t("facts.time") },
-    examStartSettings.showNegative &&
-      setup.mcqCount > 0 &&
+    setup.mcqCount > 0 &&
       (setup.negativePerWrong > 0
         ? { value: t("facts.negative", { mark: formatDecimal(setup.negativePerWrong, locale, 2) }), label: t("facts.perWrong") }
         : { value: t("facts.noNegativeValue"), label: t("facts.noNegativeLabel") }),
@@ -59,38 +58,32 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
       <FocusHeader title={t("header")} subtitle={courseName} backHref={routes.liveExams} backLabel={t("back")} />
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-4 pt-3.5 md:p-6">
         <div className="flex flex-1 flex-col gap-3 md:flex-none md:gap-4 md:rounded-[10px] md:border md:bg-card md:p-8">
-          {(examStartSettings.showTags || examStartSettings.showWindow) && (
-            <div className="flex flex-wrap items-center gap-2">
-              {examStartSettings.showTags && (
-                <>
-                  <span className="inline-flex items-center gap-1.5 rounded bg-primary px-2 py-px text-xs font-semibold text-primary-foreground">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />
-                    {t("live")}
-                  </span>
-                  <span className="rounded bg-muted px-2 py-px text-xs font-medium">{tExams(`format.${setup.format}`)}</span>
-                </>
-              )}
-              {examStartSettings.showWindow && (
-                <span className="text-sm text-muted-foreground">{formatClockRange(exam.startsAt, exam.endsAt, locale)}</span>
-              )}
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {examStartSettings.showTags && (
+              <>
+                <span className="inline-flex items-center gap-1.5 rounded bg-primary px-2 py-px text-xs font-semibold text-primary-foreground">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />
+                  {t("live")}
+                </span>
+                <span className="rounded bg-muted px-2 py-px text-xs font-medium">{tExams(`format.${setup.format}`)}</span>
+              </>
+            )}
+            <span className="text-sm text-muted-foreground">{formatClockRange(exam.startsAt, exam.endsAt, locale)}</span>
+          </div>
 
           <div className="flex flex-col gap-1">
             <h1 className="text-[22px] leading-snug font-bold lg:text-[30px]">{localize(exam.title, locale)}</h1>
             {examStartSettings.showSubject && subjectLine && <p className="text-sm text-muted-foreground">{subjectLine}</p>}
           </div>
 
-          {examStartSettings.showFacts && facts.length > 0 && (
-            <dl className={cn("grid grid-cols-2 gap-2 md:gap-3", factColumns[facts.length])}>
-              {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col-reverse rounded-lg bg-muted px-3.5 py-2.5">
-                  <dt className="text-[13px] text-muted-foreground">{fact.label}</dt>
-                  <dd className="text-lg font-bold">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          <dl className={cn("grid grid-cols-2 gap-2 md:gap-3", factColumns[facts.length])}>
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse rounded-lg bg-muted px-3.5 py-2.5">
+                <dt className="text-[13px] text-muted-foreground">{fact.label}</dt>
+                <dd className="text-lg font-bold">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
 
           {isLate && (
             <div role="note" className="flex items-start gap-2.5 rounded-lg border border-primary/30 bg-accent px-3.5 py-3 text-[15px]">
@@ -102,21 +95,19 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
             </div>
           )}
 
-          {examStartSettings.showRules && (
-            <section aria-labelledby="exam-rules" className="flex flex-col gap-1">
-              <h2 id="exam-rules" className="text-[19px] font-bold">
-                {t("rulesTitle")}
-              </h2>
-              <ul>
-                {rules.map((rule) => (
-                  <li key={rule} className="flex gap-2.5 py-1 text-[15px]">
-                    <span aria-hidden="true" className="mt-[9px] size-[7px] shrink-0 rounded-full bg-muted-foreground" />
-                    {rule}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <section aria-labelledby="exam-rules" className="flex flex-col gap-1">
+            <h2 id="exam-rules" className="text-[19px] font-bold">
+              {t("rulesTitle")}
+            </h2>
+            <ul>
+              {rules.map((rule) => (
+                <li key={rule} className="flex gap-2.5 py-1 text-[15px]">
+                  <span aria-hidden="true" className="mt-[9px] size-[7px] shrink-0 rounded-full bg-muted-foreground" />
+                  {rule}
+                </li>
+              ))}
+            </ul>
+          </section>
 
           {/* Mobile-এ নিচে আটকে থাকা বার (শুধু শুরু), desktop-এ card-এর ভেতরে দুটো button */}
           <form

@@ -11,10 +11,12 @@ import type {
   Mentor,
   PolicyDocument,
   PolicyKey,
+  SiteDisplay,
   Stat,
 } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
-import { openQuestionConfig, routes, siteConfig, type SocialKey, whatsappUrl } from "@/config/site";
+import { displayDefaults, openQuestionConfig, routes, siteConfig, type SocialKey, whatsappUrl } from "@/config/site";
+import { deliveryOf } from "@/lib/display";
 import { localize } from "@/lib/localized";
 import { loadPublic, type Loaded } from "./api/public";
 import type { paths } from "./api/schema";
@@ -48,6 +50,14 @@ export const showsReviews = () => !usesApi();
 export const canBuy = (courseSlug: string) =>
   !usesApi() || getMockCourses().some((course) => course.slug === courseSlug);
 
+// ---------- "যা দেখাবে" ----------
+
+/** Admin কী দেখাতে চান (G-25)। যে অংশ এই file থেকেই আসে (banner, সংখ্যা, প্রশ্নোত্তর…) তার সুইচ এখানেই মানা হয়। */
+export async function getDisplay(): Promise<SiteDisplay> {
+  if (!usesApi()) return displayDefaults;
+  return dataOf(await loadPublic("/api/v1/site"))?.display ?? displayDefaults;
+}
+
 // ---------- শ্রেণি আর কোর্স ----------
 
 export async function getGrades(): Promise<Grade[] | null> {
@@ -56,7 +66,7 @@ export async function getGrades(): Promise<Grade[] | null> {
   return answer && answer.grades.map(({ icon, ...grade }, sortOrder) => ({ ...grade, iconUrl: icon?.url ?? null, sortOrder }));
 }
 
-const toCourse = (course: ApiCourse, lectureCount: number): Course => ({
+const toCourse = (course: ApiCourse, lectureCount: number, layout: ApiSyllabus["layout"] | undefined): Course => ({
   id: course.id,
   slug: course.slug,
   gradeSlug: course.grade.slug,
@@ -65,6 +75,7 @@ const toCourse = (course: ApiCourse, lectureCount: number): Course => ({
   imageUrl: course.image.url,
   price: course.priceTaka,
   lectureCount,
+  deliveryType: layout && deliveryOf(layout),
   rating: 0,
   enrolledCount: 0,
 });
@@ -73,11 +84,11 @@ async function loadCourses() {
   const [courses, totals] = await Promise.all([loadPublic("/api/v1/courses"), loadPublic("/api/v1/course-totals")]);
   const answer = dataOf(courses);
   if (!answer) return null;
-  const lecturesOf = new Map(dataOf(totals)?.courses.map(({ courseId, lectures }) => [courseId, lectures]));
-  return answer.courses.map((course) => ({
-    course: toCourse(course, lecturesOf.get(course.id) ?? 0),
-    mentorIds: course.mentorIds,
-  }));
+  const totalOf = new Map(dataOf(totals)?.courses.map((total) => [total.courseId, total]));
+  return answer.courses.map((course) => {
+    const total = totalOf.get(course.id);
+    return { course: toCourse(course, total?.lectures ?? 0, total?.layout), mentorIds: course.mentorIds };
+  });
 }
 
 export async function getCourses(): Promise<Course[] | null> {
@@ -130,13 +141,13 @@ export function toCoursePage(course: ApiCourseDetail, syllabus: ApiSyllabus | nu
   const chapters = syllabus ? toChapters(syllabus) : [];
   const slugOf = new Map(mentors?.map((mentor) => [mentor.id, mentor.slug]));
   return {
-    course: toCourse(course, chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0)),
+    course: toCourse(course, chapters.reduce((sum, chapter) => sum + chapter.lectures.length, 0), syllabus?.layout),
     detail: {
       courseSlug: course.slug,
       description,
       bannerUrl: image.url,
       overviewVideoUrl: overviewVideoId,
-      deliveryType: (syllabus?.layout ?? 1) <= 2 ? "recorded" : "live",
+      deliveryType: deliveryOf(syllabus?.layout ?? 1),
       layout: syllabus?.layout ?? 1,
       features,
       reviewCount: 0,
@@ -228,12 +239,16 @@ export async function getMentor(slug: string): Promise<Loaded<Mentor>> {
 
 /** Admin এখনো না লিখলে, বা আনা না গেলে, site-এর শুরুর লেখা */
 export async function getHero(): Promise<HeroContent> {
-  if (!usesApi()) return getMockHeroContent();
-  return dataOf(await loadPublic("/api/v1/site"))?.hero ?? getMockHeroContent();
+  const { home } = await getDisplay();
+  const saved = usesApi() ? dataOf(await loadPublic("/api/v1/site"))?.hero : null;
+  const hero = saved ?? getMockHeroContent();
+  return home.showHeroTexts ? hero : { ...hero, eyebrow: null, subtitle: null };
 }
 
 /** কোর্সের banner-এ লেখা আর link কোর্সের নিজের; কোর্সটা site-এ না থাকলে banner-ও না */
 export async function getBanners(placement: "home" | "courseList", locale: Locale): Promise<Banner[]> {
+  const { home, courseList } = await getDisplay();
+  if (!(placement === "home" ? home.showBanners : courseList.showBanners)) return [];
   if (!usesApi()) return placement === "home" ? getMockBanners() : getMockCourseListBanners();
   const [site, courses] = await Promise.all([loadPublic("/api/v1/site"), loadPublic("/api/v1/courses")]);
   const courseOf = new Map(dataOf(courses)?.courses.map((course) => [course.id, course]));
@@ -248,24 +263,36 @@ export async function getBanners(placement: "home" | "courseList", locale: Local
 }
 
 export async function getFaqs(): Promise<FaqItem[]> {
+  const { home } = await getDisplay();
+  if (!home.showFaqs) return [];
   if (!usesApi()) return getMockFaqs();
   return (dataOf(await loadPublic("/api/v1/site"))?.faqs ?? []).map((faq, sortOrder) => ({ ...faq, sortOrder }));
 }
 
 /** যা এখন সত্যি গোনা যায়; শিক্ষার্থীর সংখ্যা ভর্তির সাথে আসবে (ধাপ ৩)। শূন্য বা অজানা সংখ্যা দেখানো হয় না। */
 export async function getStats(): Promise<Stat[]> {
+  const { home } = await getDisplay();
+  const isShown: Record<Stat["key"], boolean> = {
+    students: home.showStudentCount,
+    courses: home.showCourseCount,
+    mentors: home.showMentorCount,
+    videoLectures: home.showLectureCount,
+  };
+  return (await countStats()).filter(({ key, value }) => value > 0 && isShown[key]);
+}
+
+async function countStats(): Promise<Stat[]> {
   if (!usesApi()) return getMockStats();
   const [courses, totals, mentors] = await Promise.all([
     loadPublic("/api/v1/courses"),
     loadPublic("/api/v1/course-totals"),
     loadPublic("/api/v1/mentors"),
   ]);
-  const stats: Stat[] = [
+  return [
     { key: "courses", value: dataOf(courses)?.courses.length ?? 0 },
     { key: "mentors", value: dataOf(mentors)?.mentors.length ?? 0 },
     { key: "videoLectures", value: dataOf(totals)?.courses.reduce((sum, { lectures }) => sum + lectures, 0) ?? 0 },
   ];
-  return stats.filter(({ value }) => value > 0);
 }
 
 // ---------- যোগাযোগ আর বাইরের link ----------
@@ -296,8 +323,19 @@ const toSocialLinks = (hrefs: Record<keyof typeof social, string | null | undefi
     return href ? [{ id, ...social[id], href }] : [];
   });
 
-/** Admin যা দেননি তা null, আর সাইটে দেখানো হয় না। পুরোটা null: API থেকে আনা যায়নি। */
+/** Admin যা দেননি, বা "যা দেখাবে"-তে বন্ধ রেখেছেন, তা null; সাইটে দেখানো হয় না। পুরোটা null: API থেকে আনা যায়নি। */
 export async function getSiteContact(): Promise<SiteContact | null> {
+  const [contact, display] = await Promise.all([loadContact(), getDisplay()]);
+  return (
+    contact && {
+      ...contact,
+      officeHours: display.contact.showOfficeHours ? contact.officeHours : null,
+      booksHref: display.everyPage.showBooksLink ? contact.booksHref : null,
+    }
+  );
+}
+
+async function loadContact(): Promise<SiteContact | null> {
   if (!usesApi()) {
     const { contact, externalLinks } = siteConfig;
     const whatsapp = { number: contact.phoneDisplay, href: whatsappUrl() };

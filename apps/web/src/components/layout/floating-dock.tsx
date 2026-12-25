@@ -81,6 +81,7 @@ export function FloatingDock({
   whatsapp,
 }: {
   trigger: FloatingDockTrigger;
+  /** ফাঁকা: Admin তিন button বন্ধ রেখেছেন, তখন শুধু WhatsApp */
   actions: FloatingDockAction[];
   /** md = ৬০px (visitor), lg = ৬৪px (student, আর P-03-এর সব অবস্থা — wireframe 03/04, 06/07) */
   size: "md" | "lg";
@@ -148,7 +149,7 @@ export function FloatingDock({
   }, [triggerType, triggerId]);
 
   const isLarge = size === "lg";
-  const shown = trigger.type === "controlled" ? trigger.visible : visible;
+  const shown = actions.length > 0 && (trigger.type === "controlled" ? trigger.visible : visible);
 
   // এই dock-এ "লগইন" থাকলে তার দেখা/লুকানো header-কে জানানো (D-126); dock চলে গেলে (page বদল) false
   const hasLogin = actions.some((action) => action.key === "login");
@@ -170,73 +171,75 @@ export function FloatingDock({
       )}
 
       {/* ---------- Mobile-এর ৩ button (desktop-এ নেই) ---------- */}
-      <nav
-        aria-label={navLabel}
-        className={cn(
-          "fixed inset-x-0 bottom-0 z-30 grid gap-2.5 pt-4 lg:hidden",
-          // iPhone safe area (D-133): নিচে home indicator-এর জায়গা, landscape-এ পাশে notch-এর জায়গা।
-          // অন্য সব device-এ env() = ০, তাই আগের মতোই ১৮px নিচে আর ১৪px পাশে।
-          "pb-[calc(18px+env(safe-area-inset-bottom))] pl-[max(14px,env(safe-area-inset-left))] pr-[max(14px,env(safe-area-inset-right))]",
-          // Button-এর পেছনের page ঝাপসা (D-57): আধা-স্বচ্ছ পটভূমি + backdrop blur।
-          // উপরের ১৬px-এ mask দিয়ে ঝাপসা ধীরে মিলিয়ে যায়, তাই কঠিন দাগ বা "বার" মনে হয় না।
-          // ৮৫% ঘন পটভূমি + ১৬px blur: নিচের লেখা পড়া যায় না, শুধু ঝাপসা রঙের আভা।
-          // backdrop-filter না চিনলে (খুব পুরোনো browser) ৯৫% ঘন, প্রায় অস্বচ্ছ।
-          // আরও ঘন/পাতলা লাগলে শুধু এই দুটো সংখ্যা: /85 আর /95।
-          "bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-lg",
-          "[mask-image:linear-gradient(to_bottom,transparent,black_16px)]",
-          columns[Math.min(Math.max(actions.length, 1), 3) as 1 | 2 | 3],
-          "transition-[translate,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
-          // লুকানো অবস্থায় invisible: চোখে না, Tab-এ না, screen reader-এ না
-          shown ? "visible translate-y-0 opacity-100" : "invisible translate-y-full opacity-0"
-        )}
-      >
-        {actions.map((action) => {
-          const Icon = icons[action.key];
-          const className = cn(
-            "flex flex-col items-center justify-center gap-1 rounded-2xl px-1 text-center leading-tight font-semibold",
-            isLarge ? "h-16 text-[13px]" : "h-[60px] text-sm",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-            action.emphasis === "primary"
-              ? "bg-primary text-primary-foreground shadow-[0_6px_16px_rgb(204_0_102/0.35)]"
-              : "border-[1.5px] border-primary bg-card text-primary shadow-[0_6px_16px_rgb(0_0_0/0.18)]"
-          );
-          const content = (
-            <>
-              {action.priceText ? (
-                <span className="text-[17px] leading-none font-bold">{action.priceText}</span>
-              ) : (
-                <Icon aria-hidden="true" className="size-[22px]" />
-              )}
-              {action.label}
-            </>
-          );
-
-          if (action.video) {
-            return (
-              <DockVideoButton key={action.key} video={action.video} className={className}>
-                {content}
-              </DockVideoButton>
+      {actions.length > 0 && (
+        <nav
+          aria-label={navLabel}
+          className={cn(
+            "fixed inset-x-0 bottom-0 z-30 grid gap-2.5 pt-4 lg:hidden",
+            // iPhone safe area (D-133): নিচে home indicator-এর জায়গা, landscape-এ পাশে notch-এর জায়গা।
+            // অন্য সব device-এ env() = ০, তাই আগের মতোই ১৮px নিচে আর ১৪px পাশে।
+            "pb-[calc(18px+env(safe-area-inset-bottom))] pl-[max(14px,env(safe-area-inset-left))] pr-[max(14px,env(safe-area-inset-right))]",
+            // Button-এর পেছনের page ঝাপসা (D-57): আধা-স্বচ্ছ পটভূমি + backdrop blur।
+            // উপরের ১৬px-এ mask দিয়ে ঝাপসা ধীরে মিলিয়ে যায়, তাই কঠিন দাগ বা "বার" মনে হয় না।
+            // ৮৫% ঘন পটভূমি + ১৬px blur: নিচের লেখা পড়া যায় না, শুধু ঝাপসা রঙের আভা।
+            // backdrop-filter না চিনলে (খুব পুরোনো browser) ৯৫% ঘন, প্রায় অস্বচ্ছ।
+            // আরও ঘন/পাতলা লাগলে শুধু এই দুটো সংখ্যা: /85 আর /95।
+            "bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-lg",
+            "[mask-image:linear-gradient(to_bottom,transparent,black_16px)]",
+            columns[Math.min(Math.max(actions.length, 1), 3) as 1 | 2 | 3],
+            "transition-[translate,opacity,visibility] duration-300 ease-out motion-reduce:transition-none",
+            // লুকানো অবস্থায় invisible: চোখে না, Tab-এ না, screen reader-এ না
+            shown ? "visible translate-y-0 opacity-100" : "invisible translate-y-full opacity-0"
+          )}
+        >
+          {actions.map((action) => {
+            const Icon = icons[action.key];
+            const className = cn(
+              "flex flex-col items-center justify-center gap-1 rounded-2xl px-1 text-center leading-tight font-semibold",
+              isLarge ? "h-16 text-[13px]" : "h-[60px] text-sm",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              action.emphasis === "primary"
+                ? "bg-primary text-primary-foreground shadow-[0_6px_16px_rgb(204_0_102/0.35)]"
+                : "border-[1.5px] border-primary bg-card text-primary shadow-[0_6px_16px_rgb(0_0_0/0.18)]"
             );
-          }
-          // href ছাড়া = button: `opensLogin` হলে login popup; বাকিগুলো (যেমন ক্লাস শুরু) এখনো কিছু করে না
-          return action.href === null ? (
-            <button
-              key={action.key}
-              type="button"
-              aria-label={action.ariaLabel}
-              aria-haspopup={action.opensLogin ? "dialog" : undefined}
-              onClick={action.onClick ?? (action.opensLogin ? () => openLoginFor(action.afterLoginHref) : undefined)}
-              className={className}
-            >
-              {content}
-            </button>
-          ) : (
-            <Link key={action.key} href={action.href} aria-label={action.ariaLabel} className={className}>
-              {content}
-            </Link>
-          );
-        })}
-      </nav>
+            const content = (
+              <>
+                {action.priceText ? (
+                  <span className="text-[17px] leading-none font-bold">{action.priceText}</span>
+                ) : (
+                  <Icon aria-hidden="true" className="size-[22px]" />
+                )}
+                {action.label}
+              </>
+            );
+
+            if (action.video) {
+              return (
+                <DockVideoButton key={action.key} video={action.video} className={className}>
+                  {content}
+                </DockVideoButton>
+              );
+            }
+            // href ছাড়া = button: `opensLogin` হলে login popup; বাকিগুলো (যেমন ক্লাস শুরু) এখনো কিছু করে না
+            return action.href === null ? (
+              <button
+                key={action.key}
+                type="button"
+                aria-label={action.ariaLabel}
+                aria-haspopup={action.opensLogin ? "dialog" : undefined}
+                onClick={action.onClick ?? (action.opensLogin ? () => openLoginFor(action.afterLoginHref) : undefined)}
+                className={className}
+              >
+                {content}
+              </button>
+            ) : (
+              <Link key={action.key} href={action.href} aria-label={action.ariaLabel} className={className}>
+                {content}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
 
       {/* ---------- ভাসমান WhatsApp (mobile ও desktop) ---------- */}
       {/*

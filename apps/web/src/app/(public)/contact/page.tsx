@@ -13,7 +13,7 @@ import { getCurrentLocale } from "@/lib/current-locale";
 import { formatDigits, formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockProfile } from "@/lib/mock-data/profile";
-import { getSiteContact } from "@/lib/public-site";
+import { getDisplay, getFaqs, getSiteContact } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +42,7 @@ export default async function ContactPage() {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Contact");
   const profile = (await getMockProfile())?.profile;
-  const contact = await getSiteContact();
+  const [contact, { contact: shown }, faqs] = await Promise.all([getSiteContact(), getDisplay(), getFaqs()]);
   // Admin যা দেননি তার card বা অংশ থাকে না (G-25)
   const { whatsapp, phone, email, address, officeHours } = contact ?? {};
   const socialLinks = contact?.socialLinks.filter(({ icon }) => icon !== "whatsapp") ?? [];
@@ -127,59 +127,67 @@ export default async function ContactPage() {
           ))}
         </ul>
 
-        <div className="mt-5 grid gap-5 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-7">
-          <ContactForm
-            initialName={profile?.fullName ?? ""}
-            initialMobile={profile?.mobile ?? ""}
-            labels={{
-              title: t("formTitle"),
-              prefilled: t("prefilled"),
-              name: t("name"),
-              namePlaceholder: t("namePlaceholder"),
-              mobile: t("mobile"),
-              mobilePlaceholder: t("mobilePlaceholder"),
-              topic: t("topic"),
-              topics: {
-                course: t("topics.course"),
-                payment: t("topics.payment"),
-                login: t("topics.login"),
-                refund: t("topics.refund"),
-                other: t("topics.other"),
-              },
-              message: t("message"),
-              messagePlaceholder: t("messagePlaceholder"),
-              errors: {
-                name: t("errors.name"),
-                mobile: t("errors.mobile"),
-                topic: t("errors.topic"),
-                message: t("errors.message"),
-              },
-              send: t("send"),
-              sending: t("sending"),
-              resend: t("resend"),
-              privacy: t.rich("privacy", {
-                link: (chunks) => (
-                  <Link href={routes.privacyPolicy} className={cn(textLink, "font-normal")}>
-                    {chunks}
-                  </Link>
-                ),
-              }),
-              failed: whatsapp
-                ? t.rich("failed", {
-                    link: (chunks) => (
-                      <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className={textLink}>
-                        {chunks}
-                        {newTab}
-                      </a>
-                    ),
-                  })
-                : t("failedPlain"),
-              sentTitle: t("sentTitle"),
-              another: t("another"),
-            }}
-          />
+        <div
+          className={cn(
+            "mt-5 grid gap-5 lg:mt-6 lg:items-start lg:gap-7",
+            shown.showForm && "lg:grid-cols-[minmax(0,1fr)_420px]"
+          )}
+        >
+          {shown.showForm && (
+            <ContactForm
+              initialName={profile?.fullName ?? ""}
+              initialMobile={profile?.mobile ?? ""}
+              labels={{
+                title: t("formTitle"),
+                prefilled: t("prefilled"),
+                name: t("name"),
+                namePlaceholder: t("namePlaceholder"),
+                mobile: t("mobile"),
+                mobilePlaceholder: t("mobilePlaceholder"),
+                topic: t("topic"),
+                topics: {
+                  course: t("topics.course"),
+                  payment: t("topics.payment"),
+                  login: t("topics.login"),
+                  refund: t("topics.refund"),
+                  other: t("topics.other"),
+                },
+                message: t("message"),
+                messagePlaceholder: t("messagePlaceholder"),
+                errors: {
+                  name: t("errors.name"),
+                  mobile: t("errors.mobile"),
+                  topic: t("errors.topic"),
+                  message: t("errors.message"),
+                },
+                send: t("send"),
+                sending: t("sending"),
+                resend: t("resend"),
+                privacy: t.rich("privacy", {
+                  link: (chunks) => (
+                    <Link href={routes.privacyPolicy} className={cn(textLink, "font-normal")}>
+                      {chunks}
+                    </Link>
+                  ),
+                }),
+                failed: whatsapp
+                  ? t.rich("failed", {
+                      link: (chunks) => (
+                        <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className={textLink}>
+                          {chunks}
+                          {newTab}
+                        </a>
+                      ),
+                    })
+                  : t("failedPlain"),
+                sentTitle: t("sentTitle"),
+                another: t("another"),
+              }}
+            />
+          )}
 
-          <div className="flex flex-col gap-5">
+          {/* Form না থাকলে এই card-গুলোই পাশাপাশি */}
+          <div className={shown.showForm ? "flex flex-col gap-5" : "grid items-start gap-5 md:grid-cols-2"}>
             {/* ---------- ঠিকানা আর ম্যাপ ---------- */}
             {address && (
               <section aria-labelledby="contact-address" className={card}>
@@ -190,7 +198,7 @@ export default async function ContactPage() {
                   <MapPinIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                   {localize(address, locale)}
                 </p>
-                {openQuestionConfig.mapEmbedUrl ? (
+                {!shown.showMap ? null : openQuestionConfig.mapEmbedUrl ? (
                   <iframe
                     src={openQuestionConfig.mapEmbedUrl}
                     title={t("mapTitle")}
@@ -207,16 +215,18 @@ export default async function ContactPage() {
                     <MapPinIcon className="size-8" />
                   </div>
                 )}
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(localize(address, locale))}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(textLink, "mt-2 inline-flex min-h-11 items-center gap-1 text-sm")}
-                >
-                  {t("mapLink")}
-                  <ArrowUpRightIcon aria-hidden="true" className="size-4" />
-                  {newTab}
-                </a>
+                {shown.showMap && (
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(localize(address, locale))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(textLink, "mt-2 inline-flex min-h-11 items-center gap-1 text-sm")}
+                  >
+                    {t("mapLink")}
+                    <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                    {newTab}
+                  </a>
+                )}
               </section>
             )}
 
@@ -255,11 +265,13 @@ export default async function ContactPage() {
                 {t("seeFirstTitle")}
               </h2>
               <ul className="flex flex-col">
-                <li>
-                  <Link href={routes.faq} className={cn(textLink, "inline-flex min-h-11 items-center")}>
-                    {t("faq")}
-                  </Link>
-                </li>
+                {faqs.length > 0 && (
+                  <li>
+                    <Link href={routes.faq} className={cn(textLink, "inline-flex min-h-11 items-center")}>
+                      {t("faq")}
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link href={routes.refundPolicy} className={cn(textLink, "inline-flex min-h-11 items-center")}>
                     {t("refund")}

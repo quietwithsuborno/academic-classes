@@ -4,7 +4,8 @@ import { COPYRIGHT_YEAR, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getSiteContact } from "@/lib/public-site";
+import { getDisplay, getSiteContact } from "@/lib/public-site";
+import { cn } from "@/lib/utils";
 import { BackToTop } from "./back-to-top";
 import { Logo } from "./logo";
 import { SocialIcon } from "./social-icon";
@@ -26,7 +27,8 @@ export async function Footer() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Footer");
   // Admin যা দেননি তা থাকে না (G-25)
-  const contact = await getSiteContact();
+  const [contact, { everyPage }] = await Promise.all([getSiteContact(), getDisplay()]);
+  const hasFloating = everyPage.showBottomBar || (everyPage.showWhatsappButton && Boolean(contact?.whatsapp));
   const { address, phone, email, tradeLicenseNumber, socialLinks = [] } = contact ?? {};
 
   // সালে হাজারের কমা চাই না (২,০২৬ না, ২০২৬), তাই formatNumber না
@@ -43,14 +45,19 @@ export async function Footer() {
   return (
     <footer className="border-t">
       {/* Mobile-এ নিচে ১০৪px ফাঁকা: ভাসমান ৩ button আর WhatsApp যেন © না ঢাকে (B-05) */}
-      <div className="mx-auto max-w-page px-4 pt-7 pb-[calc(104px+env(safe-area-inset-bottom))] lg:px-6 lg:pt-11 lg:pb-[calc(28px+env(safe-area-inset-bottom))]">
+      <div
+        className={cn(
+          "mx-auto max-w-page px-4 pt-7 pb-[calc(28px+env(safe-area-inset-bottom))] lg:px-6 lg:pt-11",
+          hasFloating && "max-lg:pb-[calc(104px+env(safe-area-inset-bottom))]"
+        )}
+      >
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 text-[15px] md:grid-cols-3 md:gap-x-8 lg:grid-cols-4 lg:gap-9">
           {/* ১. Logo ও পরিচিতি: mobile-এ পাশাপাশি, desktop-এ একটার নিচে আরেকটা */}
           <div className="col-span-2 flex items-start gap-3 md:col-span-1 md:row-span-2 md:flex-col lg:row-auto">
             <Logo className="shrink-0" />
-            <p className="flex-1 text-sm leading-relaxed text-muted-foreground lg:text-[15px]">
-              {t("about")}
-            </p>
+            {everyPage.showFooterIntro && (
+              <p className="flex-1 text-sm leading-relaxed text-muted-foreground lg:text-[15px]">{t("about")}</p>
+            )}
           </div>
 
           {/* ২. যোগাযোগ */}

@@ -5,7 +5,7 @@ import { BookOpenIcon, FileTextIcon, PlayIcon } from "lucide-react";
 import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getBanners, getHero, getSiteContact } from "@/lib/public-site";
+import { getBanners, getDisplay, getHero, getSiteContact } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 import { BannerSlider } from "./banner-slider";
 
@@ -21,7 +21,12 @@ export async function HeroSection() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Hero");
-  const [banners, content, contact] = await Promise.all([getBanners("home", locale), getHero(), getSiteContact()]);
+  const [banners, content, contact, { everyPage }] = await Promise.all([
+    getBanners("home", locale),
+    getHero(),
+    getSiteContact(),
+    getDisplay(),
+  ]);
   const booksHref = contact?.booksHref;
 
   const eyebrow = content.eyebrow ? localize(content.eyebrow, locale) : null;
@@ -74,7 +79,14 @@ export async function HeroSection() {
           </div>
 
           {/* Button: সব মাপে banner-এর পরে বা পাশে */}
-          <div className="order-3 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3 lg:order-none lg:grid-cols-2">
+          <div
+            className={cn(
+              "order-3 grid grid-cols-2 gap-2.5 md:gap-3 lg:order-none lg:grid-cols-2",
+              tabletColumns[1 + (booksHref ? 1 : 0) + (everyPage.showEbooksLink ? 1 : 0)],
+              // Banner ছাড়া এক কলাম; button যেন পুরো চওড়ায় টেনে না যায়
+              banners.length === 0 && "lg:max-w-[560px]"
+            )}
+          >
             <Link
               href={routes.courses}
               className={cn(
@@ -91,7 +103,7 @@ export async function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("booksExternalLabel")}
-                className={cn(floatingBase, quickLinkClass)}
+                className={cn(floatingBase, quickLinkClass, !everyPage.showEbooksLink && "col-span-2 md:col-span-1 lg:col-span-2")}
               >
                 <BookOpenIcon aria-hidden="true" className={iconClass} />
                 <span className="lg:whitespace-nowrap">
@@ -100,11 +112,13 @@ export async function HeroSection() {
                 </span>
               </a>
             )}
-            {/* বইয়ের link না থাকলে ই-বুক পুরো জায়গা নেয় */}
-            <Link href={routes.ebooks} className={cn(floatingBase, quickLinkClass, !booksHref && "col-span-2 lg:col-span-2")}>
-              <FileTextIcon aria-hidden="true" className={iconClass} />
-              <span className="lg:whitespace-nowrap">{t("ebook")}</span>
-            </Link>
+            {/* দুটোর একটা না থাকলে অন্যটা পুরো জায়গা নেয় */}
+            {everyPage.showEbooksLink && (
+              <Link href={routes.ebooks} className={cn(floatingBase, quickLinkClass, !booksHref && "col-span-2 md:col-span-1 lg:col-span-2")}>
+                <FileTextIcon aria-hidden="true" className={iconClass} />
+                <span className="lg:whitespace-nowrap">{t("ebook")}</span>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -126,6 +140,9 @@ export async function HeroSection() {
     </section>
   );
 }
+
+/** Tablet-এ button এক সারিতে, যতগুলো আছে তত কলাম */
+const tabletColumns: Record<number, string> = { 1: "md:grid-cols-1", 2: "md:grid-cols-2", 3: "md:grid-cols-3" };
 
 // ---------- খাতার ঘর (D-61) ----------
 // ২৮px-এর হালকা pink রেখার ঘর, graph paper-এর মতো; ছবি file লাগে না, দুটো gradient-এই আঁকা।

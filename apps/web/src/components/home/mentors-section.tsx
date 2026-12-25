@@ -3,9 +3,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRightIcon } from "lucide-react";
 import { HOME_MENTOR_LIMIT, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { localize } from "@/lib/localized";
-import { getMentors } from "@/lib/public-site";
+import { getDisplay, getMentors } from "@/lib/public-site";
 import { MentorCard } from "@/components/mentor/mentor-card";
+import { toMentorCard } from "@/components/mentor/mentor-card-data";
 import { cn } from "@/lib/utils";
 import { outlineButtonLg } from "@/components/common/buttons";
 
@@ -16,7 +16,8 @@ export async function MentorsSection() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Mentors");
 
-  const mentors = ((await getMentors()) ?? []).slice(0, HOME_MENTOR_LIMIT);
+  const [loaded, display] = await Promise.all([getMentors(), getDisplay()]);
+  const mentors = display.home.showMentors ? (loaded ?? []).slice(0, HOME_MENTOR_LIMIT) : [];
   if (mentors.length === 0) return null;
 
   return (
@@ -38,16 +39,7 @@ export async function MentorsSection() {
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
           {mentors.map((mentor) => (
             <li key={mentor.id}>
-              <MentorCard
-                mentor={{
-                  id: mentor.id,
-                  name: localize(mentor.name, locale),
-                  subject: localize(mentor.subject, locale),
-                  university: localize(mentor.university, locale),
-                  photoUrl: mentor.photoUrl,
-                  href: routes.mentorDetail(mentor.slug),
-                }}
-              />
+              <MentorCard mentor={toMentorCard(mentor, locale, display)} />
             </li>
           ))}
         </ul>

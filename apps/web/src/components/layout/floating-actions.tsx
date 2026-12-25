@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { quickActions } from "@/config/site";
 import { getMockAuth } from "@/lib/mock-data/auth";
-import { getWhatsappHref } from "@/lib/public-site";
+import { getDisplay, getWhatsappHref } from "@/lib/public-site";
 import { FloatingDock, type FloatingDockAction } from "./floating-dock";
 
 // ভাসমান WhatsApp + mobile-এর ভাসমান ৩ button (Spec 2.4, B-02, B-03, B-04, B-07)।
@@ -24,9 +24,10 @@ export function FloatingActions(props: Props) {
 
 async function FloatingActionsContent({ triggerId = null }: Props) {
   const t = await getTranslations("QuickActions");
-  const [auth, whatsappHref] = await Promise.all([getMockAuth(), getWhatsappHref()]);
+  const [auth, whatsappHref, { everyPage }] = await Promise.all([getMockAuth(), getWhatsappHref(), getDisplay()]);
 
-  const actions: FloatingDockAction[] = quickActions[auth.status].map((action) => ({
+  const quick = everyPage.showBottomBar ? quickActions[auth.status] : [];
+  const actions: FloatingDockAction[] = quick.map((action) => ({
     key: action.key,
     href: action.href,
     emphasis: action.emphasis,
@@ -41,7 +42,7 @@ async function FloatingActionsContent({ triggerId = null }: Props) {
       actions={actions}
       size={auth.status === "student" ? "lg" : "md"}
       navLabel={t("navLabel")}
-      whatsapp={whatsappHref ? { href: whatsappHref, label: t("whatsapp") } : null}
+      whatsapp={whatsappHref && everyPage.showWhatsappButton ? { href: whatsappHref, label: t("whatsapp") } : null}
     />
   );
 }

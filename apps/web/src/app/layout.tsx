@@ -6,6 +6,7 @@ import { LoginDialogRoot } from "@/components/auth/login-dialog-root";
 import { ProfilePromptRoot } from "@/components/auth/profile-prompt-root";
 import { MockPanelRoot } from "@/components/dev/mock-panel-root";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { getDisplay } from "@/lib/public-site";
 import "./globals.css";
 
 export const instant = false;
@@ -32,7 +33,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const locale = await getLocale();
+  const [locale, { everyPage }] = await Promise.all([getLocale(), getDisplay()]);
 
   return (
     // suppressHydrationWarning: next-themes <html>-এ "dark" class বসায়, তাই দরকার
@@ -41,7 +42,7 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${hindSiliguri.variable} font-sans antialiased`}>
         <NextIntlClientProvider>
-          <ThemeProvider>
+          <ThemeProvider hasDarkMode={everyPage.showThemeSwitch}>
             {/* Login popup সব page-এ একটাই (A-03); header আর page-এর button এটা খোলে */}
             <LoginDialogRoot>
               {/* Header/footer route group-এর layout-এ: public page-এ `(public)/layout.tsx` (D-18, D-47),

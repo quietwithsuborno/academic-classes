@@ -12,6 +12,7 @@ import { localize } from "@/lib/localized";
 import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockLeaderboards } from "@/lib/mock-data/leaderboard";
+import { shortName } from "@/lib/person-name";
 import { formatDayMonth } from "@/lib/schedule-format";
 import type { CourseLeaderboard, ExamLeaderboard, LeaderboardEntry } from "@/lib/types";
 import { EmptyState } from "@/components/common/empty-state";
@@ -80,7 +81,7 @@ async function LeaderboardContent({ searchParams }: Props) {
     id: entry.studentId,
     rankText: n(entry.rank),
     isTop: entry.rank <= 3,
-    name: entry.studentId === studentId ? t("you", { name: entry.name }) : entry.name,
+    name: entry.studentId === studentId ? t("you", { name: entry.name }) : leaderboardSettings.showFullNames ? entry.name : shortName(entry.name),
     initial: Array.from(entry.name)[0] ?? "",
     isMe: entry.studentId === studentId,
   });

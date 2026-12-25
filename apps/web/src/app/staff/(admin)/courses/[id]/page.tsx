@@ -8,6 +8,7 @@ import { StaffLoading } from "@/components/staff/staff-loading";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { loadCourseForStaff, loadCourseTeachers, loadQbClasses, loadStaffGrades, loadStaffMentors, requireCourseStaff } from "@/lib/api/staff";
 import { localize } from "@/lib/localized";
+import { getDisplay } from "@/lib/public-site";
 
 export const instant = false;
 
@@ -35,8 +36,9 @@ export default function StaffCoursePage({ params }: Props) {
 async function StaffCourseContent({ params }: Pick<Props, "params">) {
   const { id: userId, staff, manages } = await requireCourseStaff();
   const { id } = await params;
-  const [loaded, mentors, teachers, grades, qbClasses] = await Promise.all([
+  const [loaded, siteDisplay, mentors, teachers, grades, qbClasses] = await Promise.all([
     loadCourseForStaff(id),
+    getDisplay(),
     // বাকিগুলো Teacher-এর লাগে না, আর API তাঁকে দেয়ও না
     ...(manages ? ([loadStaffMentors(), loadCourseTeachers(id), loadStaffGrades(), loadQbClasses()] as const) : ([null, null, null, null] as const)),
   ]);
@@ -51,6 +53,7 @@ async function StaffCourseContent({ params }: Pick<Props, "params">) {
       teachers={teachers}
       grades={grades}
       qbClasses={qbClasses}
+      siteDisplay={siteDisplay}
       canAssign={staff.role === "superAdmin"}
       canRemove={staff.permissions.includes("catalog.deleteCourses")}
     />

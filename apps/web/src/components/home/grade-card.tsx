@@ -14,7 +14,8 @@ import { cardHover } from "@/components/common/card";
 export type GradeCardData = {
   slug: string;
   name: string;
-  description: string;
+  /** Admin বন্ধ রাখলে null */
+  description: string | null;
   iconUrl: string | null;
 };
 

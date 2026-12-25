@@ -55,7 +55,7 @@ export default async function TakeExamPage({ params }: Props) {
       numberLocale={getNumberLocale(locale)}
       storageKey={`exam:${exam.examId}:${attempt.startedAt}`}
       exitHref={routes.liveExams}
-      showSaveStatus={examTakeSettings.showSaveStatus}
+      showSaveStatus
       numbers={Array.from({ length: numberCount }, (_, index) => n(index))}
       cq={
         cqQuestions.length > 0

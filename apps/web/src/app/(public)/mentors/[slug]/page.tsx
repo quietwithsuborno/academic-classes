@@ -21,7 +21,7 @@ import { currentYear } from "@/lib/schedule-format";
 import { localize } from "@/lib/localized";
 import { getMockAuth } from "@/lib/mock-data/auth";
 import { getMockCourseAccess } from "@/lib/mock-data/course-access";
-import { getCoursesOfMentor, getGrades, getMentor, getMentors } from "@/lib/public-site";
+import { getCoursesOfMentor, getDisplay, getGrades, getMentor, getMentors } from "@/lib/public-site";
 import { getYouTubeId } from "@/lib/youtube";
 import { outlineButton } from "@/components/common/buttons";
 import { LoadFailed } from "@/components/common/load-failed";
@@ -88,30 +88,36 @@ async function MentorDetailContent({ params }: Props) {
   const name = localize(mentor.name, locale);
 
   // যে কোর্সে পড়ান: কোর্সের মেন্টর-তালিকা থেকে (Teacher account-এর সাথে যুক্ত ধরা, UI-24)
-  const [loadedCourses, grades, mentors] = await Promise.all([getCoursesOfMentor(mentor), getGrades(), getMentors()]);
+  const [loadedCourses, grades, mentors, display] = await Promise.all([
+    getCoursesOfMentor(mentor),
+    getGrades(),
+    getMentors(),
+    getDisplay(),
+  ]);
+  const shown = display.mentor;
   const courses = loadedCourses ?? [];
   const cards = await buildCourseCards(courses, getGradeNames(grades ?? [], locale), locale);
   const enrolled = await Promise.all(courses.map(async (course) => (await getMockCourseAccess(course.slug)).enrolled));
 
-  const moreMentors = (mentors ?? [])
+  const moreMentors = (shown.showMoreMentors && mentors ? mentors : [])
     .filter((item) => item.slug !== mentor.slug)
     .slice(0, MORE_MENTORS_LIMIT);
 
-  const bio = mentor.bio ? localize(mentor.bio, locale) : null;
-  const videoId = getYouTubeId(mentor.introVideoUrl);
+  const bio = shown.showBio && mentor.bio ? localize(mentor.bio, locale) : null;
+  const videoId = shown.showIntroVideo ? getYouTubeId(mentor.introVideoUrl) : null;
   const socials = [
-    mentor.facebookUrl && { key: "facebook" as const, href: mentor.facebookUrl, label: "Facebook" },
-    mentor.youtubeUrl && { key: "youtube" as const, href: mentor.youtubeUrl, label: "YouTube" },
+    shown.showSocialLinks && mentor.facebookUrl && { key: "facebook" as const, href: mentor.facebookUrl, label: "Facebook" },
+    shown.showSocialLinks && mentor.youtubeUrl && { key: "youtube" as const, href: mentor.youtubeUrl, label: "YouTube" },
   ].filter((item) => !!item);
-  const education = mentor.education ?? [];
-  const experience = mentor.experience ?? [];
+  const education = (shown.showEducation && mentor.education) || [];
+  const experience = (shown.showExperience && mentor.experience) || [];
 
   const chips = [
-    { key: "university", icon: GraduationCapIcon, text: localize(mentor.university, locale) },
-    years
+    shown.showUniversity ? { key: "university", icon: GraduationCapIcon, text: localize(mentor.university, locale) } : null,
+    shown.showYearsOfTeaching && years
       ? { key: "years", icon: ClockIcon, text: t("years", { count: n(years) }) }
       : null,
-    courses.length > 0 ? { key: "courses", icon: BookOpenIcon, text: t("courseCount", { count: n(courses.length) }) } : null,
+    shown.showCourseCount && courses.length > 0 ? { key: "courses", icon: BookOpenIcon, text: t("courseCount", { count: n(courses.length) }) } : null,
   ].filter((item) => item !== null);
 
   const listCard = (id: string, title: string, items: string[], icon: "education" | "experience") => (
@@ -160,7 +166,7 @@ async function MentorDetailContent({ params }: Props) {
                   </h1>
                   <p className="mt-1 text-lg font-semibold text-primary">{localize(mentor.subject, locale)}</p>
                 </div>
-                <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
+                <ul className="flex flex-wrap justify-center gap-2 empty:hidden md:justify-start">
                   {chips.map((chip) => (
                     <li key={chip.key} className="flex min-h-9 items-center gap-1.5 rounded-full border bg-card px-3.5 text-sm">
                       <chip.icon aria-hidden="true" className="size-4 text-primary" />
@@ -204,7 +210,7 @@ async function MentorDetailContent({ params }: Props) {
           </div>
         </section>
 
-        <div className="mx-auto flex max-w-page flex-col gap-8 px-4 pt-6 lg:gap-10 lg:px-6 lg:pt-8">
+        <div className="mx-auto flex max-w-page flex-col gap-8 px-4 pt-6 empty:hidden lg:gap-10 lg:px-6 lg:pt-8">
           {/* ---------- যোগ্যতা ও অভিজ্ঞতা (MD-B05) ---------- */}
           {(education.length > 0 || experience.length > 0) && (
             <div className="grid gap-4 md:grid-cols-2 lg:gap-5">
@@ -216,37 +222,39 @@ async function MentorDetailContent({ params }: Props) {
           )}
 
           {/* ---------- যে কোর্সগুলোতে পড়ান (MD-B06) ---------- */}
-          <section aria-labelledby="mentor-courses">
-            <h2 id="mentor-courses" className={sectionTitle}>
-              {t("courses")}
-            </h2>
-            {loadedCourses === null ? (
-              <LoadFailed className="mt-4" />
-            ) : cards.length > 0 ? (
-              <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-                {cards.map((card, index) => (
-                  <li key={card.id} className="flex">
-                    <CourseCard
-                      className="w-full"
-                      // কেনা কোর্সে দাম না, সরাসরি ক্লাসে (D-09)
-                      course={enrolled[index] ? { ...card, priceText: "", href: routes.courseLearn(courses[index].slug) } : card}
-                      detailsLabel={enrolled[index] ? t("goToClass") : tc("details")}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="mt-4 flex flex-col items-start gap-3 rounded-[10px] border bg-card p-5">
-                <p className="text-[15px] text-muted-foreground">{t("noCourses")}</p>
-                <Link
-                  href={routes.courses}
-                  className={outlineButton}
-                >
-                  {t("allCourses")}
-                </Link>
-              </div>
-            )}
-          </section>
+          {shown.showCourses && (
+            <section aria-labelledby="mentor-courses">
+              <h2 id="mentor-courses" className={sectionTitle}>
+                {t("courses")}
+              </h2>
+              {loadedCourses === null ? (
+                <LoadFailed className="mt-4" />
+              ) : cards.length > 0 ? (
+                <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+                  {cards.map((card, index) => (
+                    <li key={card.id} className="flex">
+                      <CourseCard
+                        className="w-full"
+                        // কেনা কোর্সে দাম না, সরাসরি ক্লাসে (D-09)
+                        course={enrolled[index] ? { ...card, priceText: "", href: routes.courseLearn(courses[index].slug) } : card}
+                        detailsLabel={enrolled[index] ? t("goToClass") : tc("details")}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-4 flex flex-col items-start gap-3 rounded-[10px] border bg-card p-5">
+                  <p className="text-[15px] text-muted-foreground">{t("noCourses")}</p>
+                  <Link
+                    href={routes.courses}
+                    className={outlineButton}
+                  >
+                    {t("allCourses")}
+                  </Link>
+                </div>
+              )}
+            </section>
+          )}
 
           {/* ---------- আরো মেন্টর (MD-B07) ---------- */}
           {moreMentors.length > 0 && (
@@ -265,7 +273,7 @@ async function MentorDetailContent({ params }: Props) {
               <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
                 {moreMentors.map((item) => (
                   <li key={item.id}>
-                    <MentorCard mentor={toMentorCard(item, locale)} />
+                    <MentorCard mentor={toMentorCard(item, locale, display)} />
                   </li>
                 ))}
               </ul>

@@ -5,9 +5,9 @@ import { routes } from "@/config/site";
 import { NavLink, navUnderlineClass } from "./nav-link";
 
 type Props = {
-  /** link না দেওয়া থাকলে null */
+  /** দুটোই: Admin বন্ধ রাখলে null; link না দেওয়া থাকলেও */
   books: { href: string; label: string; externalLabel: string } | null;
-  ebook: { href: string; label: string };
+  ebook: { href: string; label: string } | null;
 };
 
 // Desktop menu-র বাড়তি দুটো link: "বই ও স্টেশনারি ↗" আর "ই-বুক" (L-B13, D-72)।
@@ -34,7 +34,7 @@ export function ExtraNavLinks({ books, ebook }: Props) {
           </span>
         </a>
       )}
-      <NavLink href={ebook.href} label={ebook.label} />
+      {ebook && <NavLink href={ebook.href} label={ebook.label} />}
     </>
   );
 }

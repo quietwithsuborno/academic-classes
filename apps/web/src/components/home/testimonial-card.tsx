@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { StarIcon } from "lucide-react";
+import { getInitial } from "@/lib/person-name";
 import { cn } from "@/lib/utils";
 
 /** Card দেখানোর জন্য সব লেখা server-এ আগেই চালু ভাষায় তৈরি */
@@ -16,16 +17,6 @@ export type TestimonialCardData = {
 };
 
 const MAX_STARS = 5;
-
-/**
- * নামের প্রথম "অক্ষর" (grapheme)। শুধু name[0] নিলে "মেহেদী"-র মতো নামে কখনো কখনো
- * অর্ধেক অক্ষর বা কারচিহ্ন আলাদা হয়ে যেতে পারে; Intl.Segmenter পুরো অক্ষর ধরে রাখে।
- */
-function getInitial(name: string): string {
-  const segments = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(name.trim());
-  const first = segments[Symbol.iterator]().next();
-  return first.done ? "" : first.value.segment;
-}
 
 // একজন শিক্ষার্থীর মতামত (wireframe 01, 02)। চাপার কিছু নেই, তাই server component।
 export function TestimonialCard({ testimonial }: { testimonial: TestimonialCardData }) {

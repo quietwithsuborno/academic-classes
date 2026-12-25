@@ -9,7 +9,8 @@ import type { NotificationRow } from "@/components/notifications/notification-ro
 import { routes } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import type { AuthUser } from "@/lib/types";
+import { showsLanguageSwitch } from "@/lib/display";
+import type { AuthUser, SiteDisplay } from "@/lib/types";
 
 // Student portal-এর উপরের বার (D-B02, D-B15), wireframe D-01/D-02। Server component; ক্লিকের অংশ
 // (ভাষা, theme, profile menu) client।
@@ -21,6 +22,7 @@ export async function PortalTopbar({
   booksHref,
   unreadCount,
   bellRows,
+  display,
 }: {
   user: AuthUser;
   locale: Locale;
@@ -28,12 +30,14 @@ export async function PortalTopbar({
   unreadCount: number;
   /** ঘণ্টার ছোট তালিকা (desktop hover, D-13) */
   bellRows: NotificationRow[];
+  display: SiteDisplay["everyPage"];
 }) {
   const t = await getTranslations("Portal");
   const th = await getTranslations("Header");
   const thero = await getTranslations("Hero");
   const tn = await getTranslations("Notifications");
 
+  const showLanguageSwitch = showsLanguageSwitch(display, locale);
   const accountLabels = { trigger: t("profileMenu", { name: user.name }), logout: t("logout") };
   const profile = { href: routes.profile, label: t("myProfile") };
   const bell = (
@@ -62,7 +66,7 @@ export async function PortalTopbar({
       {/* ---------- Mobile / tablet ---------- */}
       <div className="flex items-center gap-2 px-3 py-2.5 md:px-6 lg:hidden">
         <Logo className="flex-1 justify-start [&_img]:h-8 md:[&_img]:h-10" />
-        <LanguageToggle locale={locale} variant="compact" label={th("switchLanguage")} />
+        {showLanguageSwitch && <LanguageToggle locale={locale} variant="compact" label={th("switchLanguage")} />}
         {bell}
         {/* Spec D-B15-এ ছবি চাপলে সরাসরি আমার প্রোফাইল; desktop-এর মতো ছোট menu রাখা হয়েছে
             (আমার প্রোফাইল, লগআউট) — লগআউট "আরো"-তেও আছে (D-139) */}
@@ -75,12 +79,12 @@ export async function PortalTopbar({
         <nav aria-label={t("otherLinks")} className="ml-3 flex items-center gap-6 text-base font-medium">
           <ExtraNavLinks
             books={booksHref ? { href: booksHref, label: thero("booksAndStationery"), externalLabel: thero("booksExternalLabel") } : null}
-            ebook={{ href: routes.ebooks, label: thero("ebook") }}
+            ebook={display.showEbooksLink ? { href: routes.ebooks, label: thero("ebook") } : null}
           />
         </nav>
         <span className="flex-1" />
-        <LanguageToggle locale={locale} variant="full" label={th("switchLanguage")} />
-        <ThemeToggle label={th("toggleTheme")} />
+        {showLanguageSwitch && <LanguageToggle locale={locale} variant="full" label={th("switchLanguage")} />}
+        {display.showThemeSwitch && <ThemeToggle label={th("toggleTheme")} />}
         {bell}
         <AccountMenu userId={user.id} name={user.name} labels={accountLabels} profile={profile} showName />
       </div>

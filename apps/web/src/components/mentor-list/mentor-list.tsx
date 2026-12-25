@@ -20,7 +20,7 @@ export function MentorList({
   labels,
 }: {
   mentors: MentorListItem[];
-  /** যে বিষয়ে মেন্টর আছেন শুধু সেগুলো, Admin-এর ক্রমে (ML-B03) */
+  /** যে বিষয়ে মেন্টর আছেন শুধু সেগুলো, Admin-এর ক্রমে (ML-B03); ফাঁকা হলে বাছাইয়ের সারিই নেই */
   subjects: { slug: string; name: string }[];
   pageSize: number;
   labels: {
@@ -73,14 +73,16 @@ export function MentorList({
         {labels.counts[subject] ?? labels.counts[""]}
       </p>
       {/* Mobile-এ এক সারিতে পাশে টানা (wireframe 02), কিনারা পর্যন্ত */}
-      <div
-        role="group"
-        aria-label={labels.group}
-        className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:mt-5 lg:flex-wrap lg:overflow-visible lg:px-0"
-      >
-        {chip("", labels.all)}
-        {subjects.map((item) => chip(item.slug, item.name))}
-      </div>
+      {subjects.length > 0 && (
+        <div
+          role="group"
+          aria-label={labels.group}
+          className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:mt-5 lg:flex-wrap lg:overflow-visible lg:px-0"
+        >
+          {chip("", labels.all)}
+          {subjects.map((item) => chip(item.slug, item.name))}
+        </div>
+      )}
 
       <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:mt-5 lg:grid-cols-4 lg:gap-5">
         {shown.map((mentor) => (

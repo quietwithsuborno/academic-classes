@@ -10,18 +10,27 @@ import { ImageBox } from "@/components/staff/image-box";
 import { StaffCard } from "@/components/staff/staff-card";
 import { StaffTextField } from "@/components/staff/staff-field";
 import type { ImageUpload } from "@/components/staff/use-image-upload";
-import { courseCardSettings, courseDetailSettings } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { StaffGrade } from "@/lib/api/staff-types";
 import { type DisplayKey, displayKeys } from "@/lib/course-editor/course-form";
+import { deliveryOf } from "@/lib/display";
 import { localize } from "@/lib/localized";
+import type { SiteDisplay } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ClassChangeDialog } from "./class-change-dialog";
 import { ReadinessList, readinessOf, usePriceText } from "./course-readiness";
 import { useEditor } from "./editor-context";
 
 // G-23 "পরিচয়": নাম, শ্রেণি, page-এ যা দেখাবে, ছবি। শ্রেণি শুধু খসড়ায় বদলানো যায়।
-export function ListingPanel({ image, grades }: { image: ImageUpload; grades: StaffGrade[] | null }) {
+export function ListingPanel({
+  image,
+  grades,
+  siteDisplay,
+}: {
+  image: ImageUpload;
+  grades: StaffGrade[] | null;
+  siteDisplay: SiteDisplay;
+}) {
   const t = useTranslations("CourseAdmin.listing");
   const tp = useTranslations("CourseAdmin.problems");
   const ti = useTranslations("CourseAdmin.image");
@@ -37,7 +46,7 @@ export function ListingPanel({ image, grades }: { image: ImageUpload; grades: St
           <StaffTextField label={t("nameBn")} value={title.bn} onChange={(bn) => edit({ title: { ...title, bn } })} error={titleError} lang="bn" />
           <StaffTextField label={t("nameEn")} value={title.en} onChange={(en) => edit({ title: { ...title, en } })} lang="en" />
           <GradeField grades={grades} />
-          <DisplayPicker />
+          <DisplayPicker siteDefault={siteDisplay.course} />
         </div>
         <ImageBox
           image={image}
@@ -48,7 +57,7 @@ export function ListingPanel({ image, grades }: { image: ImageUpload; grades: St
       </StaffCard>
       <div className="grid items-start gap-5 md:grid-cols-2">
         <StaffCard title={t("cardTitle")}>
-          <CardPreview />
+          <CardPreview shown={siteDisplay.courseList} />
         </StaffCard>
         {state.course.status === "draft" && (
           <StaffCard title={t("leftTitle")}>
@@ -90,11 +99,10 @@ function GradeField({ grades }: { grades: StaffGrade[] | null }) {
   );
 }
 
-function DisplayPicker() {
+function DisplayPicker({ siteDefault }: { siteDefault: SiteDisplay["course"] }) {
   const t = useTranslations("CourseAdmin.listing");
   const { state, edit } = useEditor();
   const { display } = state.form;
-  const siteDefault = courseDetailSettings.display;
   const isOn = (key: DisplayKey) => display[key] ?? siteDefault[key];
   const on = displayKeys.filter(isOn).length;
   const total = displayKeys.length;
@@ -136,9 +144,10 @@ function DisplayPicker() {
 }
 
 /** সাইটের আসল card, এখনকার লেখা দিয়ে; চাপা যায় না */
-function CardPreview() {
+function CardPreview({ shown }: { shown: SiteDisplay["courseList"] }) {
   const t = useTranslations("CourseAdmin");
   const tc = useTranslations("Courses");
+  const td = useTranslations("CourseDetail.delivery");
   const locale = useLocale() as Locale;
   const priceText = usePriceText();
   const editor = useEditor();
@@ -156,12 +165,13 @@ function CardPreview() {
           gradeSlug: "",
           isFree,
           title: localize(title, locale) || t("noName"),
-          gradeName: localize(state.course.grade.name, locale),
+          gradeName: shown.showGradeTag ? localize(state.course.grade.name, locale) : null,
+          deliveryText: shown.showDeliveryType ? td(deliveryOf(state.outline.layout)) : null,
           imageUrl: (imageFileId && state.images[imageFileId]?.url) || "",
           href: "",
-          badgeText: tc(isFree ? "badgeFree" : "badgePaid"),
+          badgeText: shown.showPriceBadge ? tc(isFree ? "badgeFree" : "badgePaid") : null,
           priceText: priceTaka === null ? t("listing.cardNoPrice") : priceText(priceTaka),
-          meta: courseCardSettings.showLectureCount && lectureCount > 0 ? [tc("lectures", { count: lectureCount })] : [],
+          meta: shown.showLectureCount && lectureCount > 0 ? [tc("lectures", { count: lectureCount })] : [],
         }}
       />
     </div>

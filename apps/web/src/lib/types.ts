@@ -2,6 +2,7 @@
 // Backend (NestJS) এলে API-র response এই type-এর সাথে মিলিয়ে নেওয়া হবে।
 
 import type { Locale } from "@/i18n/config";
+import type { paths } from "./api/schema";
 
 export type { Locale };
 
@@ -208,6 +209,8 @@ export interface Course {
   price: number;
   /** ০ = জানা নেই বা এখনো নেই; তখন দেখায় না (নিচের দুটোও) */
   lectureCount: number;
+  /** জানা না থাকলে নেই */
+  deliveryType?: CourseDeliveryType;
   /** ৫-এর মধ্যে, যেমন 4.8 */
   rating: number;
   enrolledCount: number;
@@ -340,25 +343,12 @@ export interface CourseDetail {
   reviews: CourseReview[];
   /** এই course-এর নিজের প্রশ্নোত্তর (Admin-এর ক্রমে); ফাঁকা হলে "সাধারণ জিজ্ঞাসা" section নেই (C-B09, P3-6) */
   faqs: FaqItem[];
-  /** এই course-এ কেনার card-এর কোন অংশ দেখাবে — Admin course ধরে বদলাতে পারেন; না দিলে সাধারণ setting (D-91) */
-  display?: Partial<CourseDetailDisplay>;
+  /** এই course-এর page সাইটের সাধারণ নিয়ম থেকে যেখানে আলাদা (D-91) */
+  display?: Partial<SiteDisplay["course"]>;
 }
 
-/** কেনার card-এর কোন অংশ দেখাবে (Admin-এর নিয়ন্ত্রণ, D-91) */
-export interface CourseDetailDisplay {
-  showGradeTag: boolean;
-  showPriceBadge: boolean;
-  showDeliveryType: boolean;
-  showRating: boolean;
-  showEnrolledCount: boolean;
-  showFeatures: boolean;
-  /** সিলেবাসে লেকচারের সংখ্যা */
-  showLectureCount: boolean;
-  /** "মেন্টর" tab */
-  showMentors: boolean;
-  /** "সাধারণ জিজ্ঞাসা" */
-  showFaqs: boolean;
-}
+/** "যা দেখাবে" (G-25): page ধরে কোন জিনিস দেখাবে। যা সবসময় থাকে তার নাম এখানে নেই, তাই বন্ধও করা যায় না (D-291)। */
+export type SiteDisplay = paths["/api/v1/site"]["get"]["responses"]["200"]["content"]["application/json"]["display"];
 
 /**
  * ক্লাস রুটিন (C-B16): লাইভ course-এ ক্লাস/পরীক্ষার সময়, রেকর্ডেড course-এ কোন লেকচার কবে প্রকাশ হবে

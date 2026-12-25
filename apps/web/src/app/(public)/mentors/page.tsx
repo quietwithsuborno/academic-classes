@@ -10,7 +10,7 @@ import { MENTOR_LIST_PAGE_SIZE, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMentors } from "@/lib/public-site";
+import { getDisplay, getMentors } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 import { filledButton } from "@/components/common/buttons";
 import { EmptyState } from "@/components/common/empty-state";
@@ -32,7 +32,7 @@ export default async function MentorsPage() {
   const t = await getTranslations("Mentors");
   const n = (value: number) => formatNumber(value, locale);
 
-  const loaded = await getMentors();
+  const [loaded, display] = await Promise.all([getMentors(), getDisplay()]);
   const mentors = loaded ?? [];
   // যে বিষয়ে মেন্টর আছেন, প্রথম মেন্টরের ক্রমে
   const subjects = [...new Map(mentors.map((mentor) => [mentor.subjectSlug, localize(mentor.subject, locale)]))].map(
@@ -67,8 +67,8 @@ export default async function MentorsPage() {
           // URL পড়ে (useSearchParams), তাই Suspense-এর ভেতরে; page প্রতি request-এ render (D-09)
           <Suspense>
             <MentorList
-              mentors={mentors.map((mentor) => ({ ...toMentorCard(mentor, locale), subjectSlug: mentor.subjectSlug }))}
-              subjects={subjects}
+              mentors={mentors.map((mentor) => ({ ...toMentorCard(mentor, locale, display), subjectSlug: mentor.subjectSlug }))}
+              subjects={display.mentor.showSubjectFilter ? subjects : []}
               pageSize={MENTOR_LIST_PAGE_SIZE}
               labels={{
                 group: t("subjectGroup"),

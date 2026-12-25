@@ -6,6 +6,7 @@ import { CourseDescription } from "@/components/course-detail/course-description
 import { CourseFloatingDock } from "@/components/course-detail/course-floating-dock";
 import { CoursePurchaseProvider } from "@/components/course-detail/course-purchase-state";
 import { CourseFaq } from "@/components/course-detail/course-faq";
+import { toMentorCard } from "@/components/mentor/mentor-card-data";
 import { CourseMentors } from "@/components/course-detail/course-mentors";
 import { CourseReviews, type CourseReviewsData } from "@/components/course-detail/course-reviews";
 import { CourseRoutineView, type RoutineData } from "@/components/course-detail/course-routine";
@@ -28,18 +29,13 @@ import { getYouTubeId } from "@/lib/youtube";
 import { getMockAuth } from "@/lib/mock-data/auth";
 import { getMockCourseAccess } from "@/lib/mock-data/course-access";
 import { getMockMyReview } from "@/lib/mock-data/reviews";
-import { canBuy, type CoursePageData, getGrades, getMentors, getRelatedCourses, getWhatsappHref, showsReviews } from "@/lib/public-site";
+import { canBuy, type CoursePageData, getDisplay, getGrades, getMentors, getRelatedCourses, getWhatsappHref, showsReviews } from "@/lib/public-site";
+import { getInitial } from "@/lib/person-name";
 import { hideContacts } from "@/lib/review-text";
+import { cn } from "@/lib/utils";
 import { getReviewLabels, ReviewStars } from "@/components/review/review-data";
 import { ReviewManager } from "@/components/review/review-manager";
 import type { CourseRoutine } from "@/lib/types";
-
-/** নামের প্রথম পুরো অক্ষর (বাংলা যুক্তাক্ষর/কার ভাঙে না), avatar-এর জন্য — testimonial-card-এর মতো */
-function getInitial(name: string): string {
-  const segments = new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(name.trim());
-  const first = segments[Symbol.iterator]().next();
-  return first.done ? "" : first.value.segment;
-}
 
 /** Admin-এর "যেমন দেখাবে": সাইটে না যাওয়া কোর্স, তাই কিছু জিনিস এখনো নাও থাকতে পারে */
 export type CoursePreview = {
@@ -56,13 +52,16 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   // এরপরের কয়েকটা হিসাব এখনকার সময় পড়ে (রিভিউর "কত দিন আগে", রুটিন)। connection() Next.js-কে
   // জানায় page প্রতি request-এ তৈরি হবে; সময় পড়ার আগেই ডাকতে হয় (cacheComponents, D-93, D-96)।
   await connection();
-  const routine = data.getRoutine();
-  const [grades, allMentors, related, whatsappHref] = await Promise.all([
+  const [grades, allMentors, related, whatsappHref, siteDisplay] = await Promise.all([
     getGrades(),
     getMentors(),
     getRelatedCourses(course, courseDetailSettings.relatedCourseLimit),
     getWhatsappHref(),
+    getDisplay(),
   ]);
+  // এই course-এর নিজের setting, না থাকলে সাইটের সাধারণ setting (Admin, D-91, D-291)
+  const display = { ...siteDisplay.course, ...detail.display };
+  const routine = display.showRoutine ? data.getRoutine() : null;
 
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
@@ -76,12 +75,9 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   const noPriceText = preview?.noPriceText ?? null;
   const isFree = course.price === 0 && noPriceText === null;
 
-  // কেনার card-এর কোন অংশ দেখাবে: course-এর নিজের setting, না থাকলে সাধারণ setting (Admin, D-91)
-  const display = { ...courseDetailSettings.display, ...detail.display };
-
   // ভিডিও (P3-7): Admin-এর link থেকে YouTube ID; link না থাকলে বা চেনা না গেলে সেই অংশ নেই
   const overviewVideoId = getYouTubeId(detail.overviewVideoUrl);
-  const howToBuyVideoId = isFree ? null : getYouTubeId(courseDetailSettings.howToBuyVideoUrl);
+  const howToBuyVideoId = isFree || !display.showBuyingVideo ? null : getYouTubeId(courseDetailSettings.howToBuyVideoUrl);
   const howToBuyVideo = howToBuyVideoId ? { videoId: howToBuyVideoId, title: t("video.howToBuyTitle") } : null;
 
   // ---------- অবস্থা (spec 3.4): enrolled > পেমেন্ট যাচাই বাকি > ফ্রি > পেইড (cart-এ থাকুক বা না থাকুক) ----------
@@ -131,7 +127,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
     gradeName: display.showGradeTag ? getGradeName(course, gradeNames, locale) : null,
     isFree,
     badgeText: display.showPriceBadge ? (isFree ? tc("badgeFree") : tc("badgePaid")) : null,
-    deliveryText: display.showDeliveryType && !syllabusFailed ? t(`delivery.${detail.deliveryType}`) : null,
+    deliveryText: !syllabusFailed ? t(`delivery.${detail.deliveryType}`) : null,
     rating:
       display.showRating && detail.reviewCount > 0
         ? {
@@ -144,6 +140,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
           }
         : null,
     priceText: noPriceText ?? (isFree ? tc("priceFree") : formatPrice(course.price, locale)),
+    accessText: openQuestionConfig.courseAccessNote && localize(openQuestionConfig.courseAccessNote, locale),
     enrolledText: display.showEnrolledCount && course.enrolledCount > 0 ? tc("enrolled", { count: course.enrolledCount }) : null,
     featuresTitle: t("featuresTitle"),
     features: display.showFeatures ? detail.features.map((feature) => localize(feature, locale)) : [],
@@ -195,7 +192,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
             ? "free"
             : "locked";
         const meta = [
-          lecture.durationMinutes ? duration(lecture.durationMinutes) : null,
+          display.showLectureMinutes && lecture.durationMinutes ? duration(lecture.durationMinutes) : null,
           lecture.partCount > 1 ? t("syllabus.partCount", { count: lecture.partCount }) : null,
           lecture.hasPracticeExam ? t("syllabus.hasPracticeExam") : null,
         ].filter(Boolean);
@@ -208,7 +205,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
           meta: meta.length > 0 ? meta.join(" · ") : null,
           state,
           canWatchFree: state === "free" && lecture.partCount > 0,
-          topics: lecture.topics.map((topic) => localize(topic, locale)),
+          topics: display.showLectureTopics ? lecture.topics.map((topic) => localize(topic, locale)) : [],
         };
       }),
     })),
@@ -295,14 +292,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   const mentors = (display.showMentors ? detail.mentorSlugs : [])
     .map((mentorSlug) => allMentors?.find((mentor) => mentor.slug === mentorSlug))
     .filter((mentor) => mentor !== undefined)
-    .map((mentor) => ({
-      id: mentor.id,
-      name: localize(mentor.name, locale),
-      subject: localize(mentor.subject, locale),
-      university: localize(mentor.university, locale),
-      photoUrl: mentor.photoUrl,
-      href: routes.mentorDetail(mentor.slug),
-    }));
+    .map((mentor) => toMentorCard(mentor, locale, siteDisplay));
   const mentorPreview = courseDetailSettings.mentorPreview;
 
   // ---------- রিভিউ (C-B18) ----------
@@ -420,7 +410,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
         routine.updatedAt && daysAgo(routine.updatedAt) < 7
           ? t("routine.notice", { date: formatWeekdayDate(routine.updatedAt, locale) })
           : null,
-      pdf: routine.pdfUrl ? { href: routine.pdfUrl, label: t("routine.pdfLabel"), text: t("routine.pdf") } : null,
+      pdf: display.showRoutinePdf && routine.pdfUrl ? { href: routine.pdfUrl, label: t("routine.pdfLabel"), text: t("routine.pdf") } : null,
       upcomingDays: groupByDay(upcoming),
       pastDays: groupByDay(past),
       labels: {
@@ -433,7 +423,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   const routineData = routine ? buildRoutineData(routine) : null;
 
   // ---------- এই শ্রেণির আরো কোর্স আর সাধারণ জিজ্ঞাসা (P3-6) ----------
-  const relatedCourses = await buildCourseCards(related, gradeNames, locale);
+  const relatedCourses = await buildCourseCards(display.showMoreCourses ? related : [], gradeNames, locale);
   const faqItems = (display.showFaqs ? [...detail.faqs] : [])
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((faq) => ({
@@ -530,6 +520,10 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
       : []),
   ];
 
+  // ভাসমান button-এর কোনোটা থাকলে page-এর শেষে তার জায়গা
+  const { showBottomBar, showWhatsappButton } = siteDisplay.everyPage;
+  const whatsapp = whatsappHref && showWhatsappButton ? { href: whatsappHref, label: tq("whatsapp") } : null;
+
   return (
     // পুরো page-এ একটাই ভিডিও popup: কেনার card, সিলেবাস, ভাসমান button সবাই এটা খোলে (P3-7)।
     // Cart-এর অবস্থা আর "card পার হয়েছে কিনা" card ও ভাসমান button দুজনেই জানে (P3-8)।
@@ -546,7 +540,12 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
             (clip, hidden না — hidden দিলে ভেতরের sticky কাজ করত না) */}
         {/* pb-28 (mobile): page-এর শেষ অংশ ভাসমান ৩ button-এর (~৯৮px) নিচে ঢাকা না পড়ে (P-03-এ footer নেই)।
             iPhone-এ dock safe area-র মাপে উঁচু হয়, তাই এখানেও সেটা যোগ (D-133)। */}
-        <main className="overflow-x-clip pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-16">
+        <main
+          className={cn(
+            "overflow-x-clip pb-10 lg:pb-16",
+            (showBottomBar || whatsapp) && "max-lg:pb-[calc(7rem+env(safe-area-inset-bottom))]"
+          )}
+        >
           {/* Desktop-এ ৩টা জায়গা grid-এ বাঁধা: নাম (১ম কলাম, ১ম সারি), tab (১ম কলাম, ২য় সারি),
               কেনার card (২য় কলাম, দুই সারি জুড়ে)। Card দুই সারি জুড়ে থাকায় sticky হয়ে tab-এর অংশ শেষ
               হওয়া পর্যন্ত পাশে থাকে, তারপর থামে (C-B03, C-B20)। আটকানোর হিসাব `StickyPurchaseFrame`-এ (D-85)। `grid-rows-[auto_1fr]`: card-এর
@@ -578,7 +577,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
 
           {/* Tab-এর নিচে, যে tab-ই খোলা থাকুক (C-B02, C-B20): আরো কোর্স → সাধারণ জিজ্ঞাসা।
               Grid-এর বাইরে বলে desktop-এর sticky card এখানে পৌঁছানোর আগেই থামে (C-B03)। */}
-          <div className="mt-8 lg:mt-12">
+          <div className="mt-8 empty:hidden lg:mt-12">
             <RelatedCourses
               courses={relatedCourses}
               viewAllHref={courseListHref(course.gradeSlug, "all")}
@@ -594,10 +593,10 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
         </main>
 
         <CourseFloatingDock
-          actions={dockActions}
-          inCartActions={dockInCartActions}
+          actions={showBottomBar ? dockActions : []}
+          inCartActions={showBottomBar ? dockInCartActions : null}
           navLabel={tq("navLabel")}
-          whatsapp={whatsappHref ? { href: whatsappHref, label: tq("whatsapp") } : null}
+          whatsapp={whatsapp}
         />
       </CoursePurchaseProvider>
     </VideoDialogProvider>

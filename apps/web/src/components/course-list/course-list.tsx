@@ -38,6 +38,9 @@ type Props = {
   grades: { slug: string; name: string }[];
   /** প্রথমে কয়টা, "আরো" চাপলে আরো কয়টা (L-B05) */
   pageSize: number;
+  /** এই দুটো Admin বন্ধ রাখতে পারেন (G-25) */
+  showCount: boolean;
+  showShare: boolean;
   labels: Labels;
 };
 
@@ -47,7 +50,7 @@ type Props = {
 //   Server থেকে page আবার আনা হয় না, তাই বদল সাথে সাথে।
 // - প্রথমে pageSize-টা, "আরো কোর্স দেখাও" চাপলে আরো pageSize-টা (L-B05)।
 // - শেয়ার: এই বাছাইসহ link (D-68)।
-export function CourseList({ courses, grades, pageSize, labels }: Props) {
+export function CourseList({ courses, grades, pageSize, showCount, showShare, labels }: Props) {
   const searchParams = useSearchParams();
   const grade = parseGradeFilter(
     searchParams.get("grade"),
@@ -151,14 +154,14 @@ export function CourseList({ courses, grades, pageSize, labels }: Props) {
             })}
           </div>
           <div className="flex items-center gap-2">
-            {/* চোখে দেখা সংখ্যাই screen reader-কে বদল জানায় (aria-live) */}
+            {/* চোখে দেখা সংখ্যাই screen reader-কে বদল জানায় (aria-live); চোখে বন্ধ থাকলেও তার জন্য থাকে */}
             <p
               aria-live="polite"
-              className="text-sm whitespace-nowrap text-muted-foreground lg:text-[15px]"
+              className={showCount ? "text-sm whitespace-nowrap text-muted-foreground lg:text-[15px]" : "sr-only"}
             >
               {labels.count[Math.min(filtered.length, labels.count.length - 1)]}
             </p>
-            <ShareButton label={labels.share} copiedLabel={labels.copied} />
+            {showShare && <ShareButton label={labels.share} copiedLabel={labels.copied} />}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 import type { paths } from "./schema";
 
 // Public site-এর তথ্য API থেকে, ৬০ সেকেন্ডের cache সহ (ধাপ ২-৪)। Cache সবার জন্য এক, তাই এখানে কখনো cookie বা কে
@@ -36,6 +37,7 @@ async function load(path: string): Promise<{ data: unknown } | null> {
 
 /** API বন্ধ থাকলেও page চলুক। এক request-এ একই ঠিকানা একবারই ডাকা হয়। */
 const loadOnce = cache(async (path: string): Promise<Loaded<unknown>> => {
+  await connection(); // build-এর সময় API না-ও থাকতে পারে; তাই জিজ্ঞেস করা শুধু request এলে
   try {
     const found = await load(path);
     return found ? { state: "ok", data: found.data } : { state: "missing" };

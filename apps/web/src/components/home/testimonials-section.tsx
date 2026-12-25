@@ -5,7 +5,7 @@ import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockTestimonials } from "@/lib/mock-data/testimonials";
-import { showsReviews } from "@/lib/public-site";
+import { getDisplay, showsReviews } from "@/lib/public-site";
 import { TestimonialCard } from "./testimonial-card";
 
 // "শিক্ষার্থীরা যা বলছে" (Spec 2.3 #9, FR-REV-01; wireframe 01, 02)।
@@ -16,7 +16,8 @@ export async function TestimonialsSection() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Testimonials");
 
-  if (!showsReviews()) return null;
+  const { home } = await getDisplay();
+  if (!showsReviews() || !home.showReviews) return null;
   const testimonials = getMockTestimonials().slice(0, HOME_TESTIMONIAL_LIMIT);
   if (testimonials.length === 0) return null;
 
@@ -60,7 +61,7 @@ export async function TestimonialsSection() {
                   }),
                   text: testimonial.text,
                   studentName: testimonial.studentName,
-                  studentAvatarUrl: testimonial.studentAvatarUrl,
+                  studentAvatarUrl: home.showReviewPhotos ? testimonial.studentAvatarUrl : null,
                   courseName: courseTitle ? localize(courseTitle, locale) : null,
                 }}
               />

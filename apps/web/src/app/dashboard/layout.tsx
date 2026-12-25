@@ -11,7 +11,7 @@ import { formatNumber } from "@/lib/format";
 import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockDashboardSummary } from "@/lib/mock-data/dashboard";
 import { getMockNotifications } from "@/lib/mock-data/notifications";
-import { getSiteContact } from "@/lib/public-site";
+import { getDisplay, getSiteContact } from "@/lib/public-site";
 
 // Student portal-এর shell (D-0): উপরের বার, desktop-এ বাম sidebar, mobile/tablet-এ নিচের ভাসমান tab bar,
 // desktop-এ WhatsApp। Public site-এর header/footer/ভাসমান button নেই (`(public)` group-এর বাইরে, D-134)।
@@ -29,7 +29,12 @@ export default async function PortalLayout({ children }: { children: React.React
   const t = await getTranslations("Portal");
   const thero = await getTranslations("Hero");
 
-  const [summary, notifications, contact] = await Promise.all([getMockDashboardSummary(), getMockNotifications(), getSiteContact()]);
+  const [summary, notifications, contact, { everyPage }] = await Promise.all([
+    getMockDashboardSummary(),
+    getMockNotifications(),
+    getSiteContact(),
+    getDisplay(),
+  ]);
   const booksHref = contact?.booksHref ?? null;
   // ঘণ্টা (D-13): সংখ্যা = সব না-পড়া; ছোট তালিকায় না-পড়া আগে, তারপর শেষের কয়টা পড়া
   const unreadItems = notifications.filter((item) => !item.read);
@@ -43,7 +48,7 @@ export default async function PortalLayout({ children }: { children: React.React
 
   return (
     <>
-      <PortalTopbar user={user} locale={locale} booksHref={booksHref} unreadCount={unreadCount} bellRows={bellRows} />
+      <PortalTopbar user={user} locale={locale} booksHref={booksHref} unreadCount={unreadCount} bellRows={bellRows} display={everyPage} />
       <div className="lg:flex">
         <PortalSidebar items={nav} label={t("studentMenu")} />
         {/* নিচে tab bar-এর জন্য ১০০px ফাঁকা + safe area (D-B16); desktop-এ সাধারণ padding।
@@ -72,13 +77,13 @@ export default async function PortalLayout({ children }: { children: React.React
           description: t("moreDescription"),
           pages: pick(portalMoreKeys),
           books: booksHref ? { href: booksHref, label: thero("booksAndStationery"), externalLabel: thero("booksExternalLabel") } : null,
-          ebook: { href: routes.ebooks, label: thero("ebook") },
+          ebook: everyPage.showEbooksLink ? { href: routes.ebooks, label: thero("ebook") } : null,
           profile: { href: routes.profile, label: t("myProfile") },
-          darkMode: t("darkMode"),
+          darkMode: everyPage.showThemeSwitch ? t("darkMode") : null,
           logout: t("logout"),
         }}
       />
-      {contact?.whatsapp && <PortalWhatsApp href={contact.whatsapp.href} label={t("whatsapp")} />}
+      {contact?.whatsapp && everyPage.showWhatsappButton && <PortalWhatsApp href={contact.whatsapp.href} label={t("whatsapp")} />}
     </>
   );
 }
