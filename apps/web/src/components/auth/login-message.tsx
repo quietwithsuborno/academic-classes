@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { CheckIcon, CopyIcon, ExternalLinkIcon, LockIcon, LogOutIcon, RotateCwIcon, type LucideIcon } from "lucide-react";
-import { whatsappUrl } from "@/config/site";
 import { filledButtonLg, focusRing, outlineButtonLg } from "@/components/common/buttons";
 import { SocialIcon } from "@/components/layout/social-icon";
 import { cn } from "@/lib/utils";
@@ -40,10 +39,12 @@ const icons: Record<LoginMessageKind, LucideIcon> = {
 export function LoginMessage({
   kind,
   labels,
+  whatsappHref,
   renderGoogleButton,
 }: {
   kind: LoginMessageKind;
   labels: LoginMessageLabels;
+  whatsappHref: string | null;
   renderGoogleButton: (text: string) => ReactNode;
 }) {
   const Icon = icons[kind];
@@ -53,19 +54,20 @@ export function LoginMessage({
     titleRef.current?.focus();
   }, [kind]);
 
-  const help = (text: string) => (
-    <p className="text-center text-[13px] leading-[1.6] text-muted-foreground">
-      {text}{" "}
-      <a
-        href={whatsappUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn("rounded-sm font-medium text-foreground underline underline-offset-2 hover:text-primary", focusRing)}
-      >
-        {labels.tellUs}
-      </a>
-    </p>
-  );
+  const help = (text: string) =>
+    whatsappHref && (
+      <p className="text-center text-[13px] leading-[1.6] text-muted-foreground">
+        {text}{" "}
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn("rounded-sm font-medium text-foreground underline underline-offset-2 hover:text-primary", focusRing)}
+        >
+          {labels.tellUs}
+        </a>
+      </p>
+    );
 
   return (
     <>
@@ -98,8 +100,8 @@ export function LoginMessage({
         </>
       )}
       {kind === "accountChanged" && renderGoogleButton(labels.loginAgain)}
-      {kind === "suspended" && (
-        <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={filledButtonLg}>
+      {kind === "suspended" && whatsappHref && (
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={filledButtonLg}>
           <SocialIcon name="whatsapp" tone="current" className="size-5" />
           {labels.whatsapp}
         </a>

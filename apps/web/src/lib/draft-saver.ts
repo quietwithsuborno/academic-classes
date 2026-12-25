@@ -11,6 +11,8 @@ export type Snapshot<Form> = {
   form: Form;
   /** জমা আছে, সাইটে যায়নি */
   waiting: boolean;
+  /** এখন সাইটে দেখা যায় কি না, form-এ যা-ই থাকুক (শুধু মেন্টরে) */
+  onSite?: boolean;
 };
 export type DraftState<Form, Value> = Snapshot<Form> & { saved: Value; sync: SyncState; sending: boolean };
 type Rules<Form, Value> = {
@@ -19,7 +21,7 @@ type Rules<Form, Value> = {
   save: (draftVersion: number, value: Value) => Promise<Answered<Snapshot<Form>>>;
   load: () => Promise<Answered<Snapshot<Form>>>;
 };
-export type DraftResult = "done" | "unsaved" | "offline" | "conflict" | "failed" | "loggedOut";
+export type DraftResult = "done" | "unsaved" | "offline" | "conflict" | "failed" | "loggedOut" | "inUse";
 
 const TYPING_PAUSE = 1000;
 const RETRY = { offline: 5000, failed: 15_000 };
@@ -98,6 +100,7 @@ export class DraftSaver<Form, Value> {
         this.set({ sync: "conflict" });
         return "conflict";
       }
+      if (answer.code === "IN_USE") return "inUse";
       return answer.code === "UNAUTHENTICATED" || answer.code === "SESSION_REVOKED" ? "loggedOut" : "failed";
     });
 

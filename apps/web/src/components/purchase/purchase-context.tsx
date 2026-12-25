@@ -3,11 +3,12 @@ import Link from "next/link";
 import { PlayIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { VideoButton, VideoDialogProvider } from "@/components/video/video-dialog";
-import { courseDetailSettings, routes, whatsappUrl } from "@/config/site";
+import { courseDetailSettings, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockCourses } from "@/lib/mock-data/courses";
+import { getWhatsappHref } from "@/lib/public-site";
 import { getYouTubeId } from "@/lib/youtube";
 import { cn } from "@/lib/utils";
 import { focusRing, textLink } from "./purchase-parts";
@@ -37,13 +38,16 @@ export async function getPurchaseContext() {
     </VideoButton>
   ) : null;
 
-  const help: ReactNode = t.rich("help", {
-    link: (chunks) => (
-      <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={textLink}>
-        {chunks}
-      </a>
-    ),
-  });
+  const whatsappHref = await getWhatsappHref();
+  const help: ReactNode = whatsappHref
+    ? t.rich("help", {
+        link: (chunks) => (
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={textLink}>
+            {chunks}
+          </a>
+        ),
+      })
+    : null;
 
   const terms: ReactNode = t.rich("checkout.terms", {
     terms: (chunks) => (

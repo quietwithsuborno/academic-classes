@@ -5,12 +5,13 @@ import { PortalTabBar } from "@/components/portal/portal-tab-bar";
 import { PortalTopbar } from "@/components/portal/portal-topbar";
 import { PortalWhatsApp } from "@/components/portal/portal-whatsapp";
 import { buildNotificationRows } from "@/components/notifications/notification-rows";
-import { dashboardSettings, portalMoreKeys, portalNav, portalTabKeys, routes, siteConfig } from "@/config/site";
+import { dashboardSettings, portalMoreKeys, portalNav, portalTabKeys, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { requireStudent } from "@/lib/mock-data/auth";
 import { getMockDashboardSummary } from "@/lib/mock-data/dashboard";
 import { getMockNotifications } from "@/lib/mock-data/notifications";
+import { getSiteContact } from "@/lib/public-site";
 
 // Student portal-এর shell (D-0): উপরের বার, desktop-এ বাম sidebar, mobile/tablet-এ নিচের ভাসমান tab bar,
 // desktop-এ WhatsApp। Public site-এর header/footer/ভাসমান button নেই (`(public)` group-এর বাইরে, D-134)।
@@ -28,7 +29,8 @@ export default async function PortalLayout({ children }: { children: React.React
   const t = await getTranslations("Portal");
   const thero = await getTranslations("Hero");
 
-  const [summary, notifications] = await Promise.all([getMockDashboardSummary(), getMockNotifications()]);
+  const [summary, notifications, contact] = await Promise.all([getMockDashboardSummary(), getMockNotifications(), getSiteContact()]);
+  const booksHref = contact?.booksHref ?? null;
   // ঘণ্টা (D-13): সংখ্যা = সব না-পড়া; ছোট তালিকায় না-পড়া আগে, তারপর শেষের কয়টা পড়া
   const unreadItems = notifications.filter((item) => !item.read);
   const unreadCount = unreadItems.length;
@@ -41,7 +43,7 @@ export default async function PortalLayout({ children }: { children: React.React
 
   return (
     <>
-      <PortalTopbar user={user} locale={locale} unreadCount={unreadCount} bellRows={bellRows} />
+      <PortalTopbar user={user} locale={locale} booksHref={booksHref} unreadCount={unreadCount} bellRows={bellRows} />
       <div className="lg:flex">
         <PortalSidebar items={nav} label={t("studentMenu")} />
         {/* নিচে tab bar-এর জন্য ১০০px ফাঁকা + safe area (D-B16); desktop-এ সাধারণ padding।
@@ -69,18 +71,14 @@ export default async function PortalLayout({ children }: { children: React.React
           title: t("moreTitle"),
           description: t("moreDescription"),
           pages: pick(portalMoreKeys),
-          books: {
-            href: siteConfig.externalLinks.booksAndStationery,
-            label: thero("booksAndStationery"),
-            externalLabel: thero("booksExternalLabel"),
-          },
+          books: booksHref ? { href: booksHref, label: thero("booksAndStationery"), externalLabel: thero("booksExternalLabel") } : null,
           ebook: { href: routes.ebooks, label: thero("ebook") },
           profile: { href: routes.profile, label: t("myProfile") },
           darkMode: t("darkMode"),
           logout: t("logout"),
         }}
       />
-      <PortalWhatsApp label={t("whatsapp")} />
+      {contact?.whatsapp && <PortalWhatsApp href={contact.whatsapp.href} label={t("whatsapp")} />}
     </>
   );
 }

@@ -31,7 +31,7 @@ type Props = {
     description: string;
     /** প্রথম ভাগ: হোমওয়ার্ক, রেজাল্ট, অগ্রগতি, ভুলের খাতা, লিডারবোর্ড */
     pages: PortalNavLink[];
-    books: { href: string; label: string; externalLabel: string };
+    books: { href: string; label: string; externalLabel: string } | null;
     ebook: { href: string; label: string };
     profile: { href: string; label: string };
     darkMode: string;
@@ -222,13 +222,15 @@ function MoreSheet({
           ))}
         </ul>
         <ul className={groupClass}>
-          <li>
-            <a href={books.href} target="_blank" rel="noopener noreferrer" aria-label={books.externalLabel} className={rowClass}>
-              <ShoppingBagIcon aria-hidden="true" className={iconClass} />
-              <span className="flex-1">{books.label}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
+          {books && (
+            <li>
+              <a href={books.href} target="_blank" rel="noopener noreferrer" aria-label={books.externalLabel} className={rowClass}>
+                <ShoppingBagIcon aria-hidden="true" className={iconClass} />
+                <span className="flex-1">{books.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
           <li>
             <Dialog.Close asChild>
               <Link href={ebook.href} className={rowClass}>

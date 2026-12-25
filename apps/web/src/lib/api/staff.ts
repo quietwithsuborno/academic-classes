@@ -2,23 +2,62 @@ import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { routes } from "@/config/site";
 import { getSession, serverApi, usesApi } from "./session";
-import type { CourseTeacher, QbClass, StaffCourse, StaffGrade, StaffMentor, StaffOutline, SubjectUsage } from "./staff-types";
+import type {
+  CourseTeacher,
+  MentorAccount,
+  MentorDetails,
+  MentorSubject,
+  QbClass,
+  SiteDraft,
+  SiteTab,
+  StaffCourse,
+  StaffGrade,
+  StaffMentor,
+  StaffOutline,
+  SubjectUsage,
+} from "./staff-types";
 
 // Admin-এর page-গুলোর পাহারা আর server-এ আনা তথ্য (ধাপ ২-৫)। এগুলোর mock নেই: API ছাড়া (Vercel-এর demo) page নেই।
 // এখানকার পাহারা শুধু ঠিক page দেখানোর জন্য; কে কী পারেন তা প্রতিবার API নিজে দেখে।
+
+/** Staff-এর যে কেউ, আর Admin-এর কোন কোন অংশে তাঁর কাজ আছে */
+export async function requireStaffUser() {
+  if (!usesApi()) notFound();
+  const user = (await getSession())?.user;
+  if (!user?.staff) redirect(routes.home);
+  const { permissions } = user.staff;
+  const manages = permissions.includes("catalog.manageCourses");
+  return {
+    ...user,
+    staff: user.staff,
+    manages,
+    worksOnCourses: manages || permissions.includes("catalog.editOwnCourse"),
+    editsSite: permissions.includes("site.edit"),
+  };
+}
+
+/** Admin-এর অংশে যাঁর কিছু না কিছু কাজ আছে; বাকিরা প্রশ্নব্যাংকে */
+export async function requireAdminStaff() {
+  const user = await requireStaffUser();
+  if (!user.worksOnCourses && !user.editsSite) redirect(routes.questionBank);
+  return user;
+}
+
+/** যিনি মেন্টর আর সাইটের লেখা বদলান */
+export async function requireSiteEditor() {
+  const user = await requireAdminStaff();
+  if (!user.editsSite) redirect(routes.staffCourses);
+  return user;
+}
 
 /**
  * যিনি কোর্সে কাজ করেন: কোর্স চালান (`manages`), বা নিজের কোর্সের Teacher। Layout আর প্রতিটা page নিজে ডাকে (layout নতুন
  * page-এ আবার চলে না)। কোন কোর্স কার, তা API দেখে।
  */
 export async function requireCourseStaff() {
-  if (!usesApi()) notFound();
-  const user = (await getSession())?.user;
-  if (!user?.staff) redirect(routes.home);
-  const { permissions } = user.staff;
-  const manages = permissions.includes("catalog.manageCourses");
-  if (!manages && !permissions.includes("catalog.editOwnCourse")) redirect(routes.questionBank);
-  return { ...user, staff: user.staff, manages };
+  const user = await requireAdminStaff();
+  if (!user.worksOnCourses) redirect(routes.staffMentors);
+  return user;
 }
 
 /** শুধু যিনি কোর্স চালান */
@@ -31,13 +70,15 @@ export async function requireCourseManager() {
 const timeLimit = () => AbortSignal.timeout(8000);
 
 /** `missing`: কোর্সটা নেই। `failed`: API থেকে উত্তর আসেনি। */
-type Found<T> = { state: "ok"; data: T } | { state: "missing" } | { state: "failed" };
+export type Found<T> = { state: "ok"; data: T } | { state: "missing" } | { state: "failed" };
 
 export type CourseForStaff = { course: StaffCourse; outline: StaffOutline };
 
+/** অন্য কিছু API-তে 400 পেত */
+const isId = (id: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+
 export const loadCourseForStaff = cache(async (id: string): Promise<Found<CourseForStaff>> => {
-  // অন্য কিছু API-তে 400 পেত
-  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) return { state: "missing" };
+  if (!isId(id)) return { state: "missing" };
   const params = { params: { path: { id } }, signal: timeLimit() };
   try {
     const api = await serverApi();
@@ -78,6 +119,44 @@ export const loadSubjectUsage = (): Promise<SubjectUsage | null> =>
 
 export const loadStaffMentors = (): Promise<StaffMentor[] | null> =>
   load("the mentors", async () => (await (await serverApi()).GET("/api/v1/staff/mentors", { signal: timeLimit() })).data?.mentors);
+
+export const loadMentor = cache(async (id: string): Promise<Found<MentorDetails>> => {
+  if (!isId(id)) return { state: "missing" };
+  try {
+    const { data, response } = await (await serverApi()).GET("/api/v1/staff/mentors/{id}", { params: { path: { id } }, signal: timeLimit() });
+    if (response.status === 404) return { state: "missing" };
+    if (data) return { state: "ok", data };
+    console.error("A mentor could not be loaded", response.status);
+  } catch (error) {
+    console.error("A mentor could not be loaded", error);
+  }
+  return { state: "failed" };
+});
+
+export const loadMentorSubjects = (): Promise<MentorSubject[] | null> =>
+  load("the subjects of mentors", async () => (await (await serverApi()).GET("/api/v1/staff/mentor-subjects", { signal: timeLimit() })).data?.subjects);
+
+/** যাঁরা এখন Teacher */
+export const loadMentorAccounts = (): Promise<MentorAccount[] | null> =>
+  load("the Teacher accounts", async () => (await (await serverApi()).GET("/api/v1/staff/mentor-accounts", { signal: timeLimit() })).data?.teachers);
+
+export type SiteDrafts = { [Tab in SiteTab]: SiteDraft<Tab> };
+
+/** "সাইটের লেখা"-র পাঁচ ট্যাব একসাথে, তাই ট্যাব বদলালে অপেক্ষা নেই */
+export const loadSiteDrafts = (): Promise<SiteDrafts | null> =>
+  load("the text of the site", async () => {
+    const api = await serverApi();
+    const options = { signal: timeLimit() };
+    const [home, faqs, policies, contact, display] = await Promise.all([
+      api.GET("/api/v1/staff/site-drafts/home", options),
+      api.GET("/api/v1/staff/site-drafts/faqs", options),
+      api.GET("/api/v1/staff/site-drafts/policies", options),
+      api.GET("/api/v1/staff/site-drafts/contact", options),
+      api.GET("/api/v1/staff/site-drafts/display", options),
+    ]);
+    if (!home.data || !faqs.data || !policies.data || !contact.data || !display.data) return undefined;
+    return { home: home.data, faqs: faqs.data, policies: policies.data, contact: contact.data, display: display.data };
+  });
 
 export const loadCourseTeachers = (id: string): Promise<CourseTeacher[] | null> =>
   load(

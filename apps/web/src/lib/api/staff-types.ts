@@ -19,6 +19,14 @@ export type SubjectUsage = Answer<"/api/v1/staff/subject-usage">["subjects"];
 export type QbClass = Answer<"/api/v1/staff/qb/classes">["classes"][number];
 export type StaffGrade = Answer<"/api/v1/staff/grades">["grades"][number];
 export type StaffMentor = Answer<"/api/v1/staff/mentors">["mentors"][number];
+/** পুরো একজন, বদলানোর জন্য (G-24) */
+export type MentorDetails = Answer<"/api/v1/staff/mentors/{id}">;
+export type MentorSubject = Answer<"/api/v1/staff/mentor-subjects">["subjects"][number];
+export type MentorAccount = Answer<"/api/v1/staff/mentor-accounts">["teachers"][number];
+export type SiteTab = "home" | "faqs" | "policies" | "contact" | "display";
+/** "সাইটের লেখা"-র একটা ট্যাব (G-25) */
+export type SiteDraft<Tab extends SiteTab> = Answer<`/api/v1/staff/site-drafts/${Tab}`>;
+export type SiteValue<Tab extends SiteTab> = SiteDraft<Tab>["live"];
 export type CourseTeacher = Answer<"/api/v1/staff/courses/{id}/teachers">["teachers"][number];
 export type StaffPerson = Answer<"/api/v1/users">["users"][number];
 export type StoredImage = NonNullable<StaffCourse["image"]>;

@@ -48,9 +48,9 @@ export default async function QuestionBankLayout({ children }: { children: React
       };
     });
 
-  const worksOnCourses = (await getSession())?.user?.staff?.permissions.some(
-    (permission) => permission === "catalog.manageCourses" || permission === "catalog.editOwnCourse",
-  );
+  const permissions = (await getSession())?.user?.staff?.permissions ?? [];
+  const worksOnCourses = permissions.some((permission) => permission === "catalog.manageCourses" || permission === "catalog.editOwnCourse");
+  const adminHref = worksOnCourses ? routes.staffCourses : permissions.includes("site.edit") ? routes.staffMentors : null;
 
   return (
     <>
@@ -62,7 +62,7 @@ export default async function QuestionBankLayout({ children }: { children: React
         title={t("title")}
         menuTitle={t("menu")}
         openMenuLabel={t("openMenu")}
-        otherArea={worksOnCourses ? { href: routes.staffCourses, label: (await getTranslations("Admin"))("title") } : null}
+        otherArea={adminHref ? { href: adminHref, label: (await getTranslations("Admin"))("title") } : null}
       />
       <div className="lg:flex">
         <nav aria-label={t("menu")} className="hidden w-[230px] shrink-0 border-r px-3.5 py-5 lg:block print:hidden">

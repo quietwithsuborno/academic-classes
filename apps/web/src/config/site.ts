@@ -65,6 +65,9 @@ export const routes = {
   staffCourse: (id: string) => `/staff/courses/${id}`, // G-23 একটা কোর্স (`?part=`)
   staffCoursePreview: (id: string) => `/staff/course-preview/${id}`, // G-23 "যেমন দেখাবে"
   staffGrades: "/staff/grades", //               G-08 শ্রেণি ও বিষয়
+  staffMentors: "/staff/mentors", //             G-24 মেন্টরের তালিকা
+  staffMentor: (id: string) => `/staff/mentors/${id}`, // G-24 একজন মেন্টর
+  staffSite: "/staff/site", //                   G-25 সাইটের লেখা (`?tab=`)
   // প্রশ্নব্যাংক (staff; Q-01–Q-08)
   questionBank: "/staff/question-bank", //       Q-01 ড্যাশবোর্ড
   qbQuestions: "/staff/question-bank/questions", // Q-02 সব প্রশ্ন
@@ -115,15 +118,8 @@ export function whatsappUrl(number: string = siteConfig.contact.whatsappNumber) 
   return `https://wa.me/${number}`;
 }
 
-// ---------- Footer-এর সোশ্যাল মিডিয়া (wireframe 01, 02) ----------
-// সব link নতুন tab-এ খোলে। TODO: client-এর আসল Facebook page আর YouTube channel-এর URL।
-export const socialLinks = [
-  { key: "facebook", label: "Facebook", href: "#" },
-  { key: "youtube", label: "YouTube", href: "#" },
-  { key: "whatsapp", label: "WhatsApp", href: whatsappUrl() },
-] as const;
-
-export type SocialKey = (typeof socialLinks)[number]["key"];
+/** সোশ্যাল মিডিয়ার icon (`layout/social-icon`) */
+export type SocialKey = "facebook" | "youtube" | "whatsapp";
 
 // © সালের জন্য। Render-এর সময় new Date() পড়লে cacheComponents চালু থাকায় Next.js
 // "current time" নিয়ে আপত্তি করতে পারে, তাই এখানে লেখা; বছর বদলালে এক জায়গায় বদল (D-48)।
@@ -157,7 +153,6 @@ export const openQuestionConfig = {
   // P-17: অফিসের সময়, ইমেইলের উত্তর কত ঘণ্টায়, ম্যাপের link — client জানাবেন
   contactOfficeHours: { bn: "সকাল ১০টা – রাত ৮টা", en: "10 AM – 8 PM" } satisfies LocalizedText as LocalizedText,
   contactReplyHours: 24,
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Dhaka" as string,
   // Google Map-এর embed URL (client ঠিকানা দিলে); null হলে ম্যাপের জায়গায় ঠিকানাসহ সাধারণ box
   mapEmbedUrl: null as string | null,
   // P-13: প্রথমে কয়টা ই-বুক, বাকি "আরো ই-বুক দেখুন"-এ

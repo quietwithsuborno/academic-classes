@@ -2,14 +2,16 @@
 
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeftIcon, ExternalLinkIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
 import { showQbToast } from "@/components/question-bank/qb-toast";
+import { LeaveGuard } from "@/components/staff/leave-guard";
 import { StaffCard } from "@/components/staff/staff-card";
 import { StaffConfirm } from "@/components/staff/staff-confirm";
 import { StaffTextField } from "@/components/staff/staff-field";
+import { StaffTabs } from "@/components/staff/staff-tabs";
 import { useImageUpload } from "@/components/staff/use-image-upload";
 import { routes } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -137,40 +139,21 @@ export function CourseEditor({
                 </button>
               </p>
             )}
-            <nav aria-label={t("parts.label")} className="overflow-x-auto border-b [scrollbar-width:none]">
-              <ul className="flex">
-                {parts.map((name) => {
-                  const hasProblem =
-                    (name === "syllabus" && view.outlineProblems > 0) ||
-                    fieldsOf[name].some((field) => {
-                      const problem = view.problems[field];
-                      return problem && !(field === "price" && problem === "missing");
-                    });
-                  return (
-                    <li key={name}>
-                      <a
-                        href={`?part=${name}`}
-                        aria-current={name === part ? "page" : undefined}
-                        onClick={(event) => {
-                          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-                          event.preventDefault();
-                          if (name !== part) window.history.pushState(null, "", `?part=${name}`);
-                        }}
-                        className={cn(
-                          "flex min-h-12 items-center gap-1.5 px-3 text-[15px] whitespace-nowrap md:px-4 md:text-base",
-                          focusRing,
-                          "focus-visible:-outline-offset-2",
-                          name === part ? "font-bold shadow-[inset_0_-3px_0_var(--primary)]" : "font-medium text-muted-foreground hover:text-foreground",
-                        )}
-                      >
-                        {t(`parts.${name}`)}
-                        {hasProblem && <span aria-hidden="true" className="size-2 rounded-full bg-destructive" />}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+            <StaffTabs
+              label={t("parts.label")}
+              param="part"
+              current={part}
+              tabs={parts.map((name) => ({
+                name,
+                label: t(`parts.${name}`),
+                hasProblem:
+                  (name === "syllabus" && view.outlineProblems > 0) ||
+                  fieldsOf[name].some((field) => {
+                    const problem = view.problems[field];
+                    return Boolean(problem) && !(field === "price" && problem === "missing");
+                  }),
+              }))}
+            />
             {part === "listing" && <ListingPanel image={image} grades={grades} />}
             <fieldset disabled={isReadOnly} className="contents">
               {part === "content" && <ContentPanel />}
@@ -184,7 +167,7 @@ export function CourseEditor({
         )}
       </div>
       {state.sync === "conflict" && !conflictHidden && <ConflictDialog onHide={() => setConflictHidden(true)} />}
-      <LeaveGuard />
+      <LeaveGuard isStuck={view.unsaved && (Object.values(view.held).includes(true) || state.sync !== "idle")}>{t("leave.text")}</LeaveGuard>
     </EditorContext>
   );
 }
@@ -319,49 +302,6 @@ function ConflictDialog({ onHide }: { onHide: () => void }) {
     >
       <p>{t("text")}</p>
       <p>{t("keep")}</p>
-    </StaffConfirm>
-  );
-}
-
-/**
- * জমা আটকে থাকলে page ছাড়ার আগে জিজ্ঞেস করা। শুধু জমা হওয়া বাকি থাকলে না: অন্য page-এ গেলেও সেটা পেছনে শেষ হয়।
- * Tab বন্ধ বা reload `CourseSaver` ধরে।
- */
-function LeaveGuard() {
-  const t = useTranslations("CourseAdmin.leave");
-  const router = useRouter();
-  const { state, view } = useEditor();
-  const [target, setTarget] = useState<string | null>(null);
-  const isStuck =
-    view.unsaved && (Object.values(view.held).includes(true) || state.sync !== "idle");
-
-  useEffect(() => {
-    if (!isStuck) return;
-    const onClick = (event: MouseEvent) => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
-      if (!link || link.target === "_blank" || link.origin !== location.origin || link.pathname === location.pathname) return;
-      event.preventDefault();
-      event.stopPropagation();
-      setTarget(link.pathname + link.search);
-    };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
-  }, [isStuck]);
-
-  if (!target) return null;
-  return (
-    <StaffConfirm
-      title={t("title")}
-      confirmLabel={t("go")}
-      cancelLabel={t("stay")}
-      onConfirm={async () => {
-        router.push(target);
-        return null;
-      }}
-      onClose={() => setTarget(null)}
-    >
-      <p>{t("text")}</p>
     </StaffConfirm>
   );
 }

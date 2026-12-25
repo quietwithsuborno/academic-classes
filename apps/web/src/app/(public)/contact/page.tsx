@@ -1,16 +1,19 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRightIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { LoadFailed } from "@/components/common/load-failed";
 import { ContactForm } from "@/components/contact/contact-form";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { SocialIcon } from "@/components/layout/social-icon";
 import { focusRing, textLink } from "@/components/purchase/purchase-parts";
-import { openQuestionConfig, routes, siteConfig, socialLinks, whatsappUrl } from "@/config/site";
+import { openQuestionConfig, routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatDigits, formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockProfile } from "@/lib/mock-data/profile";
+import { getSiteContact } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,48 +26,61 @@ export const instant = false;
 
 const card = "rounded-[10px] border bg-card p-4 sm:p-5 lg:p-6";
 
+type Channel = {
+  key: string;
+  href: string;
+  external: boolean;
+  icon: ReactNode;
+  title: string;
+  value: string;
+  note: string | null;
+  emphasis: boolean;
+};
+
 // P-17 যোগাযোগ (spec 11 Dec; wireframe 29–38): তিনটা মাধ্যম, বার্তার form, ডানে ঠিকানা/ম্যাপ, সোশ্যাল, "আগে দেখে নিন"।
 export default async function ContactPage() {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Contact");
   const profile = (await getMockProfile())?.profile;
-  const { contact } = siteConfig;
+  const contact = await getSiteContact();
+  // Admin যা দেননি তার card বা অংশ থাকে না (G-25)
+  const { whatsapp, phone, email, address, officeHours } = contact ?? {};
+  const socialLinks = contact?.socialLinks.filter(({ icon }) => icon !== "whatsapp") ?? [];
   const hours = formatNumber(openQuestionConfig.contactReplyHours, locale);
-  const phoneText = formatDigits(contact.phoneDisplay, locale);
   const newTab = <span className="sr-only"> {t("newTab")}</span>;
 
   const channels = [
-    {
+    whatsapp && {
       key: "whatsapp",
-      href: whatsappUrl(),
+      href: whatsapp.href,
       external: true,
       icon: <SocialIcon name="whatsapp" tone="current" className="size-5" />,
       title: t("whatsapp"),
-      value: phoneText,
+      value: formatDigits(whatsapp.number, locale),
       note: t("whatsappNote"),
       emphasis: true,
     },
-    {
+    phone && {
       key: "phone",
-      href: contact.phoneHref,
+      href: phone.href,
       external: false,
       icon: <PhoneIcon aria-hidden="true" className="size-5" />,
       title: t("phone"),
-      value: phoneText,
-      note: localize(openQuestionConfig.contactOfficeHours, locale),
+      value: formatDigits(phone.number, locale),
+      note: officeHours ? localize(officeHours, locale) : null,
       emphasis: false,
     },
-    {
+    email && {
       key: "email",
-      href: `mailto:${contact.email}`,
+      href: `mailto:${email}`,
       external: false,
       icon: <MailIcon aria-hidden="true" className="size-5" />,
       title: t("email"),
-      value: contact.email,
+      value: email,
       note: t("emailNote", { hours }),
       emphasis: false,
     },
-  ];
+  ].filter((channel) => Boolean(channel)) as Channel[];
 
   return (
     <>
@@ -72,8 +88,9 @@ export default async function ContactPage() {
         <h1 className="text-[22px] font-bold lg:text-[30px]">{t("pageTitle")}</h1>
         <p className="mt-1 text-sm text-muted-foreground lg:text-[15px]">{t("subtitle")}</p>
 
+        {!contact && <LoadFailed className="mt-5" />}
         {/* ---------- তিনটা মাধ্যম ---------- */}
-        <ul aria-label={t("channelsLabel")} className="mt-5 grid gap-3 md:grid-cols-3 lg:mt-6 lg:gap-5">
+        <ul aria-label={t("channelsLabel")} className="mt-5 grid gap-3 empty:hidden md:grid-cols-3 lg:mt-6 lg:gap-5">
           {channels.map((channel) => (
             <li key={channel.key}>
               <a
@@ -98,9 +115,11 @@ export default async function ContactPage() {
                 <span className="flex min-w-0 flex-col">
                   <span className="font-bold">{channel.title}</span>
                   <span className="break-all">{channel.value}</span>
-                  <span className={cn("text-sm", channel.emphasis ? "text-primary-foreground/85" : "text-muted-foreground")}>
-                    {channel.note}
-                  </span>
+                  {channel.note && (
+                    <span className={cn("text-sm", channel.emphasis ? "text-primary-foreground/85" : "text-muted-foreground")}>
+                      {channel.note}
+                    </span>
+                  )}
                 </span>
                 {channel.external && newTab}
               </a>
@@ -145,14 +164,16 @@ export default async function ContactPage() {
                   </Link>
                 ),
               }),
-              failed: t.rich("failed", {
-                link: (chunks) => (
-                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={textLink}>
-                    {chunks}
-                    {newTab}
-                  </a>
-                ),
-              }),
+              failed: whatsapp
+                ? t.rich("failed", {
+                    link: (chunks) => (
+                      <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className={textLink}>
+                        {chunks}
+                        {newTab}
+                      </a>
+                    ),
+                  })
+                : t("failedPlain"),
               sentTitle: t("sentTitle"),
               another: t("another"),
             }}
@@ -160,71 +181,73 @@ export default async function ContactPage() {
 
           <div className="flex flex-col gap-5">
             {/* ---------- ঠিকানা আর ম্যাপ ---------- */}
-            <section aria-labelledby="contact-address" className={card}>
-              <h2 id="contact-address" className="mb-3 text-lg font-bold lg:text-xl">
-                {t("addressTitle")}
-              </h2>
-              <p className="flex items-start gap-2">
-                <MapPinIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-                {localize(contact.address, locale)}
-              </p>
-              {openQuestionConfig.mapEmbedUrl ? (
-                <iframe
-                  src={openQuestionConfig.mapEmbedUrl}
-                  title={t("mapTitle")}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="mt-3 aspect-[16/10] w-full rounded-lg border"
-                />
-              ) : (
-                // ঠিকানা আর ম্যাপ client দিলে embed বসবে (openQuestionConfig.mapEmbedUrl)
-                <div
-                  aria-hidden="true"
-                  className="mt-3 flex aspect-[16/10] w-full items-center justify-center rounded-lg border border-dashed bg-muted text-muted-foreground"
+            {address && (
+              <section aria-labelledby="contact-address" className={card}>
+                <h2 id="contact-address" className="mb-3 text-lg font-bold lg:text-xl">
+                  {t("addressTitle")}
+                </h2>
+                <p className="flex items-start gap-2">
+                  <MapPinIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+                  {localize(address, locale)}
+                </p>
+                {openQuestionConfig.mapEmbedUrl ? (
+                  <iframe
+                    src={openQuestionConfig.mapEmbedUrl}
+                    title={t("mapTitle")}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="mt-3 aspect-[16/10] w-full rounded-lg border"
+                  />
+                ) : (
+                  // ঠিকানা আর ম্যাপ client দিলে embed বসবে (openQuestionConfig.mapEmbedUrl)
+                  <div
+                    aria-hidden="true"
+                    className="mt-3 flex aspect-[16/10] w-full items-center justify-center rounded-lg border border-dashed bg-muted text-muted-foreground"
+                  >
+                    <MapPinIcon className="size-8" />
+                  </div>
+                )}
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(localize(address, locale))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(textLink, "mt-2 inline-flex min-h-11 items-center gap-1 text-sm")}
                 >
-                  <MapPinIcon className="size-8" />
-                </div>
-              )}
-              <a
-                href={openQuestionConfig.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(textLink, "mt-2 inline-flex min-h-11 items-center gap-1 text-sm")}
-              >
-                {t("mapLink")}
-                <ArrowUpRightIcon aria-hidden="true" className="size-4" />
-                {newTab}
-              </a>
-            </section>
+                  {t("mapLink")}
+                  <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                  {newTab}
+                </a>
+              </section>
+            )}
 
             {/* ---------- সোশ্যাল মিডিয়া ---------- */}
-            <section aria-labelledby="contact-social" className={card}>
-              <h2 id="contact-social" className="mb-3 text-lg font-bold lg:text-xl">
-                {t("socialTitle")}
-              </h2>
-              <ul className="flex flex-wrap gap-2">
-                {socialLinks
-                  .filter((link) => link.key !== "whatsapp")
-                  .map((link) => (
-                    <li key={link.key}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(
-                          "flex h-11 items-center gap-2 rounded-lg border bg-card px-3.5 transition-colors hover:border-primary hover:text-primary",
-                          focusRing
-                        )}
-                      >
-                        <SocialIcon name={link.key} className="size-5" />
-                        {link.label}
-                        <ArrowUpRightIcon aria-hidden="true" className="size-4" />
-                        {newTab}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </section>
+            {socialLinks.length > 0 && (
+              <section aria-labelledby="contact-social" className={card}>
+                <h2 id="contact-social" className="mb-3 text-lg font-bold lg:text-xl">
+                  {t("socialTitle")}
+                </h2>
+                <ul className="flex flex-wrap gap-2">
+                  {socialLinks.map((link) => (
+                      <li key={link.id}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(
+                            "flex h-11 items-center gap-2 rounded-lg border bg-card px-3.5 transition-colors hover:border-primary hover:text-primary",
+                            focusRing
+                          )}
+                        >
+                          <SocialIcon name={link.icon} className="size-5" />
+                          {localize(link.label, locale)}
+                          <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                          {newTab}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </section>
+            )}
 
             {/* ---------- আগে দেখে নিন ---------- */}
             <section aria-labelledby="contact-see-first" className={card}>

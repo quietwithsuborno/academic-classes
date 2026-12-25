@@ -33,7 +33,7 @@ export type ProfileFormData = {
   email: string;
   grades: ProfileGradeOption[];
   groups: ProfileGroupOption[];
-  whatsappHref: string;
+  whatsappHref: string | null;
 };
 
 export type ProfileFormLabels = {
@@ -287,15 +287,17 @@ export function ProfileForm({
                 <LockIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
                 <span>
                   {labels.guardianLocked}{" "}
-                  <a
-                    href={data.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-6 font-semibold text-primary underline focus-visible:outline-2 focus-visible:outline-primary"
-                  >
-                    {labels.whatsapp}
-                    <span className="sr-only"> {labels.newTab}</span>
-                  </a>
+                  {data.whatsappHref && (
+                    <a
+                      href={data.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-6 font-semibold text-primary underline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      {labels.whatsapp}
+                      <span className="sr-only"> {labels.newTab}</span>
+                    </a>
+                  )}
                 </span>
               </p>
             )}

@@ -85,7 +85,8 @@ export function FloatingDock({
   /** md = ৬০px (visitor), lg = ৬৪px (student, আর P-03-এর সব অবস্থা — wireframe 03/04, 06/07) */
   size: "md" | "lg";
   navLabel: string;
-  whatsapp: { href: string; label: string };
+  /** নম্বর না থাকলে null */
+  whatsapp: { href: string; label: string } | null;
 }) {
   // Server আর browser দুই জায়গায় শুরুতে লুকানো, তাই hydration mismatch নেই
   const [visible, setVisible] = useState(false);
@@ -244,27 +245,29 @@ export function FloatingDock({
         Desktop: সবসময় ডান-নিচে।
         iPhone safe area (D-133): bottom-এ inset যোগ; dock-ও সমান উঁচু হয়, তাই উপরে সরার মাপ (72/76px) একই।
       */}
-      <a
-        href={whatsapp.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={whatsapp.label}
-        className={cn(
-          "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] z-30 flex size-[58px] items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_6px_16px_rgb(0_0_0/0.30)]",
-          "transition-[translate] duration-300 ease-out motion-reduce:transition-none",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-          shown && (isLarge ? "-translate-y-[76px]" : "-translate-y-[72px]"),
-          "lg:right-[max(28px,env(safe-area-inset-right))] lg:bottom-[calc(28px+env(safe-area-inset-bottom))] lg:size-[60px] lg:translate-y-0"
-        )}
-      >
-        {/* ঢেউ (D-56): ৩ সেকেন্ড পর পর একটা সবুজ বৃত্ত বাইরে ছড়িয়ে মিলিয়ে যায়।
-            শুধু transform + opacity (globals.css-এর keyframe); reduce-motion-এ লুকানো। */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 animate-whatsapp-pulse rounded-full bg-whatsapp opacity-0 motion-reduce:hidden"
-        />
-        <SocialIcon name="whatsapp" tone="current" className="size-7" />
-      </a>
+      {whatsapp && (
+        <a
+          href={whatsapp.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={whatsapp.label}
+          className={cn(
+            "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] z-30 flex size-[58px] items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_6px_16px_rgb(0_0_0/0.30)]",
+            "transition-[translate] duration-300 ease-out motion-reduce:transition-none",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            shown && (isLarge ? "-translate-y-[76px]" : "-translate-y-[72px]"),
+            "lg:right-[max(28px,env(safe-area-inset-right))] lg:bottom-[calc(28px+env(safe-area-inset-bottom))] lg:size-[60px] lg:translate-y-0"
+          )}
+        >
+          {/* ঢেউ (D-56): ৩ সেকেন্ড পর পর একটা সবুজ বৃত্ত বাইরে ছড়িয়ে মিলিয়ে যায়।
+              শুধু transform + opacity (globals.css-এর keyframe); reduce-motion-এ লুকানো। */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 animate-whatsapp-pulse rounded-full bg-whatsapp opacity-0 motion-reduce:hidden"
+          />
+          <SocialIcon name="whatsapp" tone="current" className="size-7" />
+        </a>
+      )}
     </>
   );
 }

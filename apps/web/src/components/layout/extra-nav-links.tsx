@@ -5,7 +5,8 @@ import { routes } from "@/config/site";
 import { NavLink, navUnderlineClass } from "./nav-link";
 
 type Props = {
-  books: { href: string; label: string; externalLabel: string };
+  /** link না দেওয়া থাকলে null */
+  books: { href: string; label: string; externalLabel: string } | null;
   ebook: { href: string; label: string };
 };
 
@@ -19,18 +20,20 @@ export function ExtraNavLinks({ books, ebook }: Props) {
   return (
     <>
       {/* Client-এর অন্য website: নতুন tab-এ (hero আর spec 2.6-এর মতো) */}
-      <a
-        href={books.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={books.externalLabel}
-        className="group transition-colors hover:text-primary"
-      >
-        <span className={navUnderlineClass(false)}>
-          {books.label}
-          <span aria-hidden="true"> ↗</span>
-        </span>
-      </a>
+      {books && (
+        <a
+          href={books.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={books.externalLabel}
+          className="group transition-colors hover:text-primary"
+        >
+          <span className={navUnderlineClass(false)}>
+            {books.label}
+            <span aria-hidden="true"> ↗</span>
+          </span>
+        </a>
+      )}
       <NavLink href={ebook.href} label={ebook.label} />
     </>
   );

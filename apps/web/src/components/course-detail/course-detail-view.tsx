@@ -17,7 +17,7 @@ import type { FloatingDockAction } from "@/components/layout/floating-dock";
 import { RelatedCourses } from "@/components/course-detail/related-courses";
 import { StickyPurchaseFrame } from "@/components/course-detail/sticky-purchase-frame";
 import { VideoDialogProvider } from "@/components/video/video-dialog";
-import { courseDetailSettings, openQuestionConfig, routes, whatsappUrl } from "@/config/site";
+import { courseDetailSettings, openQuestionConfig, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { courseListHref } from "@/lib/course-filters";
 import { formatDecimal, formatNumber, formatPrice, getNumberLocale } from "@/lib/format";
@@ -28,7 +28,7 @@ import { getYouTubeId } from "@/lib/youtube";
 import { getMockAuth } from "@/lib/mock-data/auth";
 import { getMockCourseAccess } from "@/lib/mock-data/course-access";
 import { getMockMyReview } from "@/lib/mock-data/reviews";
-import { canBuy, type CoursePageData, getGrades, getMentors, getRelatedCourses, showsReviews } from "@/lib/public-site";
+import { canBuy, type CoursePageData, getGrades, getMentors, getRelatedCourses, getWhatsappHref, showsReviews } from "@/lib/public-site";
 import { hideContacts } from "@/lib/review-text";
 import { getReviewLabels, ReviewStars } from "@/components/review/review-data";
 import { ReviewManager } from "@/components/review/review-manager";
@@ -57,10 +57,11 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   // জানায় page প্রতি request-এ তৈরি হবে; সময় পড়ার আগেই ডাকতে হয় (cacheComponents, D-93, D-96)।
   await connection();
   const routine = data.getRoutine();
-  const [grades, allMentors, related] = await Promise.all([
+  const [grades, allMentors, related, whatsappHref] = await Promise.all([
     getGrades(),
     getMentors(),
     getRelatedCourses(course, courseDetailSettings.relatedCourseLimit),
+    getWhatsappHref(),
   ]);
 
   const rawLocale = await getLocale();
@@ -596,7 +597,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
           actions={dockActions}
           inCartActions={dockInCartActions}
           navLabel={tq("navLabel")}
-          whatsapp={{ href: whatsappUrl(), label: tq("whatsapp") }}
+          whatsapp={whatsappHref ? { href: whatsappHref, label: tq("whatsapp") } : null}
         />
       </CoursePurchaseProvider>
     </VideoDialogProvider>

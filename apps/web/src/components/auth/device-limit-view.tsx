@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { Dialog } from "radix-ui";
 import { InfoIcon, LaptopIcon, LoaderCircleIcon, SmartphoneIcon } from "lucide-react";
-import { whatsappUrl } from "@/config/site";
 import { SocialIcon } from "@/components/layout/social-icon";
 import type { DeviceKind, DeviceLimitPrompt } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -26,11 +25,13 @@ const deviceIcons: Record<DeviceKind, typeof SmartphoneIcon> = {
 // বাকির লাইনের লেখা বদলায়। নিচে সবসময় WhatsApp (D-130: brand pink)। × আছে login popup-এর নিজের।
 export function DeviceLimitView({
   labels,
+  whatsappHref,
   prompt,
   pendingDeviceId,
   onLogoutDevice,
 }: {
   labels: DeviceLimitLabels;
+  whatsappHref: string | null;
   prompt: DeviceLimitPrompt;
   /** যে device-এর "লগআউট করো" চাপা হয়েছে (চলার সময় spinner, বাকি button বন্ধ) */
   pendingDeviceId: string | null;
@@ -105,17 +106,19 @@ export function DeviceLimitView({
         })}
       </ul>
 
-      <div className="flex flex-col gap-2 border-t pt-3.5">
-        <a
-          href={whatsappUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-[50px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-primary/90"
-        >
-          <SocialIcon name="whatsapp" tone="current" className="size-[22px]" />
-          {labels.whatsapp}
-        </a>
-      </div>
+      {whatsappHref && (
+        <div className="flex flex-col gap-2 border-t pt-3.5">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-[50px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-primary/90"
+          >
+            <SocialIcon name="whatsapp" tone="current" className="size-[22px]" />
+            {labels.whatsapp}
+          </a>
+        </div>
+      )}
     </>
   );
 }

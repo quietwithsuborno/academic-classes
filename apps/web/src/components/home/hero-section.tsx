@@ -2,10 +2,10 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BookOpenIcon, FileTextIcon, PlayIcon } from "lucide-react";
-import { routes, siteConfig } from "@/config/site";
+import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
-import { getBanners, getHero } from "@/lib/public-site";
+import { getBanners, getHero, getSiteContact } from "@/lib/public-site";
 import { cn } from "@/lib/utils";
 import { BannerSlider } from "./banner-slider";
 
@@ -21,7 +21,8 @@ export async function HeroSection() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Hero");
-  const [banners, content] = await Promise.all([getBanners("home", locale), getHero()]);
+  const [banners, content, contact] = await Promise.all([getBanners("home", locale), getHero(), getSiteContact()]);
+  const booksHref = contact?.booksHref;
 
   const eyebrow = content.eyebrow ? localize(content.eyebrow, locale) : null;
   const subtitle = content.subtitle ? localize(content.subtitle, locale) : null;
@@ -84,20 +85,23 @@ export async function HeroSection() {
               <PlayIcon aria-hidden="true" className="size-5 fill-current" />
               {t("browseCourses")}
             </Link>
-            <a
-              href={siteConfig.externalLinks.booksAndStationery}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("booksExternalLabel")}
-              className={cn(floatingBase, quickLinkClass)}
-            >
-              <BookOpenIcon aria-hidden="true" className={iconClass} />
-              <span className="lg:whitespace-nowrap">
-                {t("booksAndStationery")}
-                <span aria-hidden="true"> ↗</span>
-              </span>
-            </a>
-            <Link href={routes.ebooks} className={cn(floatingBase, quickLinkClass)}>
+            {booksHref && (
+              <a
+                href={booksHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t("booksExternalLabel")}
+                className={cn(floatingBase, quickLinkClass)}
+              >
+                <BookOpenIcon aria-hidden="true" className={iconClass} />
+                <span className="lg:whitespace-nowrap">
+                  {t("booksAndStationery")}
+                  <span aria-hidden="true"> ↗</span>
+                </span>
+              </a>
+            )}
+            {/* বইয়ের link না থাকলে ই-বুক পুরো জায়গা নেয় */}
+            <Link href={routes.ebooks} className={cn(floatingBase, quickLinkClass, !booksHref && "col-span-2 lg:col-span-2")}>
               <FileTextIcon aria-hidden="true" className={iconClass} />
               <span className="lg:whitespace-nowrap">{t("ebook")}</span>
             </Link>

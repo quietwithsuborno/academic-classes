@@ -6,7 +6,7 @@ import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import type { NotificationRow } from "@/components/notifications/notification-rows";
-import { routes, siteConfig } from "@/config/site";
+import { routes } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import type { AuthUser } from "@/lib/types";
@@ -18,11 +18,13 @@ import type { AuthUser } from "@/lib/types";
 export async function PortalTopbar({
   user,
   locale,
+  booksHref,
   unreadCount,
   bellRows,
 }: {
   user: AuthUser;
   locale: Locale;
+  booksHref: string | null;
   unreadCount: number;
   /** ঘণ্টার ছোট তালিকা (desktop hover, D-13) */
   bellRows: NotificationRow[];
@@ -72,11 +74,7 @@ export async function PortalTopbar({
         <Logo className="shrink-0" />
         <nav aria-label={t("otherLinks")} className="ml-3 flex items-center gap-6 text-base font-medium">
           <ExtraNavLinks
-            books={{
-              href: siteConfig.externalLinks.booksAndStationery,
-              label: thero("booksAndStationery"),
-              externalLabel: thero("booksExternalLabel"),
-            }}
+            books={booksHref ? { href: booksHref, label: thero("booksAndStationery"), externalLabel: thero("booksExternalLabel") } : null}
             ebook={{ href: routes.ebooks, label: thero("ebook") }}
           />
         </nav>

@@ -5,6 +5,7 @@ import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { getSession, usesApi } from "@/lib/api/session";
 import { formatNumber } from "@/lib/format";
+import { getWhatsappHref } from "@/lib/public-site";
 import { LoginDialogProvider } from "./login-dialog";
 import type { LoginMessageKind } from "./login-message";
 
@@ -23,13 +24,14 @@ export async function LoginDialogRoot({ children }: { children: ReactNode }) {
   const td = await getTranslations("DeviceLimit");
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-  const session = await getSession();
+  const [session, whatsappHref] = await Promise.all([getSession(), getWhatsappHref()]);
   const endReason = session?.endReason;
   const message = (kind: LoginMessageKind) => ({ title: t(`messages.${kind}.title`), text: t(`messages.${kind}.text`) });
 
   return (
     <LoginDialogProvider
       usesApi={usesApi()}
+      whatsappHref={whatsappHref}
       isLoggedIn={Boolean(session?.user)}
       endMessage={(endReason && endMessages[endReason]) || null}
       labels={{

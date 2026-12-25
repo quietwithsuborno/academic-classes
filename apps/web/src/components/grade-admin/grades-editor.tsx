@@ -1,24 +1,21 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { GraduationCapIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
+import { focusRing } from "@/components/common/buttons";
 import { EmptyNote } from "@/components/common/empty-state";
 import { GradeCardFace, gradeCardFrame } from "@/components/home/grade-card";
 import { QbTick } from "@/components/qb-papers/qb-paper-fields";
-import { showQbToast } from "@/components/question-bank/qb-toast";
+import { DraftButtons, DraftSync, useDraft } from "@/components/staff/draft-status";
 import { ImageBox } from "@/components/staff/image-box";
 import { StaffCard } from "@/components/staff/staff-card";
-import { StaffConfirm } from "@/components/staff/staff-confirm";
 import { StaffTextField } from "@/components/staff/staff-field";
-import { SyncStatus } from "@/components/staff/sync-status";
 import { useImageUpload } from "@/components/staff/use-image-upload";
 import type { Locale } from "@/i18n/config";
 import type { QbClass, StaffGrade, SubjectUsage } from "@/lib/api/staff-types";
 import { tooLong } from "@/lib/course-editor/text";
-import type { DraftResult } from "@/lib/draft-saver";
 import { localize } from "@/lib/localized";
 import { cn } from "@/lib/utils";
 import { finishGrade, gradeLimits, type GradeSaver, gradeSaver } from "./grade-saver";
@@ -28,7 +25,6 @@ import { SubjectsCard } from "./subjects-card";
 
 type Item = { id: string; qbClassId: string; saver: GradeSaver };
 const itemOf = (grade: StaffGrade): Item => ({ id: grade.id, qbClassId: grade.qbClassId, saver: gradeSaver(grade) });
-const useDraft = (saver: GradeSaver) => useSyncExternalStore(saver.subscribe, saver.getState, saver.getState);
 
 export type GradesEditorProps = {
   grades: StaffGrade[];
@@ -125,133 +121,63 @@ function GradeButton({ saver, pressed, onClick }: { saver: GradeSaver; pressed: 
 function GradeFields({ id, saver }: { id: string; saver: GradeSaver }) {
   const t = useTranslations("GradeAdmin");
   const tc = useTranslations("CourseAdmin");
-  const ta = useTranslations("Admin");
   const locale = useLocale() as Locale;
-  const state = useDraft(saver);
-  const { form, sync, sending, waiting } = state;
+  const { form } = useDraft(saver);
   const { name, description } = form;
-  const [asking, setAsking] = useState<"drop" | "conflict" | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
   const image = useImageUpload({
     purpose: "gradeIcon",
     currentId: () => saver.getState().form.icon?.id ?? null,
     setImage: (icon) => saver.edit({ icon }),
   });
-  const isUnsaved = saver.isUnsaved();
   const isNameLong = tooLong(name, gradeLimits.name);
   const isDescriptionLong = tooLong(description, gradeLimits.description);
   const isHeld = isNameLong || isDescriptionLong;
-  const explain = (result: DraftResult) => (result === "done" ? null : t(`results.${result}`));
-
-  const apply = () => {
-    if (isHeld) return setError(tc("applyFirst"));
-    if (!name.bn.trim() || !description.bn.trim()) return setError(t("applyNeeds"));
-    setError(null);
-    startTransition(async () => {
-      const result = await finishGrade(saver, id, "apply");
-      if (result === "done") showQbToast(tc("done.apply"));
-      setError(explain(result));
-    });
-  };
+  const isReady = name.bn.trim() !== "" && description.bn.trim() !== "";
+  const problem = isHeld ? tc("applyFirst") : isReady ? null : t("applyNeeds");
   const nameError = isNameLong ? tc("problems.tooLong") : name.bn.trim() ? null : tc("problems.title");
   const descriptionError = isDescriptionLong ? tc("problems.tooLong") : description.bn.trim() ? null : tc("problems.missing");
 
   return (
-    <>
-      <StaffCard title={t("fields")}>
-        <SyncStatus
-          sync={sync}
-          isSending={sending}
-          isSaving={sending || (isUnsaved && !isHeld)}
-          isHeld={isHeld}
-          isWaiting={waiting}
-          onRetry={() => void saver.save()}
-          onOpenConflict={() => setAsking("conflict")}
+    <StaffCard title={t("fields")}>
+      <DraftSync saver={saver} isHeld={isHeld} />
+      <div className="grid gap-3.5 md:grid-cols-2">
+        <StaffTextField label={t("nameBn")} value={name.bn} onChange={(bn) => saver.edit({ name: { ...name, bn } })} error={nameError} lang="bn" />
+        <StaffTextField label={t("nameEn")} value={name.en} onChange={(en) => saver.edit({ name: { ...name, en } })} lang="en" />
+        <StaffTextField
+          label={t("description")}
+          value={description.bn}
+          onChange={(bn) => saver.edit({ description: { ...description, bn } })}
+          hint={t("descriptionHint")}
+          error={descriptionError}
+          lang="bn"
         />
-        <div className="grid gap-3.5 md:grid-cols-2">
-          <StaffTextField label={t("nameBn")} value={name.bn} onChange={(bn) => saver.edit({ name: { ...name, bn } })} error={nameError} lang="bn" />
-          <StaffTextField label={t("nameEn")} value={name.en} onChange={(en) => saver.edit({ name: { ...name, en } })} lang="en" />
-          <StaffTextField
-            label={t("description")}
-            value={description.bn}
-            onChange={(bn) => saver.edit({ description: { ...description, bn } })}
-            hint={t("descriptionHint")}
-            error={descriptionError}
-            lang="bn"
+        <StaffTextField
+          label={t("descriptionEn")}
+          value={description.en}
+          onChange={(en) => saver.edit({ description: { ...description, en } })}
+          lang="en"
+        />
+      </div>
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+        <InstitutionSelect value={form.institution} onChange={(institution) => saver.edit({ institution })} />
+        <QbTick checked={form.hasGroups} onChange={(hasGroups) => saver.edit({ hasGroups })}>
+          {t("hasGroups")}
+        </QbTick>
+        <QbTick checked={!form.isHidden} onChange={(on) => saver.edit({ isHidden: !on })}>
+          {t("show")}
+        </QbTick>
+      </div>
+      <p className="text-sm text-muted-foreground">{t("showHint")}</p>
+      <ImageBox image={image} url={form.icon?.url ?? null} title={t("icon")} hint={t("iconHint")} square />
+      <div className="flex flex-col gap-2">
+        <h3 className="text-sm font-semibold">{t("preview")}</h3>
+        <div className={cn(gradeCardFrame, "max-w-[420px] border-input")}>
+          <GradeCardFace
+            grade={{ name: localize(name, locale), description: localize(description, locale), iconUrl: form.icon?.url ?? null }}
           />
-          <StaffTextField
-            label={t("descriptionEn")}
-            value={description.en}
-            onChange={(en) => saver.edit({ description: { ...description, en } })}
-            lang="en"
-          />
         </div>
-        <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
-          <InstitutionSelect value={form.institution} onChange={(institution) => saver.edit({ institution })} />
-          <QbTick checked={form.hasGroups} onChange={(hasGroups) => saver.edit({ hasGroups })}>
-            {t("hasGroups")}
-          </QbTick>
-          <QbTick checked={!form.isHidden} onChange={(on) => saver.edit({ isHidden: !on })}>
-            {t("show")}
-          </QbTick>
-        </div>
-        <p className="text-sm text-muted-foreground">{t("showHint")}</p>
-        <ImageBox image={image} url={form.icon?.url ?? null} title={t("icon")} hint={t("iconHint")} square />
-        <div className="flex flex-col gap-2">
-          <h3 className="text-sm font-semibold">{t("preview")}</h3>
-          <div className={cn(gradeCardFrame, "max-w-[420px] border-input")}>
-            <GradeCardFace
-              grade={{ name: localize(name, locale), description: localize(description, locale), iconUrl: form.icon?.url ?? null }}
-            />
-          </div>
-        </div>
-        {(waiting || isUnsaved) && (
-          <div className="flex flex-wrap items-center gap-2.5 border-t pt-4">
-            <button type="button" disabled={isPending} onClick={() => setAsking("drop")} className={outlineButton}>
-              {tc("drop")}
-            </button>
-            <button type="button" disabled={isPending} onClick={apply} className={filledButton}>
-              {tc("apply")}
-            </button>
-            {error && (
-              <p role="alert" className="w-full text-[15px] font-medium text-destructive">
-                {error}
-              </p>
-            )}
-          </div>
-        )}
-      </StaffCard>
-      {asking === "drop" && (
-        <StaffConfirm
-          title={tc("dropAsk")}
-          confirmLabel={tc("drop")}
-          cancelLabel={ta("cancel")}
-          onConfirm={async () => {
-            const result = await finishGrade(saver, id, "reset");
-            if (result === "done") {
-              setError(null);
-              showQbToast(tc("done.drop"));
-            }
-            return explain(result);
-          }}
-          onClose={() => setAsking(null)}
-        >
-          <p>{tc("dropText")}</p>
-        </StaffConfirm>
-      )}
-      {asking === "conflict" && (
-        <StaffConfirm
-          title={tc("conflict.title")}
-          confirmLabel={tc("conflict.open")}
-          cancelLabel={tc("conflict.back")}
-          onConfirm={async () => ((await saver.openNewest()) ? null : tc("conflict.failed"))}
-          onClose={() => setAsking(null)}
-        >
-          <p>{t("conflictText")}</p>
-          <p>{tc("conflict.keep")}</p>
-        </StaffConfirm>
-      )}
-    </>
+      </div>
+      <DraftButtons saver={saver} problem={problem} finish={(what) => finishGrade(saver, id, what)} className="border-t pt-4" />
+    </StaffCard>
   );
 }

@@ -4,13 +4,14 @@ import { ArchiveXIcon, DownloadIcon } from "lucide-react";
 import { focusRing } from "@/components/purchase/purchase-parts";
 import { FocusHeader } from "@/components/common/focus-header";
 import { outlineButtonLg } from "@/components/common/buttons";
-import { openQuestionConfig, routes, whatsappUrl } from "@/config/site";
+import { openQuestionConfig, routes } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockPageSettings } from "@/lib/mock-data/pages";
 import { formatDayMonth } from "@/lib/schedule-format";
+import { getWhatsappHref } from "@/lib/public-site";
 import type { MarkedScript } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ScriptView, type ScriptViewData } from "./script-view";
@@ -25,6 +26,7 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
   const t = await getTranslations("Script");
   const n = (value: number) => formatNumber(value, locale);
   const mockPages = await getMockPageSettings();
+  const whatsappHref = await getWhatsappHref();
 
   const course = getMockCourses().find((item) => item.slug === script.courseSlug);
   const courseName = course ? localize(course.title, locale) : "";
@@ -135,9 +137,9 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
           }
         : null,
     whatsapp:
-      script.status === "reviewed"
+      script.status === "reviewed" && whatsappHref
         ? {
-            href: `${whatsappUrl()}?text=${encodeURIComponent(t("whatsappText", { title }))}`,
+            href: `${whatsappHref}?text=${encodeURIComponent(t("whatsappText", { title }))}`,
             label: t("askWhatsapp"),
           }
         : null,

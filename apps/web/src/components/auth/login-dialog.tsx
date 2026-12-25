@@ -68,6 +68,7 @@ export function useLoginDialog() {
 // লেখার ঘর নেই বলে বাইরে চাপলে সবসময় বন্ধ), focus ভেতরে আটকে থাকে, পেছনের page scroll হয় না।
 export function LoginDialogProvider({
   usesApi,
+  whatsappHref,
   isLoggedIn,
   endMessage,
   labels,
@@ -75,6 +76,8 @@ export function LoginDialogProvider({
 }: {
   /** false = mock login */
   usesApi: boolean;
+  /** সাহায্যের link; নম্বর না থাকলে null */
+  whatsappHref: string | null;
   /** API-তে login করা (mock-এ সবসময় false) */
   isLoggedIn: boolean;
   /** এই browser-এর login নিজে থেকে শেষ হয়ে থাকলে তার বার্তা (F-6) */
@@ -303,12 +306,13 @@ export function LoginDialogProvider({
                   // বাকির সংখ্যা বদলালে (server আটকালে) নতুন করে বসে, focus আবার শিরোনামে
                   key={view.prompt.changesLeft}
                   labels={labels.deviceLimit}
+                  whatsappHref={whatsappHref}
                   prompt={view.prompt}
                   pendingDeviceId={pendingDeviceId}
                   onLogoutDevice={logoutDevice}
                 />
               ) : view.kind === "message" ? (
-                <LoginMessage kind={view.message} labels={labels.messages} renderGoogleButton={googleButton} />
+                <LoginMessage kind={view.message} labels={labels.messages} whatsappHref={whatsappHref} renderGoogleButton={googleButton} />
               ) : (
                 <>
                   <div className="flex flex-col items-center gap-2 text-center">

@@ -7,13 +7,14 @@ import type {
   FaqItem,
   Grade,
   HeroContent,
+  LocalizedText,
   Mentor,
   PolicyDocument,
   PolicyKey,
   Stat,
 } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
-import { routes } from "@/config/site";
+import { openQuestionConfig, routes, siteConfig, type SocialKey, whatsappUrl } from "@/config/site";
 import { localize } from "@/lib/localized";
 import { loadPublic, type Loaded } from "./api/public";
 import type { paths } from "./api/schema";
@@ -266,6 +267,67 @@ export async function getStats(): Promise<Stat[]> {
   ];
   return stats.filter(({ value }) => value > 0);
 }
+
+// ---------- যোগাযোগ আর বাইরের link ----------
+
+export type SiteContact = {
+  whatsapp: { number: string; href: string } | null;
+  phone: { number: string; href: string } | null;
+  email: string | null;
+  address: LocalizedText | null;
+  officeHours: LocalizedText | null;
+  tradeLicenseNumber: string | null;
+  /** সব নতুন tab-এ খোলে */
+  socialLinks: { id: string; icon: SocialKey; label: LocalizedText; href: string }[];
+  /** বই ও স্টেশনারির আলাদা website */
+  booksHref: string | null;
+};
+
+const social = {
+  facebookPage: { icon: "facebook", label: { bn: "Facebook" } },
+  facebookGroup: { icon: "facebook", label: { bn: "Facebook গ্রুপ", en: "Facebook group" } },
+  youtube: { icon: "youtube", label: { bn: "YouTube" } },
+  whatsapp: { icon: "whatsapp", label: { bn: "WhatsApp" } },
+} as const satisfies Record<string, Pick<SiteContact["socialLinks"][number], "icon" | "label">>;
+
+const toSocialLinks = (hrefs: Record<keyof typeof social, string | null | undefined>): SiteContact["socialLinks"] =>
+  (Object.keys(social) as (keyof typeof social)[]).flatMap((id) => {
+    const href = hrefs[id];
+    return href ? [{ id, ...social[id], href }] : [];
+  });
+
+/** Admin যা দেননি তা null, আর সাইটে দেখানো হয় না। পুরোটা null: API থেকে আনা যায়নি। */
+export async function getSiteContact(): Promise<SiteContact | null> {
+  if (!usesApi()) {
+    const { contact, externalLinks } = siteConfig;
+    const whatsapp = { number: contact.phoneDisplay, href: whatsappUrl() };
+    return {
+      whatsapp,
+      phone: { number: contact.phoneDisplay, href: contact.phoneHref },
+      email: contact.email,
+      address: contact.address,
+      officeHours: openQuestionConfig.contactOfficeHours,
+      tradeLicenseNumber: contact.tradeLicenseNumber,
+      socialLinks: toSocialLinks({ facebookPage: "#", facebookGroup: null, youtube: "#", whatsapp: whatsapp.href }),
+      booksHref: externalLinks.booksAndStationery,
+    };
+  }
+  const site = dataOf(await loadPublic("/api/v1/site"));
+  if (!site) return null;
+  const { whatsapp, phone, ...contact } = site.contact;
+  // API-তে "01712345678"; wa.me দেশের code চায়
+  const whatsappHref = whatsapp && whatsappUrl(`88${whatsapp}`);
+  return {
+    ...contact,
+    whatsapp: whatsapp && whatsappHref ? { number: whatsapp, href: whatsappHref } : null,
+    phone: phone ? { number: phone, href: `tel:${phone}` } : null,
+    socialLinks: toSocialLinks({ ...site.socialLinks, whatsapp: whatsappHref }),
+    booksHref: site.externalLinks.booksAndStationery,
+  };
+}
+
+/** শুধু WhatsApp-এর link; নম্বর না থাকলে null, তখন button-টাই থাকে না */
+export const getWhatsappHref = async () => (await getSiteContact())?.whatsapp?.href ?? null;
 
 // ---------- নীতিমালা ----------
 

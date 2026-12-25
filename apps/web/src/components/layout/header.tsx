@@ -4,10 +4,11 @@ import { LayoutDashboardIcon, ShoppingCartIcon } from "lucide-react";
 import { AccountMenu } from "@/components/auth/account-menu";
 import { LoginButton } from "@/components/auth/login-dialog";
 import { Button } from "@/components/ui/button";
-import { mainNav, routes, siteConfig } from "@/config/site";
+import { mainNav, routes } from "@/config/site";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { getMockAuth, getMockCartCount } from "@/lib/mock-data/auth";
+import { getSiteContact } from "@/lib/public-site";
 import { CartNavLink } from "./cart-nav-link";
 import { LanguageToggle } from "./language-toggle";
 import { Logo } from "./logo";
@@ -50,6 +51,8 @@ export async function Header() {
       }}
     />
   ) : null;
+
+  const booksHref = (await getSiteContact())?.booksHref;
 
   const navItems = mainNav.map((item) => ({
     href: item.href,
@@ -138,11 +141,7 @@ export async function Header() {
           ))}
           {/* Home ছাড়া সব page-এ: বই ও স্টেশনারি ↗, ই-বুক (L-B13, D-72) */}
           <ExtraNavLinks
-            books={{
-              href: siteConfig.externalLinks.booksAndStationery,
-              label: th("booksAndStationery"),
-              externalLabel: th("booksExternalLabel"),
-            }}
+            books={booksHref ? { href: booksHref, label: th("booksAndStationery"), externalLabel: th("booksExternalLabel") } : null}
             ebook={{ href: routes.ebooks, label: th("ebook") }}
           />
         </nav>

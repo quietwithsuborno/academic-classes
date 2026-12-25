@@ -1469,6 +1469,7 @@
     "resend": "Send again",
     "privacy": "Your details are kept only to reply to you. <link>Privacy Policy</link>",
     "failed": "Couldn't send. Your message is still here. Try again or <link>tell us on WhatsApp</link>.",
+    "failedPlain": "It was not sent. Your text is still here; please try again.",
     "sentTitle": "We got your message",
     "sentText": "We will contact you at {mobile} within {hours} hours.",
     "another": "Write another message",
@@ -3630,11 +3631,39 @@
     "openMenu": "Open the admin menu",
     "nav": {
       "courses": "Courses",
-      "questionBank": "Question Bank",
-      "grades": "Classes and subjects"
+      "grades": "Classes and subjects",
+      "mentors": "Mentors",
+      "site": "Site text",
+      "questionBank": "Question Bank"
     },
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "inEnglish": "{label} (English)",
+    "conflictText": "This changed after you opened the page, so the last thing you wrote was not saved.",
+    "leaveText": "If you leave without correcting the fields in red, the last thing you wrote is lost.",
+    "results": {
+      "unsaved": "Some text is not saved yet, so this was not done. See the message above.",
+      "conflict": "Someone else changed this meanwhile, so it was not done.",
+      "offline": "No internet, so this was not done. Please try again shortly.",
+      "loggedOut": "You are logged out. Log in on a new tab and try again.",
+      "inUse": "This Teacher account belongs to another mentor. Choose a different one.",
+      "failed": "This was not done. Please try again shortly."
+    },
+    "problems": {
+      "missing": "This is still missing.",
+      "bangla": "The Bangla text is needed next to the English.",
+      "highlight": "These words must be in the big title exactly like this, in English too.",
+      "photo": "Without a photo this cannot be on the site. Add one, or untick \"Show on the site\".",
+      "sections": "It needs at least one part to be on the site.",
+      "tooLong": "This is too long. Make it shorter.",
+      "tooMany": "These are too many lines. Remove a few.",
+      "link": "This is not a proper link. For example facebook.com/your-page",
+      "video": "This is not a link to a YouTube video.",
+      "year": "Use a year from 1950 to this year.",
+      "whatsapp": "Use a mobile number of Bangladesh, such as 01712345678",
+      "phone": "Use numbers only.",
+      "email": "This email address is not right."
+    }
   },
   "CourseAdmin": {
     "title": "Courses",
@@ -4108,14 +4137,6 @@
     "iconHint": "It is cropped to a square and made smaller for you. Without one, a plain icon is shown.",
     "preview": "How it looks on the site",
     "applyNeeds": "The site needs a name and a short description.",
-    "conflictText": "The class changed after you opened the page, so the last thing you wrote was not saved.",
-    "results": {
-      "unsaved": "Some text is not saved yet, so this was not done. See the message above.",
-      "conflict": "Someone else changed the class meanwhile, so this was not done.",
-      "offline": "No internet, so this was not done. Please try again shortly.",
-      "loggedOut": "You are logged out. Log in on a new tab and try again.",
-      "failed": "This was not done. Please try again shortly."
-    },
     "new": {
       "title": "New class",
       "slug": "Keyword",
@@ -4157,6 +4178,405 @@
         "offline": "No internet, so it was not saved. Please try again shortly.",
         "loggedOut": "You are logged out. Log in on a new tab and try again.",
         "failed": "It was not saved. Please try again."
+      }
+    }
+  },
+  "MentorAdmin": {
+    "title": "Mentors",
+    "orderHint": "The site shows them in this order.",
+    "list": "List of mentors",
+    "empty": "No mentors yet. Start with \"New mentor\".",
+    "noName": "(No name)",
+    "back": "List of mentors",
+    "colName": "Name",
+    "colSubject": "Subject",
+    "colSite": "On the site",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "handle": "Move {name}: drag, or press ↑ ↓",
+    "moved": "Now number {place, number} of {total, number}",
+    "orderFailed": "The order was not saved. Please try again.",
+    "seeOnSite": "See it on the site",
+    "newTab": "(opens in a new tab)",
+    "about": "About",
+    "photo": "Photo",
+    "photoHint": "It is cropped to a square for you. Without a photo a mentor cannot be on the site.",
+    "name": "Name",
+    "university": "University",
+    "subject": "Subject",
+    "since": "Teaching since (year)",
+    "sinceHint": "The site shows \"8 years\", and adds one every year.",
+    "bio": "Introduction",
+    "video": "Introduction video",
+    "videoPlaceholder": "YouTube link",
+    "videoHint": "Without it that part is not there.",
+    "facebook": "Facebook",
+    "youtube": "YouTube channel",
+    "linkHint": "Without it the icon is not there.",
+    "background": "Education and experience",
+    "education": "Education",
+    "experience": "Experience",
+    "linesHint": "One per line. Remove a line to delete it.",
+    "linesEnHint": "Put each translation on the same line as the Bangla.",
+    "onSite": "On the site",
+    "account": "Teacher account (optional)",
+    "noAccount": "No account",
+    "oldAccount": "The account from before (no longer a Teacher)",
+    "accountHint": "An account only tells who this is. Permission to work on a course is separate, on the page of that course.",
+    "accountsFailed": "The Teacher accounts could not be loaded, so this cannot be changed now.",
+    "show": "Show on the site",
+    "new": {
+      "title": "New mentor",
+      "hint": "Starts hidden. The photo and the rest come on the next page.",
+      "slug": "Keyword",
+      "slugHint": "Made from the name. It goes in links and cannot be changed later.",
+      "slugError": "Use small English letters, numbers and - between them. For example rahim-uddin",
+      "slugTaken": "Another mentor has this keyword.",
+      "create": "Create",
+      "failed": "The mentor was not created. Please try again.",
+      "offline": "No internet. Your text is still here; please try again shortly."
+    },
+    "subjects": {
+      "title": "Subjects of mentors",
+      "hint": "The page of mentors offers its subjects in this order. One that a mentor has cannot be deleted.",
+      "none": "No subjects yet.",
+      "count": "{count, plural, =0 {no mentors} one {# mentor} other {# mentors}}",
+      "handle": "Move {name}: drag, or press ↑ ↓",
+      "remove": "Delete {name}",
+      "removed": "The subject was deleted.",
+      "removeAsk": "Delete \"{name}\"?",
+      "removeText": "No mentor has it, so nothing changes on the site.",
+      "removeConfirm": "Delete",
+      "choose": "Choose a subject",
+      "new": "+ New subject",
+      "newName": "Name of the new subject",
+      "newNameEn": "Name of the new subject (English)",
+      "newHint": "The name cannot be changed later, so please check it.",
+      "add": "Add the subject",
+      "problems": {
+        "missing": "The Bangla name is needed.",
+        "tooLong": "Keep the name within 60 characters.",
+        "inUse": "A mentor got this subject meanwhile, so it was not deleted.",
+        "offline": "No internet, so it was not saved. Please try again shortly.",
+        "loggedOut": "You are logged out. Log in on a new tab and try again.",
+        "failed": "It was not saved. Please try again.",
+        "exists": "This subject is already there."
+      }
+    }
+  },
+  "SiteAdmin": {
+    "title": "Site text",
+    "parts": "Parts of the site text",
+    "tabs": {
+      "home": "Home",
+      "faqs": "Common questions",
+      "policies": "Policies",
+      "contact": "Contact and links",
+      "display": "What to show"
+    },
+    "home": {
+      "banners": "Banners",
+      "bannersHint": "The banner of a course gets its link and description by itself, and goes away when the course closes.",
+      "place": "Where",
+      "places": {
+        "home": "Home page",
+        "courseList": "List of courses"
+      },
+      "none": "No banners here.",
+      "add": "Add a banner",
+      "edit": "Change",
+      "editBanner": "Change {name}",
+      "remove": "Remove {name}",
+      "removed": "The banner was removed.",
+      "handle": "Move {name}: drag, or press ↑ ↓",
+      "moved": "Now number {place, number} of {total, number}",
+      "state": {
+        "shown": "Will show",
+        "hidden": "Hidden",
+        "over": "Over",
+        "noCourse": "Course not on the site"
+      },
+      "until": "Until {date}",
+      "over": "Went away after {date}",
+      "withCourse": "Goes away by itself when the course closes",
+      "lostCourse": "This course is not on the site now, so neither is the banner",
+      "unknownCourse": "A course",
+      "noWords": "Description missing",
+      "dialogNew": "New banner",
+      "dialogEdit": "Change the banner",
+      "image": "Image",
+      "imageHint": "Use a wide image. It is made smaller for you.",
+      "imageNeeded": "Add an image first.",
+      "course": "Which course",
+      "otherLink": "Another link",
+      "courseHint": "The link and description come by themselves. Choose \"Another link\" for anything but a course.",
+      "coursesFailed": "The courses could not be loaded. Please open the page again.",
+      "href": "Link (optional)",
+      "hrefHint": "/courses for a page of this site, or the whole link of another site.",
+      "alt": "Description of the image",
+      "altHint": "It is read out to people who cannot see the image.",
+      "lastDay": "Until when (optional)",
+      "lastDayHint": "It goes away by itself after that day.",
+      "show": "Show on the site",
+      "done": "Done",
+      "sameImage": "Another banner has this image. Use a different one.",
+      "start": "Opening text",
+      "startHint": "With every field empty the site uses its own text.",
+      "eyebrow": "Small text above",
+      "heroTitle": "Big title",
+      "highlight": "The part in colour",
+      "highlightHint": "Write the words exactly as they are in the title.",
+      "subtitle": "Text below"
+    },
+    "faqs": {
+      "hint": "Shown in this order in the \"Frequently asked questions\" part of the home page. Clear both question and answer to remove one.",
+      "half": "Write both the question and the answer in Bangla."
+    },
+    "policies": {
+      "which": "Which policy",
+      "names": {
+        "privacy": "Privacy policy",
+        "refund": "Refund and return policy",
+        "terms": "Terms and conditions"
+      },
+      "show": "Show on the site",
+      "showHint": "Otherwise its page says \"Coming soon\".",
+      "summary": "In short",
+      "linesHint": "One thing per line.",
+      "linesEnHint": "Put each translation on the same line as the Bangla.",
+      "section": "Part {number}",
+      "remove": "Remove part {number}",
+      "removed": "The part was removed.",
+      "sectionTitle": "Title",
+      "text": "Text",
+      "link": "Line {line} ends with a link to \"{name}\".",
+      "add": "Add a part",
+      "record": "When you put this on the site, the whole earlier text is kept on record too."
+    },
+    "contact": {
+      "title": "Contact",
+      "whatsapp": "WhatsApp number",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "officeHours": "Office hours",
+      "tradeLicenseNumber": "Trade licence number",
+      "links": "Links",
+      "emptyHint": "The site does not show what you leave empty.",
+      "facebookPage": "Facebook page",
+      "facebookGroup": "Facebook group",
+      "youtube": "YouTube",
+      "booksAndStationery": "Books and stationery"
+    },
+    "display": {
+      "pageList": "List of pages",
+      "everyone": "What everyone sees",
+      "can": "Can be switched off",
+      "always": "Always there",
+      "auto": "Hides by itself when empty",
+      "courseNote": "To make one course different, use \"Basics\" of that course.",
+      "pages": {
+        "everyPage": {
+          "title": "Top and bottom of every page",
+          "flags": {
+            "showMentorsLink": "Mentors in the menu",
+            "showBooksLink": "Books and stationery",
+            "showEbooksLink": "E-books",
+            "showWhatsappButton": "Floating WhatsApp button",
+            "showBottomBar": "The three buttons at the bottom of a phone",
+            "showFooterIntro": "Short introduction in the footer",
+            "showLanguageSwitch": "Language switch (বাংলা | EN)",
+            "showThemeSwitch": "Dark mode"
+          },
+          "always": [
+            {
+              "name": "Logo, courses, login, cart",
+              "why": "Without these nobody can reach or buy a course."
+            },
+            {
+              "name": "Phone, email, address",
+              "why": "To reach you when something goes wrong after buying; e-commerce guidelines."
+            },
+            {
+              "name": "Trade licence number",
+              "why": "E-commerce guidelines."
+            },
+            {
+              "name": "Links to privacy, refunds and terms",
+              "why": "People must know these before they give money or data."
+            }
+          ],
+          "auto": [
+            "Social media icons: not there without a link."
+          ]
+        },
+        "home": {
+          "title": "Home",
+          "flags": {
+            "showBanners": "Banners",
+            "showHeroTexts": "Text above and below the title",
+            "showGradeDescriptions": "Short description under a class",
+            "showStudentCount": "Number of students",
+            "showCourseCount": "Number of courses",
+            "showMentorCount": "Number of mentors",
+            "showLectureCount": "Number of video lectures",
+            "showMentors": "Our mentors",
+            "showReviews": "What students say",
+            "showReviewPhotos": "Photos of students in reviews",
+            "showFaqs": "Common questions"
+          },
+          "always": [
+            {
+              "name": "Big title",
+              "why": "Without it nobody can tell what the site is about."
+            },
+            {
+              "name": "\"Courses\" button",
+              "why": "The main way to the courses."
+            },
+            {
+              "name": "Choosing a class",
+              "why": "How students find their own course."
+            },
+            {
+              "name": "List of courses",
+              "why": "What the site is for."
+            }
+          ],
+          "auto": [
+            "A part with nothing in it.",
+            "The whole row, when all four numbers are off."
+          ]
+        },
+        "courseList": {
+          "title": "List and cards of courses",
+          "flags": {
+            "showGradeTag": "Name of the class",
+            "showPriceBadge": "Free or paid badge",
+            "showLectureCount": "Number of lectures",
+            "showRating": "Rating",
+            "showEnrolledCount": "Number of students enrolled",
+            "showDeliveryType": "Recorded or live",
+            "showBanners": "Banner above the list",
+            "showResultCount": "Number of courses found",
+            "showShareButton": "Share button"
+          },
+          "always": [
+            {
+              "name": "Image and name",
+              "why": "To know which course it is."
+            },
+            {
+              "name": "Price, or \"Free\"",
+              "why": "What it costs cannot be hidden."
+            },
+            {
+              "name": "\"See details\"",
+              "why": "The way into a course."
+            },
+            {
+              "name": "Filter by class",
+              "why": "To find the right one among many."
+            }
+          ],
+          "auto": [
+            "The rating, without reviews.",
+            "The number of students, when there are none."
+          ]
+        },
+        "course": {
+          "title": "Page of a course",
+          "flags": {
+            "showGradeTag": "Name of the class",
+            "showPriceBadge": "Free or paid badge",
+            "showRating": "Rating on the buying card",
+            "showEnrolledCount": "Number of students enrolled",
+            "showFeatures": "What the course has",
+            "showLectureCount": "Number of lectures",
+            "showLectureMinutes": "Length of lectures (minutes)",
+            "showLectureTopics": "What a lecture covers",
+            "showMentors": "Mentors",
+            "showRoutine": "Routine",
+            "showRoutinePdf": "PDF of the routine",
+            "showFaqs": "Common questions",
+            "showBuyingVideo": "Video about how to buy",
+            "showMoreCourses": "More courses of this class"
+          },
+          "always": [
+            {
+              "name": "Name, image, price",
+              "why": "What someone buys, and for how much."
+            },
+            {
+              "name": "Button to buy",
+              "why": "What this page is for."
+            },
+            {
+              "name": "Recorded or live",
+              "why": "People need to know before paying, or they will ask for a refund."
+            },
+            {
+              "name": "Description and syllabus",
+              "why": "Proof of what they get; e-commerce guidelines."
+            },
+            {
+              "name": "How long it can be watched",
+              "why": "People need to know before paying."
+            },
+            {
+              "name": "Reviews",
+              "why": "The e-commerce guidelines ask for them."
+            }
+          ],
+          "auto": [
+            "Introduction video, mentors, routine, questions: not there unless you add them.",
+            "\"How to buy\", on a free course."
+          ]
+        },
+        "mentor": {
+          "title": "Mentors",
+          "flags": {
+            "showUniversity": "University",
+            "showYearsOfTeaching": "Years of teaching",
+            "showCourseCount": "Number of courses",
+            "showBio": "Introduction",
+            "showIntroVideo": "Introduction video",
+            "showEducation": "Education",
+            "showExperience": "List of experience",
+            "showSocialLinks": "Facebook and YouTube",
+            "showCourses": "The mentor's courses",
+            "showMoreMentors": "More mentors",
+            "showSubjectFilter": "Filter by subject"
+          },
+          "always": [
+            {
+              "name": "Photo, name, subject",
+              "why": "Who teaches what is the point of the page."
+            }
+          ],
+          "auto": [
+            "Anything left empty."
+          ]
+        },
+        "contact": {
+          "title": "Contact",
+          "flags": {
+            "showForm": "Contact form",
+            "showMap": "Map",
+            "showOfficeHours": "Office hours"
+          },
+          "always": [
+            {
+              "name": "WhatsApp, phone, email",
+              "why": "How people complain; e-commerce guidelines."
+            },
+            {
+              "name": "Address",
+              "why": "E-commerce guidelines."
+            }
+          ],
+          "auto": []
+        }
       }
     }
   }

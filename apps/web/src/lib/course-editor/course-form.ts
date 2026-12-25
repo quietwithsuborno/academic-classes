@@ -1,6 +1,7 @@
 import type { CourseContent, CourseListing, StaffCourse } from "@/lib/api/staff-types";
+import { toEnglishDigits } from "@/lib/profile-validation";
 import { getYouTubeId } from "@/lib/youtube";
-import { isBlank, readLines, textOf, tidyText, tooLong, type Words, wordsOf } from "./text";
+import { isBlank, linesOf, readLines, textOf, tidyText, tooLong, type Words, wordsOf } from "./text";
 
 // G-23-এর ঘরগুলো আর API-র রূপের মাঝের হিসাব। এখানে কোনো React নেই।
 //
@@ -99,10 +100,7 @@ const formOf: { [Part in CoursePart]: (value: CourseParts[Part]) => Partial<Cour
   content: ({ description, overviewVideo, features, faqs }) => ({
     description: wordsOf(description),
     video: overviewVideo ? `https://youtu.be/${overviewVideo}` : "",
-    features: {
-      bn: features.map(({ bn }) => bn).join("\n"),
-      en: features.some(({ en }) => en) ? features.map(({ en }) => en ?? "").join("\n") : "",
-    },
+    features: linesOf(features),
     faqs: faqs.map(({ question, answer }, index) => ({
       id: `saved-${index}`,
       question: wordsOf(question),
@@ -136,7 +134,7 @@ export const newFaq = (): FaqRow => ({
 
 export function readPrice(isFree: boolean, amount: string): { value: number | null; problem?: Problem } {
   if (isFree) return { value: 0 };
-  const digits = amount.replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit))).replace(/[\s,৳]/g, "");
+  const digits = toEnglishDigits(amount).replace(/[\s,৳]/g, "");
   if (digits === "") return { value: null, problem: "missing" };
   const value = Number(digits);
   // ০ লিখলে ফ্রি হয়ে যেত; ফ্রি করার আলাদা ঘর আছে

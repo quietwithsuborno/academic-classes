@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BookOpenIcon, ChevronRightIcon, CreditCardIcon, LaptopIcon, MessageCircleIcon, SmartphoneIcon } from "lucide-react";
-import { routes, whatsappUrl } from "@/config/site";
+import { routes } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
@@ -15,6 +15,7 @@ import { getMockEnrolledCourses } from "@/lib/mock-data/enrolled-courses";
 import { getMockGrades, getMockGroups } from "@/lib/mock-data/grades";
 import { getMockProfile, mockAccountInfo } from "@/lib/mock-data/profile";
 import { emptyProfile, gradeHasGroups } from "@/lib/profile-validation";
+import { getWhatsappHref } from "@/lib/public-site";
 import type { ProfileField } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { LogoutRow } from "./logout-row";
@@ -44,6 +45,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
   const tp = await getTranslations("ProfilePrompt");
   const n = (value: number) => formatNumber(value, locale);
 
+  const whatsappHref = await getWhatsappHref();
   const account = await getMockAccount();
   const record = await getMockProfile();
   const profile = record?.profile ?? { ...emptyProfile, fullName: auth.user.name };
@@ -156,14 +158,16 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
             {chevron}
           </Link>
         </li>
-        <li className="border-b">
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={cn(rowLink, "border-b-0")}>
-            <MessageCircleIcon aria-hidden="true" className="size-5" />
-            {t("links.help")}
-            <span className="sr-only"> {t("links.newTab")}</span>
-            {chevron}
-          </a>
-        </li>
+        {whatsappHref && (
+          <li className="border-b">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={cn(rowLink, "border-b-0")}>
+              <MessageCircleIcon aria-hidden="true" className="size-5" />
+              {t("links.help")}
+              <span className="sr-only"> {t("links.newTab")}</span>
+              {chevron}
+            </a>
+          </li>
+        )}
         <li>
           <LogoutRow label={t("links.logout")} className={cn(rowLink, "border-b-0")} />
         </li>
@@ -203,7 +207,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
           hasGroups: item.hasGroups,
         })),
         groups: groups.map((item) => ({ slug: item.slug, name: localize(item.name, locale) })),
-        whatsappHref: whatsappUrl(),
+        whatsappHref,
       }}
       labels={{
         infoTitle: t("info.title"),

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { COPYRIGHT_YEAR, routes, siteConfig, socialLinks } from "@/config/site";
+import { COPYRIGHT_YEAR, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
+import { getSiteContact } from "@/lib/public-site";
 import { BackToTop } from "./back-to-top";
 import { Logo } from "./logo";
 import { SocialIcon } from "./social-icon";
@@ -24,7 +25,9 @@ export async function Footer() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Footer");
-  const { contact } = siteConfig;
+  // Admin যা দেননি তা থাকে না (G-25)
+  const contact = await getSiteContact();
+  const { address, phone, email, tradeLicenseNumber, socialLinks = [] } = contact ?? {};
 
   // সালে হাজারের কমা চাই না (২,০২৬ না, ২০২৬), তাই formatNumber না
   const year = new Intl.NumberFormat(getNumberLocale(locale), { useGrouping: false }).format(
@@ -54,22 +57,18 @@ export async function Footer() {
           <div className="flex flex-col gap-2.5 md:col-start-2 md:row-span-2 md:row-start-1 lg:col-auto lg:row-auto">
             <h2 className="font-bold">{t("contactTitle")}</h2>
             <address className="flex flex-col text-sm leading-relaxed text-muted-foreground not-italic lg:gap-1 lg:text-[15px]">
-              <span>{localize(contact.address, locale)}</span>
-              <a
-                href={contact.phoneHref}
-                aria-label={`${t("phoneLabel")}: ${contact.phoneDisplay}`}
-                className={linkClass}
-              >
-                {contact.phoneDisplay}
-              </a>
-              <a
-                href={`mailto:${contact.email}`}
-                aria-label={`${t("emailLabel")}: ${contact.email}`}
-                className={`${linkClass} break-all`}
-              >
-                {contact.email}
-              </a>
-              <span>{t("tradeLicense", { number: contact.tradeLicenseNumber })}</span>
+              {address && <span>{localize(address, locale)}</span>}
+              {phone && (
+                <a href={phone.href} aria-label={`${t("phoneLabel")}: ${phone.number}`} className={linkClass}>
+                  {phone.number}
+                </a>
+              )}
+              {email && (
+                <a href={`mailto:${email}`} aria-label={`${t("emailLabel")}: ${email}`} className={`${linkClass} break-all`}>
+                  {email}
+                </a>
+              )}
+              {tradeLicenseNumber && <span>{t("tradeLicense", { number: tradeLicenseNumber })}</span>}
             </address>
           </div>
 
@@ -87,22 +86,24 @@ export async function Footer() {
 
           {/* ৪. সোশ্যাল মিডিয়া: শুধু icon, এক সারিতে (D-51); সব link নতুন tab-এ */}
           <nav aria-labelledby="footer-social" className="flex flex-col gap-1.5 md:col-start-3 md:row-start-2 lg:col-auto lg:row-auto lg:gap-2.5">
-            <h2 id="footer-social" className="font-bold">
-              {t("socialTitle")}
-            </h2>
-            <ul className="-ml-2 flex gap-1">
+            {socialLinks.length > 0 && (
+              <h2 id="footer-social" className="font-bold">
+                {t("socialTitle")}
+              </h2>
+            )}
+            <ul className="-ml-2 flex flex-wrap gap-1 empty:hidden">
               {socialLinks.map((social) => (
-                <li key={social.key}>
+                <li key={social.id}>
                   {/* লেখা নেই, তাই নাম aria-label-এ: "Facebook (নতুন ট্যাবে খুলবে)" */}
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${social.label} ${t("opensNewTab")}`}
-                    title={social.label}
+                    aria-label={`${localize(social.label, locale)} ${t("opensNewTab")}`}
+                    title={localize(social.label, locale)}
                     className="flex size-11 items-center justify-center rounded-md transition-transform duration-200 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100"
                   >
-                    <SocialIcon name={social.key} className="size-7" />
+                    <SocialIcon name={social.icon} className="size-7" />
                   </a>
                 </li>
               ))}

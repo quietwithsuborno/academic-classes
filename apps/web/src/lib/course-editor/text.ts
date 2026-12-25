@@ -35,3 +35,9 @@ export function readLines({ bn, en }: Words, max: number, maxRows: number): { va
           : undefined;
   return { value: lines.map(textOf), problem };
 }
+
+/** উল্টোটা: তালিকা থেকে লেখার ঘর। কোনোটায় English না থাকলে সেই ঘর ফাঁকাই থাকে। */
+export const linesOf = (texts: ApiText[]): Words => ({
+  bn: texts.map(({ bn }) => bn).join("\n"),
+  en: texts.some(({ en }) => en) ? texts.map(({ en }) => en ?? "").join("\n") : "",
+});

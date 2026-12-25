@@ -17,7 +17,7 @@ export function CourseFloatingDock({
   /** Cart-এ থাকলে যে তালিকা (শুধু পেইড course-এ; নাহলে null) */
   inCartActions: FloatingDockAction[] | null;
   navLabel: string;
-  whatsapp: { href: string; label: string };
+  whatsapp: { href: string; label: string } | null;
 }) {
   const { inCart, cardPassed, buyNow, enrollFree } = useCoursePurchase();
   // "এখনই কিনুন" আর "ফ্রি এনরোল": card-এর মতোই (visitor-এ আগে login) — চাপার কাজ এখানে বসে
