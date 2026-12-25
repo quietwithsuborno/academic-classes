@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -8,6 +9,12 @@ const withNextIntl = createNextIntlPlugin();
 const storage = process.env.STORAGE_PUBLIC_URL ? new URL(`${process.env.STORAGE_PUBLIC_URL}/**`) : null;
 
 const nextConfig: NextConfig = {
+  // শুধু Docker image-এ (`Dockerfile`): server চালাতে যা লাগে তা এক folder-এ। Vercel আর `pnpm start`-এ লাগে না।
+  ...(process.env.NEXT_OUTPUT === "standalone" && {
+    output: "standalone",
+    outputFileTracingRoot: fileURLToPath(new URL("../..", import.meta.url)),
+  }),
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
   // Browser শুধু নিজের ঠিকানার /api ডাকে, তাই cookie আর CORS-এর ঝামেলা নেই। Server-এ (production) এই কাজ
@@ -19,7 +26,7 @@ const nextConfig: NextConfig = {
   images: storage
     ? {
         remotePatterns: [storage],
-        dangerouslyAllowLocalIP: ["localhost", "127.0.0.1"].includes(storage.hostname),
+        dangerouslyAllowLocalIP: /^(127\.0\.0\.1|(.+\.)?localhost)$/.test(storage.hostname),
       }
     : undefined,
   // Title আর description সবার জন্য page পাঠানোর আগে তৈরি হয়, শুধু bot-এর জন্য না: নইলে তথ্য API থেকে আসার আগেই 200 চলে

@@ -1,0 +1,27 @@
+# Stands where the hosting platform's own entrance stands on a real server.
+{
+	admin off
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+(local_https) {
+	tls internal
+	encode zstd gzip
+}
+
+https://localhost:8443 {
+	import local_https
+	# Straight to the API, not through Next.js: an exam's load must not reach the web app.
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+https://storage.localhost:8443 {
+	import local_https
+	reverse_proxy storage:9000
+}

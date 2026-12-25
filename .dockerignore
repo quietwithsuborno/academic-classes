@@ -1,0 +1,14 @@
+# Only what an image is built from. Settings and passwords never go into an image.
+**/.env*
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/coverage
+**/test
+**/*.log
+.git
+.github
+README.md
+compose*.yaml
+docker

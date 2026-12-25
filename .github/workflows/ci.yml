@@ -52,3 +52,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Starts its own PostgreSQL and Valkey containers.
       - run: pnpm test
+
+  server:
+    name: Server images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Builds the images, migrates an empty database and waits until everything is healthy.
+      - run: docker compose -f compose.server.yaml up -d --build --wait
+      - run: curl -fsSk --retry 3 https://localhost:8443/ https://localhost:8443/api/v1/site -o /dev/null -o /dev/null
+      - if: failure()
+        run: docker compose -f compose.server.yaml logs --tail 100
