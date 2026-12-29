@@ -332,6 +332,24 @@ describe("a permission", () => {
     expect(await permit(boss, student.id, "qb.everything", "on")).toBe("VALIDATION");
     expect(await permit(boss, nobody, "qb.approve", "on")).toBe("NOT_FOUND");
   });
+
+  it("to work with money goes to a Sub Admin only, and starts switched off", async () => {
+    const boss = await person("superAdmin");
+    const money = "commerce.verifyPayments";
+    const shown = async (id: string) => {
+      const { permissions } = await read(boss.browser, `/users/${id}`, userDetailsSchema);
+      return permissions.find(({ name }) => name === money);
+    };
+    const sub = await person("subAdmin");
+    expect(await shown(sub.id)).toEqual({ name: money, setting: "default", allowed: false });
+    expect(await permit(boss, sub.id, money, "on")).toBe("done");
+    expect(await shown(sub.id)).toEqual({ name: money, setting: "on", allowed: true });
+    for (const role of ["teacher", "editor"] as const) {
+      const { id } = await person(role);
+      expect(await permit(boss, id, money, "on")).toBe("VALIDATION");
+      expect(await shown(id)).toBeUndefined();
+    }
+  });
 });
 
 describe("a suspension", () => {

@@ -310,6 +310,7 @@
                                   "catalog.deleteCourses",
                                   "catalog.editOwnCourse",
                                   "site.edit",
+                                  "commerce.verifyPayments",
                                   "identity.manageUsers"
                                 ]
                               }
@@ -1039,6 +1040,7 @@
                               "catalog.deleteCourses",
                               "catalog.editOwnCourse",
                               "site.edit",
+                              "commerce.verifyPayments",
                               "identity.manageUsers"
                             ]
                           },
@@ -1301,6 +1303,7 @@
                 "catalog.deleteCourses",
                 "catalog.editOwnCourse",
                 "site.edit",
+                "commerce.verifyPayments",
                 "identity.manageUsers"
               ]
             }

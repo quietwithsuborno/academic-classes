@@ -1,4 +1,4 @@
-import { permissions } from "@academic-classes/contracts/identity";
+import { canHold, permissions } from "@academic-classes/contracts/identity";
 import type {
   AuditLog,
   AuditLogQuery,
@@ -81,6 +81,7 @@ export class UserDirectory {
       this.db.select().from(userPermissions).where(eq(userPermissions.userId, userId)),
     ]);
     const allowed = new Set(account?.permissions);
+    const role = user.staffRole;
     const settingOf = (name: string) => {
       const exception = exceptions.find(({ permission }) => permission === name);
       if (!exception) return "default";
@@ -90,8 +91,10 @@ export class UserDirectory {
       ...toText(user),
       ...registered,
       logins,
-      permissions: user.staffRole
-        ? permissions.map((name) => ({ name, setting: settingOf(name), allowed: allowed.has(name) }))
+      permissions: role
+        ? permissions
+            .filter((name) => canHold(role, name))
+            .map((name) => ({ name, setting: settingOf(name), allowed: allowed.has(name) }))
         : [],
     };
   }

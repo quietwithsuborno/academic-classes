@@ -4,6 +4,7 @@ import {
   type AnyPgColumn,
   boolean,
   check,
+  date,
   foreignKey,
   index,
   integer,
@@ -79,6 +80,11 @@ export const courses = catalog.table(
     overviewVideoId: text("overview_video_id"),
     /** Whole taka. 0 is a free course; empty means nobody has decided yet. */
     priceTaka: integer("price_taka"),
+    /** The last day of the course. Empty: it has no end, and a buyer keeps it for ever. */
+    endsOn: date("ends_on"),
+    /** What a buyer can still see after that day. */
+    afterEnd: text("after_end", { enum: ["always", "untilDate", "none"] }),
+    visibleUntil: date("visible_until"),
     /** Only the differences from the site's own display settings. */
     display: jsonb().$type<Record<string, boolean>>().notNull().default({}),
     position: integer(),
@@ -106,6 +112,13 @@ export const courses = catalog.table(
     check("courses_overview_video_id_check", sql`${table.overviewVideoId} ~ '^[A-Za-z0-9_-]{11}$'`),
     check("courses_price_taka_check", sql`${table.priceTaka} >= 0`),
     check("courses_display_check", isObject(table.display)),
+    check(
+      "courses_terms_check",
+      sql`(${table.endsOn} is null) = (${table.afterEnd} is null)
+        and (${table.afterEnd} is null or ${table.afterEnd} in ('always', 'untilDate', 'none'))
+        and (${table.afterEnd} is not distinct from 'untilDate') = (${table.visibleUntil} is not null)
+        and (${table.visibleUntil} is null or ${table.visibleUntil} >= ${table.endsOn})`,
+    ),
     check("courses_slug_check", sql`(${table.status} = 'discarded') = (${table.slug} is null)`),
     check(
       "courses_ready_check",

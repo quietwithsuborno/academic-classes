@@ -1,8 +1,11 @@
 import { baseMigrations, runMigrations } from "@academic-classes/db";
 import { questionBankMigrations } from "@academic-classes/question-bank";
 import { catalogMigrations } from "../modules/catalog/setup.js";
+import { commerceMigrations } from "../modules/commerce/setup.js";
+import { enrollmentMigrations } from "../modules/enrollment/setup.js";
 import { identityMigrations } from "../modules/identity/setup.js";
 import { learningMigrations } from "../modules/learning/setup.js";
+import { notificationMigrations } from "../modules/notification/setup.js";
 import { siteContentMigrations } from "../modules/site-content/setup.js";
 
 const url = process.env.DATABASE_MIGRATION_URL;
@@ -18,5 +21,8 @@ await runMigrations(url, [
   catalogMigrations,
   learningMigrations,
   siteContentMigrations,
+  commerceMigrations,
+  enrollmentMigrations,
+  notificationMigrations,
 ]);
 console.log("Migrations are up to date.");

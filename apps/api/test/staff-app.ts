@@ -10,10 +10,13 @@ import type { Redis } from "ioredis";
 import { setupStorage } from "../src/infrastructure/storage-client.js";
 import { VALKEY } from "../src/infrastructure/valkey.module.js";
 import { catalogMigrations } from "../src/modules/catalog/setup.js";
+import { commerceMigrations } from "../src/modules/commerce/setup.js";
+import { enrollmentMigrations } from "../src/modules/enrollment/setup.js";
 import { accountKey } from "../src/modules/identity/accounts.js";
 import { identityMigrations } from "../src/modules/identity/setup.js";
 import { userIdentities, userPermissions, users } from "../src/modules/identity/schema.js";
 import { learningMigrations } from "../src/modules/learning/setup.js";
+import { notificationMigrations } from "../src/modules/notification/setup.js";
 import { siteContentMigrations } from "../src/modules/site-content/setup.js";
 import { startApp, WEB_ORIGIN } from "./start-app.js";
 import { TestBrowser } from "./test-browser.js";
@@ -32,6 +35,9 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     catalogMigrations,
     learningMigrations,
     siteContentMigrations,
+    commerceMigrations,
+    enrollmentMigrations,
+    notificationMigrations,
   ]);
   const storage = testStorage();
   await setupStorage(storage, WEB_ORIGIN);

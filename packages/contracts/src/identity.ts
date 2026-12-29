@@ -25,10 +25,16 @@ export const permissions = [
   /** Text and syllabus, only of the courses this person is assigned to. */
   "catalog.editOwnCourse",
   "site.edit",
+  /** See the payments of students, and decide whether the money came. */
+  "commerce.verifyPayments",
   "identity.manageUsers",
 ] as const;
 export const permissionSchema = z.enum(permissions);
 export type Permission = z.infer<typeof permissionSchema>;
+
+/** Money is not for a Teacher or an Editor, so nobody can give them this. */
+export const canHold = (role: StaffRole, permission: Permission): boolean =>
+  permission !== "commerce.verifyPayments" || role === "superAdmin" || role === "subAdmin";
 
 /** Why a login was ended before its time ran out. */
 export const sessionEndReasons = [

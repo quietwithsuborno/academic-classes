@@ -1,4 +1,4 @@
-import type { Permission, StaffRole } from "@academic-classes/contracts/identity";
+import { canHold, type Permission, type StaffRole } from "@academic-classes/contracts/identity";
 import type { DeviceChangesRequest, PermissionRequest } from "@academic-classes/contracts/staff";
 import type { Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
@@ -96,7 +96,7 @@ export class UserAdmin {
       await requireSuperAdmin(tx, actorId);
       const { staffRole: role } = await this.lockUser(tx, userId);
       // A Super Admin has every permission, always.
-      if (!role || role === "superAdmin") throw notStaff();
+      if (!role || role === "superAdmin" || !canHold(role, permission)) throw notStaff();
 
       const own = and(
         eq(userPermissions.userId, userId),

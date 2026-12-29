@@ -1666,7 +1666,7 @@ export interface operations {
                             staff: {
                                 /** @enum {string} */
                                 role: "superAdmin" | "subAdmin" | "teacher" | "editor";
-                                permissions: ("qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "identity.manageUsers")[];
+                                permissions: ("qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "commerce.verifyPayments" | "identity.manageUsers")[];
                             } | null;
                         } | null;
                         /** @enum {string|null} */
@@ -1977,7 +1977,7 @@ export interface operations {
                         }[];
                         permissions: {
                             /** @enum {string} */
-                            name: "qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "identity.manageUsers";
+                            name: "qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "commerce.verifyPayments" | "identity.manageUsers";
                             /** @enum {string} */
                             setting: "default" | "on" | "off";
                             allowed: boolean;
@@ -2105,7 +2105,7 @@ export interface operations {
             header?: never;
             path: {
                 id: string;
-                permission: "qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "identity.manageUsers";
+                permission: "qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "commerce.verifyPayments" | "identity.manageUsers";
             };
             cookie?: never;
         };

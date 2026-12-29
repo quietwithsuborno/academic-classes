@@ -59,7 +59,7 @@ export const userDetailsSchema = userSummarySchema.extend({
       endReason: z.enum(sessionEndReasons).nullable(),
     }),
   ),
-  /** Every permission there is. Empty for people who are not staff. */
+  /** Every permission this role can have. Empty for people who are not staff. */
   permissions: z.array(
     z.object({
       name: permissionSchema,

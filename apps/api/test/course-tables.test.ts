@@ -107,6 +107,9 @@ describe("a course", () => {
     ["has a known status", "courses_status_check", setCourse(`status = 'hidden', price_taka = 0, image_file_id = @picture, description = ${TEXT}`)],
     ["has a video id, not a link", "courses_overview_video_id_check", setCourse("overview_video_id = 'https://youtu.be/YE7VzlLtp-4'")],
     ["has display settings by name", "courses_display_check", setCourse("display = '[]'")],
+    ["can end, and stay open until a later day", "ok", setCourse("ends_on = '2027-06-30', after_end = 'untilDate', visible_until = '2027-12-31'")],
+    ["with an end says what a buyer sees after it", "courses_terms_check", setCourse("ends_on = '2027-06-30'")],
+    ["is not closed before its end", "courses_terms_check", setCourse("ends_on = '2027-06-30', after_end = 'untilDate', visible_until = '2027-06-29'")],
   ]);
 });
 

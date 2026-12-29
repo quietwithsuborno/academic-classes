@@ -58,6 +58,30 @@ export function idOf(name: string): string {
   return hex.slice(0, 32).replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-");
 }
 
+/** The rule that refused a statement, or the SQLSTATE code when the rule has no name. */
+function ruleOf(error: unknown): string {
+  if (!(error instanceof pg.DatabaseError)) throw error;
+  return error.constraint ?? error.code ?? error.message;
+}
+
+/** "ok", or the name of the rule that refused the work. */
+export async function outcomeOf(work: Promise<unknown>): Promise<string> {
+  try {
+    await work;
+    return "ok";
+  } catch (error) {
+    return ruleOf(error);
+  }
+}
+
+/** One connection, for tests of which the transactions really commit. Close it with `end()`. */
+export async function connectTo(url: string) {
+  const client = new pg.Client({ connectionString: url });
+  await client.connect();
+  return client;
+}
+export type TestConnection = Awaited<ReturnType<typeof connectTo>>;
+
 /**
  * For testing the rules of a table. In the SQL, @name stands for idOf("name").
  * Nothing is kept: every try runs in a transaction that is rolled back.
@@ -85,8 +109,7 @@ export async function connectForRules(url: string) {
           await client.query("set constraints all immediate");
           return "ok";
         } catch (error) {
-          if (!(error instanceof pg.DatabaseError)) throw error;
-          return error.constraint ?? error.code ?? error.message;
+          return ruleOf(error);
         }
       } finally {
         await client.query("rollback");
