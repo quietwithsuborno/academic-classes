@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MegaphoneIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type NoticeRow = {
@@ -25,39 +24,38 @@ export function NoticeBox({
   className?: string;
 }) {
   return (
-    <section aria-labelledby="notice-title" className={cn("overflow-hidden clay border bg-card", className)}>
-      <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-        <h2 id="notice-title" className="flex items-center gap-2 text-base font-bold">
-          <MegaphoneIcon aria-hidden="true" className="size-[18px] text-primary" />
+    <section aria-labelledby="notice-title" className={cn("flex-col gap-2 clay-tint rounded-[28px] bg-tint-yellow px-[18px] pt-3.5 pb-[18px]", className)}>
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="notice-title" className="flex items-center gap-2.5 text-[21px] font-bold">
           {labels.title}
           {labels.newCount && (
-            <span className="rounded-full bg-primary px-2 text-xs leading-5 font-semibold text-primary-foreground">
+            <span className="rounded-full bg-primary px-3 text-sm leading-7 font-semibold text-primary-foreground">
               {labels.newCount}
             </span>
           )}
         </h2>
-        <Link href={allHref} className="flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">
-          {labels.all} <span aria-hidden="true">&nbsp;→</span>
+        <Link href={allHref} className="flex min-h-11 items-center text-base font-semibold hover:underline">
+          {labels.all}
         </Link>
       </div>
       {notices.length === 0 ? (
-        <p className="border-t px-3.5 py-6 text-center text-sm text-muted-foreground">{labels.empty}</p>
+        <p className="flex flex-1 items-center justify-center rounded-2xl bg-card/75 px-3.5 py-6 text-center text-sm text-muted-foreground">{labels.empty}</p>
       ) : (
-        <ul>
+        <ul className="flex flex-1 flex-col justify-between gap-2">
           {notices.map((notice) => (
             <li key={notice.id}>
               <Link
                 href={notice.href}
-                className="flex items-start gap-2.5 border-t px-3.5 py-2.5 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                className="flex items-start gap-2.5 rounded-2xl bg-card/75 px-3.5 py-[9px] transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span
-                  className={cn("mt-[7px] size-2 shrink-0 rounded-full", notice.unread ? "bg-primary" : "bg-transparent")}
+                  className={cn("mt-2 size-2 shrink-0 rounded-full", notice.unread ? "bg-primary" : "bg-transparent")}
                 >
                   {notice.unread && <span className="sr-only">{labels.unread}</span>}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className={cn("truncate text-sm", notice.unread ? "font-bold" : "font-medium")}>{notice.title}</span>
-                  <span className="truncate text-xs text-muted-foreground">{notice.meta}</span>
+                  <span className={cn("truncate text-base", notice.unread ? "font-bold" : "font-medium")}>{notice.title}</span>
+                  <span className="truncate text-sm text-muted-foreground">{notice.meta}</span>
                 </span>
               </Link>
             </li>

@@ -4,7 +4,7 @@ import type { Mascot } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 // স্বাগতম আর তার পাশে মাস্কট (D-304): শিক্ষার্থী যেটা বেছেছে, না বাছলে দুজন একসাথে। Desktop-এ নিচের card-এর পেছন থেকে
-// উঠে আসে (`tucked`); mobile-এ নিচের কিনারা মিলিয়ে যায়, কারণ সেখানে নিচে card নেই।
+// কোমর পর্যন্ত উঠে আসে (`tucked`; `items-start` না দিলে flex ছবিটাকে মোড়কের উচ্চতায় চেপে খাটো করে); mobile-এ নিচের কিনারা মিলিয়ে যায়, কারণ সেখানে নিচে card নেই।
 export function Greeting({
   title,
   mascot,
@@ -23,14 +23,14 @@ export function Greeting({
   const shown: Mascot[] = mascot ? [mascot] : ["boy", "girl"];
   return (
     <div className={cn("relative flex min-h-[104px] items-center lg:min-h-[118px]", className)}>
-      <div className="max-w-[58%] min-w-0 md:max-w-[62%]">
+      <div className="max-w-[58%] min-w-0 md:max-w-[62%] lg:max-w-[56%]">
         <h1 className="text-[25px] leading-snug font-bold lg:text-[34px]">{title}</h1>
         {children}
       </div>
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute right-0 -bottom-2.5 flex h-[116px] overflow-hidden [mask-image:linear-gradient(#000_78%,transparent)] lg:right-6 lg:h-[156px]",
+          "pointer-events-none absolute right-0 -bottom-2.5 flex h-[116px] items-start overflow-hidden [mask-image:linear-gradient(#000_78%,transparent)] min-[87.5rem]:right-6 lg:h-[156px]",
           tucked && "lg:-bottom-7 lg:[mask-image:none]"
         )}
       >

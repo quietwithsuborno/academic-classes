@@ -314,7 +314,7 @@ export default async function DashboardPage() {
           <SummaryCards className="relative z-10 order-3 lg:order-2 lg:flex lg:flex-1 lg:flex-col" cards={summaryCards} label={t("summaryLabel")} />
         </div>
         <NoticeBox
-          className="hidden lg:block xl:w-[360px] xl:shrink-0 min-[1400px]:w-[420px]"
+          className="hidden lg:flex xl:w-[360px] xl:shrink-0 min-[87.5rem]:w-[409px] min-[106.25rem]:w-[480px]"
           notices={noticeRows}
           allHref={routes.notices}
           labels={{

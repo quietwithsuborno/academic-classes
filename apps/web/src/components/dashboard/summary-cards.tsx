@@ -27,7 +27,14 @@ export function SummaryCards({ cards, label, className }: { cards: SummaryCard[]
       <ul className="grid grid-cols-6 gap-2.5 md:grid-cols-5 md:gap-2.5 lg:flex-1 lg:gap-3">
         {cards.map((card, index) => (
           // Mobile: প্রথম ৩টা ২ কলাম করে, শেষ ২টা ৩ কলাম করে
-          <li key={card.key} className={cn("min-w-0 md:col-span-1", index < 3 ? "col-span-2" : "col-span-3")}>
+          // Tablet/desktop: `before` চওড়ার অনুপাতে সবচেয়ে কম উচ্চতা ধরে রাখে, তাই বড় screen-এও card লম্বাটে (canvas)
+          <li
+            key={card.key}
+            className={cn(
+              "min-w-0 md:col-span-1 md:grid md:*:[grid-area:1/1] md:before:pb-[132%] md:before:content-[''] md:before:[grid-area:1/1]",
+              index < 3 ? "col-span-2" : "col-span-3"
+            )}
+          >
             <SummaryCardLink card={card} />
           </li>
         ))}
@@ -50,7 +57,7 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
   const look = looks[card.icon] ?? plainLook;
   const content = (
     <>
-      <ClayPicture name={look.picture} className="size-[58px] md:-ml-1.5 lg:size-[70px]" />
+      <ClayPicture name={look.picture} className="size-[58px] md:-ml-1.5 lg:size-[74px]" />
       <span aria-hidden="true" className="font-heading text-[25px] leading-tight font-bold whitespace-nowrap lg:text-[32px]">
         {card.value}
       </span>
@@ -69,16 +76,16 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
   );
 
   const inner =
-    "flex h-full min-w-0 flex-col items-center rounded-3xl px-1.5 pt-1.5 pb-2.5 text-center md:items-start md:px-3.5 md:text-left lg:justify-center";
+    "flex h-full min-w-0 flex-col items-center rounded-3xl lg:rounded-[28px] px-1.5 pt-1.5 pb-2.5 text-center md:items-start md:px-3.5 md:text-left lg:justify-center";
   const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   if (card.pending) {
     return (
-      // ঘুরন্ত border (D-137): পেছনের pink পটভূমি ২px কিনারায় দেখা যায়, তার উপর ঘোরা gradient
+      // ঘুরন্ত border (D-137): পেছনের হালকা pink পটভূমি ৪px কিনারায় দেখা যায়, তার উপর ঘোরা gradient
       <Link
         href={card.href}
         className={cn(
-          "group relative isolate block h-full overflow-hidden rounded-3xl bg-primary p-1 shadow-(--clay-shadow-tint) transition-transform hover:-translate-y-1 motion-reduce:transition-none",
+          "group relative isolate block h-full overflow-hidden rounded-3xl lg:rounded-[28px] bg-[color-mix(in_srgb,var(--primary)_30%,var(--card))] p-1 shadow-(--clay-shadow-tint) transition-transform hover:-translate-y-1 motion-reduce:transition-none",
           focus
         )}
       >
@@ -86,7 +93,7 @@ function SummaryCardLink({ card }: { card: SummaryCard }) {
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[160%] -translate-1/2 animate-border-spin bg-[conic-gradient(var(--primary)_0deg_70deg,color-mix(in_srgb,var(--primary)_30%,var(--card))_70deg_360deg)] motion-reduce:hidden"
         />
-        <span className={cn(inner, "rounded-[20px]", look.tint)}>{content}</span>
+        <span className={cn(inner, "rounded-[20px] lg:rounded-3xl", look.tint)}>{content}</span>
       </Link>
     );
   }
