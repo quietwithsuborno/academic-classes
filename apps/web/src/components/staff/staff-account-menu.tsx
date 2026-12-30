@@ -45,7 +45,7 @@ export function StaffAccountMenu({
       <DropdownMenu.Trigger
         aria-label={labels.trigger}
         className={cn(
-          "group flex h-11 shrink-0 items-center justify-center gap-2 rounded-full transition-colors lg:max-w-72 lg:border lg:bg-background lg:pr-2.5 lg:pl-1 lg:hover:border-primary/60 lg:data-[state=open]:border-primary",
+          "group flex h-11 shrink-0 items-center justify-center gap-2 rounded-full transition-colors lg:max-w-72 lg:border lg:bg-card lg:pr-2.5 lg:pl-1 lg:hover:border-primary/60 lg:data-[state=open]:border-primary",
           focusRing
         )}
       >
@@ -62,7 +62,7 @@ export function StaffAccountMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-48 rounded-[10px] border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+          className="z-50 min-w-48 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
         >
           <DropdownMenu.Label className="px-3 py-2">
             <span className="block truncate text-sm font-semibold">{name}</span>

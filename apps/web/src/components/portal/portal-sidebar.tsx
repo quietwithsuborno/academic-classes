@@ -4,6 +4,7 @@ import Link from "next/link";
 import { isActivePath } from "@/components/layout/nav-link";
 import { routes } from "@/config/site";
 import type { PortalNavKey } from "@/lib/types";
+import { sideNavFrame, sideNavLink, sideNavPanel } from "@/components/common/side-nav";
 import { cn } from "@/lib/utils";
 import { PortalIcon } from "./portal-icon";
 import { useNavPathname } from "./use-nav-pathname";
@@ -22,8 +23,8 @@ export function PortalSidebar({ items, label }: { items: PortalNavLink[]; label:
   const pathname = useNavPathname();
 
   return (
-    <nav aria-label={label} className="hidden w-[230px] shrink-0 border-r px-3.5 py-5 lg:block print:hidden">
-      <ul className="sticky top-[93px] flex flex-col gap-1">
+    <nav aria-label={label} className={sideNavFrame}>
+      <ul className={cn(sideNavPanel, "flex flex-col gap-1")}>
         {items.map((item) => {
           const active = isPortalLinkActive(pathname, item.href);
           return (
@@ -31,13 +32,7 @@ export function PortalSidebar({ items, label }: { items: PortalNavLink[]; label:
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-[46px] items-center gap-3 rounded-lg px-3.5 text-base transition-colors",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                  active
-                    ? "bg-primary font-bold text-primary-foreground"
-                    : "font-medium hover:bg-accent hover:text-accent-foreground"
-                )}
+                className={sideNavLink(active, true)}
               >
                 <PortalIcon name={item.key} className="size-5 shrink-0" />
                 {item.label}

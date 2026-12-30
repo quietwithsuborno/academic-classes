@@ -121,7 +121,7 @@ export function CheckoutForm({
   const option = (value: PaymentMethod, title: ReactNode, text: string, disabled = false) => (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-3 rounded-[10px] border bg-card p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary motion-reduce:transition-none md:p-5",
+        "flex cursor-pointer items-start gap-3 clay border bg-card p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary motion-reduce:transition-none md:p-5",
         method === value ? "border-2 border-primary bg-secondary/40" : "hover:border-primary/60",
         disabled && "cursor-not-allowed opacity-60 hover:border-border"
       )}
@@ -148,7 +148,7 @@ export function CheckoutForm({
         <fieldset>
           <legend className="mb-3 text-lg font-bold">{labels.how}</legend>
           {bkashDown && (
-            <p role="alert" className="mb-3 flex gap-2 rounded-[10px] bg-muted px-4 py-3 text-sm">
+            <p role="alert" className="mb-3 flex gap-2 rounded-lg bg-muted px-4 py-3 text-sm">
               <AlertTriangleIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
               {labels.bkashDown}
             </p>
@@ -160,7 +160,7 @@ export function CheckoutForm({
                 {labels.bkash}
                 <span
                   className={cn(
-                    "rounded-md px-2 py-0.5 text-xs font-bold",
+                    "rounded-full px-2 py-0.5 text-xs font-bold",
                     bkashDown ? "bg-muted text-muted-foreground" : "bg-primary text-primary-foreground"
                   )}
                 >

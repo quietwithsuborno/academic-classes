@@ -112,7 +112,7 @@ export function CourseList({ courses, grades, pageSize, showCount, showShare, la
                   aria-pressed={isActive}
                   onClick={() => setFilters(option.slug, price)}
                   className={cn(
-                    "h-11 shrink-0 rounded-md border-[1.5px] px-[18px] text-base whitespace-nowrap transition-colors lg:px-5",
+                    "h-11 shrink-0 rounded-full border-[1.5px] px-[18px] text-base whitespace-nowrap transition-colors lg:px-5",
                     isActive
                       ? "border-primary bg-primary font-semibold text-primary-foreground"
                       : "border-input bg-card hover:border-primary hover:text-primary"
@@ -142,7 +142,7 @@ export function CourseList({ courses, grades, pageSize, showCount, showShare, la
                   aria-pressed={isActive}
                   onClick={() => setFilters(grade, key)}
                   className={cn(
-                    "h-11 rounded-md border px-3.5 text-[15px] transition-colors sm:px-4 lg:px-[18px]",
+                    "h-11 rounded-full border px-3.5 text-[15px] transition-colors sm:px-4 lg:px-[18px]",
                     isActive
                       ? "border-primary bg-primary font-semibold text-primary-foreground"
                       : "border-input bg-card hover:border-primary hover:text-primary"
@@ -250,7 +250,7 @@ function ShareButton({ label, copiedLabel }: { label: string; copiedLabel: strin
         onClick={share}
         aria-label={label}
         title={label}
-        className="flex size-11 items-center justify-center rounded-md border border-input bg-card text-foreground transition-colors hover:border-primary hover:text-primary"
+        className="flex size-11 items-center justify-center rounded-full border border-input bg-card text-foreground transition-colors hover:border-primary hover:text-primary"
       >
         {copied ? (
           <CheckIcon aria-hidden="true" className="size-5 text-primary" />
@@ -262,7 +262,7 @@ function ShareButton({ label, copiedLabel }: { label: string; copiedLabel: strin
       <span
         role="status"
         className={cn(
-          "pointer-events-none absolute right-0 bottom-full mb-2 rounded-md bg-foreground px-2.5 py-1 text-[13px] whitespace-nowrap text-background shadow-md transition-[opacity,translate] duration-200 motion-reduce:transition-none",
+          "pointer-events-none absolute right-0 bottom-full mb-2 rounded-full bg-foreground px-2.5 py-1 text-[13px] whitespace-nowrap text-background shadow-md transition-[opacity,translate] duration-200 motion-reduce:transition-none",
           copied ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
         )}
       >

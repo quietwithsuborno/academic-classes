@@ -50,7 +50,7 @@ export function HomeworkDialog({
             if (keepOnOutsideClick) event.preventDefault();
           }}
           className={cn(
-            "fixed z-[70] flex flex-col overflow-hidden bg-background outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!",
+            "fixed z-[70] flex flex-col overflow-hidden bg-card outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!",
             fullScreen
               ? "inset-0 lg:inset-auto lg:top-1/2 lg:left-1/2 lg:max-h-[calc(100dvh-48px)] lg:w-[640px] lg:-translate-1/2 lg:rounded-2xl lg:border"
               : "top-1/2 left-1/2 max-h-[calc(100dvh-48px)] w-[calc(100%-32px)] max-w-[520px] -translate-1/2 rounded-2xl border"

@@ -258,7 +258,7 @@ export function QbAiGive({
       <span
         role="img"
         aria-label={fillText(kind === "image" ? l.imageN : l.pageN, { n: n(index + 1) })}
-        className="flex aspect-[3/4] w-[88px] items-end justify-center overflow-hidden rounded-[10px] border bg-muted bg-cover bg-center pb-1 text-xs font-semibold"
+        className="flex aspect-[3/4] w-[88px] items-end justify-center overflow-hidden rounded-lg border bg-muted bg-cover bg-center pb-1 text-xs font-semibold"
         style={picture.url ? { backgroundImage: `url(${picture.url})` } : undefined}
       >
         <span className="rounded-full bg-background/90 px-2 py-0.5">{fillText(kind === "image" ? l.imageN : l.pageN, { n: n(index + 1) })}</span>
@@ -267,7 +267,7 @@ export function QbAiGive({
         type="button"
         aria-label={fillText(kind === "image" ? l.removeImage : l.removePage, { n: n(index + 1) })}
         onClick={() => (kind === "image" ? setPictures : setScanPages)((list) => list.filter((item) => item.id !== picture.id))}
-        className={cn("absolute -top-2 -right-2 flex size-8 items-center justify-center rounded-full border bg-background shadow-sm hover:bg-muted", focusRing)}
+        className={cn("absolute -top-2 -right-2 flex size-8 items-center justify-center rounded-full border bg-card shadow-sm hover:bg-muted", focusRing)}
       >
         <XIcon aria-hidden="true" className="size-4" />
       </button>
@@ -296,7 +296,7 @@ export function QbAiGive({
                 aria-pressed={on}
                 onClick={() => setSource(method)}
                 className={cn(
-                  "flex min-h-12 items-center justify-center gap-2 rounded-[10px] border px-3 text-[15px] font-semibold transition-colors motion-reduce:transition-none",
+                  "flex min-h-12 items-center justify-center gap-2 rounded-full border px-3 text-[15px] font-semibold transition-colors motion-reduce:transition-none",
                   on ? "border-primary bg-primary/6 text-primary" : "bg-card hover:border-primary",
                   focusRing
                 )}
@@ -322,7 +322,7 @@ export function QbAiGive({
       {steps}
 
       {overLimit && (
-        <div role="alert" className="flex items-start gap-3 rounded-[10px] border border-destructive/50 bg-destructive/6 px-4 py-3.5">
+        <div role="alert" className="flex items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/6 px-4 py-3.5">
           <AlertTriangleIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-destructive" />
           <div className="flex flex-col gap-1">
             <p className="font-bold">{l.limit.title}</p>
@@ -381,9 +381,9 @@ export function QbAiGive({
               onFiles={(files) => void pickPdf(files[0])}
             />
           ) : (
-            <div className="flex flex-col gap-4 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+            <div className="flex flex-col gap-4 clay border bg-card px-4 py-4 md:px-5">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                   <FileTextIcon aria-hidden="true" className="size-[22px]" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -425,7 +425,7 @@ export function QbAiGive({
                 {rangeTyped && !rangeOk ? l.rangeError : tooLong ? fillText(l.rangeMax, { n: n(MAX_PAGES) }) : l.rangeHint}
               </p>
               {before.length > 0 && (
-                <div className="flex flex-col gap-1 rounded-[10px] bg-muted/60 px-3.5 py-2.5 text-[15px]">
+                <div className="flex flex-col gap-1 rounded-lg bg-muted/60 px-3.5 py-2.5 text-[15px]">
                   <p>{fillText(l.readBefore, { pages: pageList(before, digits, l.and) })}</p>
                   <QbTick checked={skipRead} onChange={setSkipRead}>
                     {l.skipRead}
@@ -439,7 +439,7 @@ export function QbAiGive({
 
       {/* ---------- ফোনে স্ক্যান ---------- */}
       {source === "scan" && (
-        <section aria-label={l.methods.scan} className="grid grid-cols-1 gap-4 rounded-[10px] border bg-card px-4 py-4 md:grid-cols-[auto_minmax(0,1fr)] md:px-5">
+        <section aria-label={l.methods.scan} className="grid grid-cols-1 gap-4 clay border bg-card px-4 py-4 md:grid-cols-[auto_minmax(0,1fr)] md:px-5">
           <QrMock label={l.qr} />
           <div className="flex min-w-0 flex-col gap-3">
             <h2 className="text-lg font-bold">{l.scanTitle}</h2>
@@ -468,7 +468,7 @@ export function QbAiGive({
 
       {/* ---------- জানা থাকলে ---------- */}
       {settings.showKnown && (
-        <section aria-labelledby={`${id}-known`} className="flex flex-col gap-3 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+        <section aria-labelledby={`${id}-known`} className="flex flex-col gap-3 clay border bg-card px-4 py-4 md:px-5">
           <div>
             <h2 id={`${id}-known`} className="font-bold">
               {l.known.title}
@@ -507,7 +507,7 @@ export function QbAiGive({
       {source === "pdf" && pdf && (settings.showUrgency || settings.showEstimate) && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {settings.showUrgency && (
-            <fieldset className="flex min-w-0 flex-col gap-2 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+            <fieldset className="flex min-w-0 flex-col gap-2 clay border bg-card px-4 py-4 md:px-5">
               <legend className="float-left mb-1 font-bold">{l.when.title}</legend>
               {[
                 { value: false, title: l.when.relaxed, hint: l.when.relaxedHint },
@@ -515,7 +515,7 @@ export function QbAiGive({
               ].map((option) => (
                 <label
                   key={String(option.value)}
-                  className="flex min-h-11 cursor-pointer items-start gap-3 rounded-[10px] border px-3 py-2.5 has-checked:border-primary has-checked:bg-primary/4"
+                  className="flex min-h-11 cursor-pointer items-start gap-3 rounded-full border px-3 py-2.5 has-checked:border-primary has-checked:bg-primary/4"
                 >
                   <input
                     type="radio"
@@ -533,7 +533,7 @@ export function QbAiGive({
             </fieldset>
           )}
           {settings.showEstimate && (
-            <section aria-labelledby={`${id}-cost`} className="flex flex-col gap-3 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+            <section aria-labelledby={`${id}-cost`} className="flex flex-col gap-3 clay border bg-card px-4 py-4 md:px-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 id={`${id}-cost`} className="font-bold">
                   {l.cost.title}
@@ -586,8 +586,8 @@ function DropZone({ title, hint, icon, onPick, onFiles }: { title: string; hint:
         onFiles(Array.from(event.dataTransfer.files));
       }}
       className={cn(
-        "flex min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-[10px] border-2 border-dashed bg-card px-5 py-8 text-center transition-colors motion-reduce:transition-none",
-        dragging ? "border-primary bg-primary/5" : "hover:border-primary",
+        "flex min-h-[180px] w-full flex-col items-center justify-center gap-2 clay border-2 border-dashed bg-card px-5 py-8 text-center transition-colors motion-reduce:transition-none",
+        dragging ? "border-primary bg-primary/5" : "bg-card hover:border-primary",
         focusRing
       )}
     >
@@ -617,7 +617,7 @@ function QrMock({ label }: { label: string }) {
     </g>
   );
   return (
-    <svg role="img" aria-label={label} viewBox={`-1 -1 ${size + 2} ${size + 2}`} className="size-[168px] shrink-0 self-center rounded-[10px] border bg-background p-1.5 md:self-start">
+    <svg role="img" aria-label={label} viewBox={`-1 -1 ${size + 2} ${size + 2}`} className="size-[168px] shrink-0 self-center rounded-lg border bg-card p-1.5 md:self-start">
       <rect x="-1" y="-1" width={size + 2} height={size + 2} className="fill-background" />
       {cells.map((cell) => (
         <rect key={`${cell.x}-${cell.y}`} x={cell.x} y={cell.y} width="1" height="1" className="fill-foreground" />

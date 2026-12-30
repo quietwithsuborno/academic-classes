@@ -215,7 +215,7 @@ async function QbAiReadingView({ job, all, title, locale, digits }: { job: QbAiJ
         />
       </div>
       <Steps current={1} running digits={digits} />
-      <section className="flex flex-col gap-3 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+      <section className="flex flex-col gap-3 clay border bg-card px-4 py-4 md:px-5">
         <p className="text-lg font-bold" aria-live="polite">
           {tr("progress", { total: n(total), done: n(job.pagesDone), n: n(job.questionsMade) })}
         </p>
@@ -228,7 +228,7 @@ async function QbAiReadingView({ job, all, title, locale, digits }: { job: QbAiJ
           {pages.map((page, index) => {
             const state = status(page, index);
             return (
-              <li key={page} className="flex flex-col gap-0.5 rounded-[10px] border bg-card px-3 py-2.5">
+              <li key={page} className="flex flex-col gap-0.5 clay border bg-card px-3 py-2.5">
                 <b className="text-[15px]">{job.source === "pdf" ? tr("page", { n: n(page) }) : tr("image", { n: n(index + 1) })}</b>
                 <span className={cn("inline-flex items-center gap-1.5 text-sm font-semibold", state.tone)}>
                   {state.icon}
@@ -283,7 +283,7 @@ async function QbAiFinished({ job, title, user, locale, digits, back }: { job: Q
         <Heading sub={title} />
       </div>
       <Steps current={4} digits={digits} />
-      <section className="flex flex-col items-center gap-3 rounded-[10px] border bg-card px-5 py-10 text-center">
+      <section className="flex flex-col items-center gap-3 clay border bg-card px-5 py-10 text-center">
         <CheckCircle2Icon aria-hidden="true" className="qb-ai-pop size-12 text-success" />
         <h2 className="text-xl font-bold">{job.status === "saved" ? ts("finishedSaved") : ts("finishedSent")}</h2>
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px] text-muted-foreground">

@@ -469,7 +469,7 @@ export function QbAiStudio({
     return (
       <NibirTarget targetId={targetId} labels={targetLabels(name)} inline className={cn("-m-1 p-1", className)}>
         {proposal ? (
-          <div className="rounded-[10px] border border-primary/40 bg-primary/4">
+          <div className="rounded-lg border border-primary/40 bg-primary/4">
             <QbNibirChange
               proposal={proposal}
               labels={{ ...nibirLabels, keep: l.keep, revert: l.keepOld }}
@@ -515,7 +515,7 @@ export function QbAiStudio({
   };
 
   // ---------- card ----------
-  const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border bg-background hover:bg-muted";
+  const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card hover:bg-muted";
 
   const editor = (item: QbAiStudioItem) => {
     if (!editing) return null;
@@ -597,7 +597,7 @@ export function QbAiStudio({
                   {part(
                     q(`o${index}`),
                     fillText(l.partOption, { n: item.noText, letter: letters[index] }),
-                    <div className={cn("flex min-h-11 items-center gap-2.5 rounded-[10px] border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}>
+                    <div className={cn("flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}>
                       <b className="w-4 shrink-0">{letters[index]}</b>
                       <QbRichView html={option} fallback={fallback} inline className="min-w-0 flex-1" />
                       {correct && (
@@ -617,7 +617,7 @@ export function QbAiStudio({
         {part(
           q("s"),
           fillText(l.partSolution, { n: item.noText }),
-          <div className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px]">
+          <div className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px]">
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <b className="text-sm text-muted-foreground">{l.solution}</b>
               <span
@@ -725,7 +725,7 @@ export function QbAiStudio({
                   <DropdownMenu.Content
                     align="end"
                     sideOffset={6}
-                    className="z-50 min-w-52 rounded-[10px] border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+                    className="z-50 min-w-52 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
                   >
                     {canSendToEditor && (
                       <MenuItem icon={<UserPenIcon aria-hidden="true" className="size-4" />} onSelect={() => setToEditor((set) => toggle(set, item.id, !isEditor))}>
@@ -774,7 +774,7 @@ export function QbAiStudio({
         </NibirTarget>
 
         {activePin?.targetId === whole && (
-          <div className="flex flex-col gap-2 rounded-[10px] border">
+          <div className="flex flex-col gap-2 rounded-lg border">
             <div className="flex flex-wrap gap-2 px-3 pt-3">
               {l.chips.map((chip) => (
                 <button
@@ -785,14 +785,14 @@ export function QbAiStudio({
                     const proposal = propose(whole, chip);
                     sendToNibir(whole, chip, reply.current, { proposal: proposal ?? undefined });
                   }}
-                  className={cn("min-h-11 rounded-full border bg-background px-3.5 text-sm hover:border-primary disabled:opacity-50", focusRing)}
+                  className={cn("min-h-11 rounded-full border bg-card px-3.5 text-sm hover:border-primary disabled:opacity-50", focusRing)}
                 >
                   {chip}
                 </button>
               ))}
             </div>
             {pinOf(whole)?.proposal && (
-              <div className="mx-3 rounded-[10px] border border-primary/40 bg-primary/4">
+              <div className="mx-3 rounded-lg border border-primary/40 bg-primary/4">
                 <p className="px-3 pt-2.5 text-sm font-semibold text-muted-foreground">{pending[whole]?.steps ? l.newSolution : l.qLabel}</p>
                 <QbNibirChange
                   proposal={pinOf(whole)!.proposal!}
@@ -807,7 +807,7 @@ export function QbAiStudio({
           </div>
         )}
         {askOthers === item.id && (
-          <div role="group" aria-label={l.askOthers} className="flex flex-wrap items-center gap-3 rounded-[10px] border border-primary/40 bg-primary/4 px-3.5 py-3">
+          <div role="group" aria-label={l.askOthers} className="flex flex-wrap items-center gap-3 rounded-lg border border-primary/40 bg-primary/4 px-3.5 py-3">
             <NibirFace className="size-7 shrink-0" />
             <p className="min-w-0 flex-[1_1_240px] text-[15px]">
               {fillText(l.askOthers, { n: num(items.filter((entry) => entry.id !== item.id && current(entry).aiSolution && !removed.has(entry.id)).length) })}
@@ -822,7 +822,7 @@ export function QbAiStudio({
         )}
 
         {(isRemoved || isEditor) && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-dashed px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed px-3.5 py-2.5">
             <p className="text-[15px] font-semibold">{isRemoved ? l.removedNote : l.editorNote}</p>
             <button
               type="button"
@@ -836,7 +836,7 @@ export function QbAiStudio({
         )}
 
         {item.similar && !isRemoved && !kept.has(item.id) && (
-          <div className="flex flex-col gap-2 rounded-[10px] border border-primary/40 bg-primary/4 px-3.5 py-3">
+          <div className="flex flex-col gap-2 rounded-lg border border-primary/40 bg-primary/4 px-3.5 py-3">
             <p className="font-semibold">{fillText(l.similar, { score: item.similar.score })}</p>
             <p className="text-sm text-muted-foreground">{fillText(l.similarIn, { text: `${item.similar.text} · ${item.similar.meta}` })}</p>
             <div className="flex flex-wrap gap-2">
@@ -859,11 +859,11 @@ export function QbAiStudio({
             </div>
             {comparing === item.id && (
               <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                <div className="rounded-[10px] border bg-card px-3 py-2.5 text-[15px]">
+                <div className="clay border bg-card px-3 py-2.5 text-[15px]">
                   <b className="block text-[13px] text-muted-foreground">{l.thisOne}</b>
                   <QbRichView html={item.text} fallback={fallback} />
                 </div>
-                <div className="rounded-[10px] border bg-card px-3 py-2.5 text-[15px]">
+                <div className="clay border bg-card px-3 py-2.5 text-[15px]">
                   <b className="block text-[13px] text-muted-foreground">{l.bankOne}</b>
                   {item.similar.text}
                 </div>
@@ -891,7 +891,7 @@ export function QbAiStudio({
     );
     if (asRow) return content;
     return (
-      <li key={item.id} id={`ai-q-${item.id}`} className={cn("rounded-[10px] border bg-card px-4 py-3.5", (isRemoved || isEditor) && "border-dashed")}>
+      <li key={item.id} id={`ai-q-${item.id}`} className={cn("clay border bg-card px-4 py-3.5", (isRemoved || isEditor) && "border-dashed")}>
         {content}
       </li>
     );
@@ -924,7 +924,7 @@ export function QbAiStudio({
     <div
       role="img"
       aria-label={fillText(l.pageImage, { n: num(page) })}
-      className={cn("flex flex-col gap-3 rounded-[8px] border bg-background px-4 py-4 leading-relaxed", big ? "text-[17px]" : "text-[15px]")}
+      className={cn("flex flex-col gap-3 rounded-[8px] border bg-card px-4 py-4 leading-relaxed", big ? "text-[17px]" : "text-[15px]")}
     >
       <div className="flex items-center justify-between text-sm text-muted-foreground">
         <span>{chapter?.name ?? ""}</span>
@@ -990,7 +990,7 @@ export function QbAiStudio({
         </button>
       </div>
       {steps}
-      {readingNote && <p className="rounded-[10px] border bg-muted/40 px-4 py-2.5 text-[15px]">{readingNote}</p>}
+      {readingNote && <p className="rounded-lg border bg-muted/40 px-4 py-2.5 text-[15px]">{readingNote}</p>}
 
       <div role="group" aria-label={l.groupsLabel} className="grid grid-cols-3 gap-2 sm:gap-3">
         {groups.map((entry) => {
@@ -1002,8 +1002,8 @@ export function QbAiStudio({
               aria-pressed={on}
               onClick={() => setGroup(entry.key)}
               className={cn(
-                "flex min-h-11 flex-col items-start rounded-[10px] border bg-card px-3 py-2.5 text-left transition-colors sm:px-4 sm:py-3 motion-reduce:transition-none",
-                on ? "border-primary bg-primary/4" : "hover:border-primary",
+                "flex min-h-11 flex-col items-start clay border bg-card px-3 py-2.5 text-left transition-colors sm:px-4 sm:py-3 motion-reduce:transition-none",
+                on ? "border-primary bg-primary/4" : "bg-card hover:border-primary",
                 focusRing
               )}
             >
@@ -1017,7 +1017,7 @@ export function QbAiStudio({
         })}
       </div>
 
-      <div className="flex flex-col gap-3 rounded-[10px] border bg-muted/40 px-4 py-3">
+      <div className="flex flex-col gap-3 rounded-lg border bg-muted/40 px-4 py-3">
         <div className="flex flex-wrap items-end gap-3">
           <b className="w-full text-sm text-muted-foreground lg:w-auto lg:self-center">{l.same}</b>
           <QbSelect
@@ -1058,7 +1058,7 @@ export function QbAiStudio({
           </button>
         </div>
         {activePin?.targetId === BATCH && (
-          <div className="overflow-hidden rounded-[10px] border bg-card">
+          <div className="overflow-hidden clay border bg-card">
             {talk(BATCH, l.batchEmpty, l.batchPlaceholder)}
             {batchChange && (
               <div className="flex flex-col gap-2 border-t px-3 py-2.5">
@@ -1101,7 +1101,7 @@ export function QbAiStudio({
       </div>
 
       {settings.showPins && aiPins.length > 0 && (
-        <section aria-labelledby="qb-ai-pins" className="flex flex-col gap-2.5 rounded-[10px] border bg-card px-4 py-3.5">
+        <section aria-labelledby="qb-ai-pins" className="flex flex-col gap-2.5 clay border bg-card px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <h2 id="qb-ai-pins" className="font-bold">
               {fillText(l.pinsTitle, { n: num(aiPins.length) })}
@@ -1122,7 +1122,7 @@ export function QbAiStudio({
                       openNibir(pin.targetId);
                       document.querySelector(`[data-nibir-target="${pin.targetId}"]`)?.scrollIntoView({ block: "center" });
                     }}
-                    className={cn("flex min-h-11 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border px-3 py-2 text-left hover:border-primary", focusRing)}
+                    className={cn("flex min-h-11 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-2 text-left hover:border-primary", focusRing)}
                   >
                     <span className="inline-flex items-center gap-1 rounded-full bg-foreground py-0.5 pr-2.5 pl-1 text-[13px] font-bold text-background">
                       <NibirFace className="size-5" />
@@ -1154,7 +1154,7 @@ export function QbAiStudio({
         <section
           id="qb-ai-source"
           aria-labelledby="qb-ai-source-title"
-          className="order-last flex scroll-mt-24 flex-col gap-3 rounded-[10px] border bg-card px-4 py-3.5 lg:sticky lg:order-none lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto"
+          className="order-last flex scroll-mt-24 flex-col gap-3 clay border bg-card px-4 py-3.5 lg:sticky lg:order-none lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 id="qb-ai-source-title" className="font-bold">
@@ -1166,7 +1166,7 @@ export function QbAiStudio({
                 aria-label={l.prev}
                 disabled={page <= pageFrom}
                 onClick={() => setPage((value) => value - 1)}
-                className={cn("inline-flex size-11 items-center justify-center rounded-[10px] border disabled:opacity-40", focusRing)}
+                className={cn("inline-flex size-11 items-center justify-center rounded-lg border disabled:opacity-40", focusRing)}
               >
                 <ChevronLeftIcon aria-hidden="true" className="size-5" />
               </button>
@@ -1178,7 +1178,7 @@ export function QbAiStudio({
                 aria-label={l.next}
                 disabled={page >= pageTo}
                 onClick={() => setPage((value) => value + 1)}
-                className={cn("inline-flex size-11 items-center justify-center rounded-[10px] border disabled:opacity-40", focusRing)}
+                className={cn("inline-flex size-11 items-center justify-center rounded-lg border disabled:opacity-40", focusRing)}
               >
                 <ChevronRightIcon aria-hidden="true" className="size-5" />
               </button>
@@ -1186,7 +1186,7 @@ export function QbAiStudio({
                 type="button"
                 aria-label={l.zoom}
                 onClick={() => setZoom(true)}
-                className={cn("inline-flex size-11 items-center justify-center rounded-[10px] border", focusRing)}
+                className={cn("inline-flex size-11 items-center justify-center rounded-lg border", focusRing)}
               >
                 <MaximizeIcon aria-hidden="true" className="size-[18px]" />
               </button>
@@ -1198,15 +1198,15 @@ export function QbAiStudio({
         <section
           aria-label={l.listLabel}
           tabIndex={0}
-          className={cn("flex min-w-0 flex-col gap-3 rounded-[10px] lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:p-1", focusRing)}
+          className={cn("flex min-w-0 flex-col gap-3 rounded-lg lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:p-1", focusRing)}
         >
           {items.length === 0 ? (
-            <p className="rounded-[10px] border border-dashed px-4 py-6 text-center text-muted-foreground">{l.empty}</p>
+            <p className="rounded-lg border border-dashed px-4 py-6 text-center text-muted-foreground">{l.empty}</p>
           ) : group === "doubt" ? (
             <>
               <h2 className="text-lg font-bold">{fillText(l.doubtTitle, { n: num(doubts.length) })}</h2>
               {doubts.length === 0 ? (
-                <p className="rounded-[10px] border border-dashed px-4 py-4 text-[15px] text-muted-foreground">{l.noneDoubt}</p>
+                <p className="rounded-lg border border-dashed px-4 py-4 text-[15px] text-muted-foreground">{l.noneDoubt}</p>
               ) : (
                 <ul className="flex flex-col gap-3">{doubts.map((item) => card(item))}</ul>
               )}

@@ -249,6 +249,52 @@
         ]
       }
     },
+    "/api/v1/me/mascot": {
+      "put": {
+        "operationId": "MascotController_choose",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mascot": {
+                    "type": "string",
+                    "enum": [
+                      "boy",
+                      "girl"
+                    ]
+                  }
+                },
+                "required": [
+                  "mascot"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Mascot"
+        ]
+      }
+    },
     "/api/v1/auth/session": {
       "get": {
         "operationId": "SessionController_session",
@@ -279,6 +325,14 @@
                         "avatarUrl": {
                           "nullable": true,
                           "type": "string"
+                        },
+                        "mascot": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "boy",
+                            "girl"
+                          ]
                         },
                         "staff": {
                           "nullable": true,
@@ -328,6 +382,7 @@
                         "name",
                         "email",
                         "avatarUrl",
+                        "mascot",
                         "staff"
                       ],
                       "additionalProperties": false

@@ -74,7 +74,7 @@ const MARKS: { mark: Mark; key: "bold" | "italic" | "underline" | "sup" | "sub";
 const SIZES = [1, 2, 3, 4, 5, 6];
 
 const tool = cn(
-  "inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 text-[15px] hover:bg-background aria-pressed:bg-primary aria-pressed:text-primary-foreground",
+  "inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-2 text-[15px] hover:bg-card aria-pressed:bg-primary aria-pressed:text-primary-foreground",
   focusRing
 );
 
@@ -545,7 +545,7 @@ export function QbRichField({
         }
       }}
       className={cn(
-        "group min-w-0 rounded-[10px] border border-input bg-background focus-within:border-primary",
+        "group min-w-0 rounded-lg border border-input bg-card focus-within:border-primary",
         invalid && "border-destructive",
         proposal && "border-primary"
       )}
@@ -554,13 +554,13 @@ export function QbRichField({
         role="toolbar"
         aria-label={labels.hint}
         aria-controls={id}
-        className="hidden flex-wrap items-center gap-0.5 rounded-t-[10px] border-b bg-muted p-1 group-focus-within:flex"
+        className="hidden flex-wrap items-center gap-0.5 rounded-t-2xl border-b bg-muted p-1 group-focus-within:flex"
       >
         <select
           aria-label={labels.font}
           value={active.font}
           onChange={(event) => applyFont(event.target.value)}
-          className={cn("h-10 max-w-40 rounded-lg border border-input bg-background px-1.5 text-sm", focusRing)}
+          className={cn("h-10 max-w-40 rounded-lg border border-input bg-card px-1.5 text-sm", focusRing)}
         >
           {qbWriteSettings.fonts.map((font) => (
             <option key={font.id} value={font.id}>
@@ -762,7 +762,7 @@ function TableSize({ label, digits, value, onChange }: { label: string; digits: 
       <select
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className={cn("h-10 w-16 rounded-lg border border-input bg-background px-1.5 text-sm text-foreground", focusRing)}
+        className={cn("h-10 w-16 rounded-lg border border-input bg-card px-1.5 text-sm text-foreground", focusRing)}
       >
         {SIZES.map((count) => (
           <option key={count} value={count}>

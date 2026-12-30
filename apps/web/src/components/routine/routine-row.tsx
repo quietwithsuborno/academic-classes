@@ -40,7 +40,7 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
     <div
       role="row"
       className={cn(
-        "grid grid-cols-[64px_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 rounded-[10px] bg-card p-3",
+        "grid grid-cols-[64px_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 clay bg-card p-3",
         "md:grid-cols-[88px_minmax(0,1fr)_170px] md:items-center md:px-4",
         routineGridClass,
         "xl:py-3 xl:text-[15px]",
@@ -54,7 +54,7 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
       <span className="flex min-w-0 flex-col gap-[3px] xl:contents">
         <span role="cell" className="flex flex-wrap items-center gap-2 xl:flex-col xl:items-start xl:gap-1">
           <span className="text-base font-bold xl:text-[15px] xl:font-semibold">{row.subject}</span>
-          <span className="rounded bg-muted px-2 py-px text-xs text-muted-foreground">{row.kindLabel}</span>
+          <span className="rounded-full bg-muted px-2 py-px text-xs text-muted-foreground">{row.kindLabel}</span>
         </span>
         <span className="flex flex-wrap text-sm xl:contents">
           <span role="cell">{row.chapter}</span>
@@ -74,7 +74,7 @@ export function RoutineRow({ row }: { row: RoutineRowData }) {
         {row.status && (
           <span
             className={cn(
-              "flex min-h-[46px] w-full items-center justify-center rounded-lg border px-3 text-center text-sm leading-tight font-semibold",
+              "flex min-h-[46px] w-full items-center justify-center rounded-full border px-3 text-center text-sm leading-tight font-semibold",
               row.status.tone === "missed"
                 ? "border-destructive/40 bg-destructive/10 text-destructive"
                 : "border-border bg-muted text-muted-foreground"

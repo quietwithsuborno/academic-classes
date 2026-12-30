@@ -62,7 +62,7 @@ export function RoutineTable({
                 aria-label={item.label}
                 onClick={() => setDayKey(active ? null : item.key)}
                 className={cn(
-                  "flex min-h-16 min-w-0 flex-col items-center justify-center rounded-[10px] border-[1.5px] px-0.5 py-1.5 leading-tight transition-colors motion-reduce:transition-none",
+                  "flex min-h-16 min-w-0 flex-col items-center justify-center rounded-lg border-[1.5px] px-0.5 py-1.5 leading-tight transition-colors motion-reduce:transition-none",
                   focusRing,
                   active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"
                 )}

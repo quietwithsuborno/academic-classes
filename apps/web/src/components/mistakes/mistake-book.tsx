@@ -59,7 +59,7 @@ export function MistakeBook({
               onClick={() => setSubject(item.id)}
               className={cn(
                 "flex min-h-11 shrink-0 items-center rounded-full border-[1.5px] px-4 text-[15px] whitespace-nowrap transition-colors motion-reduce:transition-none",
-                subject === item.id ? "border-primary bg-primary font-semibold text-primary-foreground" : "hover:border-primary",
+                subject === item.id ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card hover:border-primary",
                 focusRing
               )}
             >

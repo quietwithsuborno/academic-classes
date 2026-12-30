@@ -34,7 +34,7 @@ export function QbToastRegion() {
       {current && (
         <p
           key={current.id}
-          className="flex items-center gap-2 rounded-[10px] bg-foreground px-4 py-3 text-[15px] font-semibold text-background shadow-lg animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none"
+          className="flex items-center gap-2 rounded-lg bg-foreground px-4 py-3 text-[15px] font-semibold text-background shadow-lg animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none"
         >
           <CheckCircle2Icon aria-hidden="true" className="size-5 shrink-0" />
           {current.text}

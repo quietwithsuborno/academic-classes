@@ -1,3 +1,4 @@
+import { sideNavFrame, sideNavPanel } from "@/components/common/side-nav";
 import { BookOpenIcon, GraduationCapIcon, LibraryIcon, PanelsTopLeftIcon, UsersIcon, WalletIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QbToastRegion } from "@/components/question-bank/qb-toast";
@@ -49,9 +50,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
         otherArea={{ href: routes.questionBank, label: t("nav.questionBank") }}
       />
       <div className="lg:flex lg:min-h-[calc(100dvh-74px)]">
-        <nav aria-label={t("menu")} className="hidden w-[230px] shrink-0 border-r px-3.5 py-5 lg:block">
-          <div className="sticky top-[93px]">
-            <StaffNavList items={nav} />
+        <nav aria-label={t("menu")} className={sideNavFrame}>
+          <div className={sideNavPanel}>
+            <StaffNavList items={nav} onPink />
           </div>
         </nav>
         <main className="min-w-0 flex-1 px-4 pt-3.5 pb-12 md:px-6 md:pt-5 lg:pt-7 lg:pr-8 lg:pl-4">

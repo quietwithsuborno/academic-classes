@@ -249,7 +249,7 @@ export function LoginDialogProvider({
       onClick={continueWithGoogle}
       disabled={isLoggingIn}
       aria-busy={isLoggingIn}
-      className="h-14 gap-3 rounded-[10px] border-[1.5px] border-foreground/80 bg-card text-[17px] font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-foreground/60 dark:bg-card"
+      className="h-14 gap-3 clay border-[1.5px] border-foreground/80 bg-card text-[17px] font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-foreground/60 dark:bg-card"
     >
       {isLoggingIn ? (
         <LoaderCircleIcon aria-hidden="true" className="size-[22px] shrink-0 animate-spin motion-reduce:animate-none!" />

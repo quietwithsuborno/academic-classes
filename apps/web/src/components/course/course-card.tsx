@@ -40,12 +40,12 @@ export function CourseCard({
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground",
+        "group/card flex flex-col clay border bg-card p-3 text-card-foreground",
         cardHover,
         className
       )}
     >
-      <div className="relative aspect-video bg-muted">
+      <div className="relative aspect-video overflow-hidden rounded-[18px] bg-muted">
         {/* ছবি ছাড়া কোর্স সাইটে যায় না; শুধু admin-এর খসড়ায় ফাঁকা থাকতে পারে */}
         {course.imageUrl && (
           <Image
@@ -53,7 +53,7 @@ export function CourseCard({
             alt=""
             fill
             sizes={imageSizes}
-            className="object-cover"
+            className="object-cover transition-transform duration-300 ease-out motion-safe:group-hover/card:scale-105"
           />
         )}
         {course.badgeText && (
@@ -70,11 +70,11 @@ export function CourseCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-3.5 lg:gap-2 lg:p-4">
+      <div className="flex flex-1 flex-col gap-1.5 px-1.5 pt-3 pb-1.5 lg:gap-2">
         {(course.gradeName || course.deliveryText) && (
           <span className="flex flex-wrap gap-1.5 text-[13px]">
-            {course.gradeName && <span className="rounded bg-secondary px-2 py-px text-secondary-foreground">{course.gradeName}</span>}
-            {course.deliveryText && <span className="rounded bg-muted px-2 py-px text-muted-foreground">{course.deliveryText}</span>}
+            {course.gradeName && <span className="rounded-full bg-secondary px-2 py-px text-secondary-foreground">{course.gradeName}</span>}
+            {course.deliveryText && <span className="rounded-full bg-muted px-2 py-px text-muted-foreground">{course.deliveryText}</span>}
           </span>
         )}
         <h3 className="text-lg leading-snug font-semibold">{course.title}</h3>
@@ -85,10 +85,10 @@ export function CourseCard({
             ))}
           </p>
         )}
-        <div className="mt-auto flex items-center justify-between gap-3 pt-1.5 lg:pt-2.5">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1.5 lg:pt-2.5">
           <span
             className={cn(
-              "text-[19px] font-bold lg:text-xl",
+              "text-[19px] font-bold whitespace-nowrap lg:text-xl",
               course.isFree && "text-success"
             )}
           >
@@ -96,7 +96,7 @@ export function CourseCard({
           </span>
           <Link
             href={course.href}
-            className={cn(outlineButton, "shrink-0 px-3.5")}
+            className={cn(outlineButton, "shrink-0 px-3.5 lg:max-xl:px-2.5 lg:max-xl:text-sm")}
           >
             {detailsLabel}
           </Link>

@@ -114,7 +114,7 @@ export async function SelfPracticePaper({ set, line, locale }: { set: PracticeSe
             {questions.map((question, index) => {
               const correct = key[question.id] ?? 0;
               return (
-                <li key={question.id} className="flex flex-col gap-3 rounded-[10px] border bg-card p-4 md:p-5">
+                <li key={question.id} className="flex flex-col gap-3 clay border bg-card p-4 md:p-5">
                   <div className="flex items-start gap-3">
                     <span className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1 text-[15px] font-bold">
                       {n(index + 1)}
@@ -123,7 +123,7 @@ export async function SelfPracticePaper({ set, line, locale }: { set: PracticeSe
                   </div>
                   <ul className="grid gap-2 md:grid-cols-2">
                     {question.options.map((option, optionIndex) => (
-                      <li key={optionIndex} className="flex min-h-11 items-center gap-3 rounded-[10px] border px-3.5 py-1.5 text-base">
+                      <li key={optionIndex} className="flex min-h-11 items-center gap-3 rounded-lg border px-3.5 py-1.5 text-base">
                         <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] border-muted-foreground/70 text-sm font-semibold">
                           {optionLetters[optionIndex]}
                         </span>
@@ -152,7 +152,7 @@ export async function SelfPracticePaper({ set, line, locale }: { set: PracticeSe
       body: (
         <ol className="flex flex-col gap-3">
           {questions.map((question, index) => (
-            <li key={index} className="flex flex-col gap-3 rounded-[10px] border bg-card p-4 md:p-5">
+            <li key={index} className="flex flex-col gap-3 clay border bg-card p-4 md:p-5">
               <div className="flex items-start gap-3">
                 <span className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1 text-[15px] font-bold">
                   {n(index + 1)}
@@ -182,7 +182,7 @@ export async function SelfPracticePaper({ set, line, locale }: { set: PracticeSe
       />
       <main className="mx-auto flex w-full max-w-[860px] flex-1 flex-col gap-4 px-4 py-3.5 md:gap-5 md:p-6">
         {settings.showNotice && (
-          <p className="flex items-center gap-2 rounded-[10px] bg-muted px-3.5 py-2.5 text-sm text-muted-foreground">
+          <p className="flex items-center gap-2 rounded-lg bg-muted px-3.5 py-2.5 text-sm text-muted-foreground">
             <PencilLineIcon aria-hidden="true" className="size-[18px] shrink-0" />
             {t("practice.selfNotice")}
           </p>

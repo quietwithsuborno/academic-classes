@@ -309,7 +309,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   const breakdownTotal = Object.values(ratingBreakdown).reduce((sum, value) => sum + value, 0);
   const tr = await getTranslations("Review");
   const myReviewNode = myReview && (
-    <article aria-label={tr("mineTitle")} className="flex flex-col gap-2 rounded-[10px] border-[1.5px] border-primary bg-card p-3.5">
+    <article aria-label={tr("mineTitle")} className="flex flex-col gap-2 clay border-[1.5px] border-primary bg-card p-3.5">
       <div className="flex items-center gap-2.5">
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-[15px] font-semibold">{tr("mineTitle")}</span>

@@ -39,7 +39,7 @@ export async function HeroSection() {
   return (
     <section
       aria-label={t("sectionLabel")}
-      className="relative overflow-hidden bg-muted"
+      className="relative -mt-[65px] overflow-hidden rounded-b-[36px] bg-hero pt-[65px] shadow-[inset_0_-14px_24px_rgb(150_20_90/0.09)] lg:-mt-[73px] lg:rounded-b-[56px] lg:pt-[73px]"
     >
       {/* খাতার ঘর: শুধু সাজসজ্জা, কিনারার দিকে মিলিয়ে যায় */}
       <div
@@ -50,7 +50,7 @@ export async function HeroSection() {
 
       <div
         className={cn(
-          "relative mx-auto flex max-w-page flex-col gap-5 px-4 pt-5 pb-7 md:gap-6 md:px-6 md:pt-8 md:pb-10 lg:gap-12 lg:pt-10 lg:pb-14",
+          "relative mx-auto flex max-w-page flex-col gap-5 px-4 pt-5 pb-7 md:gap-6 md:px-6 md:pt-8 md:pb-10 lg:gap-12 lg:pt-14 lg:pb-24",
           // Banner না থাকলে ডান পাশ ফাঁকা থাকত, তাই তখন এক কলাম
           banners.length > 0 && "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center"
         )}
@@ -60,14 +60,14 @@ export async function HeroSection() {
           {/* লেখা: mobile-এ banner-এর পরে, tablet ও desktop-এ সবার আগে */}
           <div className="order-2 md:order-1 lg:order-none">
             {eyebrow && (
-              <p className="mb-3 inline-flex rounded-full bg-secondary px-3 py-1 text-[13px] font-semibold text-secondary-foreground lg:mb-4 lg:text-sm">
+              <p className="mb-3 inline-flex rounded-full bg-card px-3.5 py-1 text-[13px] font-semibold text-secondary-foreground lg:mb-4 lg:text-sm">
                 {eyebrow}
               </p>
             )}
-            <h1 className="text-[24px] leading-[1.3] font-bold text-balance md:text-[30px] lg:text-[36px] lg:leading-[1.25]">
+            <h1 className="text-[30px] leading-[1.25] font-bold text-balance md:text-[36px] lg:text-[46px] lg:leading-[1.22]">
               {title.before}
               {title.highlight && (
-                <span className="text-primary">{title.highlight}</span>
+                <span className="text-secondary-foreground">{title.highlight}</span>
               )}
               {title.after}
             </h1>
@@ -91,7 +91,7 @@ export async function HeroSection() {
               href={routes.courses}
               className={cn(
                 floatingBase,
-                "col-span-2 flex h-[52px] items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-[17px] font-semibold text-primary-foreground shadow-[0_8px_20px_rgb(204_0_102/0.28)] md:col-span-1 lg:col-span-2 lg:h-14"
+                "col-span-2 flex h-[52px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-[17px] font-semibold text-primary-foreground clay-fill md:col-span-1 lg:col-span-2 lg:h-14"
               )}
             >
               <PlayIcon aria-hidden="true" className="size-5 fill-current" />
@@ -187,6 +187,6 @@ const floatingBase =
 // ১০২৪px-এ desktop-এর প্রতিটা button ~২০৫px; English "Books & Stationery ↗" যেন দুই লাইনে
 // না ভাঙে, তাই lg-তে ফাঁক একটু কম আর লেখা এক লাইনে (headless Chromium-এ মাপা)।
 const quickLinkClass =
-  "flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-primary bg-card p-3 text-center text-base leading-tight font-semibold text-card-foreground shadow-[0_8px_20px_rgb(0_0_0/0.10)] md:h-[52px] md:min-h-0 md:flex-row md:rounded-md md:px-3 md:py-0 md:text-[15px] lg:gap-1.5 lg:px-2.5 xl:text-base";
+  "clay-soft flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-[26px] bg-card p-3 text-center text-base leading-tight font-semibold text-secondary-foreground md:h-[52px] md:min-h-0 md:flex-row md:rounded-full md:px-3 md:py-0 md:text-[15px] lg:h-14 lg:gap-1.5 lg:px-2.5 xl:text-base";
 
-const iconClass = "size-7 shrink-0 text-primary md:size-5";
+const iconClass = "size-7 shrink-0 md:size-5";

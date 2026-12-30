@@ -60,7 +60,7 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
           download
           aria-label={t("downloadLabel")}
           className={cn(
-            "flex h-11 shrink-0 items-center gap-2 rounded-lg border bg-card px-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary lg:px-4",
+            "flex h-11 shrink-0 items-center gap-2 rounded-full border bg-card px-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary lg:px-4",
             focusRing
           )}
         >
@@ -76,7 +76,7 @@ export async function ScriptScreen({ script, backHref: back }: { script: MarkedS
       <div className="flex min-h-dvh flex-col">
         {header}
         <div className="flex flex-1 items-start justify-center p-4 pt-10 md:pt-16">
-          <div className="flex max-w-[460px] flex-col items-center gap-2 rounded-[10px] border border-dashed px-6 py-10 text-center">
+          <div className="flex max-w-[460px] flex-col items-center gap-2 rounded-lg border border-dashed px-6 py-10 text-center">
             <ArchiveXIcon aria-hidden="true" className="size-8 text-muted-foreground" />
             <h2 className="text-lg font-bold">{t("goneTitle")}</h2>
             <p className="text-[15px] text-muted-foreground">{t("goneText", { years: openQuestionConfig.scriptKeepYears })}</p>

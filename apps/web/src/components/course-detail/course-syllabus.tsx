@@ -49,7 +49,7 @@ const stateIcon: Record<LectureState, typeof PlayIcon> = {
 };
 
 const actionButton =
-  "flex min-h-11 shrink-0 items-center gap-1 rounded-md border border-primary px-2.5 text-[13px] font-semibold whitespace-nowrap text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-primary px-2.5 text-[13px] font-semibold whitespace-nowrap text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 // সিলেবাস tab (C-B14, 3.3 #6; wireframe 01, 06, 07)।
 // অধ্যায় ভাঁজ করা, প্রথমটা খোলা; একসাথে কয়েকটা খোলা রাখা যায়। লেকচারের নাম চাপলে টপিক খোলে।
@@ -74,7 +74,7 @@ export function CourseSyllabus({ data }: { data: SyllabusData }) {
     <div>
       <p className="mb-3 text-sm text-muted-foreground">{data.summary}</p>
 
-      <div className="overflow-hidden rounded-[10px] border">
+      <div className="overflow-hidden rounded-lg border">
         {data.chapters.map((chapter, chapterIndex) => {
           const open = openChapters.has(chapter.id);
           const panelId = `syllabus-chapter-${chapter.id}`;

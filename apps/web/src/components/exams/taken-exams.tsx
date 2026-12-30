@@ -31,7 +31,7 @@ export function TakenExams({ exams, labels }: { exams: TakenExamItem[]; labels: 
         <div
           key={exam.id}
           role="row"
-          className={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 rounded-[10px] border bg-card px-4 py-3", grid)}
+          className={cn("grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 clay border bg-card px-4 py-3", grid)}
         >
           <span role="cell" className="col-span-2 text-sm text-muted-foreground md:col-span-1 md:text-[15px] md:text-foreground">
             {exam.when}
@@ -49,10 +49,10 @@ export function TakenExams({ exams, labels }: { exams: TakenExamItem[]; labels: 
               <Link
                 href={exam.script.href}
                 className={cn(
-                  "flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg px-3 text-center text-sm leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  "flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full px-3 text-center text-sm leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   exam.script.marked
                     ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "border-[1.5px] border-primary bg-background text-primary hover:bg-accent"
+                    : "border-[1.5px] border-primary bg-card text-primary hover:bg-accent"
                 )}
               >
                 <FileTextIcon aria-hidden="true" className="size-4 shrink-0" />

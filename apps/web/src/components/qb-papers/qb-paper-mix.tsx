@@ -64,11 +64,11 @@ export function QbPaperMix({ mix, onChange, labels, digits }: { mix: Mix; onChan
         }}
         style={{ left: `${value}%` }}
         className={cn(
-          "absolute top-1/2 z-10 flex h-11 w-7 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-md",
+          "absolute top-1/2 z-10 flex h-11 w-7 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full",
           focusRing
         )}
       >
-        <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-foreground shadow ring-2 ring-background" />
+        <span aria-hidden="true" className="h-8 w-1.5 rounded-full bg-foreground shadow ring-2 ring-card" />
       </span>
     );
   };
@@ -82,7 +82,7 @@ export function QbPaperMix({ mix, onChange, labels, digits }: { mix: Mix; onChan
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm font-semibold">{labels.title}</span>
-      <div ref={bar} className="relative flex h-11 overflow-visible rounded-[10px] border bg-muted text-[13px] font-semibold">
+      <div ref={bar} className="relative flex h-11 overflow-visible rounded-lg border bg-muted text-[13px] font-semibold">
         {parts.map((part, index) => (
           <span
             key={part.key}

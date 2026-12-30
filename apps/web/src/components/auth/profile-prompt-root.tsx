@@ -3,16 +3,28 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
 import { getMockGrades, getMockGroups } from "@/lib/mock-data/grades";
 import { getMockProfile } from "@/lib/mock-data/profile";
+import { isMascotPromptPending } from "@/lib/api/mascot-prompt";
+import { MascotPromptDialog } from "./mascot-prompt";
 import { ProfilePromptDialog } from "./profile-prompt";
 
 // A-04 তথ্যের popup (spec 5.5): root layout-এ। শুধু login-এর পরে popup বাকি থাকলে (cookie-র
 // `popupPending`, D-125) client অংশ বসে; login-এর `router.refresh()`-এ এটা নতুন করে হিসাব হয়, তাই
 // login popup বন্ধ হতেই এটা খোলে। শেষ হলে আবার refresh, তখন এখানে null।
 export async function ProfilePromptRoot() {
-  const record = await getMockProfile();
-  if (!record?.popupPending) return null;
+  const [record, asksMascot] = await Promise.all([getMockProfile(), isMascotPromptPending()]);
+  if (!record?.popupPending && !asksMascot) return null;
 
-  const [t, rawLocale] = await Promise.all([getTranslations("ProfilePrompt"), getLocale()]);
+  const [t, tm, rawLocale] = await Promise.all([getTranslations("ProfilePrompt"), getTranslations("Mascot"), getLocale()]);
+  const mascot = {
+    pick: tm("pick"),
+    hint: tm("hint"),
+    later: tm("later"),
+    names: { boy: tm("boy"), girl: tm("girl") },
+    done: tm("done"),
+    failed: tm("failed"),
+    close: t("close"),
+  };
+  if (!record) return <MascotPromptDialog labels={mascot} />;
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const kinds = ["school", "college", "any"] as const;
 
@@ -46,6 +58,7 @@ export async function ProfilePromptRoot() {
           kinds.map((kind) => [kind, t(`institutionPlaceholder.${kind}`)])
         ) as Record<(typeof kinds)[number], string>,
         save: t("save"),
+        mascot,
         errors: {
           mobile: t("errors.mobile"),
           nameShort: t("errors.nameShort"),

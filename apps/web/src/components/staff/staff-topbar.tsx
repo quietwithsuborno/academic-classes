@@ -37,8 +37,8 @@ export async function StaffTopbar({
   const roleLabel = troles(user.role);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background print:hidden">
-      <div className="flex h-16 items-center gap-2 px-3 md:gap-3 md:px-6 lg:h-[73px] lg:gap-4 lg:px-7">
+    <header className="sticky top-0 z-40 px-2 pt-2 lg:px-5 print:hidden">
+      <div className="flex h-14 items-center gap-2 rounded-full bg-card px-1.5 shadow-(--clay-shadow) md:gap-3 md:pr-2.5 md:pl-4 lg:h-[65px] lg:gap-4 lg:pl-7">
         <StaffMobileMenu items={nav} openLabel={openMenuLabel} title={menuTitle} />
         <Logo href={homeHref} className="shrink-0 [&_img]:h-8 md:[&_img]:h-10" />
         <span className="hidden text-[17px] font-semibold md:inline">{title}</span>

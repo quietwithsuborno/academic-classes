@@ -27,7 +27,7 @@ const icons: Record<LectureFileItem["icon"], ReactNode> = {
 };
 
 const row = cn(
-  "flex min-h-[52px] items-center gap-3 rounded-[10px] border-[1.5px] border-primary bg-card py-1.5 pr-4 pl-2 transition-colors hover:bg-accent",
+  "flex min-h-[52px] items-center gap-3 clay border-[1.5px] border-primary bg-card py-1.5 pr-4 pl-2 transition-colors hover:bg-accent",
   focusRing
 );
 

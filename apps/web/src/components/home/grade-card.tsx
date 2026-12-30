@@ -2,9 +2,10 @@
 
 import type { MouseEvent } from "react";
 import Image from "next/image";
-import { ChevronRightIcon, GraduationCapIcon } from "lucide-react";
+import { ChevronRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGradeFilter } from "./grade-filter-context";
+import { ClayPicture } from "@/components/common/clay-picture";
 import { cardHover } from "@/components/common/card";
 
 // একটা শ্রেণির card (wireframe 01, 02)।
@@ -20,9 +21,13 @@ export type GradeCardData = {
 };
 
 export const gradeCardFrame =
-  "group flex min-h-[140px] flex-col gap-2.5 rounded-[10px] border-[1.5px] bg-card p-4 text-card-foreground lg:min-h-[120px] lg:flex-row lg:items-center lg:gap-[18px] lg:p-6";
+  "group flex min-h-[140px] flex-col gap-2 clay-tint border-[3px] border-transparent p-4 text-card-foreground lg:min-h-[140px] lg:flex-row lg:items-center lg:gap-5 lg:py-4 lg:pr-7 lg:pl-5";
 
-export function GradeCard({ grade }: { grade: GradeCardData }) {
+/** শ্রেণি card-এর নরম রং, ক্রম ধরে (admin-এর নমুনাতেও এটাই) */
+const tints = ["bg-tint-blue", "bg-tint-yellow", "bg-tint-mint", "bg-tint-violet"];
+export const gradeTint = (index: number) => tints[index % tints.length];
+
+export function GradeCard({ grade, index }: { grade: GradeCardData; index: number }) {
   const { selectedGrade, setSelectedGrade } = useGradeFilter();
   const isSelected = selectedGrade === grade.slug;
 
@@ -52,7 +57,8 @@ export function GradeCard({ grade }: { grade: GradeCardData }) {
         "transition-[translate,border-color,background-color,box-shadow]",
         "focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        isSelected ? "border-primary bg-secondary" : "border-input"
+        gradeTint(index),
+        isSelected && "border-primary"
       )}
     >
       <GradeCardFace grade={grade} />
@@ -66,24 +72,24 @@ export function GradeCardFace({ grade }: { grade: Omit<GradeCardData, "slug"> })
     <>
       <span
         aria-hidden="true"
-        className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-secondary text-primary lg:size-[52px]"
+        className="grid size-[84px] shrink-0 place-items-center overflow-hidden rounded-[22px] lg:size-[104px]"
       >
         {grade.iconUrl ? (
-          <Image src={grade.iconUrl} alt="" width={52} height={52} className="size-full object-cover" />
+          <Image src={grade.iconUrl} alt="" width={104} height={104} className="size-full object-cover" />
         ) : (
-          <GraduationCapIcon className="size-7" />
+          <ClayPicture name="books" className="size-full" />
         )}
       </span>
 
       {/* Mobile: নাম, তার নিচে বর্ণনা + ›; Desktop: নাম ও বর্ণনা মাঝে, › একদম ডানে */}
       <span className="flex flex-1 flex-col gap-2.5 lg:gap-0.5">
-        <span className="text-[21px] leading-tight font-bold lg:text-[26px]">{grade.name}</span>
+        <span className="font-heading text-[25px] leading-tight font-bold lg:text-[32px]">{grade.name}</span>
         <span className="flex items-center justify-between gap-1.5 text-[13px] text-muted-foreground lg:text-sm">
           {grade.description}
-          <ChevronRightIcon aria-hidden="true" className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:hidden" />
+          <ChevronRightIcon aria-hidden="true" className="size-5 shrink-0 text-secondary-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:hidden" />
         </span>
       </span>
-      <ChevronRightIcon aria-hidden="true" className="hidden size-5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:block" />
+      <ChevronRightIcon aria-hidden="true" className="hidden size-5 shrink-0 text-secondary-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:block" />
     </>
   );
 }

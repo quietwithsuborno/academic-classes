@@ -202,7 +202,7 @@ export function QbOrderBoard({
 
       {topicId && (
         <>
-          <div className="flex items-start gap-3.5 rounded-[10px] border bg-card px-4 py-4 md:px-[18px]">
+          <div className="flex items-start gap-3.5 clay border bg-card px-4 py-4 md:px-[18px]">
             <ListOrderedIcon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
             <div className="flex min-w-0 flex-col gap-1">
               <p>{labels.note}</p>
@@ -226,7 +226,7 @@ export function QbOrderBoard({
                     };
                   }}
                   className={cn(
-                    "flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border bg-card py-1.5 pr-3 pl-1.5",
+                    "flex min-h-14 flex-wrap items-center gap-x-3 gap-y-1 clay border bg-card py-1.5 pr-3 pl-1.5",
                     active && "relative z-10 border-primary shadow-lg"
                   )}
                 >
@@ -240,7 +240,7 @@ export function QbOrderBoard({
                     onPointerCancel={end}
                     onKeyDown={(event) => key(event, item.id, index)}
                     className={cn(
-                      "flex h-11 w-10 shrink-0 touch-none items-center justify-center rounded-md text-muted-foreground hover:text-foreground",
+                      "flex h-11 w-10 shrink-0 touch-none items-center justify-center rounded-full text-muted-foreground hover:text-foreground",
                       active ? "cursor-grabbing" : "cursor-grab",
                       focusRing
                     )}
@@ -269,7 +269,7 @@ export function QbOrderBoard({
 }
 
 const field =
-  "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-2.5 text-[15px] font-normal text-foreground disabled:cursor-not-allowed disabled:opacity-60";
+  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 text-[15px] font-normal text-foreground disabled:cursor-not-allowed disabled:opacity-60";
 
 /** শ্রেণি → বিষয় → অধ্যায় → টপিক। টপিক বাছলে সেই টপিকের ক্রম খোলে (URL-এ `?topic=`) */
 function QbOrderTopicPicker({

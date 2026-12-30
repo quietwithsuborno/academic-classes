@@ -52,7 +52,7 @@ export function QbChangeView({
     const own = side === "old" ? before : after;
     const diff = (a: string, b: string) => <Diff before={a} after={b} side={side} removed={labels.removed} added={labels.added} />;
     return (
-      <div className={cn("flex min-w-0 flex-col gap-2 rounded-[10px] border px-3.5 py-3 text-[15px]", side === "new" && "border-primary/50")}>
+      <div className={cn("flex min-w-0 flex-col gap-2 rounded-lg border px-3.5 py-3 text-[15px]", side === "new" && "border-primary/50")}>
         <h3 className="text-[13px] font-semibold text-muted-foreground">{side === "old" ? labels.now : labels.next}</h3>
         <p className="font-semibold">{changed.includes("text") ? diff(before.text, after.text) : qbPlainText(own.text)}</p>
         {type === "mcq" && own.options.length > 0 && (
@@ -83,7 +83,7 @@ export function QbChangeView({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="rounded-[10px] bg-muted/60 px-3.5 py-2.5 text-sm">{labels.note}</p>
+      <p className="rounded-lg bg-muted/60 px-3.5 py-2.5 text-sm">{labels.note}</p>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {column("old")}
         {column("new")}

@@ -84,7 +84,7 @@ function StateBox({ title, icon, children }: { title: string; icon: React.ReactN
       <h1 className="text-[22px] font-bold lg:text-[30px]">{title}</h1>
       <div
         role="status"
-        className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-12 text-center text-[15px] text-muted-foreground"
+        className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-4 py-12 text-center text-[15px] text-muted-foreground"
       >
         {icon}
         {children}

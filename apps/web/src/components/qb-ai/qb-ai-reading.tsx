@@ -134,7 +134,7 @@ export function QbAiUnread({
         {pages.map((page) => {
           const blurry = page.reason === "blurry";
           return (
-            <li key={page.page} className="flex flex-col gap-3 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+            <li key={page.page} className="flex flex-col gap-3 clay border bg-card px-4 py-4 md:px-5">
               <h2 className="text-lg font-bold">{fillText(blurry ? l.blurryTitle : l.noneTitle, { n: toDigits(page.page, digits) })}</h2>
               <p className="text-[15px] text-muted-foreground">{blurry ? l.blurryBody : l.noneBody}</p>
               <div className="mt-auto flex flex-wrap gap-2">

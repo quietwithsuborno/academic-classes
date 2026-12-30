@@ -37,7 +37,7 @@ export const instant = false;
 export default function RoutinePage({ searchParams }: Props) {
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse clay border bg-card motion-reduce:animate-none" />}
     >
       <RoutineContent searchParams={searchParams} />
     </Suspense>

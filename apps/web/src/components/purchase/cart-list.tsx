@@ -106,7 +106,7 @@ export function CartList({
   const undoBar = removed && (
     <p
       role="status"
-      className="mb-3 flex min-h-12 items-center justify-between gap-3 rounded-[10px] bg-secondary px-4 py-2 text-sm text-secondary-foreground"
+      className="mb-3 flex min-h-12 items-center justify-between gap-3 rounded-lg bg-secondary px-4 py-2 text-sm text-secondary-foreground"
     >
       <span>{removed.removedText}</span>
       <button
@@ -171,7 +171,7 @@ export function CartList({
                   onClick={() => remove(line)}
                   aria-label={line.removeLabel}
                   className={cn(
-                    "-ml-2 inline-flex min-h-11 items-center gap-1.5 justify-self-start rounded-md px-2 text-sm font-semibold underline underline-offset-4 hover:text-primary md:col-start-1",
+                    "-ml-2 inline-flex min-h-11 items-center gap-1.5 justify-self-start rounded-full px-2 text-sm font-semibold underline underline-offset-4 hover:text-primary md:col-start-1",
                     focusRing
                   )}
                 >
@@ -204,7 +204,7 @@ export function CartList({
       </aside>
 
       <div className="flex flex-col gap-3 lg:hidden">
-        {closedText && <p className="rounded-[10px] bg-muted px-4 py-3 text-sm font-semibold">{closedText}</p>}
+        {closedText && <p className="rounded-lg bg-muted px-4 py-3 text-sm font-semibold">{closedText}</p>}
         {howToBuy}
       </div>
       <MobileBar>

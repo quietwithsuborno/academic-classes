@@ -41,7 +41,7 @@ type Picked = HomeworkFile & { key: number };
 const EXTENSION: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png" };
 
 const pickerBox =
-  "relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[10px] px-4 text-center hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary";
+  "relative flex cursor-pointer flex-col items-center gap-1.5 rounded-lg px-4 text-center hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary";
 
 const toFiles = (list: FileList | null): HomeworkFile[] =>
   Array.from(list ?? [], (file) => ({ name: file.name, sizeBytes: file.size }));
@@ -193,7 +193,7 @@ export function SubmitHomework({
           <span className="text-sm text-muted-foreground">{labels.cameraHint}</span>
         </label>
 
-        <p className="hidden items-start gap-2.5 rounded-[10px] bg-muted px-3.5 py-2.5 text-sm lg:flex">
+        <p className="hidden items-start gap-2.5 rounded-lg bg-muted px-3.5 py-2.5 text-sm lg:flex">
           <SmartphoneIcon aria-hidden="true" className="mt-0.5 size-[18px] shrink-0" />
           <span>{labels.phoneHint}</span>
         </p>

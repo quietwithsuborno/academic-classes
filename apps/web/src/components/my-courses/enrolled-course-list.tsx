@@ -47,12 +47,12 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
   }
 
   return (
-    <ul className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pt-1.5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:p-0">
+    <ul className="-mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pt-1.5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:p-0">
       {courses.map((course) => (
         <li key={course.slug} className="w-[142px] shrink-0 snap-start md:w-auto">
           <article
             className={cn(
-              "flex h-full flex-col gap-2 rounded-[10px] border-[1.5px] border-primary/45 bg-card p-2 shadow-[0_4px_14px_rgb(0_0_0/0.10)]",
+              "flex h-full flex-col gap-2 clay border-[1.5px] border-primary/45 bg-card p-2 shadow-[0_4px_14px_rgb(0_0_0/0.10)]",
               cardHover,
               "md:gap-3 md:p-3 xl:flex-row xl:items-center xl:gap-[18px] xl:p-3.5",
               "dark:shadow-[0_4px_14px_rgb(0_0_0/0.45)]"
@@ -109,7 +109,7 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
                   </Link>
                   <Link
                     href={course.detailsHref}
-                    className={cn(buttonClass, "border-[1.5px] border-primary bg-background text-primary hover:bg-accent")}
+                    className={cn(buttonClass, "border-[1.5px] border-primary bg-card text-primary hover:bg-accent")}
                   >
                     {labels.details}
                   </Link>
@@ -117,7 +117,7 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
               ) : course.canWatch ? (
                 <Link
                   href={course.href}
-                  className={cn(buttonClass, "gap-1.5 border-[1.5px] border-primary bg-background text-primary hover:bg-accent md:max-w-[220px]")}
+                  className={cn(buttonClass, "gap-1.5 border-[1.5px] border-primary bg-card text-primary hover:bg-accent md:max-w-[220px]")}
                 >
                   <ClockIcon aria-hidden="true" className="size-4" />
                   {labels.watchLectures}
@@ -138,4 +138,4 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
 
 // লেখা লম্বা ("তোমার সর্বশেষ দেখা লেকচার", D-198) — সরু card-এ দুই লাইনে ভাঙে, তাই নির্দিষ্ট উচ্চতা না, সর্বনিম্ন
 const buttonClass =
-  "flex min-h-10 w-full items-center justify-center rounded-[10px] px-2 py-1 text-center text-sm leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:min-h-[46px] md:text-[15px]";
+  "flex min-h-10 w-full items-center justify-center rounded-full px-2 py-1 text-center text-sm leading-tight font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:min-h-[46px] md:text-[15px]";

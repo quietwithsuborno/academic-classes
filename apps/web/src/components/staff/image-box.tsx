@@ -39,7 +39,7 @@ export function ImageBox({
     <div className="flex flex-wrap items-center gap-5">
       <div
         className={cn(
-          "relative grid max-w-full place-items-center overflow-hidden rounded-[10px] border bg-muted text-center text-sm text-muted-foreground",
+          "relative grid max-w-full place-items-center overflow-hidden rounded-lg border bg-muted text-center text-sm text-muted-foreground",
           square ? "size-[88px]" : "aspect-video w-[300px]",
         )}
       >

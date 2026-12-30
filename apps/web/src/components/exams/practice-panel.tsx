@@ -63,7 +63,7 @@ export function PracticePanel({
     <div className="flex flex-col gap-3.5">
       {pending.length > 0 && (
         // ঘুরন্ত border: Dashboard-এর "বাকি" card-এর মতোই (D-137)
-        <section aria-labelledby="practice-pending" className="relative isolate overflow-hidden rounded-[10px] bg-primary p-[2px]">
+        <section aria-labelledby="practice-pending" className="relative isolate overflow-hidden rounded-lg bg-primary p-[2px]">
           <span
             aria-hidden="true"
             className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[160%] -translate-1/2 animate-border-spin bg-[conic-gradient(var(--primary)_0deg_70deg,var(--border)_70deg_360deg)] motion-reduce:hidden"
@@ -108,7 +108,7 @@ export function PracticePanel({
           {chapters.map((chapter) => {
             const rows = shownDone.filter((exam) => exam.chapterKey === chapter);
             return (
-              <div key={chapter} className="overflow-hidden rounded-[10px] border bg-card">
+              <div key={chapter} className="overflow-hidden clay border bg-card">
                 <p className="border-b bg-muted px-4 py-3 text-base font-bold">{rows[0].chapterHeading}</p>
                 <ul>
                   {rows.map((exam) => (
@@ -145,7 +145,7 @@ export function PracticePanel({
           <h2 id="practice-self" className="text-lg font-bold">
             {labels.self}
           </h2>
-          <ul className="rounded-[10px] border bg-card">
+          <ul className="clay border bg-card">
             {selfPractices.slice(0, selfLimit).map((item) => (
               <Row
                 key={item.id}

@@ -29,7 +29,7 @@ export function PaymentRows({
 }) {
   const wide = cn("@min-[760px]:grid-cols-(--columns) @min-[760px]:items-center", grid);
   return (
-    <div className="@container w-full overflow-clip rounded-[10px] border bg-card">
+    <div className="@container w-full overflow-clip clay border bg-card">
       <div aria-hidden="true" className={cn("hidden gap-x-4 bg-muted px-4 py-2.5 text-sm font-semibold text-muted-foreground @min-[760px]:grid", wide)}>
         {columns.map((column) => (
           <span key={column}>{column}</span>

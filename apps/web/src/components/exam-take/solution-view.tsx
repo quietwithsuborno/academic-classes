@@ -64,7 +64,7 @@ export async function SolutionView({ solution, title, back, locale }: Props) {
       const node = (
         <section
           aria-labelledby={`s-${question.id}`}
-          className="flex flex-col gap-3 rounded-[10px] border bg-card p-4 md:p-5"
+          className="flex flex-col gap-3 clay border bg-card p-4 md:p-5"
         >
           <span
             className={cn(
@@ -106,7 +106,7 @@ export async function SolutionView({ solution, title, back, locale }: Props) {
                 <li
                   key={optionIndex}
                   className={cn(
-                    "flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border-[1.5px] px-3.5 py-1.5 text-base",
+                    "flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border-[1.5px] px-3.5 py-1.5 text-base",
                     isRight && "border-2 border-success bg-success/8",
                     isMine && !isRight && "border-2 border-destructive bg-destructive/8"
                   )}

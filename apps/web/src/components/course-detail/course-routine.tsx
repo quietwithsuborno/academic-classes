@@ -44,7 +44,7 @@ function DayList({ day, past = false }: { day: RoutineDay; past?: boolean }) {
           <li
             key={item.id}
             className={cn(
-              "flex gap-3 rounded-[10px] p-3",
+              "flex gap-3 rounded-lg p-3",
               item.isNext ? "border-2 border-primary bg-secondary/40" : "border bg-card",
               past && "opacity-70"
             )}
@@ -94,7 +94,7 @@ export function CourseRoutineView({ data, heading }: { data: RoutineData; headin
             href={data.pdf.href}
             download
             aria-label={data.pdf.label}
-            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border-[1.5px] border-primary px-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-primary px-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <DownloadIcon aria-hidden="true" className="size-[18px]" />
             {data.pdf.text}
@@ -124,7 +124,7 @@ export function CourseRoutineView({ data, heading }: { data: RoutineData; headin
             aria-expanded={showPast}
             aria-controls={pastId}
             onClick={() => setShowPast((value) => !value)}
-            className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md text-[15px] font-semibold underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {showPast ? data.labels.hidePast : data.labels.showPast}
             <ChevronDownIcon

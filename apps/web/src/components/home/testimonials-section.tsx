@@ -26,7 +26,7 @@ export async function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-14"
+      className="reveal mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-14"
     >
       <h2 id="testimonials-heading" className="mb-1 text-[22px] font-bold lg:mb-1.5 lg:text-[30px]">
         {t("title")}

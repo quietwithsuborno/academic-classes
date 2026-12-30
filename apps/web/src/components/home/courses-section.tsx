@@ -23,7 +23,7 @@ export async function CoursesSection() {
   return (
     <section
       aria-labelledby="courses"
-      className="mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-12"
+      className="reveal mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-12"
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3 lg:mb-4">
         {/* id="courses": শ্রেণি card এখানে নামায়; scroll-mt দিয়ে sticky header-এর নিচে থামে (B-08) */}

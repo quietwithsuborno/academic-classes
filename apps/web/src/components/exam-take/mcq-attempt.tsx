@@ -180,14 +180,14 @@ export function McqAttempt({ target, notice = null, cq, storageKey, exitHref, qu
                 aria-label={fill(labels.question, { number: question.number })}
                 aria-describedby={[answered ? `${idPrefix}-answered` : `${idPrefix}-left`, flagged && `${idPrefix}-flagged`].filter(Boolean).join(" ")}
                 className={cn(
-                  "relative flex h-11 w-full items-center justify-center rounded-lg border-[1.5px] text-[15px] font-semibold transition-colors motion-reduce:transition-none",
+                  "relative flex h-11 w-full items-center justify-center rounded-full border-[1.5px] text-[15px] font-semibold transition-colors motion-reduce:transition-none",
                   answered ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary hover:text-primary",
                   focusRing
                 )}
               >
                 {question.number}
                 {flagged && (
-                  <span aria-hidden="true" className="absolute -top-1 -right-1 size-[13px] rounded-full border-[3px] border-foreground bg-background" />
+                  <span aria-hidden="true" className="absolute -top-1 -right-1 size-[13px] rounded-full border-[3px] border-foreground bg-card" />
                 )}
               </button>
             </li>
@@ -231,7 +231,7 @@ export function McqAttempt({ target, notice = null, cq, storageKey, exitHref, qu
 
       <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 py-3.5 md:p-6">
         {notice && (
-          <p className="mb-3.5 flex items-center gap-2 rounded-[10px] bg-muted px-3.5 py-2.5 text-sm text-muted-foreground md:mb-4">
+          <p className="mb-3.5 flex items-center gap-2 rounded-lg bg-muted px-3.5 py-2.5 text-sm text-muted-foreground md:mb-4">
             <InfinityIcon aria-hidden="true" className="size-[18px] shrink-0" />
             {notice}
           </p>
@@ -304,7 +304,7 @@ export function McqAttempt({ target, notice = null, cq, storageKey, exitHref, qu
                     id={`q-${question.id}`}
                     tabIndex={-1}
                     aria-labelledby={`q-${question.id}-text`}
-                    className="flex scroll-mt-[76px] flex-col gap-3 rounded-[10px] border bg-card p-4 outline-none md:scroll-mt-[88px] md:p-5"
+                    className="flex scroll-mt-[76px] flex-col gap-3 clay border bg-card p-4 outline-none md:scroll-mt-[88px] md:p-5"
                   >
                     <div className="flex items-start gap-3">
                       <span className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1 text-[15px] font-bold">
@@ -330,7 +330,7 @@ export function McqAttempt({ target, notice = null, cq, storageKey, exitHref, qu
                             aria-pressed={selected}
                             onClick={() => choose(question.id, index)}
                             className={cn(
-                              "flex min-h-12 items-center gap-3 rounded-[10px] border-[1.5px] px-3.5 py-1.5 text-left text-base transition-colors motion-reduce:transition-none",
+                              "flex min-h-12 items-center gap-3 rounded-lg border-[1.5px] px-3.5 py-1.5 text-left text-base transition-colors motion-reduce:transition-none",
                               selected ? "border-2 border-primary bg-accent font-semibold" : "hover:border-primary/60",
                               focusRing
                             )}
@@ -370,7 +370,7 @@ export function McqAttempt({ target, notice = null, cq, storageKey, exitHref, qu
 
           <aside
             aria-labelledby="question-list-title"
-            className="sticky top-[88px] hidden flex-col gap-3 rounded-[10px] border bg-card p-5 lg:flex"
+            className="sticky top-[88px] hidden flex-col gap-3 clay border bg-card p-5 lg:flex"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 id="question-list-title" className="text-[19px] font-bold">
@@ -385,7 +385,7 @@ export function McqAttempt({ target, notice = null, cq, storageKey, exitHref, qu
       </main>
 
       {/* Mobile/tablet: নিচে আটকে থাকা বার */}
-      <div className="sticky bottom-0 z-20 flex gap-2.5 border-t bg-background px-4 pt-2.5 pb-3.5 lg:hidden">
+      <div className="sticky bottom-0 z-20 flex gap-2.5 border-t bg-card px-4 pt-2.5 pb-3.5 lg:hidden">
         {showMcq ? (
           <button type="button" onClick={() => setListOpen(true)} className={cn(outlineButtonLg, "flex-1")}>
             <ListIcon aria-hidden="true" className="size-5" />

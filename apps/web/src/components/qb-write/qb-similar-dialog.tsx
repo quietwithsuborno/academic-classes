@@ -83,14 +83,14 @@ export function QbSimilarDialog({
               </div>
 
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                <section aria-labelledby="qw-similar-mine" className="flex min-w-0 flex-col gap-2 rounded-[10px] border p-4">
+                <section aria-labelledby="qw-similar-mine" className="flex min-w-0 flex-col gap-2 rounded-lg border p-4">
                   <h3 id="qw-similar-mine" className="text-sm font-semibold text-muted-foreground">
                     {labels.mine}
                   </h3>
                   <QbRichView html={mine.text} fallback={fallback} className="text-[15px] leading-relaxed" />
                   {answerLine(mine.answerLetter, mine.answer)}
                 </section>
-                <section aria-labelledby="qw-similar-bank" className="flex min-w-0 flex-col gap-2 rounded-[10px] border border-primary/40 bg-secondary/30 p-4">
+                <section aria-labelledby="qw-similar-bank" className="flex min-w-0 flex-col gap-2 rounded-lg border border-primary/40 bg-secondary/30 p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 id="qw-similar-bank" className="flex-1 text-sm font-semibold text-muted-foreground">
                       {labels.bank}

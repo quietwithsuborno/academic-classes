@@ -170,11 +170,11 @@ export function QbEquationEditor({
   };
 
   const tabClass = cn(
-    "min-h-11 rounded-lg px-3 text-sm font-semibold text-muted-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+    "min-h-11 rounded-full px-3 text-sm font-semibold text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm",
     focusRing
   );
   const chip = cn(
-    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border bg-background px-3 text-[15px] hover:bg-accent",
+    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border bg-card px-3 text-[15px] hover:bg-accent",
     focusRing
   );
 
@@ -182,7 +182,7 @@ export function QbEquationEditor({
     <div className="flex flex-col gap-3">
       <Tabs.Root value={tab} onValueChange={setTab} className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Tabs.List aria-label={l.ways} className="inline-flex flex-wrap gap-1 rounded-[10px] bg-muted p-1">
+          <Tabs.List aria-label={l.ways} className="inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1">
             <Tabs.Trigger value="speak" className={tabClass}>
               {l.speak}
             </Tabs.Trigger>
@@ -217,7 +217,7 @@ export function QbEquationEditor({
                 }
               }}
               placeholder={l.speakExamples[0]}
-              className={cn("h-11 min-w-0 flex-1 rounded-[10px] border border-input bg-background px-3 text-[15px]", focusRing)}
+              className={cn("h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-[15px]", focusRing)}
             />
             <button type="button" onClick={speak} disabled={isPending || !spoken.trim()} className={filledButton}>
               <SendIcon aria-hidden="true" className="size-4" />
@@ -236,7 +236,7 @@ export function QbEquationEditor({
             tabIndex={0}
             onPaste={onPaste}
             aria-label={l.photoPaste}
-            className={cn("flex flex-wrap items-center gap-3 rounded-[10px] border-2 border-dashed bg-muted/40 p-4", focusRing)}
+            className={cn("flex flex-wrap items-center gap-3 rounded-lg border-2 border-dashed bg-muted/40 p-4", focusRing)}
           >
             <ImageIcon aria-hidden="true" className="size-6 text-muted-foreground" />
             <span className="flex min-w-0 flex-1 flex-col">
@@ -313,7 +313,7 @@ export function QbEquationEditor({
       )}
 
       {/* দেখতে যেমন হবে: ঘরে চাপলে নির্বাচন */}
-      <div className="flex flex-col gap-2 rounded-[10px] border bg-card p-3">
+      <div className="flex flex-col gap-2 clay border bg-card p-3">
         <p className="text-sm font-semibold text-muted-foreground">{l.preview}</p>
         <div
           onClick={pick}
@@ -329,7 +329,7 @@ export function QbEquationEditor({
               id="qb-eq-part"
               value={value}
               onChange={(event) => setRow(qbMathSetText(row, active, event.target.value))}
-              className={cn("h-11 rounded-[10px] border border-input bg-background px-3 font-serif text-base text-foreground", focusRing)}
+              className={cn("h-11 rounded-lg border border-input bg-card px-3 font-serif text-base text-foreground", focusRing)}
             />
           </label>
           <div className="flex gap-1">

@@ -66,7 +66,7 @@ function CourseDetailSkeleton() {
     <main aria-busy="true" className="pb-12 lg:pb-16">
       <div className="mx-auto max-w-page px-4 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-x-10 lg:px-6 lg:pt-0">
         <div className="hidden h-[200px] bg-muted [clip-path:inset(0_-100vmax)] [box-shadow:0_0_0_100vmax_var(--muted)] lg:block" />
-        <div className="h-[560px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none lg:mt-10" />
+        <div className="h-[560px] animate-pulse clay border bg-card motion-reduce:animate-none lg:mt-10" />
       </div>
     </main>
   );

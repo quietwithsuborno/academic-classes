@@ -85,7 +85,7 @@ export function QbBulkBar({
           <button
             type="button"
             onClick={clearQbPicked}
-            className={cn("inline-flex min-h-11 items-center gap-1 rounded-[10px] px-2 text-sm font-semibold text-primary hover:underline", focusRing)}
+            className={cn("inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-primary hover:underline", focusRing)}
           >
             <XIcon aria-hidden="true" className="size-4" />
             {t("clear")}
@@ -222,7 +222,7 @@ function QbMoveDialog({
               }}
               aria-invalid={error !== null}
               aria-describedby={error ? "qb-move-error" : undefined}
-              className="min-h-11 w-full rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
+              className="min-h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
             >
               <option value="">{t("choose")}</option>
               {subject.chapters.map((chapter) => (

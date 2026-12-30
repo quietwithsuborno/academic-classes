@@ -96,7 +96,7 @@ export function MentorList({
         <button
           type="button"
           onClick={() => setExpandedFor(subject)}
-          className="mx-auto mt-5 flex min-h-12 w-full items-center justify-center rounded-[10px] border-[1.5px] border-primary bg-card px-6 text-base font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-auto lg:mt-7"
+          className="mx-auto mt-5 flex min-h-12 w-full items-center justify-center clay border-[1.5px] border-primary bg-card px-6 text-base font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-auto lg:mt-7"
         >
           {labels.more[hidden]}
         </button>

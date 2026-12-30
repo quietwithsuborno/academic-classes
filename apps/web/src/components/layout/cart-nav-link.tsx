@@ -36,10 +36,11 @@ export function CartNavLink({
         <ShoppingCartIcon aria-hidden="true" className="size-[22px]" />
         {countText && (
           <span
+            key={countText}
             aria-hidden="true"
             className={cn(
-              "absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] leading-none font-bold ring-2",
-              active ? "bg-background text-primary ring-primary" : "bg-primary text-primary-foreground ring-background"
+              "motion-safe:animate-pop absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] leading-none font-bold ring-2",
+              active ? "bg-card text-primary ring-primary" : "bg-primary text-primary-foreground ring-card"
             )}
           >
             {countText}

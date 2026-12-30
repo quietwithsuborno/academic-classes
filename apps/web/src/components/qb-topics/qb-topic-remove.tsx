@@ -94,7 +94,7 @@ export function QbTopicRemove({
   if (step === "forever") {
     return (
       <QbAiDialog open onClose={onClose} title={fillText(r.foreverTitle, { n: topic.countText })} closeLabel={r.close}>
-        <div className="flex gap-3 rounded-[10px] border border-destructive/40 bg-destructive/8 p-4">
+        <div className="flex gap-3 rounded-lg border border-destructive/40 bg-destructive/8 p-4">
           <AlertTriangleIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-destructive" />
           <div className="flex flex-col gap-1.5 text-[15px]">
             <p className="font-bold text-destructive">{r.warnTitle}</p>
@@ -136,7 +136,7 @@ export function QbTopicRemove({
               setTarget(event.target.value);
               setError(null);
             }}
-            className="min-h-11 w-full rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
+            className="min-h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
           >
             <option value="">{r.choose}</option>
             {targets.map((group) => (
@@ -152,7 +152,7 @@ export function QbTopicRemove({
           <span className="text-[13px] text-muted-foreground">{r.moveHint}</span>
         </label>
       ) : (
-        <p className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px]">{r.noTarget}</p>
+        <p className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px]">{r.noTarget}</p>
       )}
       {error && (
         <p role="alert" className="text-sm text-destructive">

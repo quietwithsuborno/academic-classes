@@ -142,7 +142,7 @@ export function LiveChat({
     draft.length >= max - 50 ? fillTemplate(labels.counter, { count: n(draft.length), max: n(max) }) : null;
 
   return (
-    <section aria-label={labels.title} className="flex min-h-0 flex-1 flex-col bg-background">
+    <section aria-label={labels.title} className="flex min-h-0 flex-1 flex-col bg-card">
       <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b px-4">
         <h2 className="text-base font-bold">{labels.title}</h2>
         {(full || hideable) && (
@@ -222,19 +222,19 @@ export function LiveChat({
                       <span
                         className={cn(
                           "min-w-0 flex-1",
-                          teacher && "rounded-[10px] bg-secondary px-3 py-2",
-                          mine && "rounded-[10px] border px-3 py-2"
+                          teacher && "rounded-lg bg-secondary px-3 py-2",
+                          mine && "rounded-lg border px-3 py-2"
                         )}
                       >
                         <span className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
                           {name}
                           {teacher && (
-                            <span className="rounded-md bg-primary px-1.5 text-[11px] leading-[18px] font-semibold text-primary-foreground">
+                            <span className="rounded-full bg-primary px-1.5 text-[11px] leading-[18px] font-semibold text-primary-foreground">
                               {labels.teacher}
                             </span>
                           )}
                           {message.question && (
-                            <span className="rounded-md border border-foreground/40 px-1.5 text-[11px] leading-4 font-semibold text-foreground">
+                            <span className="rounded-full border border-foreground/40 px-1.5 text-[11px] leading-4 font-semibold text-foreground">
                               {labels.question}
                             </span>
                           )}
@@ -259,7 +259,7 @@ export function LiveChat({
                           event.preventDefault();
                           inputRef.current?.focus();
                         }}
-                        className="z-[60] min-w-44 rounded-[10px] border bg-popover p-1 text-popover-foreground shadow-lg"
+                        className="z-[60] min-w-44 rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
                       >
                         {mine ? (
                           <DropdownMenu.Item
@@ -267,7 +267,7 @@ export function LiveChat({
                               setMessages((list) => list.filter((item) => item.id !== message.id));
                               setHint(labels.deleted);
                             }}
-                            className="flex min-h-11 cursor-pointer items-center rounded-md px-3 text-sm font-semibold text-destructive outline-none data-highlighted:bg-muted"
+                            className="flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-semibold text-destructive outline-none data-highlighted:bg-muted"
                           >
                             {labels.delete}
                           </DropdownMenu.Item>
@@ -279,7 +279,7 @@ export function LiveChat({
                                   setReplyTo(message.author);
                                   focusInputRef.current = true;
                                 }}
-                                className="flex min-h-11 cursor-pointer items-center rounded-md px-3 text-sm font-semibold outline-none data-highlighted:bg-muted"
+                                className="flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-semibold outline-none data-highlighted:bg-muted"
                               >
                                 {labels.reply}
                               </DropdownMenu.Item>
@@ -290,7 +290,7 @@ export function LiveChat({
                                 setReported((list) => [...list, message.id]);
                                 setHint(labels.reportDone);
                               }}
-                              className="flex min-h-11 cursor-pointer items-center rounded-md px-3 text-sm font-semibold outline-none data-disabled:cursor-default data-disabled:text-muted-foreground data-highlighted:bg-muted"
+                              className="flex min-h-11 cursor-pointer items-center rounded-full px-3 text-sm font-semibold outline-none data-disabled:cursor-default data-disabled:text-muted-foreground data-highlighted:bg-muted"
                             >
                               {isReported ? labels.reported : labels.report}
                             </DropdownMenu.Item>
@@ -314,7 +314,7 @@ export function LiveChat({
                     onClick={() => setQuestion((on) => !on)}
                     className={cn(
                       "inline-flex min-h-9 items-center gap-1 rounded-full border px-3 text-sm font-semibold transition-colors motion-reduce:transition-none",
-                      question ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary hover:text-primary",
+                      question ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary",
                       focusRing
                     )}
                   >
@@ -348,7 +348,7 @@ export function LiveChat({
                     aria-label={labels.placeholder}
                     enterKeyHint="send"
                     autoComplete="off"
-                    className="h-11 min-w-0 flex-1 rounded-full border bg-background px-4 text-[15px] outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+                    className="h-11 min-w-0 flex-1 rounded-full border bg-card px-4 text-[15px] outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
                   />
                   <button
                     type="submit"

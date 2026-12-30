@@ -89,7 +89,7 @@ export function MistakeCard({
     <section
       aria-labelledby={`m-${item.id}`}
       aria-busy={isPending}
-      className={cn("flex flex-col gap-3 rounded-[10px] border bg-card p-4 md:p-5", state.kind === "correct" && "border-success")}
+      className={cn("flex flex-col gap-3 clay border bg-card p-4 md:p-5", state.kind === "correct" && "border-success")}
     >
       {item.source && <p className="text-[13px] text-muted-foreground">{item.source}</p>}
       <div className="flex items-start gap-3">
@@ -117,7 +117,7 @@ export function MistakeCard({
                 if (!isTried) send(index);
               }}
               className={cn(
-                "flex min-h-12 items-center gap-3 rounded-[10px] border-[1.5px] px-3.5 py-1.5 text-left text-base transition-colors motion-reduce:transition-none",
+                "flex min-h-12 items-center gap-3 rounded-lg border-[1.5px] px-3.5 py-1.5 text-left text-base transition-colors motion-reduce:transition-none",
                 focusRing,
                 asking && !isTried && "cursor-pointer hover:border-primary",
                 isRight && "border-success bg-success/8",

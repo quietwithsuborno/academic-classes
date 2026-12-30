@@ -117,7 +117,7 @@ export function LoginMessage({
       )}
       {kind === "iphone" && (
         <>
-          <ol className="flex flex-col gap-2.5 rounded-[10px] bg-muted p-3.5">
+          <ol className="flex flex-col gap-2.5 rounded-lg bg-muted p-3.5">
             {labels.safariSteps.map(({ number, text }) => (
               <li key={number} className="flex items-start gap-3 text-[15px] leading-[1.55]">
                 <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-primary">

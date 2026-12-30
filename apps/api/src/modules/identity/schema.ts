@@ -1,5 +1,6 @@
 import {
   deviceKinds,
+  mascots,
   type Permission,
   sessionEndReasons,
   staffRoles,
@@ -52,6 +53,8 @@ export const users = identity.table(
     deviceChangesUsed: integer("device_changes_used").notNull().default(0),
     /** Extra device changes a Super Admin granted. */
     deviceChangesExtra: integer("device_changes_extra").notNull().default(0),
+    /** The character on the student's dashboard. Empty until chosen. */
+    mascot: text({ enum: mascots }),
     createdAt: time("created_at").notNull().defaultNow(),
     updatedAt: time("updated_at").notNull().defaultNow().$onUpdate(() => sql`now()`),
   },
@@ -59,6 +62,7 @@ export const users = identity.table(
     index("users_staff_role_idx").on(table.staffRole).where(sql`${table.staffRole} is not null`),
     check("users_status_check", oneOf(table.status, userStatuses)),
     check("users_staff_role_check", oneOf(table.staffRole, staffRoles)),
+    check("users_mascot_check", oneOf(table.mascot, mascots)),
     check("users_device_changes_used_check", sql`${table.deviceChangesUsed} >= 0`),
     check("users_device_changes_extra_check", sql`${table.deviceChangesExtra} >= 0`),
   ],

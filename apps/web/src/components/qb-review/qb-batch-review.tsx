@@ -197,7 +197,7 @@ export function QbBatchReview({
   const approveCount = num(approveIds.length);
 
   const box = (item: QbBatchItemView) => (
-    <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[10px] border px-3 text-sm font-semibold has-checked:border-success has-checked:bg-success/10">
+    <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 text-sm font-semibold has-checked:border-success has-checked:bg-success/10">
       <input
         type="checkbox"
         className="size-[18px] accent-[var(--success)]"
@@ -213,7 +213,7 @@ export function QbBatchReview({
   const card = (item: QbBatchItemView) => {
     const isDropped = dropped.has(item.id);
     return (
-      <li key={item.id} className={cn("flex flex-col gap-3 rounded-[10px] border bg-card px-4 py-3.5", isDropped && "border-dashed opacity-70")}>
+      <li key={item.id} className={cn("flex flex-col gap-3 clay border bg-card px-4 py-3.5", isDropped && "border-dashed opacity-70")}>
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-bold">{fill(l.question, { n: item.noText })}</h3>
           <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">{item.typeLabel}</span>
@@ -227,7 +227,7 @@ export function QbBatchReview({
         </div>
 
         {item.similar && (
-          <div className="flex flex-col gap-2 rounded-[10px] border border-primary/40 bg-primary/4 px-3.5 py-3">
+          <div className="flex flex-col gap-2 rounded-lg border border-primary/40 bg-primary/4 px-3.5 py-3">
             {isDropped ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[15px] font-semibold">{l.dropped}</p>
@@ -269,11 +269,11 @@ export function QbBatchReview({
                 </div>
                 {comparing === item.id && (
                   <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                    <div className="rounded-[10px] border bg-card px-3 py-2.5 text-[15px]">
+                    <div className="clay border bg-card px-3 py-2.5 text-[15px]">
                       <b className="block text-[13px] text-muted-foreground">{l.thisOne}</b>
                       <QbRichView html={item.text} fallback={l.figure} />
                     </div>
-                    <div className="rounded-[10px] border bg-card px-3 py-2.5 text-[15px]">
+                    <div className="clay border bg-card px-3 py-2.5 text-[15px]">
                       <b className="block text-[13px] text-muted-foreground">{l.bankOne}</b>
                       {item.similar.text}
                     </div>
@@ -292,7 +292,7 @@ export function QbBatchReview({
               return (
                 <li
                   key={index}
-                  className={cn("flex min-h-11 items-center gap-2.5 rounded-[10px] border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}
+                  className={cn("flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}
                 >
                   <b className="w-4 shrink-0">{l.letters[index]}</b>
                   <QbRichView html={option} fallback={l.figure} inline className="min-w-0 flex-1" />
@@ -307,7 +307,7 @@ export function QbBatchReview({
             })}
           </ul>
         )}
-        <div className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px]">
+        <div className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px]">
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <b className="text-sm text-muted-foreground">{l.solution}</b>
             <span
@@ -359,7 +359,7 @@ export function QbBatchReview({
   };
 
   const row = (item: QbBatchItemView) => (
-    <li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[10px] border bg-card px-3.5 py-2.5">
+    <li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 clay border bg-card px-3.5 py-2.5">
       {box(item)}
       <b className="w-6 shrink-0 text-center text-muted-foreground">{item.noText}</b>
       <span className="min-w-0 flex-[1_1_220px]">
@@ -369,7 +369,7 @@ export function QbBatchReview({
       <button
         type="button"
         onClick={() => showOnPage(item)}
-        className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-2 text-sm font-semibold text-primary hover:underline", focusRing)}
+        className={cn("inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-primary hover:underline", focusRing)}
       >
         <FileTextIcon aria-hidden="true" className="size-4" />
         {l.showOnPage}
@@ -391,7 +391,7 @@ export function QbBatchReview({
       </div>
 
       {returning && (
-        <div className="flex flex-col gap-2.5 rounded-[10px] border border-primary/40 bg-primary/4 px-3.5 py-3.5">
+        <div className="flex flex-col gap-2.5 rounded-lg border border-primary/40 bg-primary/4 px-3.5 py-3.5">
           <label htmlFor="qb-batch-note" className="font-semibold">
             {l.returnTitle} <span className="text-destructive">*</span>
           </label>
@@ -409,7 +409,7 @@ export function QbBatchReview({
             aria-describedby="qb-batch-note-hint"
             placeholder={l.returnPlaceholder}
             className={cn(
-              "w-full rounded-[10px] border bg-background px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
+              "w-full rounded-lg border bg-card px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
               noteError && "border-destructive"
             )}
           />
@@ -437,8 +437,8 @@ export function QbBatchReview({
               aria-pressed={on}
               onClick={() => setGroup(entry.key)}
               className={cn(
-                "flex min-h-11 flex-col items-start rounded-[10px] border bg-card px-3 py-2.5 text-left transition-colors sm:px-4 sm:py-3 motion-reduce:transition-none",
-                on ? "border-primary bg-primary/4" : "hover:border-primary",
+                "flex min-h-11 flex-col items-start clay border bg-card px-3 py-2.5 text-left transition-colors sm:px-4 sm:py-3 motion-reduce:transition-none",
+                on ? "border-primary bg-primary/4" : "bg-card hover:border-primary",
                 focusRing
               )}
             >
@@ -453,7 +453,7 @@ export function QbBatchReview({
       </div>
 
       {l.sameRows.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-[10px] border bg-muted/40 px-4 py-2.5 text-[15px]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-lg border bg-muted/40 px-4 py-2.5 text-[15px]">
           <b className="text-sm text-muted-foreground">{l.same}</b>
           <dl className="flex flex-wrap gap-x-6 gap-y-1">
             {l.sameRows.map(([term, value]) => (
@@ -470,7 +470,7 @@ export function QbBatchReview({
         <section
           id="qb-batch-source"
           aria-labelledby="qb-batch-source-title"
-          className="order-last flex scroll-mt-24 flex-col gap-3 rounded-[10px] border bg-card px-4 py-3.5 lg:sticky lg:order-none lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto"
+          className="order-last flex scroll-mt-24 flex-col gap-3 clay border bg-card px-4 py-3.5 lg:sticky lg:order-none lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 id="qb-batch-source-title" className="font-bold">
@@ -482,7 +482,7 @@ export function QbBatchReview({
                 aria-label={l.prev}
                 disabled={page <= pageFrom}
                 onClick={() => setPage((value) => value - 1)}
-                className={cn("inline-flex size-11 items-center justify-center rounded-[10px] border disabled:opacity-40", focusRing)}
+                className={cn("inline-flex size-11 items-center justify-center rounded-lg border disabled:opacity-40", focusRing)}
               >
                 <ChevronLeftIcon aria-hidden="true" className="size-5" />
               </button>
@@ -494,13 +494,13 @@ export function QbBatchReview({
                 aria-label={l.next}
                 disabled={page >= pageTo}
                 onClick={() => setPage((value) => value + 1)}
-                className={cn("inline-flex size-11 items-center justify-center rounded-[10px] border disabled:opacity-40", focusRing)}
+                className={cn("inline-flex size-11 items-center justify-center rounded-lg border disabled:opacity-40", focusRing)}
               >
                 <ChevronRightIcon aria-hidden="true" className="size-5" />
               </button>
             </div>
           </div>
-          <div className="flex flex-col gap-3 rounded-[8px] border bg-background px-4 py-4 text-[15px] leading-relaxed">
+          <div className="flex flex-col gap-3 rounded-[8px] border bg-card px-4 py-4 text-[15px] leading-relaxed">
             <div className="flex items-center justify-between text-sm text-muted-foreground">
               <span>{l.chapterHeading}</span>
               <span>{num(page)}</span>

@@ -31,12 +31,12 @@ export function TodayTasks({
   return (
     <section aria-labelledby="today-title" className={cn("flex flex-col gap-2 lg:gap-3", className)}>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="today-title" className="text-[17px] font-bold lg:text-[21px]">
+        <h2 id="today-title" className="text-[20px] font-bold lg:text-[24px]">
           {labels.title}
         </h2>
         <span className="text-[13px] font-semibold text-muted-foreground lg:text-[15px]">{labels.count}</span>
       </div>
-      <div className="overflow-hidden rounded-[10px] border bg-card">
+      <div className="overflow-hidden clay border bg-card">
         <ProgressBar value={progress} label={labels.progress} className="h-1.5 rounded-none" />
         {allDone && <p className="border-b bg-success/8 px-3.5 py-3 text-[15px] font-semibold text-success md:px-4">{labels.allDone}</p>}
         <ul className="grid md:grid-cols-2 md:gap-x-4 md:px-1">
@@ -45,7 +45,7 @@ export function TodayTasks({
               <Link
                 href={task.href}
                 className={cn(
-                  "group flex min-h-[60px] items-center gap-3 rounded-[10px] px-3.5 py-2 transition-colors hover:bg-accent motion-reduce:transition-none md:px-3",
+                  "group flex min-h-[60px] items-center gap-3 rounded-lg px-3.5 py-2 transition-colors hover:bg-accent motion-reduce:transition-none md:px-3",
                   focusRing,
                   "focus-visible:-outline-offset-2"
                 )}

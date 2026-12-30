@@ -16,7 +16,7 @@ export function LectureParts({ label, names }: { label: string; names: string[] 
           aria-pressed={part === index}
           onClick={() => setPart(index)}
           className={cn(
-            "h-11 cursor-pointer rounded-[10px] border-[1.5px] px-4 text-sm font-semibold transition-colors",
+            "h-11 cursor-pointer rounded-full border-[1.5px] px-4 text-sm font-semibold transition-colors",
             part === index ? "border-primary bg-secondary text-secondary-foreground" : "bg-card hover:border-primary hover:text-primary",
             focusRing
           )}

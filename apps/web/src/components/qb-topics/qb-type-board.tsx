@@ -82,7 +82,7 @@ export function QbTypeBoard({
           {ty.add}
         </button>
       </div>
-      <div className="overflow-hidden rounded-[10px] border bg-card">
+      <div className="overflow-hidden clay border bg-card">
         <div aria-hidden="true" className="flex items-center gap-2 border-b bg-muted/60 py-2.5 pr-3 pl-12 text-sm font-semibold sm:gap-3">
           <span className="min-w-0 flex-[1_1_160px]">{ty.colType}</span>
           {showTemplates && <span className="hidden min-w-0 flex-[1.4_1_200px] md:block">{ty.colTemplate}</span>}
@@ -119,7 +119,7 @@ export function QbTypeBoard({
                     aria-checked={on}
                     aria-label={fillText(ty.switchLabel, { name: row.name })}
                     onClick={() => toggle(row)}
-                    className={cn("flex h-11 w-12 items-center justify-center rounded-md sm:w-14", focusRing)}
+                    className={cn("flex h-11 w-12 items-center justify-center rounded-full sm:w-14", focusRing)}
                   >
                     <span aria-hidden="true" className={cn("relative h-[26px] w-11 rounded-full transition-colors motion-reduce:transition-none", on ? "bg-primary" : "bg-input")}>
                       <span
@@ -164,7 +164,7 @@ function QbTypeAdd({ text, onClose }: { text: QbTopicText; onClose: () => void }
   const [isPending, startTransition] = useTransition();
   const ty = text.types;
   const field =
-    "min-h-11 w-full rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive";
+    "min-h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive";
 
   const submit = () => {
     startTransition(async () => {

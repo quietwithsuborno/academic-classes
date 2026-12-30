@@ -127,7 +127,7 @@ export function QbFigureDialog({
             <Dialog.Title className="text-lg font-bold">{state?.editing ? labels.editTitle : labels.title}</Dialog.Title>
             <Dialog.Close
               aria-label={labels.close}
-              className={cn("inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border hover:bg-accent", focusRing)}
+              className={cn("inline-flex size-11 shrink-0 items-center justify-center rounded-lg border hover:bg-accent", focusRing)}
             >
               <XIcon aria-hidden="true" className="size-5" />
             </Dialog.Close>
@@ -261,7 +261,7 @@ function FigurePanel({
       aria-pressed={mode === value}
       onClick={() => chooseMode(value)}
       className={cn(
-        "min-h-11 rounded-[10px] border-[1.5px] px-4 text-[15px] font-medium whitespace-nowrap hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:font-bold aria-pressed:text-primary-foreground",
+        "min-h-11 rounded-full border-[1.5px] px-4 text-[15px] font-medium whitespace-nowrap hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:font-bold aria-pressed:text-primary-foreground",
         focusRing
       )}
     >
@@ -270,7 +270,7 @@ function FigurePanel({
   );
 
   const picker = (text: string, hint: string, capture?: boolean) => (
-    <div className="flex flex-wrap items-center gap-3 rounded-[10px] border-2 border-dashed bg-muted/40 p-5">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg border-2 border-dashed bg-muted/40 p-5">
       <ImageIcon aria-hidden="true" className="size-7 text-muted-foreground" />
       <p className="min-w-0 flex-1 text-sm text-muted-foreground">{hint}</p>
       <label className={cn(filledButton, "cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary")}>
@@ -303,7 +303,7 @@ function FigurePanel({
             id="qb-fig-paste"
             tabIndex={0}
             aria-label={l.pasteZone}
-            className={cn("flex flex-wrap items-center gap-3 rounded-[10px] border-2 border-dashed bg-muted/40 p-5", focusRing)}
+            className={cn("flex flex-wrap items-center gap-3 rounded-lg border-2 border-dashed bg-muted/40 p-5", focusRing)}
           >
             <ClipboardPasteIcon aria-hidden="true" className="size-7 text-muted-foreground" />
             <span className="flex min-w-0 flex-1 flex-col">
@@ -332,7 +332,7 @@ function FigurePanel({
                 {l.another}
               </button>
             </div>
-            <div className="flex justify-center rounded-[10px] border bg-muted p-4">
+            <div className="flex justify-center rounded-lg border bg-muted p-4">
               {/* ছবির ঠিক উপরে কাটার ঘর: মাপ CSS variable (--cx …) থেকে, ঘরের বাইরেটা ছায়া */}
               <div ref={frameBox} style={cropVars(crop)} className="relative w-fit max-w-full">
                 <canvas ref={sourceCanvas} aria-hidden="true" className="block h-auto max-h-[min(50dvh,420px)] w-auto max-w-full" />
@@ -355,9 +355,9 @@ function FigurePanel({
                       data-handle={corner.handle}
                       onKeyDown={(event) => nudge(corner.handle, event)}
                       style={{ left: corner.x, top: corner.y }}
-                      className={cn("absolute flex size-11 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-md", corner.cursor, focusRing)}
+                      className={cn("absolute flex size-11 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-full", corner.cursor, focusRing)}
                     >
-                      <span aria-hidden="true" className="size-4 rounded-[3px] border-2 border-primary bg-background" />
+                      <span aria-hidden="true" className="size-4 rounded-[3px] border-2 border-primary bg-card" />
                     </button>
                   ))}
                 </div>
@@ -367,7 +367,7 @@ function FigurePanel({
 
           <div className="flex min-w-0 flex-col gap-1.5">
             <p className="text-sm font-semibold text-muted-foreground">{l.result}</p>
-            <div className="flex justify-center rounded-[10px] border p-4">
+            <div className="flex justify-center rounded-lg border p-4">
               <canvas
                 ref={resultCanvas}
                 role="img"
@@ -406,7 +406,7 @@ function FigurePanel({
           maxLength={QB_FIGURE_ALT_MAX}
           onChange={(event) => setAlt(event.target.value)}
           placeholder={l.altPlaceholder}
-          className={cn("h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-3 text-[15px]", focusRing)}
+          className={cn("h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px]", focusRing)}
         />
         {s.showFigureNote && <p className="text-sm text-muted-foreground">{l.note}</p>}
       </div>

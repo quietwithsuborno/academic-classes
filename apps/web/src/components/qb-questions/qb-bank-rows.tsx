@@ -144,7 +144,7 @@ export async function QbBankRows({
                     <li
                       key={index}
                       className={cn(
-                        "flex min-h-11 items-center gap-2.5 rounded-[10px] border px-3 py-2 text-[15px]",
+                        "flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2 text-[15px]",
                         correct && "border-success bg-success/8"
                       )}
                     >
@@ -172,12 +172,12 @@ export async function QbBankRows({
               </ol>
             )}
             {question.explanation && (
-              <div className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px]">
+              <div className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px]">
                 <b className="mb-1 block text-sm text-muted-foreground">{question.type === "mcq" ? tm("explanation") : tm("answer")}</b>
                 {question.explanation}
               </div>
             )}
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 rounded-[10px] border px-3.5 py-3 text-[15px] sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 rounded-lg border px-3.5 py-3 text-[15px] sm:grid-cols-2">
               {details.map(([term, value]) => (
                 <div key={term} className="min-w-0">
                   <dt className="text-[13px] font-semibold text-muted-foreground">{term}</dt>

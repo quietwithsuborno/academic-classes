@@ -62,7 +62,7 @@ export function LectureNotes({
   };
 
   return (
-    <section aria-labelledby="notes-title" className="flex flex-col gap-3 lg:rounded-[10px] lg:border lg:bg-card lg:p-4">
+    <section aria-labelledby="notes-title" className="flex flex-col gap-3 lg:rounded-lg lg:border lg:bg-card lg:p-4">
       <div className="flex flex-wrap items-baseline gap-x-2.5">
         <h2 id="notes-title" className="text-[17px] font-bold">
           {labels.title}
@@ -81,7 +81,7 @@ export function LectureNotes({
             else if (seconds === null) setSeconds(getTime());
             setText(value);
           }}
-          className="min-h-16 w-full resize-y rounded-lg border border-input bg-background px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
+          className="min-h-16 w-full resize-y rounded-lg border border-input bg-card px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
         />
         <div className="flex items-center justify-between gap-2">
           <p className="text-[13px] text-muted-foreground tabular-nums">
@@ -98,7 +98,7 @@ export function LectureNotes({
         </p>
       )}
       {removed && (
-        <p role="status" className="flex items-center justify-between gap-2 rounded-[10px] bg-muted py-1.5 pr-1.5 pl-3.5 text-sm">
+        <p role="status" className="flex items-center justify-between gap-2 rounded-lg bg-muted py-1.5 pr-1.5 pl-3.5 text-sm">
           {labels.removed}
           <button
             type="button"
@@ -124,7 +124,7 @@ export function LectureNotes({
                 aria-label={fillText(labels.play, { time: time(note.seconds) })}
                 onClick={() => playFrom(note.seconds)}
                 className={cn(
-                  "flex min-h-11 shrink-0 items-center gap-1.5 rounded-[10px] bg-secondary px-3 text-sm font-bold text-secondary-foreground tabular-nums transition-colors hover:bg-primary hover:text-primary-foreground motion-reduce:transition-none",
+                  "flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-secondary px-3 text-sm font-bold text-secondary-foreground tabular-nums transition-colors hover:bg-primary hover:text-primary-foreground motion-reduce:transition-none",
                   focusRing
                 )}
               >
@@ -139,7 +139,7 @@ export function LectureNotes({
                   removeNote(lectureId, note.id);
                   setRemoved(note);
                 }}
-                className={cn("grid size-11 shrink-0 place-items-center rounded-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-primary motion-reduce:transition-none", focusRing)}
+                className={cn("grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-primary motion-reduce:transition-none", focusRing)}
               >
                 <Trash2Icon aria-hidden="true" className="size-[18px]" />
               </button>

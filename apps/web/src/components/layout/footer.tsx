@@ -43,7 +43,7 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="border-t">
+    <footer className="dark rounded-t-[36px] bg-footer text-foreground lg:rounded-t-[48px]">
       {/* Mobile-এ নিচে ১০৪px ফাঁকা: ভাসমান ৩ button আর WhatsApp যেন © না ঢাকে (B-05) */}
       <div
         className={cn(
@@ -108,7 +108,7 @@ export async function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`${localize(social.label, locale)} ${t("opensNewTab")}`}
                     title={localize(social.label, locale)}
-                    className="flex size-11 items-center justify-center rounded-md transition-transform duration-200 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    className="flex size-11 items-center justify-center rounded-full transition-transform duration-200 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100"
                   >
                     <SocialIcon name={social.icon} className="size-7" />
                   </a>
@@ -128,7 +128,7 @@ export async function Footer() {
           Mobile-এ button ©-এর উপরে, বাঁয়ে (flex-col-reverse): ডান কোণে পরে ভাসমান WhatsApp বসবে,
           সেখানে রাখলে button ঢাকা পড়ত।
         */}
-        <div className="mt-6 flex flex-col-reverse items-start gap-3 border-t pt-3 lg:flex-row lg:items-center lg:justify-between lg:pt-4">
+        <div className="mt-6 flex flex-col-reverse items-start gap-3 border-t border-white/15 pt-3 lg:flex-row lg:items-center lg:justify-between lg:pt-4">
           <p className="text-sm text-muted-foreground">{t("copyright", { year })}</p>
           <div className="md:hidden lg:block">
             <BackToTop label={t("backToTop")} />

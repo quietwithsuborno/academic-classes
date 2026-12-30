@@ -55,7 +55,7 @@ export function PortalTabBar({ label, home, tabs, homeworkBadge, more }: Props) 
       <nav
         aria-label={label}
         className={cn(
-          "fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[60] flex h-[58px] rounded-[22px] border bg-background px-1 shadow-[0_8px_24px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.08)] lg:hidden print:hidden",
+          "fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[60] flex h-[58px] rounded-[26px] bg-card px-1.5 shadow-[0_14px_28px_-10px_rgb(140_30_90/0.4),inset_0_-4px_0_rgb(140_30_90/0.05)] lg:hidden print:hidden",
           "md:inset-x-auto md:left-1/2 md:w-[560px] md:-translate-x-1/2",
           "dark:shadow-[0_8px_24px_rgb(0_0_0/0.6)]"
         )}
@@ -86,7 +86,7 @@ export function PortalTabBar({ label, home, tabs, homeworkBadge, more }: Props) 
 
 function tabClass(active: boolean) {
   return cn(
-    "flex min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-[18px] text-[11.5px] leading-tight transition-colors",
+    "flex min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-[18px] text-[11.5px] leading-tight transition-[scale,color] motion-safe:active:scale-90",
     "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
     active ? "font-bold text-foreground" : "font-medium text-muted-foreground"
   );
@@ -184,7 +184,7 @@ function MoreSheet({
       <Dialog.Content
         ref={contentRef}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-16px)] overflow-y-auto rounded-t-2xl bg-background px-4 pb-[calc(92px+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none lg:hidden",
+          "fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-16px)] overflow-y-auto rounded-t-2xl bg-card px-4 pb-[calc(92px+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none lg:hidden",
           "md:inset-x-auto md:left-1/2 md:w-[600px] md:-translate-x-1/2",
           "duration-200 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none!"
         )}

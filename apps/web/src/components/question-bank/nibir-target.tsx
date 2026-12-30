@@ -45,7 +45,7 @@ export function NibirTarget({
       data-nibir-label={labels.name}
       data-nibir-inline={inline ? "true" : undefined}
       className={cn(
-        "group/nibir relative rounded-[10px] outline-offset-4 data-[nibir-over]:outline-2 data-[nibir-over]:outline-primary data-[nibir-over]:outline-dashed",
+        "group/nibir relative rounded-lg outline-offset-4 data-[nibir-over]:outline-2 data-[nibir-over]:outline-primary data-[nibir-over]:outline-dashed",
         active && "outline-2 outline-primary",
         className
       )}
@@ -66,11 +66,11 @@ export function NibirTarget({
           data-nibir-place=""
           onClick={() => placeNibir(targetId, labels.name, undefined, inline)}
           className={cn(
-            "absolute -inset-1 z-10 flex items-start justify-end rounded-[10px] border-2 border-dashed border-primary bg-primary/5 p-1.5 text-xs font-bold text-primary hover:bg-primary/10",
+            "absolute -inset-1 z-10 flex items-start justify-end rounded-lg border-2 border-dashed border-primary bg-primary/5 p-1.5 text-xs font-bold text-primary hover:bg-primary/10",
             focusRing
           )}
         >
-          <span className="rounded-full bg-background px-2 py-0.5">{labels.place}</span>
+          <span className="rounded-full bg-card px-2 py-0.5">{labels.place}</span>
         </button>
       )}
       {pin && !nibir.picking && (

@@ -8,7 +8,7 @@ import { filledButtonLg, focusRing } from "@/components/common/buttons";
 // C-01–C-04-এর সাধারণ অংশ (server): উপরের ধাপ, কোর্সের ছবি, page-এর কাঠামো, login না থাকলে কী দেখায়।
 
 export const purchaseMain = "mx-auto w-full max-w-page px-4 pt-5 pb-32 lg:px-6 lg:pt-8 lg:pb-16";
-export const purchaseCard = "rounded-[10px] border bg-card";
+export const purchaseCard = "clay border bg-card";
 // button আর focusRing এখন common/buttons-এ (D-225); পুরোনো import ভাঙবে না বলে focusRing এখান থেকেও পাওয়া যায়
 export { focusRing };
 export const textLink = cn("font-semibold underline underline-offset-4 hover:text-primary", focusRing);
@@ -101,7 +101,7 @@ export function PurchaseLoginGate({ title, text, login }: { title: string; text:
 /** Phone-এ নিচের বার (PU-B01): মোট আর মূল button, footer-এর জায়গায় */
 export function MobileBar({ children }: { children: ReactNode }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t bg-background px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-6px_16px_rgb(0_0_0/0.06)] lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t bg-card px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] shadow-[0_-6px_16px_rgb(0_0_0/0.06)] lg:hidden">
       {children}
     </div>
   );

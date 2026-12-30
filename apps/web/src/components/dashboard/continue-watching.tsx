@@ -55,7 +55,7 @@ export function ContinueWatching({
               href={item.href}
               aria-label={item.actionLabel}
               className={cn(
-                "flex h-full flex-col gap-1.5 rounded-[10px] border bg-card p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                "flex h-full flex-col gap-1.5 clay border bg-card p-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 cardHover
               )}
             >
@@ -76,7 +76,7 @@ export function ContinueWatching({
       <ul className="hidden flex-col gap-2.5 md:flex">
         {items.map((item) => (
           <li key={item.courseSlug}>
-            <article className="flex items-center gap-4 rounded-[10px] border bg-card px-4 py-3.5">
+            <article className="flex items-center gap-4 clay border bg-card px-4 py-3.5">
               <Link href={item.href} tabIndex={-1} aria-hidden="true" className="w-32 shrink-0">
                 <Thumbnail src={item.imageUrl} sizes="128px" />
               </Link>

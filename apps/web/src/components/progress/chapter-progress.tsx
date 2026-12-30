@@ -32,7 +32,7 @@ export function ChapterProgressList({ rows, progressLabel }: { rows: ChapterRow[
   return (
     <ul className="flex flex-col gap-2.5">
       {rows.map((row) => (
-        <li key={row.number} className="flex flex-col gap-2 rounded-[10px] border bg-card p-3.5 md:p-4">
+        <li key={row.number} className="flex flex-col gap-2 clay border bg-card p-3.5 md:p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h3 className="text-base font-bold">{row.name}</h3>

@@ -4,7 +4,7 @@ import Link from "next/link";
 export function SectionHeading({ id, title, link }: { id: string; title: string; link?: { href: string; label: string } }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <h2 id={id} className="text-[17px] font-bold lg:text-[21px]">
+      <h2 id={id} className="text-[20px] font-bold lg:text-[24px]">
         {title}
       </h2>
       {link && (

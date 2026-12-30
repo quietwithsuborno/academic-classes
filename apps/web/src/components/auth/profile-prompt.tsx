@@ -5,12 +5,15 @@ import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { CircleAlertIcon, XIcon } from "lucide-react";
+import { MascotPicker } from "@/components/common/mascot-picker";
 import { Button } from "@/components/ui/button";
 import { mockFinishProfilePopup, mockSaveProfileField } from "@/lib/mock-data/profile-actions";
 import { checkTextField, type ProfileError, type ProfileTextField } from "@/lib/profile-validation";
-import type { StudentProfile } from "@/lib/types";
+import { saveMascot } from "@/lib/save-mascot";
+import type { Mascot, StudentProfile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { focusAccountButton } from "./auth-focus";
+import type { MascotPromptLabels } from "./mascot-prompt";
 import { takeProfileDeferred } from "./profile-gate";
 
 type InstitutionKind = "school" | "college" | "any";
@@ -34,6 +37,7 @@ export type ProfilePromptLabels = {
   institution: Record<InstitutionKind, string>;
   institutionPlaceholder: Record<InstitutionKind, string>;
   save: string;
+  mascot: MascotPromptLabels;
   errors: Record<ProfileError, string>;
 };
 
@@ -89,6 +93,11 @@ export function ProfilePromptDialog({
     institutionName: initialProfile.institutionName ?? "",
   }));
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [mascot, setMascot] = useState<Mascot | null>(null);
+  const chooseMascot = (chosen: Mascot) => {
+    setMascot(chosen);
+    void saveMascot(chosen, false);
+  };
   // শেষ সেভ হওয়া মান: ঘর থেকে বের হলে একই মান আবার পাঠানো হয় না
   const savedRef = useRef<Partial<Record<ProfileTextField, string | null>>>({ ...initialProfile });
 
@@ -210,6 +219,11 @@ export function ProfilePromptDialog({
             }}
             className="flex flex-col gap-3"
           >
+            <fieldset className="flex flex-col gap-1.5">
+              <legend className="mb-1.5 text-[15px] font-semibold">{labels.mascot.pick}</legend>
+              <MascotPicker value={mascot} onChoose={chooseMascot} label={labels.mascot.pick} names={labels.mascot.names} />
+              <p className="text-sm text-muted-foreground">{labels.mascot.later}</p>
+            </fieldset>
             {textField("fullName", {
               label: labels.fullName,
               placeholder: labels.fullNamePlaceholder,

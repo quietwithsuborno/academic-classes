@@ -34,7 +34,7 @@ export function LectureComments({ watch, locale, t }: { watch: LectureWatch; loc
         <p className="flex flex-wrap items-center gap-1.5 leading-snug">
           <b className="text-[15px]">{item.authorName}</b>
           {item.isTeacher && (
-            <span className="inline-flex h-[18px] items-center rounded bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
+            <span className="inline-flex h-[18px] items-center rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
               {t("comments.teacher")}
             </span>
           )}
@@ -59,7 +59,7 @@ export function LectureComments({ watch, locale, t }: { watch: LectureWatch; loc
   );
 
   return (
-    <section aria-labelledby="lecture-comments" className="flex flex-col gap-2.5 rounded-[10px] border bg-card px-4 py-3.5">
+    <section aria-labelledby="lecture-comments" className="flex flex-col gap-2.5 clay border bg-card px-4 py-3.5">
       <div className="flex items-center justify-between gap-3">
         <h2 id="lecture-comments" className="flex items-center gap-2 text-[15px] font-bold">
           <MessageSquareIcon aria-hidden="true" className="size-5" />

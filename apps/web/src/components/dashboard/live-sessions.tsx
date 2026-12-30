@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { filledButton } from "@/components/common/buttons";
+import { ClayPicture, type ClayPictureName } from "@/components/common/clay-picture";
 import { SectionHeading } from "./section-heading";
+
+/** 3D ছবি শুধু সাজ: পাশাপাশি দুটো card-এ এক ছবি না আসতে ক্রম ধরে ঘোরে */
+const pictures: Record<"class" | "exam", ClayPictureName[]> = {
+  class: ["atom", "magnet", "flask", "dna"],
+  exam: ["calc", "practice", "marks"],
+};
 
 export type LiveSessionCard = {
   id: string;
@@ -45,9 +52,10 @@ export function LiveSessions({
   return (
     <section aria-labelledby={id} className={cn("flex flex-col gap-2 lg:gap-3", className)}>
       <SectionHeading id={id} title={title} link={link} />
-      <ul className={cn("grid grid-cols-2 gap-2 lg:gap-3.5", threeAcross && "xl:grid-cols-3")}>
+      <ul className={cn("grid grid-cols-2 gap-3 lg:gap-4", threeAcross && "xl:grid-cols-3")}>
         {sessions.map((session, index) => {
           const wide = lastIsWide && index === sessions.length - 1;
+          const picture = pictures[session.kind][index % pictures[session.kind].length];
           return (
           <li
             key={session.id}
@@ -55,14 +63,16 @@ export function LiveSessions({
           >
             <article
               className={cn(
-                "relative flex h-full flex-col gap-1 rounded-[10px] bg-card p-2.5 md:p-4 lg:gap-1.5",
-                isNow ? "border-2 border-primary" : "border"
+                "relative flex h-full flex-col gap-1 clay bg-card p-2.5 md:p-4 lg:gap-1.5",
+                isNow ? "border-[3px] border-primary" : "border md:flex-row md:items-center md:gap-3"
               )}
             >
+              {!isNow && <ClayPicture name={picture} className="-my-1 size-[72px] md:size-24" />}
+              <div className={cn(isNow ? "contents" : "flex min-w-0 flex-col gap-1 lg:gap-1.5")}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span
                   className={cn(
-                    "rounded px-2 text-xs leading-5",
+                    "rounded-full px-2.5 text-xs leading-5",
                     isNow ? "bg-primary font-semibold text-primary-foreground" : "bg-muted text-foreground"
                   )}
                 >
@@ -84,18 +94,16 @@ export function LiveSessions({
               {isNow && <span className="text-xs leading-snug text-muted-foreground md:hidden">{session.timeShort}</span>}
               <span className="hidden text-sm text-muted-foreground md:block">{session.meta}</span>
               {!isNow && <span className="truncate text-xs text-muted-foreground md:hidden">{session.courseName}</span>}
-              {session.action && (
-                <Link
-                  href={session.action.href}
-                  className={cn(
-                    filledButton,
-                    "mt-auto px-5 text-sm md:mt-1.5 md:self-start md:text-base",
-                    wide && "md:absolute md:right-4 md:bottom-4 md:mt-0",
-                    wide && threeAcross && "xl:static xl:mt-1.5"
+              </div>
+              {isNow && (
+                <div className="mt-auto flex flex-col-reverse items-stretch gap-1 md:flex-row md:items-end md:justify-between">
+                  {session.action && (
+                    <Link href={session.action.href} className={cn(filledButton, "px-3 text-sm md:mb-1 md:px-6 md:text-base")}>
+                      {session.action.label}
+                    </Link>
                   )}
-                >
-                  {session.action.label}
-                </Link>
+                  <ClayPicture name={picture} className={cn("-my-1 size-[76px] self-center md:size-24", wide && "max-md:absolute max-md:top-3 max-md:right-3")} />
+                </div>
               )}
             </article>
           </li>

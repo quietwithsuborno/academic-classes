@@ -165,7 +165,7 @@ export function VideoDialogProvider({
                   </Dialog.Title>
                   <Dialog.Close
                     aria-label={labels.close}
-                    className="flex size-11 shrink-0 items-center justify-center rounded-md text-white/85 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full text-white/85 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <XIcon aria-hidden="true" className="size-6" />
                   </Dialog.Close>

@@ -167,7 +167,7 @@ export function PhotoDialog({
         <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!" />
         <Dialog.Content
           aria-describedby="photo-rule"
-          className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[460px] -translate-1/2 flex-col gap-4 overflow-y-auto rounded-2xl border bg-background p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6"
+          className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[460px] -translate-1/2 flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6"
         >
           <div className="flex items-center justify-between gap-3">
             <Dialog.Title className="text-xl font-bold">{labels.title}</Dialog.Title>
@@ -255,7 +255,7 @@ export function PhotoDialog({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="min-h-11 rounded-md px-1 text-[15px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+              className="min-h-11 rounded-full px-1 text-[15px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
             >
               {hasImage || current ? labels.choose : labels.chooseFirst}
             </button>
@@ -267,7 +267,7 @@ export function PhotoDialog({
                 setChanged(true);
               }}
               disabled={source.kind === "google" || (!current && !hasImage)}
-              className="min-h-11 rounded-md px-1 text-[15px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary disabled:text-muted-foreground disabled:no-underline"
+              className="min-h-11 rounded-full px-1 text-[15px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary disabled:text-muted-foreground disabled:no-underline"
             >
               {labels.google}
             </button>

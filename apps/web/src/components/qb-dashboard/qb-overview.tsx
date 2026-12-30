@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 // প্রতিটা অংশ `qbOverviewSettings`-এর flag-এ (D-204)। সংখ্যার card বাদে বাকি card দুই কলামে (lg), ছোট screen-এ এক কলামে।
 // বেশিরভাগ শুধু দেখা; AI সাবস্ক্রিপশন card আর কম প্রশ্নের অধ্যায়ের সারি চাপা যায়।
 
-const panel = "flex flex-col gap-3 rounded-[10px] border bg-card p-4 md:p-5";
+const panel = "flex flex-col gap-3 clay border bg-card p-4 md:p-5";
 const panelTitle = "text-lg font-bold";
 
 export async function QbOverview({ data, locale }: { data: QbOverviewData; locale: Locale }) {

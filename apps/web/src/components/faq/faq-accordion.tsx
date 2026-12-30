@@ -26,10 +26,10 @@ export function FaqAccordion({ items }: { items: FaqAccordionItem[] }) {
           key={item.id}
           value={item.id}
           // খোলা প্রশ্নের বাক্সে pink border (radix Item-এও data-state বসায়); শুধু রং বদল, D-39 মেনে (D-46)
-          className="rounded-[10px] border bg-card text-card-foreground transition-colors duration-200 data-[state=open]:border-primary"
+          className="clay border bg-card text-card-foreground transition-colors duration-200 data-[state=open]:border-primary"
         >
           <AccordionPrimitive.Header>
-            <AccordionPrimitive.Trigger className="group flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-[10px] px-3.5 py-2.5 text-left text-[15px] font-semibold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-h-14 lg:gap-3 lg:px-[18px] lg:text-[17px]">
+            <AccordionPrimitive.Trigger className="group flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-lg px-3.5 py-2.5 text-left text-[15px] font-semibold transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:min-h-14 lg:gap-3 lg:px-[18px] lg:text-[17px]">
               {item.question}
               {/* বন্ধ থাকলে +, খোলা থাকলে − (radix-এর data-state দেখে, CSS দিয়ে) */}
               <PlusIcon

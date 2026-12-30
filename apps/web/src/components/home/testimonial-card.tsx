@@ -21,7 +21,7 @@ const MAX_STARS = 5;
 // একজন শিক্ষার্থীর মতামত (wireframe 01, 02)। চাপার কিছু নেই, তাই server component।
 export function TestimonialCard({ testimonial }: { testimonial: TestimonialCardData }) {
   return (
-    <figure className="flex h-full flex-col gap-2.5 rounded-[10px] border bg-card p-4 text-card-foreground lg:gap-3 lg:p-5">
+    <figure className="flex h-full flex-col gap-2.5 clay border bg-card p-4 text-card-foreground lg:gap-3 lg:p-5">
       {/* পাঁচটা icon screen reader-এ একটা ছবি হিসেবে, একটাই বাক্য পড়ে */}
       <span role="img" aria-label={testimonial.ratingLabel} className="flex gap-0.5">
         {Array.from({ length: MAX_STARS }, (_, index) => (

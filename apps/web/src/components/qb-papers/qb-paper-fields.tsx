@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 // Q-07-এর ছোট ঘর (নিয়মের পাতা আর অনলাইন পরীক্ষার dialog দুই জায়গায়): select, টিক, chip।
 
 export const qbInputClass = cn(
-  "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary",
+  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary",
   focusRing,
   "focus-visible:outline-offset-1"
 );

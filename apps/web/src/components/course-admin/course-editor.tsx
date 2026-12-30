@@ -132,11 +132,11 @@ export function CourseEditor({
         ) : (
           <>
             {!can.manage && status !== "draft" && (
-              <p className="rounded-[10px] border bg-muted px-3.5 py-3 text-[15px]">{t(isReadOnly ? "teacherArchived" : "teacherNote")}</p>
+              <p className="rounded-lg border bg-muted px-3.5 py-3 text-[15px]">{t(isReadOnly ? "teacherArchived" : "teacherNote")}</p>
             )}
             <SaveStatus onOpenConflict={() => setConflictHidden(false)} />
             {state.restored && (
-              <p role="status" className="flex flex-wrap items-center gap-3 rounded-[10px] border bg-muted px-3.5 py-2 text-[15px]">
+              <p role="status" className="flex flex-wrap items-center gap-3 rounded-lg border bg-muted px-3.5 py-2 text-[15px]">
                 <span className="min-w-0 flex-1">{t("sync.restored")}</span>
                 <button type="button" onClick={saver.hideRestored} className={outlineButton}>
                   {t("sync.ok")}

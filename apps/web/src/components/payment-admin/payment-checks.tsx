@@ -69,7 +69,7 @@ export function PaymentChecks({ first }: { first: AttemptPage }) {
       <PaymentTabs current="toCheck" waiting={waiting} />
       <div role="status" className="empty:hidden">
         {news && (
-          <p className="flex items-start gap-2.5 rounded-[10px] bg-muted px-3.5 py-3 text-[15px]">
+          <p className="flex items-start gap-2.5 rounded-lg bg-muted px-3.5 py-3 text-[15px]">
             <CheckIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
             <span>
               <b>{news.text}</b> {news.more}

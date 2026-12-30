@@ -148,7 +148,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
       {variant === "actions" ? (
         mineActions
       ) : mine ? (
-        <section aria-labelledby={`${textId}-mine`} className="flex flex-col gap-3 rounded-[10px] border bg-card p-4">
+        <section aria-labelledby={`${textId}-mine`} className="flex flex-col gap-3 clay border bg-card p-4">
           <h2 id={`${textId}-mine`} className="sr-only">
             {labels.mineTitle}
           </h2>
@@ -156,7 +156,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
           {mineActions}
         </section>
       ) : (
-        <section aria-labelledby={`${textId}-ask`} className="flex flex-col gap-2.5 rounded-[10px] border bg-card p-4">
+        <section aria-labelledby={`${textId}-ask`} className="flex flex-col gap-2.5 clay border bg-card p-4">
           <h2 id={`${textId}-ask`} className="text-base font-bold">
             {labels.askTitle}
           </h2>
@@ -193,7 +193,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-[rgb(40_40_40/0.45)] backdrop-blur-[4px] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!" />
           <Dialog.Content
             aria-describedby={undefined}
-            className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[90dvh] flex-col rounded-t-2xl bg-background shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none! md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[480px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-2xl md:data-[state=closed]:slide-out-to-bottom-0 md:data-[state=closed]:zoom-out-95 md:data-[state=open]:slide-in-from-bottom-0 md:data-[state=open]:zoom-in-95"
+            className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[90dvh] flex-col rounded-t-2xl bg-card shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none! md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[480px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-2xl md:data-[state=closed]:slide-out-to-bottom-0 md:data-[state=closed]:zoom-out-95 md:data-[state=open]:slide-in-from-bottom-0 md:data-[state=open]:zoom-in-95"
           >
             {mode === "form" && (
               <form
@@ -271,7 +271,7 @@ export function ReviewManager({ courseSlug, mine, mineCard, tooEarlyText, varian
                       rows={5}
                       placeholder={labels.textPlaceholder}
                       aria-describedby={hintId}
-                      className="min-h-[120px] resize-y rounded-lg border bg-background px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+                      className="min-h-[120px] resize-y rounded-lg border bg-card px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
                     />
                     <p id={hintId} className="self-end text-xs text-muted-foreground tabular-nums">
                       {number(length)}/{number(maxLength)}

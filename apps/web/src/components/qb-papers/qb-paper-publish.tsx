@@ -170,7 +170,7 @@ export function QbPaperPublish({
                       align="start"
                       sideOffset={6}
                       aria-label={l.pickDate}
-                      className="z-[60] w-[300px] rounded-[10px] border bg-card p-3 shadow-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
+                      className="z-[60] w-[300px] clay border bg-card p-3 shadow-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <button
@@ -285,7 +285,7 @@ export function QbPaperPublish({
                 </QbTick>
               )}
             </div>
-            <p className="flex items-start gap-2 rounded-[10px] bg-muted px-3 py-2.5 text-sm">
+            <p className="flex items-start gap-2 rounded-lg bg-muted px-3 py-2.5 text-sm">
               <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               {l.snapshot}
             </p>

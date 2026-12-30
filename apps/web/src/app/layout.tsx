@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri } from "next/font/google";
+import { Baloo_Da_2, Hind_Siliguri } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { LoginDialogRoot } from "@/components/auth/login-dialog-root";
@@ -15,6 +15,14 @@ const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind-siliguri",
+  display: "swap",
+});
+
+// শিরোনামের গোলগাল font (D-303)
+const balooDa = Baloo_Da_2({
+  subsets: ["bengali", "latin"],
+  weight: ["600", "700"],
+  variable: "--font-baloo-da",
   display: "swap",
 });
 
@@ -40,7 +48,7 @@ export default async function RootLayout({
     // data-scroll-behavior: globals.css-এ smooth scroll চালু; Next.js page বদলের সময়
     // সেটা সাময়িক বন্ধ রাখে, যাতে নতুন page লাফিয়ে না গিয়ে সোজা উপরে খোলে (D-28)
     <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
-      <body className={`${hindSiliguri.variable} font-sans antialiased`}>
+      <body className={`${hindSiliguri.variable} ${balooDa.variable} font-sans antialiased`}>
         <NextIntlClientProvider>
           <ThemeProvider hasDarkMode={everyPage.showThemeSwitch}>
             {/* Login popup সব page-এ একটাই (A-03); header আর page-এর button এটা খোলে */}

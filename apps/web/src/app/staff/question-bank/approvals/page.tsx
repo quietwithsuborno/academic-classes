@@ -179,7 +179,7 @@ async function QbApprovalsContent({ searchParams }: { searchParams: PageProps<"/
               return (
                 <li
                   key={index}
-                  className={cn("flex min-h-11 items-center gap-2.5 rounded-[10px] border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}
+                  className={cn("flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}
                 >
                   <b className="w-4 shrink-0">{letters[index]}</b>
                   <QbRichView html={option} fallback={rich.figure.button} inline className="min-w-0 flex-1" />
@@ -194,7 +194,7 @@ async function QbApprovalsContent({ searchParams }: { searchParams: PageProps<"/
             })}
           </ul>
         )}
-        <div className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px]">
+        <div className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px]">
           <b className="mb-1 block text-sm text-muted-foreground">{explanationName(question)}</b>
           <QbRichView html={question.explanation} fallback={rich.figure.button} />
         </div>
@@ -227,7 +227,7 @@ async function QbApprovalsContent({ searchParams }: { searchParams: PageProps<"/
     ];
     if (rows.length === 0) return null;
     return (
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 rounded-[10px] border px-3.5 py-3 text-[15px] sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 rounded-lg border px-3.5 py-3 text-[15px] sm:grid-cols-2">
         {rows.map(([term, value]) => (
           <div key={term} className="min-w-0">
             <dt className="text-[13px] font-semibold text-muted-foreground">{term}</dt>
@@ -291,7 +291,7 @@ async function QbApprovalsContent({ searchParams }: { searchParams: PageProps<"/
                 <Link
                   href={`${routes.qbApprovalBatch}?id=${batch.id}`}
                   className={cn(
-                    "flex min-h-[58px] flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border bg-card px-4 py-2.5",
+                    "flex min-h-[58px] flex-wrap items-center gap-x-3 gap-y-1 clay border bg-card px-4 py-2.5",
                     cardHover,
                     focusRing
                   )}

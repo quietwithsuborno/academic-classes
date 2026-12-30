@@ -71,9 +71,9 @@ export function DeviceLimitView({
           return (
             <li
               key={device.id}
-              className="flex flex-wrap items-center gap-3 rounded-[10px] border-[1.5px] border-input p-3.5 dark:border-border"
+              className="flex flex-wrap items-center gap-3 rounded-lg border-[1.5px] border-input p-3.5 dark:border-border"
             >
-              <span className="flex size-[46px] shrink-0 items-center justify-center rounded-[10px] bg-muted">
+              <span className="flex size-[46px] shrink-0 items-center justify-center rounded-lg bg-muted">
                 <Icon aria-hidden="true" className="size-[26px]" strokeWidth={1.7} />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -88,7 +88,7 @@ export function DeviceLimitView({
                 disabled={exhausted || busy}
                 onClick={() => onLogoutDevice(device.id)}
                 className={cn(
-                  "flex h-11 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-foreground/80 bg-card px-3 text-sm font-semibold transition-colors sm:w-auto sm:flex-none sm:px-4 sm:text-[15px]",
+                  "flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-foreground/80 bg-card px-3 text-sm font-semibold transition-colors sm:w-auto sm:flex-none sm:px-4 sm:text-[15px]",
                   "hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   // বাকি ০: ধূসর, চাপা যায় না (A-B24)। চলার সময় অন্য button শুধু বন্ধ, রং বদলায় না।
                   exhausted
@@ -112,7 +112,7 @@ export function DeviceLimitView({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-[50px] items-center justify-center gap-2.5 rounded-[10px] bg-primary text-base font-semibold text-primary-foreground transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-primary/90"
+            className="flex h-[50px] items-center justify-center gap-2.5 rounded-full clay-fill bg-primary text-base font-semibold text-primary-foreground transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-primary/90"
           >
             <SocialIcon name="whatsapp" tone="current" className="size-[22px]" />
             {labels.whatsapp}

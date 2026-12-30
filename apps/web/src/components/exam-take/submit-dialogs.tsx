@@ -23,7 +23,7 @@ export type SubmitDialogLabels = {
 };
 
 const dialogClass =
-  "fixed top-1/2 left-1/2 z-[70] flex w-[calc(100%-32px)] max-w-[460px] -translate-1/2 flex-col gap-3.5 rounded-2xl border bg-background p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6";
+  "fixed top-1/2 left-1/2 z-[70] flex w-[calc(100%-32px)] max-w-[460px] -translate-1/2 flex-col gap-3.5 rounded-2xl border bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6";
 
 export function SubmitConfirmDialog({
   open,

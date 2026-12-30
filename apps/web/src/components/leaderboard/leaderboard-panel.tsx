@@ -70,7 +70,7 @@ function findMe() {
 function Position({ data, label, findMeLabel }: { data: PositionData; label: string; findMeLabel: string }) {
   if ("message" in data) {
     return (
-      <section aria-label={label} className="rounded-[10px] border-[1.5px] border-primary bg-card p-4 lg:p-5">
+      <section aria-label={label} className="clay border-[1.5px] border-primary bg-card p-4 lg:p-5">
         <p className="text-[15px] font-medium">{data.message}</p>
       </section>
     );
@@ -78,7 +78,7 @@ function Position({ data, label, findMeLabel }: { data: PositionData; label: str
   return (
     <section
       aria-label={label}
-      className="relative flex flex-col gap-2.5 overflow-hidden rounded-[10px] bg-linear-to-br from-brand-bright via-brand-deep to-primary p-4 text-white shadow-lg shadow-primary/25 md:flex-row md:items-center md:gap-6 lg:gap-10 lg:px-6 lg:py-5"
+      className="relative flex flex-col gap-2.5 overflow-hidden rounded-lg bg-linear-to-br from-brand-bright via-brand-deep to-primary p-4 text-white shadow-lg shadow-primary/25 md:flex-row md:items-center md:gap-6 lg:gap-10 lg:px-6 lg:py-5"
     >
       <span
         aria-hidden="true"
@@ -112,7 +112,7 @@ function Position({ data, label, findMeLabel }: { data: PositionData; label: str
         type="button"
         onClick={findMe}
         aria-label={findMeLabel}
-        className="absolute top-4 right-4 flex size-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-white/15 text-sm font-semibold transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:static md:h-11 md:w-auto md:px-3.5"
+        className="absolute top-4 right-4 flex size-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-white/15 text-sm font-semibold transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:static md:h-11 md:w-auto md:px-3.5"
       >
         <span aria-hidden="true" className="hidden md:inline">
           {findMeLabel}
@@ -182,7 +182,7 @@ export function LeaderboardView({
             </PortalSelect>
           )}
           {hasExams && (
-            <div role="tablist" aria-label={labels.basis} className="order-2 flex gap-1 rounded-[10px] border-[1.5px] p-1">
+            <div role="tablist" aria-label={labels.basis} className="order-2 flex gap-1 rounded-lg border-[1.5px] p-1">
               {tabs.map((tab) => {
                 const active = tab.mode === mode;
                 return (

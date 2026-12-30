@@ -40,13 +40,13 @@ export const instant = false;
 // URL-এর examId পড়া অংশ Suspense-এর ভেতরে (cacheComponents, D-78)
 export default function MarksheetPage({ params }: Props) {
   return (
-    <Suspense fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}>
+    <Suspense fallback={<div aria-busy="true" className="h-[480px] animate-pulse clay border bg-card motion-reduce:animate-none" />}>
       <MarksheetContent params={params} />
     </Suspense>
   );
 }
 
-const sectionClass = "rounded-[10px] border bg-card p-4 print:break-inside-avoid";
+const sectionClass = "clay border bg-card p-4 print:break-inside-avoid";
 const thHead = "px-3 py-2 text-[13px] font-semibold text-muted-foreground border-b";
 const rowCell = "px-3 py-[9px] text-[15px] border-b border-border/60";
 const totalCell = "px-3 py-2.5 text-base font-bold bg-muted";
@@ -84,7 +84,7 @@ async function MarksheetContent({ params }: Props) {
   const totalBox = (
     <section
       aria-labelledby="marksheet-total"
-      className="flex flex-col gap-1 rounded-[10px] border-[1.5px] border-primary bg-card p-[18px] shadow-[0_6px_18px_rgb(0_0_0/0.10)] dark:shadow-[0_6px_18px_rgb(0_0_0/0.45)] print:shadow-none lg:sticky lg:top-[100px]"
+      className="flex flex-col gap-1 clay border-[1.5px] border-primary bg-card p-[18px] shadow-[0_6px_18px_rgb(0_0_0/0.10)] dark:shadow-[0_6px_18px_rgb(0_0_0/0.45)] print:shadow-none lg:sticky lg:top-[100px]"
     >
       <h2 id="marksheet-total" className="text-sm font-normal text-muted-foreground">
         {t("totalTitle")}
@@ -157,7 +157,7 @@ async function MarksheetContent({ params }: Props) {
         <div className="flex flex-col gap-1.5">
           <h1 className="text-[22px] font-bold lg:text-[30px]">{t("title", { exam: examName })}</h1>
           <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-sm text-muted-foreground">
-            <span className="rounded bg-muted px-2 py-px text-xs text-foreground">{tr(`format.${sheet.format}`)}</span>
+            <span className="rounded-full bg-muted px-2 py-px text-xs text-foreground">{tr(`format.${sheet.format}`)}</span>
             {courseName && <span>{localize(courseName.title, locale)}</span>}
             <span>{t("examDate", { date: formatDayMonth(sheet.examDate, locale) })}</span>
             <span>{sheet.studentName}</span>

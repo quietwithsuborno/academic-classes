@@ -22,9 +22,9 @@ export class SessionController {
   async session(@Req() request: Request): Promise<SessionResponse> {
     const { account, endReason } = await this.sessions.find(request);
     if (!account) return { user: null, endReason: endReason ?? null };
-    const { id, name, email, avatarUrl, staffRole, permissions } = account;
+    const { id, name, email, avatarUrl, mascot, staffRole, permissions } = account;
     const staff = staffRole ? { role: staffRole, permissions } : null;
-    return { user: { id, name, email, avatarUrl, staff }, endReason: null };
+    return { user: { id, name, email, avatarUrl, mascot, staff }, endReason: null };
   }
 
   /** Open to everyone, so that leaving twice or after the login has ended still works. */

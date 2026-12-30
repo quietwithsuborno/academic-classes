@@ -72,9 +72,9 @@ export async function Header() {
   }));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="sticky top-0 z-40 px-2 pt-2 lg:px-6">
       {/* ---------- Mobile ---------- */}
-      <div className="flex items-center gap-1.5 px-3 py-2.5 sm:gap-2 lg:hidden">
+      <div className="flex h-[57px] items-center gap-1.5 rounded-full bg-card px-1.5 shadow-(--clay-shadow) sm:gap-2 md:pl-5 lg:hidden">
         <MobileMenu
           items={navItems}
           openLabel={t("openMenu")}
@@ -137,7 +137,7 @@ export async function Header() {
       </div>
 
       {/* ---------- Desktop ---------- */}
-      <div className="mx-auto hidden max-w-page items-center gap-6 px-6 py-3.5 lg:flex">
+      <div className="mx-auto hidden h-[65px] max-w-[calc(var(--container-page)-3rem)] items-center gap-6 rounded-full bg-card pr-2.5 pl-7 shadow-(--clay-shadow) lg:flex">
         <Logo className="shrink-0" />
 
         <nav

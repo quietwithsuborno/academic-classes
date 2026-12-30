@@ -65,7 +65,7 @@ export type QbWriteLabels = {
   similar: QbSimilarLabels;
 };
 
-const select = "h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-2.5 text-[15px] aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-60";
+const select = "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 text-[15px] aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-60";
 
 export function QbWriteFormView({
   initial,
@@ -197,10 +197,10 @@ export function QbWriteFormView({
         </div>
       </div>
 
-      {labels.note && <p className="rounded-[10px] border bg-card px-4 py-3 text-[15px]">{labels.note}</p>}
+      {labels.note && <p className="clay border bg-card px-4 py-3 text-[15px]">{labels.note}</p>}
 
       {missing.length > 0 && (
-        <div id="qw-missing" tabIndex={-1} role="alert" className="rounded-[10px] border border-destructive/50 bg-card px-4 py-3 outline-none">
+        <div id="qw-missing" tabIndex={-1} role="alert" className="clay border border-destructive/50 bg-card px-4 py-3 outline-none">
           <p className="font-semibold text-destructive">{labels.missingTitle}</p>
           <ul className="mt-1.5 flex flex-wrap gap-2">
             {missing.map((name) => (
@@ -243,7 +243,7 @@ export function QbWriteFormView({
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-50 w-[min(340px,calc(100vw-32px))] rounded-[10px] border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+                  className="z-50 w-[min(340px,calc(100vw-32px))] rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
                 >
                   <DropdownMenu.RadioGroup value={custom ? `custom:${custom.id}` : form.type} onValueChange={pickType}>
                     {[...mainTypes, ...moreTypes].map((type) => (
@@ -288,7 +288,7 @@ export function QbWriteFormView({
                     <DropdownMenu.Item asChild>
                       <Link
                         href={`${routes.qbTopics}?view=types`}
-                        className="flex min-h-11 items-center gap-2 rounded-md px-3 text-[15px] font-semibold text-primary outline-none data-[highlighted]:bg-secondary"
+                        className="flex min-h-11 items-center gap-2 rounded-full px-3 text-[15px] font-semibold text-primary outline-none data-[highlighted]:bg-secondary"
                       >
                         <PlusIcon aria-hidden="true" className="size-4" />
                         {labels.manageTypes}
@@ -307,7 +307,7 @@ export function QbWriteFormView({
 
         {/* ডানে: কোথায় থাকবে, তার নিচে শিক্ষার্থী যেমন দেখবে */}
         <div className="flex min-w-0 flex-[2_1_360px] flex-col gap-6">
-        <section aria-labelledby="qw-place" className="flex min-w-0 flex-col gap-3.5 rounded-[10px] border bg-card p-5">
+        <section aria-labelledby="qw-place" className="flex min-w-0 flex-col gap-3.5 clay border bg-card p-5">
           <h2 id="qw-place" className="text-lg font-bold">
             {labels.place}
           </h2>
@@ -369,8 +369,8 @@ function TypeButton({ active, className, children, ...rest }: ComponentProps<"bu
       type="button"
       {...rest}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] border px-4 text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none",
-        active ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-accent",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none",
+        active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent",
         focusRing,
         className
       )}

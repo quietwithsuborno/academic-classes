@@ -121,7 +121,7 @@ export function ContactForm({ initialName, initialMobile, labels }: Props) {
   const describedBy = (field: ContactField) => (errors[field] ? `${id}-${field}-error` : undefined);
 
   return (
-    <section aria-labelledby={`${id}-title`} className="rounded-[10px] border bg-card p-4 sm:p-5 lg:p-6">
+    <section aria-labelledby={`${id}-title`} className="clay border bg-card p-4 sm:p-5 lg:p-6">
       <h2 id={`${id}-title`} className="mb-4 text-lg font-bold lg:text-xl">
         {labels.title}
       </h2>

@@ -6,7 +6,7 @@ import { GraduationCapIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { focusRing } from "@/components/common/buttons";
 import { EmptyNote } from "@/components/common/empty-state";
-import { GradeCardFace, gradeCardFrame } from "@/components/home/grade-card";
+import { GradeCardFace, gradeCardFrame, gradeTint } from "@/components/home/grade-card";
 import { QbTick } from "@/components/qb-papers/qb-paper-fields";
 import { DraftButtons, DraftSync, useDraft } from "@/components/staff/draft-status";
 import { ImageBox } from "@/components/staff/image-box";
@@ -99,7 +99,7 @@ function GradeButton({ saver, pressed, onClick }: { saver: GradeSaver; pressed: 
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "flex min-h-[60px] w-full items-center gap-3 rounded-[10px] border px-3.5 py-2 text-left",
+        "flex min-h-[60px] w-full items-center gap-3 rounded-lg border px-3.5 py-2 text-left",
         pressed ? "border-foreground bg-muted" : "bg-card hover:bg-muted",
         focusRing,
       )}
@@ -171,7 +171,7 @@ function GradeFields({ id, saver }: { id: string; saver: GradeSaver }) {
       <ImageBox image={image} url={form.icon?.url ?? null} title={t("icon")} hint={t("iconHint")} square />
       <div className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">{t("preview")}</h3>
-        <div className={cn(gradeCardFrame, "max-w-[420px] border-input")}>
+        <div className={cn(gradeCardFrame, gradeTint(0), "max-w-[420px]")}>
           <GradeCardFace
             grade={{ name: localize(name, locale), description: localize(description, locale), iconUrl: form.icon?.url ?? null }}
           />

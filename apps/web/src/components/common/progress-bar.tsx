@@ -13,7 +13,7 @@ export function ProgressBar({ value, label, className }: { value: number; label:
       aria-valuemax={100}
       className={cn("relative block h-2 overflow-hidden rounded-full bg-muted dark:bg-white/12", className)}
     >
-      <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${percent}%` }} />
+      <span className="absolute inset-y-0 left-0 origin-left rounded-full bg-primary motion-safe:animate-bar-grow" style={{ width: `${percent}%` }} />
     </span>
   );
 }

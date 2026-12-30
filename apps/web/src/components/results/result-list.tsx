@@ -52,7 +52,7 @@ function ActionButton({ action, tone }: { action: Action; tone: "filled" | "outl
 function Tags({ row }: { row: ResultRowData }) {
   return (
     <span className="flex flex-wrap items-center gap-1.5">
-      <span className="rounded bg-muted px-2 py-px text-xs text-muted-foreground">{row.formatLabel}</span>
+      <span className="rounded-full bg-muted px-2 py-px text-xs text-muted-foreground">{row.formatLabel}</span>
       {row.badge && (
         <span
           className={cn(
@@ -82,7 +82,7 @@ function Dash({ labels }: { labels: Labels }) {
 // আগে "নতুন" সারিতে সবসময় গোলাপি border ছিল — এখন "নতুন" tag-ই যথেষ্ট।
 const rowFrame = (row: ResultRowData) =>
   cn(
-    "rounded-[10px] border bg-card",
+    "clay border bg-card",
     cardHover,
     "transition-[translate,border-color,box-shadow,opacity] focus-within:border-primary motion-reduce:transition-none",
     row.badge?.tone === "absent" && "opacity-85 hover:opacity-100"

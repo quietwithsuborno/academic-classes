@@ -176,7 +176,7 @@ function Chapter({
     saver.editOutline((form) => withChapter(form, chapter.key, (one) => ({ ...one, title: { ...one.title, ...next } })));
 
   return (
-    <li {...sortItem("chapter", subjectKey, chapter.key)} className={cn("flex min-w-0 flex-col rounded-[10px] border bg-card", sortClass)}>
+    <li {...sortItem("chapter", subjectKey, chapter.key)} className={cn("flex min-w-0 flex-col clay border bg-card", sortClass)}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b bg-muted/50 px-2 py-2.5 md:px-3">
         <SortHandle kind="chapter" itemKey={chapter.key} label={t("chapterHandle", { number })} />
         <div className={cn("grid min-w-0 flex-1 gap-2", english && "lg:grid-cols-2")}>
@@ -287,7 +287,7 @@ function LectureRow({
   const badge = "rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap";
 
   return (
-    <li {...sortItem("lecture", chapterKey, lecture.key)} className={cn("flex min-w-0 items-center gap-1 bg-card px-2 py-1 last:rounded-b-[10px] md:px-3", sortClass)}>
+    <li {...sortItem("lecture", chapterKey, lecture.key)} className={cn("flex min-w-0 items-center gap-1 bg-card px-2 py-1 last:rounded-b-2xl md:px-3", sortClass)}>
       <SortHandle kind="lecture" itemKey={lecture.key} label={t("lectureHandle", { number, name })} />
       <button type="button" onClick={onOpen} className={cn("flex min-h-12 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-1.5 py-1.5 text-left hover:bg-muted", focusRing)}>
         <span className="min-w-0 flex-[1_1_180px]">

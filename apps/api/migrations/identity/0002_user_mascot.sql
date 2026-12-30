@@ -1,0 +1,2 @@
+ALTER TABLE "identity"."users" ADD COLUMN "mascot" text;--> statement-breakpoint
+ALTER TABLE "identity"."users" ADD CONSTRAINT "users_mascot_check" CHECK ("identity"."users"."mascot" in ('boy', 'girl'));

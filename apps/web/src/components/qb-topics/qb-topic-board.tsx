@@ -46,7 +46,7 @@ export function QbTopicPicker({
   const router = useRouter();
   const go = (query: Record<string, string>) => router.push(`${hrefBase}?${new URLSearchParams(query).toString()}`, { scroll: false });
   const field =
-    "min-h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-50 sm:w-56";
+    "min-h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-50 sm:w-56";
   return (
     <div className="flex flex-wrap gap-3">
       <label className="flex min-w-0 flex-[1_1_220px] items-center gap-2 sm:flex-none">
@@ -140,7 +140,7 @@ export function QbTopicBoard({
               {chapters.map((item) => (
                 <li key={item.id}>
                   {editingChapter === item.id ? (
-                    <div className="flex items-start gap-2 rounded-[10px] border bg-card p-2.5">
+                    <div className="flex items-start gap-2 clay border bg-card p-2.5">
                       {item.number && <span className="flex h-11 min-w-7 items-center justify-center font-bold">{item.number}</span>}
                       <QbInlineName
                         initial={item.title}
@@ -167,7 +167,7 @@ export function QbTopicBoard({
                         }
                       }}
                       className={cn(
-                        "flex min-h-14 items-center gap-3 rounded-[10px] border bg-card px-3.5 py-2.5 select-none hover:bg-muted/60 aria-[current=page]:border-2 aria-[current=page]:border-foreground aria-[current=page]:bg-muted",
+                        "flex min-h-14 items-center gap-3 clay border bg-card px-3.5 py-2.5 select-none hover:bg-muted/60 aria-[current=page]:border-2 aria-[current=page]:border-foreground aria-[current=page]:bg-muted",
                         focusRing
                       )}
                     >
@@ -182,7 +182,7 @@ export function QbTopicBoard({
                 </li>
               ))}
               {addingChapter && (
-                <li className="rounded-[10px] border bg-card p-2.5">
+                <li className="clay border bg-card p-2.5">
                   <QbInlineName label={text.newChapter} hint={text.editHint} onSave={addChapter} onCancel={() => setAddingChapter(false)} />
                 </li>
               )}
@@ -289,7 +289,7 @@ function QbTopicList({
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] border bg-card">
+      <div className="overflow-hidden clay border bg-card">
         <div aria-hidden="true" className="flex items-center gap-3 border-b bg-muted/60 py-2.5 pr-3 pl-12 text-sm font-semibold">
           <span className="flex-1">{text.colTopic}</span>
           {showCounts && <span className="w-16 text-right">{text.colQuestions}</span>}

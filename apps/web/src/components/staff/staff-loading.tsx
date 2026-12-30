@@ -2,8 +2,8 @@
 export function StaffLoading() {
   return (
     <div aria-busy="true" className="flex animate-pulse flex-col gap-5 motion-reduce:animate-none">
-      <div className="h-11 w-56 max-w-full rounded-[10px] bg-muted" />
-      <div className="h-[420px] rounded-[10px] border bg-card" />
+      <div className="h-11 w-56 max-w-full rounded-lg bg-muted" />
+      <div className="h-[420px] clay border bg-card" />
     </div>
   );
 }

@@ -110,7 +110,7 @@ export default async function ProgressPage() {
         {progressSettings.showHighlights && (
           <ul className="grid gap-2.5 md:grid-cols-2 md:gap-4">
             {highlights.map(({ key, icon: Icon, item }) => (
-              <li key={key} className="flex items-center gap-3.5 rounded-[10px] border bg-card p-3.5 only:md:col-span-2 md:p-5">
+              <li key={key} className="flex items-center gap-3.5 clay border bg-card p-3.5 only:md:col-span-2 md:p-5">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                   <Icon aria-hidden="true" className="size-[22px]" />
                 </span>
@@ -126,7 +126,7 @@ export default async function ProgressPage() {
         )}
 
         {progressSettings.showTrend && (
-          <section aria-labelledby={`trend-${courseSlug}`} className="flex flex-col gap-3 rounded-[10px] border bg-card p-3.5 md:p-5">
+          <section aria-labelledby={`trend-${courseSlug}`} className="flex flex-col gap-3 clay border bg-card p-3.5 md:p-5">
             <h2 id={`trend-${courseSlug}`} className="text-[17px] font-bold lg:text-[21px]">
               {t("trend.title")}
             </h2>

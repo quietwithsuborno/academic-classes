@@ -18,7 +18,7 @@ import {
   userPermissions,
   users,
 } from "../src/modules/identity/schema.js";
-import { startApp } from "./start-app.js";
+import { startApp, WEB_ORIGIN } from "./start-app.js";
 import { TestBrowser } from "./test-browser.js";
 
 @Controller("rooms")
@@ -102,13 +102,42 @@ async function changeUser(sub: string, values: Partial<typeof users.$inferInsert
   return id;
 }
 
+describe("the chosen character", () => {
+  const choose = (browser: TestBrowser, mascot: unknown) =>
+    browser.fetch("/me/mascot", {
+      method: "PUT",
+      headers: { origin: WEB_ORIGIN, "content-type": "application/json" },
+      body: JSON.stringify({ mascot }),
+    });
+
+  it("is kept for the next login and can be changed", async () => {
+    const browser = newBrowser();
+    await browser.login("mascot");
+    for (const mascot of ["girl", "boy"]) {
+      expect((await choose(browser, mascot)).status).toBe(204);
+      expect((await browser.session()).user?.mascot).toBe(mascot);
+    }
+    const other = newBrowser();
+    await other.login("mascot");
+    expect((await other.session()).user?.mascot).toBe("boy");
+  });
+
+  it("takes only a character we have, from someone logged in", async () => {
+    const browser = newBrowser();
+    expect((await choose(browser, "boy")).status).toBe(401);
+    await browser.login("mascot-wrong");
+    expect((await choose(browser, "cat")).status).toBe(400);
+    expect((await browser.session()).user?.mascot).toBeNull();
+  });
+});
+
 describe("a login", () => {
   it("creates the account the first time and finds it again later", async () => {
     const browser = newBrowser();
     expect(await browser.session()).toEqual({ user: null, endReason: null });
     expect(await browser.login("first")).toBe("ok");
     const id = await userIdOf("first");
-    const user = { id, name: "first", email: "first@gmail.com", avatarUrl: null, staff: null };
+    const user = { id, name: "first", email: "first@gmail.com", avatarUrl: null, mascot: null, staff: null };
     expect(await browser.session()).toEqual({ user, endReason: null });
 
     // Google's permanent id decides, so a new address or name is still the same account.

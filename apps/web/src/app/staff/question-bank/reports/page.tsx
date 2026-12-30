@@ -118,7 +118,7 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
           {item.options.map((option, index) => {
             const correct = item.answer === index;
             return (
-              <li key={index} className={cn("flex min-h-11 items-center gap-2.5 rounded-[10px] border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}>
+              <li key={index} className={cn("flex min-h-11 items-center gap-2.5 rounded-lg border px-3 py-2 text-[15px]", correct && "border-success bg-success/8")}>
                 <b className="w-4 shrink-0">{letters[index]}</b>
                 <QbRichView html={option} fallback={rich.figure.button} inline className="min-w-0 flex-1" />
                 {correct && (
@@ -132,7 +132,7 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
           })}
         </ul>
       )}
-      <div className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px]">
+      <div className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px]">
         {item.type === "mcq" && <b className="mb-1 block text-sm text-muted-foreground">{t("explanation")}</b>}
         <QbRichView html={item.explanation} fallback={rich.figure.button} />
       </div>
@@ -196,7 +196,7 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
       return (
         <>
           {current(item)}
-          <div className="rounded-[10px] border border-success/40 bg-success/8 px-3.5 py-3 text-[15px]">
+          <div className="rounded-lg border border-success/40 bg-success/8 px-3.5 py-3 text-[15px]">
             <p className="text-[13px] text-muted-foreground">{t("resolved.noErrorBy", { name: r.by.name, role: troles(r.by.role), when: when(r.at) })}</p>
             <p className="mt-1.5">
               <b>{t("resolved.reason")}: </b>

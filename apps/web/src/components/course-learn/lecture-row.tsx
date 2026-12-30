@@ -12,9 +12,9 @@ import type { LoadedCourse } from "./load-course";
 import { NoticeButton } from "./notice-button";
 
 const button =
-  "inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-3.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-11 shrink-0 items-center justify-center rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const filled = cn(button, "bg-primary text-primary-foreground hover:bg-primary/90");
-const outline = cn(button, "border-[1.5px] border-primary bg-background text-primary hover:bg-accent");
+const outline = cn(button, "border-[1.5px] border-primary bg-card text-primary hover:bg-accent");
 const plain = cn(button, "px-1 hover:text-primary hover:underline");
 
 const recordedIcon: Record<LectureStatus, typeof PlayIcon> = {
@@ -116,7 +116,7 @@ export function LectureRow({
 
   return (
     <li
-      className={cn("flex gap-3 py-2", highlighted && "-mx-1.5 rounded-[10px] border-2 border-primary px-2 lg:mx-0 lg:px-2.5")}
+      className={cn("flex gap-3 py-2", highlighted && "-mx-1.5 rounded-lg border-2 border-primary px-2 lg:mx-0 lg:px-2.5")}
     >
       <span
         role="img"

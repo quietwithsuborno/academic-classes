@@ -62,9 +62,9 @@ export async function PortalTopbar({
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background print:hidden">
+    <header className="sticky top-0 z-40 px-2 pt-2 lg:px-5 print:hidden">
       {/* ---------- Mobile / tablet ---------- */}
-      <div className="flex items-center gap-2 px-3 py-2.5 md:px-6 lg:hidden">
+      <div className="flex h-[57px] items-center gap-2 rounded-full bg-card pr-1.5 pl-4 shadow-(--clay-shadow) md:pl-6 lg:hidden">
         <Logo className="flex-1 justify-start [&_img]:h-8 md:[&_img]:h-10" />
         {showLanguageSwitch && <LanguageToggle locale={locale} variant="compact" label={th("switchLanguage")} />}
         {bell}
@@ -74,7 +74,7 @@ export async function PortalTopbar({
       </div>
 
       {/* ---------- Desktop ---------- */}
-      <div className="hidden h-[73px] items-center gap-4 px-7 lg:flex">
+      <div className="hidden h-[65px] items-center gap-4 rounded-full bg-card pr-2.5 pl-7 shadow-(--clay-shadow) lg:flex">
         <Logo className="shrink-0" />
         <nav aria-label={t("otherLinks")} className="ml-3 flex items-center gap-6 text-base font-medium">
           <ExtraNavLinks

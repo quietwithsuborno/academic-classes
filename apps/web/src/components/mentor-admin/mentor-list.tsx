@@ -44,7 +44,7 @@ export function MentorList({ mentors: first, subjects: firstSubjects }: { mentor
       {sorted.length === 0 ? (
         <EmptyNote>{t("empty")}</EmptyNote>
       ) : (
-        <div className="overflow-clip rounded-[10px] border bg-card">
+        <div className="overflow-clip clay border bg-card">
           <div aria-hidden="true" className={cn("hidden border-b bg-muted px-2.5 py-2.5 text-sm font-semibold text-muted-foreground", columns)}>
             <span />
             <span>{t("colName")}</span>

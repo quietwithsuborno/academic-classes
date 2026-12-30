@@ -136,7 +136,7 @@ export function ManualForm({
                   setTouched(false);
                 }}
                 className={cn(
-                  "min-h-11 rounded-md px-1 text-[13px] font-semibold leading-tight md:text-sm",
+                  "min-h-11 rounded-full px-1 text-[13px] font-semibold leading-tight md:text-sm",
                   kind === item ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground",
                   focusRing
                 )}
@@ -159,7 +159,7 @@ export function ManualForm({
             aria-invalid={showError}
             aria-describedby={showError ? errorId : undefined}
             className={cn(
-              "mt-1.5 h-12 w-full rounded-lg border bg-background px-3 text-base outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
+              "mt-1.5 h-12 w-full rounded-lg border bg-card px-3 text-base outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
               showError && "border-destructive"
             )}
           />

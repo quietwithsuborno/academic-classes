@@ -6,12 +6,13 @@
 import { cookies } from "next/headers";
 import { usesApi } from "@/lib/api/session";
 import { emptyProfile, isProfileField } from "@/lib/profile-validation";
-import type { StudentProfile } from "@/lib/types";
+import { isMascot } from "@/lib/mascot";
+import type { Mascot, StudentProfile } from "@/lib/types";
 import { getMockAccount, mockUsers, type MockAccount } from "./auth";
 
 export const MOCK_PROFILE_COOKIE = "mock_profile";
 
-export type MockProfileRecord = { profile: StudentProfile; popupPending: boolean };
+export type MockProfileRecord = { profile: StudentProfile; popupPending: boolean; mascot?: Mascot };
 
 /** Login-এর সময় বসানো তথ্য: নতুন account-এ শুধু Google-এর নাম (A-B12); student-এর পূরণ করা */
 export const mockProfileSeed: Record<MockAccount, MockProfileRecord> = {
@@ -45,13 +46,13 @@ export function parseProfileRecord(value: string | undefined): MockProfileRecord
   try {
     const data: unknown = JSON.parse(value);
     if (typeof data !== "object" || data === null) return null;
-    const { profile, popupPending } = data as Record<string, unknown>;
+    const { profile, popupPending, mascot } = data as Record<string, unknown>;
     if (typeof profile !== "object" || profile === null) return null;
     const clean: StudentProfile = { ...emptyProfile };
     for (const [key, field] of Object.entries(profile)) {
       if (isProfileField(key) && typeof field === "string") clean[key] = field;
     }
-    return { profile: clean, popupPending: popupPending === true };
+    return { profile: clean, popupPending: popupPending === true, ...(isMascot(mascot) && { mascot }) };
   } catch {
     return null;
   }

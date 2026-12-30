@@ -79,7 +79,7 @@ export function BannerSlider({
         {decorated && (
           <div
             aria-hidden="true"
-            className="absolute -inset-3 hidden -rotate-2 rounded-2xl bg-primary/12 md:block dark:bg-primary/15"
+            className="absolute -inset-3 hidden -rotate-2 rounded-[44px] bg-primary/12 md:block dark:bg-primary/15"
           />
         )}
         <Carousel
@@ -87,7 +87,7 @@ export function BannerSlider({
           plugins={[autoplay]}
           setApi={setApi}
           aria-label={labels.region}
-          className="relative overflow-hidden rounded-[10px] lg:rounded-xl"
+          className="relative overflow-hidden rounded-[26px] shadow-[0_22px_36px_-20px_rgb(150_20_90/0.55)] lg:rounded-[34px]"
         >
           <CarouselContent>
             {banners.map((banner, index) => (
@@ -163,7 +163,7 @@ function BannerImage({
 function BannerArrows({ labels }: { labels: Props["labels"] }) {
   const { scrollPrev, scrollNext } = useCarousel();
   const arrowClass =
-    "absolute top-1/2 hidden size-11 -translate-y-1/2 rounded-full bg-background/90 shadow-md lg:inline-flex";
+    "absolute top-1/2 hidden size-11 -translate-y-1/2 rounded-full bg-card shadow-md lg:inline-flex";
 
   return (
     <>

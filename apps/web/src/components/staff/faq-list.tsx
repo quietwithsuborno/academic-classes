@@ -45,7 +45,7 @@ export function FaqList({
             const number = formatNumber(index + 1, locale);
             const error = errorOf(row);
             return (
-              <li key={row.id} className="flex flex-col gap-3 rounded-[10px] border p-3.5">
+              <li key={row.id} className="flex flex-col gap-3 rounded-lg border p-3.5">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-[15px] font-semibold">{t("faqRow", { number })}</h3>
                   <RemoveButton label={t("faqRemove", { number })} onClick={() => remove(row.id)} />

@@ -131,7 +131,7 @@ export function QbReviewItem({
     return (
       <>
         {view}
-        <fieldset className="flex min-w-0 flex-col gap-3 rounded-[10px] border border-primary/40 bg-primary/4 px-3.5 py-3.5">
+        <fieldset className="flex min-w-0 flex-col gap-3 rounded-lg border border-primary/40 bg-primary/4 px-3.5 py-3.5">
           <legend className="px-1 font-semibold">{l.ret.title}</legend>
           {showReasons && (
             <div role="group" aria-label={l.ret.reasonsLabel} className="flex flex-wrap gap-2">
@@ -173,7 +173,7 @@ export function QbReviewItem({
             aria-describedby={`${base}-note-hint`}
             placeholder={l.ret.placeholder}
             className={cn(
-              "w-full rounded-[10px] border bg-background px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
+              "w-full rounded-lg border bg-card px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
               noteError && "border-destructive"
             )}
           />
@@ -217,7 +217,7 @@ export function QbReviewItem({
               const letter = l.letters[index] ?? String(index + 1);
               return (
                 <div key={index} className="flex min-w-0 items-start gap-2">
-                  <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[10px] border px-2.5 font-semibold has-checked:border-success has-checked:bg-success has-checked:text-success-foreground">
+                  <label className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-2.5 font-semibold has-checked:border-success has-checked:bg-success has-checked:text-success-foreground">
                     <input
                       type="radio"
                       name={`${base}-answer`}

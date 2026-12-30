@@ -39,7 +39,7 @@ export function NewSubject({
 
   return (
     <div
-      className="flex flex-col items-start gap-3 rounded-[10px] border p-3.5"
+      className="flex flex-col items-start gap-3 rounded-lg border p-3.5"
       onKeyDown={(event) => {
         if (event.key !== "Enter" || !(event.target instanceof HTMLInputElement)) return;
         event.preventDefault();

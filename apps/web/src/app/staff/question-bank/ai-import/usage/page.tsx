@@ -61,7 +61,7 @@ async function QbAiUsageContent() {
         </Link>
       </div>
 
-      <section aria-labelledby="qb-ai-plan" className="flex flex-col gap-4 rounded-[10px] border bg-card px-4 py-4 md:px-6 md:py-5">
+      <section aria-labelledby="qb-ai-plan" className="flex flex-col gap-4 clay border bg-card px-4 py-4 md:px-6 md:py-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="qb-ai-plan" className="text-lg font-bold">
             {t("subscription")} <span className="font-normal text-muted-foreground">· {usage.plan}</span>
@@ -101,7 +101,7 @@ async function QbAiUsageContent() {
 
       <ul aria-label={t("cardsLabel")} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map((card) => (
-          <li key={card.label} className="flex flex-col gap-1 rounded-[10px] border bg-card px-4 py-3.5">
+          <li key={card.label} className="flex flex-col gap-1 clay border bg-card px-4 py-3.5">
             <span className="text-2xl font-bold">{card.value}</span>
             <span className="text-sm text-muted-foreground">{card.label}</span>
           </li>
@@ -112,7 +112,7 @@ async function QbAiUsageContent() {
         <h2 id="qb-ai-people" className="text-lg font-bold">
           {t("peopleTitle")}
         </h2>
-        <div tabIndex={0} className="overflow-x-auto rounded-[10px] border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <div tabIndex={0} className="overflow-x-auto clay border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
             <thead className="bg-muted/60 text-sm">
               <tr>

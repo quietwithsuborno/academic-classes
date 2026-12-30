@@ -61,7 +61,7 @@ export function CqQuestions({ questions, extra }: { questions: CqItem[]; extra?:
     <ol className="flex flex-col gap-3 md:gap-4">
       {questions.map((question) => (
         <li key={question.id}>
-          <section aria-labelledby={`${question.id}-title`} className="flex flex-col gap-3 rounded-[10px] border bg-card p-4 md:p-5">
+          <section aria-labelledby={`${question.id}-title`} className="flex flex-col gap-3 clay border bg-card p-4 md:p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id={`${question.id}-title`} className="text-[17px] font-bold md:text-[19px]">
                 {question.title}
@@ -169,12 +169,12 @@ export function ScriptPanel({
 
   // ছোট গোল button, চাপার জায়গা চারপাশে বাড়ানো (after:-inset)
   const smallButton = cn(
-    "relative flex size-8 items-center justify-center rounded-full border bg-background after:absolute after:-inset-1.5 disabled:opacity-35",
+    "relative flex size-8 items-center justify-center rounded-full border bg-card after:absolute after:-inset-1.5 disabled:opacity-35",
     focusRing
   );
 
   return (
-    <section aria-labelledby="script-title" className="flex flex-col gap-3 rounded-[10px] border-2 border-foreground/80 bg-card p-4 md:p-5">
+    <section aria-labelledby="script-title" className="flex flex-col gap-3 clay border-2 border-foreground/80 bg-card p-4 md:p-5">
       <div>
         <h2 id="script-title" className="text-[17px] font-bold md:text-[19px]">
           {labels.scriptTitle} · {fill(labels.pageCount, { count: num(pages.length) })}
@@ -211,7 +211,7 @@ export function ScriptPanel({
                       {page.kind === "pdf" ? <FileTextIcon aria-hidden="true" className="size-7" /> : <ImageIcon aria-hidden="true" className="size-7" />}
                     </span>
                   )}
-                  <span className="relative max-w-full truncate rounded bg-background/90 px-1.5 font-medium">
+                  <span className="relative max-w-full truncate rounded-full bg-background/90 px-1.5 font-medium">
                     {page.kind === "pdf" ? page.name : fill(labels.page, { number })}
                   </span>
                   {page.status === "failed" && (

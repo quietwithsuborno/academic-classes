@@ -68,7 +68,7 @@ export function NotificationList({
           <h2 id={`ntf-group-${group}`} className="text-[15px] font-semibold text-muted-foreground">
             {labels.groups[group]}
           </h2>
-          <ul className="overflow-hidden rounded-[10px] border bg-card">
+          <ul className="overflow-hidden clay border bg-card">
             {groupRows.map((row) => (
               <NotificationItem key={row.id} row={row} labels={labels} />
             ))}

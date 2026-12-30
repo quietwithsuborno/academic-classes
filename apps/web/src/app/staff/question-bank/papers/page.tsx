@@ -142,7 +142,7 @@ async function QbPapersContent({ searchParams }: { searchParams: PageProps<"/sta
     const exam = paper.exam;
     const batch = batchOf(exam.batchId);
     return (
-      <section aria-labelledby="qp-published" className="mx-auto mt-4 flex max-w-[560px] flex-col items-center gap-3 rounded-[10px] border bg-card px-5 py-8 text-center lg:mt-10 lg:px-10">
+      <section aria-labelledby="qp-published" className="mx-auto mt-4 flex max-w-[560px] flex-col items-center gap-3 clay border bg-card px-5 py-8 text-center lg:mt-10 lg:px-10">
         <CircleCheckIcon aria-hidden="true" className="size-14 text-success" />
         <h1 id="qp-published" className="text-[22px] font-bold lg:text-[30px]">
           {t("published.title")}
@@ -216,7 +216,7 @@ async function QbPapersContent({ searchParams }: { searchParams: PageProps<"/sta
     scriptUpload: s.showScriptUpload && paper.sections.some((section) => section.type === "cq"),
   };
   const examNote = paper.exam && (
-    <p className="mt-2 inline-flex items-start gap-1.5 rounded-[10px] bg-muted px-3 py-1.5 text-sm">
+    <p className="mt-2 inline-flex items-start gap-1.5 rounded-lg bg-muted px-3 py-1.5 text-sm">
       {paper.exam.status === "published" && <CircleCheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />}
       {paper.exam.status === "published"
         ? t("paper.examPublished", { ...when(paper.exam), batch: batchOf(paper.exam.batchId).name })

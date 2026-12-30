@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { isActivePath } from "@/components/layout/nav-link";
 import { useNavPathname } from "@/components/portal/use-nav-pathname";
-import { focusRing } from "@/components/common/buttons";
+import { sideNavLink } from "@/components/common/side-nav";
 import { cn } from "@/lib/utils";
 import type { StaffNavLink } from "./staff-nav";
 
@@ -13,9 +13,12 @@ import type { StaffNavLink } from "./staff-nav";
 export function StaffNavList({
   items,
   wrapItem = (node) => node,
+  onPink = false,
 }: {
   items: StaffNavLink[];
   wrapItem?: (node: React.ReactElement) => React.ReactNode;
+  /** true = বাঁ পাশের গোলাপি panel-এ (desktop) */
+  onPink?: boolean;
 }) {
   const pathname = useNavPathname();
 
@@ -30,11 +33,7 @@ export function StaffNavList({
                 href={item.href}
                 aria-label={item.ariaLabel}
                 aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex min-h-[46px] items-center gap-3 rounded-lg px-3.5 text-base transition-colors",
-                  focusRing,
-                  active ? "bg-primary font-bold text-primary-foreground" : "font-medium hover:bg-accent hover:text-accent-foreground"
-                )}
+                className={sideNavLink(active, onPink)}
               >
                 <span className="shrink-0 [&_svg]:size-5">{item.icon}</span>
                 <span className="flex-1">{item.label}</span>
@@ -43,7 +42,7 @@ export function StaffNavList({
                     aria-hidden="true"
                     className={cn(
                       "flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold",
-                      active ? "bg-background text-primary" : "bg-primary text-primary-foreground"
+                      active === onPink ? "bg-primary text-primary-foreground" : "bg-white text-sidebar-primary-foreground"
                     )}
                   >
                     {item.countText}

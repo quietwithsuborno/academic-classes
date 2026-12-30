@@ -156,7 +156,7 @@ async function LiveClassContent({ params }: Props) {
         <h2 className="flex min-h-12 items-center border-b px-4 text-base font-bold">{t("next.title")}</h2>
         <div className="flex flex-col gap-3 p-4">
           {next?.startsAt ? (
-            <div className="rounded-[10px] border bg-card p-4">
+            <div className="clay border bg-card p-4">
               <p className="font-bold">{t("next.class", { title: localize(next.title, locale) })}</p>
               <p className="mt-0.5 text-[13px] text-muted-foreground">
                 {formatSessionDay(next.startsAt, locale, dayLabels, true)}, {formatClock(next.startsAt, locale)}
@@ -167,10 +167,10 @@ async function LiveClassContent({ params }: Props) {
               </Link>
             </div>
           ) : (
-            <p className="rounded-[10px] border bg-card p-4 text-sm text-muted-foreground">{t("next.none")}</p>
+            <p className="clay border bg-card p-4 text-sm text-muted-foreground">{t("next.none")}</p>
           )}
           {lecture.practice && (
-            <div className="rounded-[10px] border bg-card p-4">
+            <div className="clay border bg-card p-4">
               <p className="font-bold">{t("next.practiceTitle")}</p>
               <p className="mt-0.5 text-[13px] text-muted-foreground">
                 {t("next.practiceMeta", { count: n(lecture.practice.questionCount) })}
@@ -201,7 +201,7 @@ async function LiveClassContent({ params }: Props) {
       >
         {phase === "live" && (
           <>
-            <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[13px] font-bold text-primary-foreground">
+            <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-primary px-2.5 text-[13px] font-bold text-primary-foreground">
               <span aria-hidden="true" className="size-2 rounded-full bg-primary-foreground motion-safe:animate-pulse" />
               {t("live")}
             </span>

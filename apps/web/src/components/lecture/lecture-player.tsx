@@ -558,7 +558,7 @@ export function LecturePlayer({
                 setError(false);
                 setAttempt((value) => value + 1);
               }}
-              className={cn("mt-2 inline-flex h-11 items-center gap-2 rounded-[10px] border border-white/70 px-4 font-semibold hover:bg-white/10", ring)}
+              className={cn("mt-2 inline-flex h-11 items-center gap-2 rounded-full border border-white/70 px-4 font-semibold hover:bg-white/10", ring)}
             >
               <RotateCcwIcon aria-hidden="true" className="size-4" />
               {labels.retry}

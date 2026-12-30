@@ -195,12 +195,12 @@ export function FloatingDock({
           {actions.map((action) => {
             const Icon = icons[action.key];
             const className = cn(
-              "flex flex-col items-center justify-center gap-1 rounded-2xl px-1 text-center leading-tight font-semibold",
+              "flex flex-col items-center justify-center gap-1 rounded-[22px] px-1 text-center leading-tight font-semibold",
               isLarge ? "h-16 text-[13px]" : "h-[60px] text-sm",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               action.emphasis === "primary"
-                ? "bg-primary text-primary-foreground shadow-[0_6px_16px_rgb(204_0_102/0.35)]"
-                : "border-[1.5px] border-primary bg-card text-primary shadow-[0_6px_16px_rgb(0_0_0/0.18)]"
+                ? "clay-fill bg-primary text-primary-foreground"
+                : "bg-card text-secondary-foreground shadow-(--clay-shadow-tint) dark:shadow-(--clay-shadow)"
             );
             const content = (
               <>
@@ -255,7 +255,7 @@ export function FloatingDock({
           rel="noopener noreferrer"
           aria-label={whatsapp.label}
           className={cn(
-            "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] z-30 flex size-[58px] items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_6px_16px_rgb(0_0_0/0.30)]",
+            "fixed right-[max(16px,env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] z-30 flex size-[58px] items-center justify-center rounded-full bg-whatsapp text-white shadow-(--whatsapp-shadow)",
             "transition-[translate] duration-300 ease-out motion-reduce:transition-none",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
             shown && (isLarge ? "-translate-y-[76px]" : "-translate-y-[72px]"),

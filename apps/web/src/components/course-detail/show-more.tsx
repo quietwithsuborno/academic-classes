@@ -35,7 +35,7 @@ export function ShowMore({
         aria-controls={id}
         onClick={() => setExpanded((value) => !value)}
         className={cn(
-          "mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-primary bg-card px-6 text-base font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:mt-3.5 lg:w-auto",
+          "mt-3 flex min-h-12 w-full items-center justify-center gap-2 clay border-[1.5px] border-primary bg-card px-6 text-base font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:mt-3.5 lg:w-auto",
           noButtonMobile && "max-lg:hidden",
           noButtonDesktop && "lg:hidden"
         )}

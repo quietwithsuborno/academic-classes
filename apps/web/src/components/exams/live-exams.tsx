@@ -32,7 +32,7 @@ function Facts({ facts }: { facts: string[] }) {
 
 function FormatTag({ children }: { children: string }) {
   return (
-    <span className="rounded bg-muted px-2 py-0.5 text-xs font-medium whitespace-nowrap text-muted-foreground">
+    <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium whitespace-nowrap text-muted-foreground">
       {children}
     </span>
   );
@@ -62,9 +62,9 @@ export function LiveExamCard({
 }) {
   const { submitted } = exam;
   return (
-    <article className={cn("flex flex-col gap-2.5 rounded-[10px] bg-card p-4", submitted ? "border" : "border-2 border-primary")}>
+    <article className={cn("flex flex-col gap-2.5 clay bg-card p-4", submitted ? "border" : "border-2 border-primary")}>
       <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-        <span className="flex items-center gap-1.5 rounded bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+        <span className="flex items-center gap-1.5 rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
           {labels.live}
         </span>
@@ -82,11 +82,11 @@ export function LiveExamCard({
         {submitted ? submitted.text : timeLeft(exam.endsAt - now, labels, locale)}
       </p>
       {submitted && (submitted.mcqScore || submitted.cqNote) && (
-        <div className="flex flex-col gap-2 rounded-[10px] bg-muted px-3.5 py-3">
+        <div className="flex flex-col gap-2 rounded-lg bg-muted px-3.5 py-3">
           {submitted.mcqScore && (
             <p className="flex flex-wrap items-center gap-3 text-sm font-semibold">
               {labels.mcqResult}
-              <span className="rounded-md bg-primary px-3 py-1 text-[17px] font-bold text-primary-foreground">
+              <span className="rounded-full bg-primary px-3 py-1 text-[17px] font-bold text-primary-foreground">
                 {submitted.mcqScore}
               </span>
             </p>
@@ -140,7 +140,7 @@ export function UpcomingExams({
               {dayExams.map((exam) => (
                 <li
                   key={exam.id}
-                  className="grid gap-1.5 rounded-[10px] border bg-card p-4 md:grid-cols-[160px_minmax(0,1fr)] md:items-center md:gap-x-5 xl:grid-cols-[170px_minmax(0,1fr)]"
+                  className="grid gap-1.5 clay border bg-card p-4 md:grid-cols-[160px_minmax(0,1fr)] md:items-center md:gap-x-5 xl:grid-cols-[170px_minmax(0,1fr)]"
                 >
                   <span className="text-[15px] font-semibold">{exam.windowText}</span>
                   <div className="flex min-w-0 flex-col gap-1.5">

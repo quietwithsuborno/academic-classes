@@ -57,15 +57,15 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
     <div className="flex min-h-dvh flex-col">
       <FocusHeader title={t("header")} subtitle={courseName} backHref={routes.liveExams} backLabel={t("back")} />
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-4 pt-3.5 md:p-6">
-        <div className="flex flex-1 flex-col gap-3 md:flex-none md:gap-4 md:rounded-[10px] md:border md:bg-card md:p-8">
+        <div className="flex flex-1 flex-col gap-3 md:flex-none md:gap-4 md:rounded-lg md:border md:bg-card md:p-8">
           <div className="flex flex-wrap items-center gap-2">
             {examStartSettings.showTags && (
               <>
-                <span className="inline-flex items-center gap-1.5 rounded bg-primary px-2 py-px text-xs font-semibold text-primary-foreground">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-2 py-px text-xs font-semibold text-primary-foreground">
                   <span aria-hidden="true" className="size-1.5 rounded-full bg-current motion-safe:animate-pulse" />
                   {t("live")}
                 </span>
-                <span className="rounded bg-muted px-2 py-px text-xs font-medium">{tExams(`format.${setup.format}`)}</span>
+                <span className="rounded-full bg-muted px-2 py-px max-md:bg-card text-xs font-medium">{tExams(`format.${setup.format}`)}</span>
               </>
             )}
             <span className="text-sm text-muted-foreground">{formatClockRange(exam.startsAt, exam.endsAt, locale)}</span>
@@ -78,7 +78,7 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
 
           <dl className={cn("grid grid-cols-2 gap-2 md:gap-3", factColumns[facts.length])}>
             {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse rounded-lg bg-muted px-3.5 py-2.5">
+              <div key={fact.label} className="flex flex-col-reverse rounded-2xl bg-muted px-3.5 py-2.5 max-md:bg-card">
                 <dt className="text-[13px] text-muted-foreground">{fact.label}</dt>
                 <dd className="text-lg font-bold">{fact.value}</dd>
               </div>
@@ -112,7 +112,7 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
           {/* Mobile-এ নিচে আটকে থাকা বার (শুধু শুরু), desktop-এ card-এর ভেতরে দুটো button */}
           <form
             action={mockStartExam.bind(null, exam.examId)}
-            className="sticky bottom-0 -mx-4 mt-auto flex gap-2.5 border-t bg-background px-4 pt-2.5 pb-3.5 md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0"
+            className="sticky bottom-0 -mx-4 mt-auto flex gap-2.5 border-t bg-card px-4 pt-2.5 pb-3.5 md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0"
           >
             <button type="submit" className={cn(filledButtonLg, "flex-1 md:flex-none md:px-5")}>
               {t("start")}

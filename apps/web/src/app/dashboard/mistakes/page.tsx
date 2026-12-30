@@ -34,7 +34,7 @@ export default function MistakesPage({ searchParams }: Props) {
   if (!mistakesSettings.enabled) notFound();
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse clay border bg-card motion-reduce:animate-none" />}
     >
       <MistakesContent searchParams={searchParams} />
     </Suspense>

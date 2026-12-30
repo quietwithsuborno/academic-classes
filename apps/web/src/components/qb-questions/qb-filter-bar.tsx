@@ -102,7 +102,7 @@ export function QbFilterBar({
     { key: "by", items: options.people },
   ];
   const field =
-    "min-h-11 w-full min-w-0 rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-50";
+    "min-h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-50";
 
   return (
     <div className="flex flex-col gap-3" aria-busy={isPending}>
@@ -135,7 +135,7 @@ export function QbFilterBar({
           )}
         </button>
         {(active > 0 || filters.q) && (
-          <button type="button" onClick={clear} className={cn("min-h-11 rounded-[10px] px-3 text-[15px] font-semibold text-primary hover:underline", focusRing)}>
+          <button type="button" onClick={clear} className={cn("min-h-11 rounded-full px-3 text-[15px] font-semibold text-primary hover:underline", focusRing)}>
             {labels.clear}
           </button>
         )}

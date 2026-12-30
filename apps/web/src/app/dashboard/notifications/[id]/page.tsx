@@ -56,7 +56,7 @@ export default async function NoticePage({ params }: Props) {
     return (
       <div className="flex max-w-[760px] flex-col gap-3">
         {back}
-        <div className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-12 text-center text-[15px] text-muted-foreground">
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-4 py-12 text-center text-[15px] text-muted-foreground">
           <SearchXIcon aria-hidden="true" className="size-8" />
           <h1 className="text-lg font-bold text-foreground">{t("notice.goneTitle")}</h1>
           <p>{t("notice.goneText")}</p>
@@ -82,7 +82,7 @@ export default async function NoticePage({ params }: Props) {
     <div className="flex max-w-[760px] flex-col gap-3">
       {!item.read && <MarkReadOnView id={item.id} />}
       {back}
-      <article className="flex flex-col gap-4 rounded-[10px] border bg-card p-4 md:p-6">
+      <article className="flex flex-col gap-4 clay border bg-card p-4 md:p-6">
         <header className="flex flex-col gap-3">
           {notice.urgent && (
             <span className="w-fit rounded-full bg-primary px-2.5 text-xs leading-6 font-semibold text-primary-foreground">

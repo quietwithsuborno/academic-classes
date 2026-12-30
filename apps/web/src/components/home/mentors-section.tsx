@@ -21,8 +21,8 @@ export async function MentorsSection() {
   if (mentors.length === 0) return null;
 
   return (
-    <section aria-labelledby="mentors-heading" className="bg-muted">
-      <div className="mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-14">
+    <section aria-labelledby="mentors-heading" className="bg-band">
+      <div className="reveal mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-14">
         <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-3 lg:mb-5">
           <h2 id="mentors-heading" className="text-[22px] font-bold lg:text-[30px]">
             {t("title")}

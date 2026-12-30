@@ -98,7 +98,7 @@ export function PlaylistDialog({ chapter, onClose }: { chapter: ChapterForm; onC
       </div>
       {found && found.list.videos.length > 0 && (
         <>
-          <ol className="flex flex-col divide-y rounded-[10px] border">
+          <ol className="flex flex-col divide-y rounded-lg border">
             {found.list.videos.map(({ videoId, title, durationSeconds }, index) => (
               <li key={videoId} className="px-3">
                 <QbTick checked={found.chosen.has(videoId)} onChange={(on) => toggle(videoId, on)} className="py-1.5">

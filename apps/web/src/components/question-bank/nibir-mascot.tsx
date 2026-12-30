@@ -151,7 +151,7 @@ export function NibirMascot({ labels }: { labels: NibirMascotLabels }) {
         <div className="fixed inset-x-0 top-[72px] z-40 flex justify-center px-4">
           <p
             role="status"
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] bg-foreground py-2 pr-2 pl-4 text-[15px] font-semibold text-background shadow-lg"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-foreground py-2 pr-2 pl-4 text-[15px] font-semibold text-background shadow-lg"
           >
             {labels.pickHint}
             <button
@@ -193,7 +193,7 @@ export function NibirMascot({ labels }: { labels: NibirMascotLabels }) {
         </span>
         <span
           className={cn(
-            "rounded-[10px] px-2.5 py-px text-[13px] font-bold",
+            "rounded-lg px-2.5 py-px text-[13px] font-bold",
             nibir.picking ? "bg-primary text-primary-foreground" : "bg-foreground text-background"
           )}
         >
@@ -253,7 +253,7 @@ function NibirPanel({ pin, labels }: { pin: ReturnType<typeof getNibir>["pins"][
           <li
             key={message.id}
             className={cn(
-              "max-w-[85%] rounded-[10px] px-3 py-2",
+              "max-w-[85%] rounded-lg px-3 py-2",
               message.from === "me" ? "self-end bg-primary text-primary-foreground" : "self-start bg-muted"
             )}
           >
@@ -277,7 +277,7 @@ function NibirPanel({ pin, labels }: { pin: ReturnType<typeof getNibir>["pins"][
           onChange={(event) => setText(event.target.value)}
           aria-label={labels.inputLabel}
           placeholder={labels.placeholder}
-          className="min-h-11 min-w-0 flex-1 rounded-[10px] border border-input bg-background px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+          className="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
         />
         <button type="submit" disabled={pin.thinking || text.trim() === ""} className={cn(filledButton, "px-3.5")}>
           <SendIcon aria-hidden="true" className="size-[18px]" />

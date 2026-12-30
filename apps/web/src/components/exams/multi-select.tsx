@@ -8,7 +8,7 @@ import type { Option } from "./exam-data";
 
 // খোলা অবস্থায় (Radix-এর data-state বা aria-expanded) গোলাপি border আর হালকা ring (D-207)
 export const selectBoxClass =
-  "group/select relative flex min-h-11 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-background py-[5px] pr-9 pl-2 text-left transition-[border-color,box-shadow] hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-muted disabled:hover:border-input data-[state=open]:border-primary data-[state=open]:ring-3 data-[state=open]:ring-primary/15 aria-expanded:border-primary aria-expanded:ring-3 aria-expanded:ring-primary/15";
+  "group/select relative flex min-h-11 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-card py-[5px] pr-9 pl-2 text-left transition-[border-color,box-shadow] hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-muted disabled:hover:border-input data-[state=open]:border-primary data-[state=open]:ring-3 data-[state=open]:ring-primary/15 aria-expanded:border-primary aria-expanded:ring-3 aria-expanded:ring-primary/15";
 
 export const selectChevronClass =
   "absolute top-[13px] right-2.5 size-[18px] text-muted-foreground transition-transform motion-reduce:transition-none group-data-[state=open]/select:rotate-180 group-aria-expanded/select:rotate-180";
@@ -45,7 +45,7 @@ export function CheckBox({
         checked={checked}
         disabled={disabled}
         onChange={onChange}
-        className="peer size-5 cursor-pointer appearance-none rounded-[6px] border-2 border-input bg-background transition-colors checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed"
+        className="peer size-5 cursor-pointer appearance-none rounded-[6px] border-2 border-input bg-card transition-colors checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed"
       />
       <CheckIcon
         aria-hidden="true"
@@ -147,7 +147,7 @@ export function MultiSelect({
               <button
                 type="button"
                 onClick={() => onChange(allChosen ? [] : options.map((option) => option.id))}
-                className="min-h-11 rounded-md px-2 text-[14px] font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                className="min-h-11 rounded-full px-2 text-[14px] font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
               >
                 {allChosen ? labels.clear : labels.selectAll}
               </button>

@@ -34,7 +34,7 @@ export function SyncStatus({
   return (
     <div role="status" className={isTrouble ? "sticky top-[76px] z-20 lg:top-[85px]" : "text-sm text-muted-foreground"}>
       {isTrouble ? (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-[10px] border-[1.5px] border-destructive bg-card px-3.5 py-2.5 text-[15px] shadow-lg">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 clay border-[1.5px] border-destructive bg-card px-3.5 py-2.5 text-[15px] shadow-lg">
           <CircleAlertIcon aria-hidden="true" className="size-5 shrink-0 text-destructive" />
           <p className="min-w-0 flex-[1_1_240px]">{t(sync)}</p>
           {sync === "conflict" ? (

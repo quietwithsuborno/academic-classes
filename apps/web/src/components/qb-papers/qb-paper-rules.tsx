@@ -139,7 +139,7 @@ export function QbPaperRulesForm(props: Props) {
   return (
     <div className="mt-5 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
       <div className="flex min-w-0 flex-col gap-4">
-        <section aria-labelledby="qp-from" className="flex flex-col gap-4 rounded-[10px] border bg-card p-4 lg:p-5">
+        <section aria-labelledby="qp-from" className="flex flex-col gap-4 clay border bg-card p-4 lg:p-5">
           <h2 id="qp-from" className="text-lg font-bold">
             {l.from}
           </h2>
@@ -195,7 +195,7 @@ export function QbPaperRulesForm(props: Props) {
           )}
         </section>
 
-        <section aria-labelledby="qp-kinds" className="flex flex-col gap-4 rounded-[10px] border bg-card p-4 lg:p-5">
+        <section aria-labelledby="qp-kinds" className="flex flex-col gap-4 clay border bg-card p-4 lg:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="qp-kinds" className="text-lg font-bold">
               {l.kinds}
@@ -213,7 +213,7 @@ export function QbPaperRulesForm(props: Props) {
           </div>
           <ul className="flex flex-col gap-2">
             {rules.types.map((rule, index) => (
-              <li key={rule.type} className="flex flex-wrap items-end gap-x-3 gap-y-2 rounded-[10px] border bg-background p-3">
+              <li key={rule.type} className="flex flex-wrap items-end gap-x-3 gap-y-2 rounded-lg border bg-card p-3">
                 <QbSelect
                   label={l.kinds}
                   hideLabel
@@ -246,7 +246,7 @@ export function QbPaperRulesForm(props: Props) {
                   onClick={() => update({ types: rules.types.filter((_, i) => i !== index) })}
                   disabled={rules.types.length === 1}
                   aria-label={fillText(l.removeType, { type: typeName(rule.type) })}
-                  className={cn("ml-auto flex size-11 items-center justify-center rounded-[10px] hover:bg-muted disabled:opacity-40", focusRing)}
+                  className={cn("ml-auto flex size-11 items-center justify-center rounded-lg hover:bg-muted disabled:opacity-40", focusRing)}
                 >
                   <XIcon aria-hidden="true" className="size-5" />
                 </button>
@@ -270,7 +270,7 @@ export function QbPaperRulesForm(props: Props) {
         </section>
       </div>
 
-      <section aria-labelledby="qp-summary" className="flex flex-col gap-3 rounded-[10px] border bg-card p-4 lg:sticky lg:top-[100px] lg:p-5">
+      <section aria-labelledby="qp-summary" className="flex flex-col gap-3 clay border bg-card p-4 lg:sticky lg:top-[100px] lg:p-5">
         <h2 id="qp-summary" className="text-lg font-bold">
           {l.summary}
         </h2>
@@ -304,7 +304,7 @@ export function QbPaperRulesForm(props: Props) {
         <p
           role="status"
           className={cn(
-            "flex items-start gap-2 rounded-[10px] px-3 py-2 text-sm",
+            "flex items-start gap-2 rounded-lg px-3 py-2 text-sm",
             short.length === 0 && rules.chapterIds.length > 0 ? "bg-success/10" : "bg-destructive/10 text-destructive"
           )}
         >

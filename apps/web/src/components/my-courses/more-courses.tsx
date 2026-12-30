@@ -36,13 +36,13 @@ export function MoreCourses({
           <span aria-hidden="true">&nbsp;→</span>
         </Link>
       </div>
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:p-0 lg:grid-cols-4">
+      <ul className="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-3 md:overflow-visible md:p-0 lg:grid-cols-4">
         {courses.map((course) => (
           <li key={course.slug} className="w-[230px] shrink-0 snap-start md:w-auto md:min-w-0">
             <Link
               href={course.href}
               className={cn(
-                "flex items-center gap-2.5 rounded-[10px] border bg-card p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                "flex items-center gap-2.5 clay border bg-card p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 cardHover
               )}
             >

@@ -28,7 +28,7 @@ export function QbReportTable({
   const td = "px-3 py-3 align-middle";
   return (
     <>
-      <div className="overflow-x-auto rounded-[10px] border">
+      <div className="overflow-x-auto rounded-lg border">
         <table aria-label={label} className={details ? "w-full min-w-[560px] table-fixed text-[15px]" : "w-full text-[15px]"}>
           <thead className="bg-muted/70">
             <tr>

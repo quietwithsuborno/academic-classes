@@ -59,7 +59,7 @@ export function QbRow({
     <AccordionPrimitive.Item
       value={id}
       asChild
-      className="overflow-hidden rounded-[10px] border bg-card text-card-foreground transition-colors duration-200 data-[state=open]:border-primary motion-reduce:transition-none"
+      className="overflow-hidden clay border bg-card text-card-foreground transition-colors duration-200 data-[state=open]:border-primary motion-reduce:transition-none"
     >
       <li>
         <AccordionPrimitive.Header asChild>

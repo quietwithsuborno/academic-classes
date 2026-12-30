@@ -16,7 +16,8 @@ import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { routes } from "@/config/site";
 import { getSession, usesApi } from "@/lib/api/session";
-import type { AuthState, AuthUser, LoggedInStatus } from "@/lib/types";
+import { isMascot } from "@/lib/mascot";
+import type { AuthState, AuthUser, LoggedInStatus, Mascot } from "@/lib/types";
 
 export const MOCK_AUTH_COOKIE = "mock_auth";
 export const MOCK_CART_COOKIE = "mock_cart";
@@ -32,8 +33,8 @@ export const MOCK_DEVICE_LIMIT = true;
 export type MockAccount = LoggedInStatus;
 
 export const mockUsers: Record<MockAccount, AuthUser> = {
-  user: { id: "usr_001", name: "তানিয়া ইসলাম", avatarUrl: null },
-  student: { id: "stu_001", name: "রাফি আহমেদ", avatarUrl: null },
+  user: { id: "usr_001", name: "তানিয়া ইসলাম", avatarUrl: null, mascot: null },
+  student: { id: "stu_001", name: "রাফি আহমেদ", avatarUrl: null, mascot: null },
 };
 
 /**
@@ -74,16 +75,19 @@ export async function getMockAccount(): Promise<{ account: MockAccount; enrolled
 }
 
 /**
- * D-12-এ বদলানো নাম header-এও দেখাতে: `mock_profile` cookie-র পূর্ণ নাম (না থাকলে Google-এর নাম)।
- * `profile.ts` এই file import করে, তাই এখানে শুধু নামটা পড়া (ঘুরপাক import এড়াতে)।
+ * D-12-এ বদলানো নাম header-এও দেখাতে: `mock_profile` cookie-র পূর্ণ নাম (না থাকলে Google-এর নাম), আর বাছা চরিত্র।
+ * `profile.ts` এই file import করে, তাই এখানে শুধু এই দুটো পড়া (ঘুরপাক import এড়াতে)।
  */
-function nameFromProfileCookie(value: string | undefined): string | null {
-  if (!value) return null;
+function readProfileCookie(value: string | undefined): { name: string | null; mascot: Mascot | null } {
   try {
-    const name: unknown = (JSON.parse(value) as { profile?: { fullName?: unknown } }).profile?.fullName;
-    return typeof name === "string" && name.trim() !== "" ? name : null;
+    const record = JSON.parse(value ?? "{}") as { profile?: { fullName?: unknown }; mascot?: unknown };
+    const name = record.profile?.fullName;
+    return {
+      name: typeof name === "string" && name.trim() !== "" ? name : null,
+      mascot: isMascot(record.mascot) ? record.mascot : null,
+    };
   } catch {
-    return null;
+    return { name: null, mascot: null };
   }
 }
 
@@ -92,10 +96,10 @@ export async function getMockAuth(): Promise<AuthState> {
   const data = await getMockAccount();
   if (!data) return { status: "visitor" };
   const user = (await getSession())?.user;
-  if (user) return { status: "user", user: { id: user.id, name: user.name, avatarUrl: user.avatarUrl } };
+  if (user) return { status: "user", user: { id: user.id, name: user.name, avatarUrl: user.avatarUrl, mascot: user.mascot } };
   const base = mockUsers[data.account];
-  const name = nameFromProfileCookie((await cookies()).get("mock_profile")?.value) ?? base.name;
-  return { status: data.enrolled.length > 0 ? "student" : "user", user: { ...base, name } };
+  const { name, mascot } = readProfileCookie((await cookies()).get("mock_profile")?.value);
+  return { status: data.enrolled.length > 0 ? "student" : "user", user: { ...base, name: name ?? base.name, mascot } };
 }
 
 /**

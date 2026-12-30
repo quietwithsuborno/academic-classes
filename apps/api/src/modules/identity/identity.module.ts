@@ -9,6 +9,7 @@ import { GoogleController } from "./google/google.controller.js";
 import { IdentityCache } from "./identity-cache.js";
 import { Invitations } from "./invitations.js";
 import { LoginAttempts } from "./login-attempts.js";
+import { MascotController } from "./mascot.controller.js";
 import { PendingLogins } from "./pending-logins.js";
 import { RegisteredDevices } from "./registered-devices.js";
 import { SessionController } from "./session.controller.js";
@@ -24,6 +25,7 @@ import { UsersController } from "./users.controller.js";
   controllers: [
     DevicesController,
     GoogleController,
+    MascotController,
     SessionController,
     StaffController,
     UsersController,

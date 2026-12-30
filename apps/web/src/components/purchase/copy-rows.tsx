@@ -35,7 +35,7 @@ export function CopyRows({ rows, labels }: { rows: CopyRow[]; labels: { copy: st
               type="button"
               onClick={() => copy(row)}
               className={cn(
-                "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border bg-card px-3 text-sm font-semibold hover:border-primary hover:text-primary",
+                "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-sm font-semibold hover:border-primary hover:text-primary",
                 focusRing
               )}
             >

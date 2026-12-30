@@ -30,7 +30,7 @@ export function PortalSelect({
         <select
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="h-11 w-full appearance-none truncate rounded-lg border border-input bg-background pr-9 pl-3 text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&>option]:bg-background [&>option]:text-foreground"
+          className="h-11 w-full appearance-none truncate rounded-lg border border-input bg-card pr-9 pl-3 text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&>option]:bg-background [&>option]:text-foreground"
         >
           {children}
         </select>

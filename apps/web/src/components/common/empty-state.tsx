@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 // `EmptyNote` = তালিকার ভেতরে এক লাইন; `EmptyState` = পুরো page/অংশ খালি — icon, শিরোনাম, পরের কাজের button।
 // Card-এর ভেতরের সারি (যেমন নোটিশ box-এর "কিছু নেই") এর বাইরে, সেটা card-এরই অংশ।
 
-const frame = "rounded-[10px] border border-dashed px-4 text-center";
+const frame = "rounded-lg border border-dashed px-4 text-center";
 
 /** খালি তালিকার বার্তা */
 export function EmptyNote({ children, className }: { children: ReactNode; className?: string }) {

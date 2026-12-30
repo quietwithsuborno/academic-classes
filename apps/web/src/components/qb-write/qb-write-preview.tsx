@@ -56,7 +56,7 @@ export function QbWritePreview({ form, labels: l }: { form: QbWriteForm; labels:
   const options = (list: string[]) => (
     <ul className={cn("grid gap-2", wide ? "grid-cols-2" : "grid-cols-1")}>
       {list.map((option, index) => (
-        <li key={index} className="flex min-w-0 items-start gap-2.5 rounded-[10px] border px-3 py-2">
+        <li key={index} className="flex min-w-0 items-start gap-2.5 rounded-lg border px-3 py-2">
           <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border text-sm font-semibold">
             {l.letters[index]}
           </span>
@@ -79,12 +79,12 @@ export function QbWritePreview({ form, labels: l }: { form: QbWriteForm; labels:
   const showAi = form.aiSolution && qbWriteSettings.showAiSolutionMark && !qbRichIsBlank(form.explanation);
 
   return (
-    <section aria-labelledby="qw-preview" className="flex min-w-0 flex-col gap-3.5 rounded-[10px] border bg-card p-5">
+    <section aria-labelledby="qw-preview" className="flex min-w-0 flex-col gap-3.5 clay border bg-card p-5">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="qw-preview" className="flex-1 text-lg font-bold">
           {l.title}
         </h2>
-        <div role="group" aria-label={l.device} className="inline-flex gap-1 rounded-[10px] bg-muted p-1">
+        <div role="group" aria-label={l.device} className="inline-flex gap-1 rounded-lg bg-muted p-1">
           {(["phone", "computer"] as const).map((value) => (
             <button
               key={value}
@@ -92,7 +92,7 @@ export function QbWritePreview({ form, labels: l }: { form: QbWriteForm; labels:
               aria-pressed={device === value}
               onClick={() => setDevice(value)}
               className={cn(
-                "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-muted-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm",
                 focusRing
               )}
             >
@@ -105,8 +105,8 @@ export function QbWritePreview({ form, labels: l }: { form: QbWriteForm; labels:
 
       <div
         className={cn(
-          "mx-auto flex w-full min-w-0 flex-col gap-3 bg-background text-[15px] leading-relaxed",
-          wide ? "rounded-[10px] border p-4" : "max-w-[340px] rounded-[22px] border-[5px] border-foreground/75 px-3.5 py-4"
+          "mx-auto flex w-full min-w-0 flex-col gap-3 bg-card text-[15px] leading-relaxed",
+          wide ? "rounded-lg border p-4" : "max-w-[340px] rounded-[22px] border-[5px] border-foreground/75 px-3.5 py-4"
         )}
       >
         {blank ? (
@@ -132,7 +132,7 @@ export function QbWritePreview({ form, labels: l }: { form: QbWriteForm; labels:
             {type === "trueFalse" && (
               <ul className="grid grid-cols-2 gap-2">
                 {[l.tfTrue, l.tfFalse].map((label) => (
-                  <li key={label} className="rounded-[10px] border px-3 py-2 text-center font-semibold">
+                  <li key={label} className="rounded-lg border px-3 py-2 text-center font-semibold">
                     {label}
                   </li>
                 ))}

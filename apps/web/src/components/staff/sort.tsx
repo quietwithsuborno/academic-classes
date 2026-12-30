@@ -161,7 +161,7 @@ export function SortHandle({ kind, itemKey, label }: { kind: string; itemKey: st
       onPointerUp={() => isDragging && onDrop(itemKey)}
       onPointerCancel={onCancel}
       className={cn(
-        "grid h-11 w-8 shrink-0 touch-none place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground md:w-10",
+        "grid h-11 w-8 shrink-0 touch-none place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground md:w-10",
         isDragging ? "cursor-grabbing" : "cursor-grab",
         focusRing,
       )}

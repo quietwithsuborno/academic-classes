@@ -17,7 +17,7 @@ export function QbPaperSortable({
   handleLabel,
   render,
   className,
-  rowClassName = "items-start gap-1 rounded-[10px] border bg-background py-2 pr-2 pl-1",
+  rowClassName = "items-start gap-1 rounded-lg border bg-card py-2 pr-2 pl-1",
 }: {
   ids: string[];
   onMove: (from: number, to: number) => void;
@@ -48,7 +48,7 @@ export function QbPaperSortable({
           key={id}
           className={cn(
             rowClassName,
-            "relative flex data-[drop=after]:after:absolute data-[drop=after]:after:inset-x-2 data-[drop=after]:after:-bottom-1.5 data-[drop=after]:after:h-0.5 data-[drop=after]:after:rounded-full data-[drop=after]:after:bg-primary data-[drop=before]:before:absolute data-[drop=before]:before:inset-x-2 data-[drop=before]:before:-top-1.5 data-[drop=before]:before:h-0.5 data-[drop=before]:before:rounded-full data-[drop=before]:before:bg-primary data-dragging:z-10 data-dragging:bg-background data-dragging:shadow-lg"
+            "relative flex data-[drop=after]:after:absolute data-[drop=after]:after:inset-x-2 data-[drop=after]:after:-bottom-1.5 data-[drop=after]:after:h-0.5 data-[drop=after]:after:rounded-full data-[drop=after]:after:bg-primary data-[drop=before]:before:absolute data-[drop=before]:before:inset-x-2 data-[drop=before]:before:-top-1.5 data-[drop=before]:before:h-0.5 data-[drop=before]:before:rounded-full data-[drop=before]:before:bg-primary data-dragging:z-10 data-dragging:bg-card data-dragging:shadow-lg"
           )}
         >
           <button
@@ -103,7 +103,7 @@ export function QbPaperSortable({
               current.row.removeAttribute("data-dragging");
               clearDrop();
             }}
-            className={cn("flex h-11 w-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground hover:bg-muted active:cursor-grabbing", focusRing)}
+            className={cn("flex h-11 w-8 shrink-0 cursor-grab touch-none items-center justify-center rounded-full text-muted-foreground hover:bg-muted active:cursor-grabbing", focusRing)}
           >
             <GripVerticalIcon aria-hidden="true" className="size-5" />
           </button>

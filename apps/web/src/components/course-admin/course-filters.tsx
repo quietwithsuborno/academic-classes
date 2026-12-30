@@ -44,7 +44,7 @@ export function CourseFilters({ query, grades, statuses }: { query: CourseQuery;
           placeholder={t("search")}
           className={cn(qbInputClass, "pr-12")}
         />
-        <button type="submit" aria-label={t("searchGo")} className={cn("absolute top-0 right-0 grid size-11 place-items-center rounded-[10px]", focusRing)}>
+        <button type="submit" aria-label={t("searchGo")} className={cn("absolute top-0 right-0 grid size-11 place-items-center rounded-lg", focusRing)}>
           {isPending ? (
             <LoaderCircleIcon aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" />
           ) : (

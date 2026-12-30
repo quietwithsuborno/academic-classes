@@ -273,7 +273,7 @@ export function QbExcel({
           </legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {row.options.map((option, index) => (
-              <label key={index} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border px-3 has-checked:border-success has-checked:bg-success/8">
+              <label key={index} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 has-checked:border-success has-checked:bg-success/8">
                 <input type="radio" name={`${id}-answer`} checked={row.answer === index} onChange={() => changeRow(row.row, { answer: index })} className="size-[18px] accent-[var(--success)]" />
                 <b>{letters[index]}</b>
                 <QbRichView html={qbExcelMath(option)} fallback="" inline />
@@ -352,7 +352,7 @@ export function QbExcel({
       {stage === "upload" && (
         <>
           {missing && (
-            <p role="alert" className="flex items-center gap-2 rounded-[10px] border border-destructive/50 bg-destructive/6 px-4 py-3 text-[15px] font-semibold">
+            <p role="alert" className="flex items-center gap-2 rounded-lg border border-destructive/50 bg-destructive/6 px-4 py-3 text-[15px] font-semibold">
               <AlertTriangleIcon aria-hidden="true" className="size-5 shrink-0 text-destructive" />
               {l.required}
             </p>
@@ -369,8 +369,8 @@ export function QbExcel({
                 onDragLeave={() => setDragging(false)}
                 onDrop={onDrop}
                 className={cn(
-                  "flex min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-[10px] border-2 border-dashed bg-card px-5 py-8 text-center transition-colors motion-reduce:transition-none",
-                  dragging ? "border-primary bg-primary/5" : "hover:border-primary",
+                  "flex min-h-[180px] w-full flex-col items-center justify-center gap-2 clay border-2 border-dashed bg-card px-5 py-8 text-center transition-colors motion-reduce:transition-none",
+                  dragging ? "border-primary bg-primary/5" : "bg-card hover:border-primary",
                   missing && !file && "border-destructive",
                   focusRing
                 )}
@@ -400,7 +400,7 @@ export function QbExcel({
                   event.target.value = "";
                 }}
               />
-              <section aria-labelledby="qb-excel-same" className="flex flex-col gap-3 rounded-[10px] border bg-card px-4 py-4 md:px-5">
+              <section aria-labelledby="qb-excel-same" className="flex flex-col gap-3 clay border bg-card px-4 py-4 md:px-5">
                 <div>
                   <h2 id="qb-excel-same" className="font-bold">
                     {l.sameTitle}
@@ -429,7 +429,7 @@ export function QbExcel({
                 </div>
               </section>
             </div>
-            <section aria-labelledby="qb-excel-how" className="flex flex-col gap-3 self-start rounded-[10px] border bg-card px-4 py-4 md:px-5">
+            <section aria-labelledby="qb-excel-how" className="flex flex-col gap-3 self-start clay border bg-card px-4 py-4 md:px-5">
               <h2 id="qb-excel-how" className="font-bold">
                 {l.howTitle}
               </h2>
@@ -534,7 +534,7 @@ export function QbExcel({
                     {problem !== "noAnswer" && problem !== "noOptions" && (
                       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {row.options.map((option, index) => (
-                          <li key={index} className={cn("flex min-h-11 items-center gap-2 rounded-[10px] border px-3 text-[15px]", row.answer === index && "border-success bg-success/8")}>
+                          <li key={index} className={cn("flex min-h-11 items-center gap-2 rounded-lg border px-3 text-[15px]", row.answer === index && "border-success bg-success/8")}>
                             <b>{letters[index]}</b>
                             <QbRichView html={qbExcelMath(option)} fallback="" inline />
                           </li>
@@ -589,7 +589,7 @@ export function QbExcel({
       )}
 
       {stage === "done" && result && (
-        <section className="flex flex-col items-center gap-3 rounded-[10px] border bg-card px-5 py-10 text-center">
+        <section className="flex flex-col items-center gap-3 clay border bg-card px-5 py-10 text-center">
           <CheckCircle2Icon aria-hidden="true" className="qb-ai-pop size-12 text-success" />
           <h2 className="text-xl font-bold">{fillText(direct ? l.addedTitle : l.sentTitle, { n: num(result.added) })}</h2>
           <p className="text-[15px] text-muted-foreground">{l.doneBody}</p>
@@ -650,7 +650,7 @@ function QbExcelSample({
         <h3 id="qb-excel-how-write" className="font-bold">
           {l.howWrite}
         </h3>
-        <div tabIndex={0} className={cn("overflow-x-auto rounded-[10px] border", focusRing)}>
+        <div tabIndex={0} className={cn("overflow-x-auto rounded-lg border", focusRing)}>
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <thead className="bg-muted/60">
               <tr>
@@ -680,7 +680,7 @@ function QbExcelSample({
           <h3 id="qb-excel-preview" className="font-bold">
             {l.preview}
           </h3>
-          <div className="flex flex-col gap-2 rounded-[10px] border bg-background px-4 py-3 text-[15px]">
+          <div className="flex flex-col gap-2 rounded-lg border bg-card px-4 py-3 text-[15px]">
             <QbRichView html={qbExcelMath(first[0])} fallback="" className="font-semibold" />
             {kind === "cq" ? (
               <ol className="flex flex-col gap-1">
@@ -695,7 +695,7 @@ function QbExcelSample({
               <>
                 <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {first.slice(1, 5).map((option, index) => (
-                    <li key={index} className={cn("flex min-h-11 items-center gap-2 rounded-[10px] border px-3", index === 1 && "border-success bg-success/8")}>
+                    <li key={index} className={cn("flex min-h-11 items-center gap-2 rounded-lg border px-3", index === 1 && "border-success bg-success/8")}>
                       <b>{letters[index]}</b>
                       <QbRichView html={qbExcelMath(option)} fallback="" inline />
                     </li>

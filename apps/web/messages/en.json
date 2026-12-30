@@ -311,6 +311,17 @@
       "sameMobile": "Guardian's number must differ from your own"
     }
   },
+  "Mascot": {
+    "title": "My character",
+    "pick": "Choose your character",
+    "hint": "This character greets you on the dashboard.",
+    "later": "You can change it later in your profile.",
+    "boy": "Boy",
+    "girl": "Girl",
+    "saved": "Changed.",
+    "failed": "It was not saved. Try again.",
+    "done": "Done"
+  },
   "DeviceLimit": {
     "title": "You're logged in on {count, number} devices",
     "description": "To log in on this device, log out of one of them",

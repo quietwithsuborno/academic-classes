@@ -272,7 +272,7 @@ async function LectureContent({ params, searchParams }: Props) {
         title={
           <>
             {archive && (
-              <p className="mb-1.5 w-fit rounded-md bg-accent px-2 py-0.5 text-[13px] font-semibold text-accent-foreground">
+              <p className="mb-1.5 w-fit rounded-full bg-accent px-2 py-0.5 text-[13px] font-semibold text-accent-foreground">
                 {[
                   t("archive.label"),
                   archiveSettings.showYear && lecture.recordedYear ? formatYear(lecture.recordedYear, locale) : null,

@@ -36,7 +36,7 @@ export function NumbersTab({ first }: { first: PaymentNumber[] }) {
   return (
     <StaffCard title={t("title")} hint={t("hint")}>
       {numbers.length === 0 && (
-        <p role="status" className="rounded-[10px] border-[1.5px] border-foreground px-3.5 py-3 text-[15px] font-semibold">
+        <p role="status" className="rounded-lg border-[1.5px] border-foreground px-3.5 py-3 text-[15px] font-semibold">
           {t("allEmpty")}
         </p>
       )}
@@ -148,7 +148,7 @@ function ChangeNumber({
               [t("new"), asked.to],
             ] as const
           ).map(([label, number]) => (
-            <div key={label} className="rounded-[10px] border px-3.5 py-3">
+            <div key={label} className="rounded-lg border px-3.5 py-3">
               <dt className="text-sm text-muted-foreground">{label}</dt>
               <dd className="text-base font-bold wrap-anywhere">{shown(number)}</dd>
             </div>

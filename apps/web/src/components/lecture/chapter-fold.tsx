@@ -42,7 +42,7 @@ export function ChapterFold({
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
         className={cn(
-          "flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-[10px] px-3 py-2 text-left transition-colors hover:bg-muted motion-reduce:transition-none",
+          "flex min-h-14 w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-muted motion-reduce:transition-none",
           open && "bg-muted",
           focusRing
         )}

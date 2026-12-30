@@ -71,7 +71,7 @@ export function QbDeleteDialog({
           <Dialog.Title className="text-lg font-bold">
             {single ? t("titleOne") : t("titleMany", { count: ids.length, countText: n(ids.length) })}
           </Dialog.Title>
-          {single && question && <p className="rounded-[10px] bg-muted/60 px-3.5 py-3 text-[15px] font-semibold">{question}</p>}
+          {single && question && <p className="rounded-lg bg-muted/60 px-3.5 py-3 text-[15px] font-semibold">{question}</p>}
           <Dialog.Description className="text-[15px] text-muted-foreground">
             {single ? t("bodyOne") : t("bodyMany")}{" "}
             {used > 0 && (single ? t("usedOne", { count: used, countText: n(used) }) : t("usedMany"))}

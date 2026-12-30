@@ -380,7 +380,7 @@ export function QbPaperBuilder(props: Props) {
                               type="button"
                               onClick={() => remove(sectionIndex, id)}
                               aria-label={fillText(l.removeLabel, { n: number })}
-                              className={cn("flex size-11 items-center justify-center rounded-[10px] hover:bg-muted", focusRing)}
+                              className={cn("flex size-11 items-center justify-center rounded-lg hover:bg-muted", focusRing)}
                             >
                               <XIcon aria-hidden="true" className="size-5" />
                             </button>
@@ -416,7 +416,7 @@ export function QbPaperBuilder(props: Props) {
                 onClick={() => setPage(Math.max(0, page - 1))}
                 disabled={page === 0}
                 aria-label={l.prevPage}
-                className={cn("flex size-11 items-center justify-center rounded-[10px] border bg-card hover:bg-muted disabled:opacity-40", focusRing)}
+                className={cn("flex size-11 items-center justify-center clay border bg-card hover:bg-muted disabled:opacity-40", focusRing)}
               >
                 <ChevronUpIcon aria-hidden="true" className="size-5" />
               </button>
@@ -428,7 +428,7 @@ export function QbPaperBuilder(props: Props) {
                 onClick={() => setPage(Math.min(pages.length - 1, page + 1))}
                 disabled={page >= pages.length - 1}
                 aria-label={l.nextPage}
-                className={cn("flex size-11 items-center justify-center rounded-[10px] border bg-card hover:bg-muted disabled:opacity-40", focusRing)}
+                className={cn("flex size-11 items-center justify-center clay border bg-card hover:bg-muted disabled:opacity-40", focusRing)}
               >
                 <ChevronDownIcon aria-hidden="true" className="size-5" />
               </button>
@@ -459,14 +459,14 @@ export function QbPaperBuilder(props: Props) {
           {settings.showNibir && <p className="text-[13px] text-muted-foreground">{l.nibirHint}</p>}
           <QbPaperPage view={view} blocks={pages[page]} pageNumber={page + 1} set={sets ? set : 0} sets={settings.showSets && sets} byId={byId} labels={preview} digits={digits} wrapQuestion={wrapQuestion} />
           {activePin && (
-            <div className="overflow-hidden rounded-[10px] border bg-card">
+            <div className="overflow-hidden clay border bg-card">
               {pending && activePin.proposal && activePin.targetId === pending.targetId && (
                 <QbNibirChange proposal={activePin.proposal} labels={{ ...props.nibir, keep: l.keep, revert: l.revert }} fallback={preview.figure} onKeep={keepNibir} onRevert={revertNibir} />
               )}
               <QbNibirTalk key={activePin.targetId} pin={activePin} labels={{ ...props.nibir, empty: l.nibirEmpty }} makeProposal={makeProposal} makeReply={makeReply} onClose={() => undefined} />
             </div>
           )}
-          <div className="flex flex-col rounded-[10px] border bg-card px-4 py-1">
+          <div className="flex flex-col clay border bg-card px-4 py-1">
             {settings.showAnswerKey && (
               <QbTick
                 checked={answerKey}

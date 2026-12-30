@@ -33,7 +33,7 @@ export const instant = false;
 export default function CourseSubjectsPage(props: Props) {
   return (
     <Suspense
-      fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-[10px] border bg-card motion-reduce:animate-none" />}
+      fallback={<div aria-busy="true" className="h-[480px] animate-pulse clay border bg-card motion-reduce:animate-none" />}
     >
       <CourseSubjectsContent {...props} />
     </Suspense>
@@ -70,7 +70,7 @@ async function CourseSubjectsContent({ params }: Props) {
                 <Link
                   href={routes.courseLearn(course.slug, subject.id)}
                   className={cn(
-                    "relative flex h-full flex-col overflow-hidden rounded-[10px] border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                    "relative flex h-full flex-col overflow-hidden clay border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                     cardHover,
                     // মোটা দাগ ring দিয়ে, যাতে card-এর মাপ না বদলায়
                     isLast && "border-primary shadow-[0_4px_14px_rgb(0_0_0/0.12)] ring-1 ring-primary"
@@ -80,7 +80,7 @@ async function CourseSubjectsContent({ params }: Props) {
                     {name}
                   </h3>
                   {isLast && (
-                    <span className="absolute top-2 left-2 rounded bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                    <span className="absolute top-2 left-2 rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
                       {t("lastHere")}
                     </span>
                   )}

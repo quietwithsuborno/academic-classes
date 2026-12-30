@@ -67,13 +67,13 @@ export function NotificationBell({
         href={href}
         aria-label={labels.bell}
         onClick={close}
-        className="relative flex size-11 shrink-0 items-center justify-center rounded-md border bg-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="group relative flex size-11 shrink-0 items-center justify-center rounded-full bg-accent transition-colors hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <BellIcon aria-hidden="true" className="size-[22px]" />
+        <BellIcon aria-hidden="true" className="size-[22px] origin-top motion-safe:group-hover:animate-ring" />
         {countText && (
           <span
             aria-hidden="true"
-            className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground"
+            className="absolute -top-1.5 -right-1.5 motion-safe:animate-pop flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground"
           >
             {countText}
           </span>

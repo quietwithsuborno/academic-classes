@@ -31,7 +31,7 @@ type Labels = {
   photoMaxBytes: number;
 };
 
-const card = "rounded-[10px] border bg-card";
+const card = "clay border bg-card";
 
 /** বসার সাথে focus (module-এ, তাই প্রতি render-এ নতুন function না — নাহলে বারবার focus) */
 const focusElement = (element: HTMLElement | null) => element?.focus();
@@ -50,6 +50,7 @@ export function ProfileShell({
   canEdit,
   form,
   labels,
+  mascot,
   side,
   links,
 }: {
@@ -62,6 +63,8 @@ export function ProfileShell({
   canEdit: boolean;
   form: ProfileFormData;
   labels: Labels;
+  /** "আমার চরিত্র" (D-304) */
+  mascot: ReactNode;
   side: ReactNode;
   links: ReactNode;
 }) {
@@ -113,7 +116,7 @@ export function ProfileShell({
           ref={focusElement}
           tabIndex={-1}
           role="status"
-          className="flex items-center gap-2 rounded-[10px] border border-primary/40 bg-accent px-4 py-3 font-semibold text-accent-foreground outline-none"
+          className="flex items-center gap-2 rounded-lg border border-primary/40 bg-accent px-4 py-3 font-semibold text-accent-foreground outline-none"
         >
           <CircleCheckIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
           {labels.saved}
@@ -141,7 +144,7 @@ export function ProfileShell({
                   type="button"
                   onClick={() => startEdit(null)}
                   aria-label={labels.editLabel}
-                  className="flex h-11 items-center gap-2 rounded-lg border-[1.5px] border-primary px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="flex h-11 items-center gap-2 rounded-full border-[1.5px] border-primary px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <PencilIcon aria-hidden="true" className="size-4" />
                   {labels.edit}
@@ -170,7 +173,7 @@ export function ProfileShell({
                             type="button"
                             onClick={() => startEdit(row.key === "courses" ? null : row.key)}
                             aria-label={row.addLabel}
-                            className="flex min-h-11 items-center gap-1 rounded-md px-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                            className="flex min-h-11 items-center gap-1 rounded-full px-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
                           >
                             <PlusIcon aria-hidden="true" className="size-4" />
                             {labels.add}
@@ -194,6 +197,7 @@ export function ProfileShell({
             labels={labels.photo}
             maxBytes={labels.photoMaxBytes}
           />
+          <div className={cn("order-1 lg:order-none", hideWhileEditing)}>{mascot}</div>
           <div className={cn(student ? "order-4" : "order-2", "lg:order-none", hideWhileEditing)}>{side}</div>
           <div className={cn(student ? "order-3" : "order-4", "lg:order-none", hideWhileEditing)}>{links}</div>
         </div>

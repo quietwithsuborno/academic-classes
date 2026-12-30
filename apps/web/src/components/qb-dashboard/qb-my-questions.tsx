@@ -115,7 +115,7 @@ export async function QbMyQuestions({
           <QbRows label={t("returnedList")} defaultOpen={returned[0].id}>
             {returned.map((question) => (
               <QbRow key={question.id} id={question.id} title={question.text} meta={meta(question)} aside={question.reason}>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-[10px] border border-dashed border-primary/60 bg-secondary/60 px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg border border-dashed border-primary/60 bg-secondary/60 px-3.5 py-2.5">
                   <UndoIcon aria-hidden="true" className="size-[18px] text-primary" />
                   <b className="text-[15px]">{t("reason", { reason: question.reason })}</b>
                   <span className="text-sm text-muted-foreground">

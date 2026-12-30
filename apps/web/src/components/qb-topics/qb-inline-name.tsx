@@ -71,7 +71,7 @@ export function QbInlineName({
           if (!error && value.trim() && value.trim() !== initial.trim()) submit();
           else if (!error) onCancel();
         }}
-        className="min-h-11 w-full min-w-0 rounded-[10px] border-2 border-primary bg-background px-3 text-[15px] outline-none aria-invalid:border-destructive disabled:opacity-60"
+        className="min-h-11 w-full min-w-0 rounded-full border-2 border-primary bg-card px-3 text-[15px] outline-none aria-invalid:border-destructive disabled:opacity-60"
       />
       <p id={hintId} className={cn("text-[13px]", error ? "text-destructive" : "text-muted-foreground")} role={error ? "alert" : undefined}>
         {error ?? hint}

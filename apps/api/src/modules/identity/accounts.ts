@@ -1,4 +1,6 @@
 import {
+  type Mascot,
+  mascotSchema,
   type Permission,
   permissionSchema,
   permissions,
@@ -21,6 +23,7 @@ const accountSchema = z.object({
   name: z.string(),
   email: z.string(),
   avatarUrl: z.string().nullable(),
+  mascot: mascotSchema.nullable(),
 });
 export type Account = z.infer<typeof accountSchema>;
 
@@ -37,6 +40,11 @@ export class Accounts {
   find(userId: string): Promise<Account | undefined> {
     return this.cache.read(accountKey(userId), accountSchema, () => readAccount(this.db, userId));
   }
+
+  async chooseMascot(userId: string, mascot: Mascot) {
+    await this.db.update(users).set({ mascot }).where(eq(users.id, userId));
+    await this.cache.forget(accountKey(userId));
+  }
 }
 
 /** Reads the database itself, not the cache. */
@@ -52,6 +60,7 @@ export async function readAccount(
       name: userIdentities.name,
       email: userIdentities.email,
       avatarUrl: userIdentities.pictureUrl,
+      mascot: users.mascot,
     })
     .from(users)
     .innerJoin(

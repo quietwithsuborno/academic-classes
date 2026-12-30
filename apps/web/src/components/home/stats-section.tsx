@@ -20,6 +20,9 @@ const icons: Record<StatKey, LucideIcon> = {
   videoLectures: VideoIcon,
 };
 
+/** Icon-এর পেছনের নরম রং, ক্রম ধরে */
+const tints = ["bg-tint-pink", "bg-tint-violet", "bg-tint-yellow", "bg-tint-blue"];
+
 /** Desktop-এ যতগুলো সংখ্যা, তত কলাম */
 const columns: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
@@ -41,29 +44,29 @@ export async function StatsSection() {
     <section
       id="stats"
       aria-label={t("sectionLabel")}
-      className="relative z-10 mx-auto max-w-page px-4 pt-5 lg:-mt-7 lg:px-6 lg:pt-0"
+      className="relative z-10 mx-auto max-w-page px-4 pt-5 lg:-mt-12 lg:px-6 lg:pt-0"
     >
       <ul
         className={cn(
-          "grid grid-cols-2 gap-2.5 lg:gap-0 lg:rounded-[10px] lg:border lg:bg-card lg:shadow-[0_8px_24px_rgb(0_0_0/0.08)]",
+          "grid grid-cols-2 gap-2.5 lg:gap-0 lg:rounded-[32px] lg:bg-card lg:shadow-(--clay-shadow)",
           columns[stats.length] ?? "lg:grid-cols-1"
         )}
       >
-        {stats.map((stat) => {
+        {stats.map((stat, index) => {
           const Icon = icons[stat.key];
           return (
             <li
               key={stat.key}
-              className="flex rounded-[10px] border bg-card p-3.5 max-lg:last:odd:col-span-2 lg:items-center lg:gap-3.5 lg:rounded-none lg:border-0 lg:border-r lg:bg-transparent lg:p-6 lg:last:border-r-0"
+              className="flex clay border bg-card p-3.5 max-lg:last:odd:col-span-2 lg:items-center lg:gap-3.5 lg:rounded-none lg:border-0 lg:border-r-2 lg:border-border/60 lg:bg-transparent lg:shadow-none lg:p-6 lg:last:border-r-0"
             >
               <span
                 aria-hidden="true"
-                className="hidden size-12 shrink-0 place-items-center rounded-[10px] bg-secondary text-primary lg:grid"
+                className={cn("hidden size-14 shrink-0 place-items-center rounded-[19px] text-secondary-foreground lg:grid", tints[index % tints.length])}
               >
                 <Icon className="size-6" />
               </span>
               <span className="flex flex-col gap-0.5">
-                <span className="text-[22px] leading-tight font-bold lg:text-[26px]">
+                <span className="font-heading text-[25px] leading-tight font-bold lg:text-[30px]">
                   {/* key={locale}: ভাষা বদলালে নতুন করে বসে, নতুন অঙ্কে গোনে */}
                   <CountUp
                     key={locale}

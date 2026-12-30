@@ -91,7 +91,7 @@ export function SubjectsCard({
 
   return (
     <StaffCard title={t("title")} hint={t("hint")}>
-      {!canEdit && <p className="rounded-[10px] border bg-muted px-3.5 py-3 text-[15px]">{t("readOnly")}</p>}
+      {!canEdit && <p className="rounded-lg border bg-muted px-3.5 py-3 text-[15px]">{t("readOnly")}</p>}
       {active.length === 0 && <p className="text-[15px] text-muted-foreground">{t("none")}</p>}
       <SortGroup kind="subject" onMove={(id, { index }) => move(id, index)} onStep={step}>
         <ul className="divide-y empty:hidden">

@@ -101,7 +101,7 @@ export type QbFieldLabels = {
 };
 
 const qbBox =
-  "w-full min-w-0 rounded-[10px] border border-input bg-background px-3 py-2.5 text-[15px] aria-invalid:border-destructive";
+  "w-full min-w-0 rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] aria-invalid:border-destructive";
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -116,7 +116,7 @@ function RemoveButton({ label, onClick }: { label: string; onClick: () => void }
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={cn("flex size-11 shrink-0 items-center justify-center rounded-[10px] text-muted-foreground hover:bg-accent hover:text-foreground", focusRing)}
+      className={cn("flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground", focusRing)}
     >
       <XIcon aria-hidden="true" className="size-[18px]" />
     </button>
@@ -153,7 +153,7 @@ function AnswerRadio({
   return (
     <label
       className={cn(
-        "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[10px] border px-2.5 font-semibold has-checked:border-success has-checked:bg-success has-checked:text-success-foreground",
+        "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-2.5 font-semibold has-checked:border-success has-checked:bg-success has-checked:text-success-foreground",
         invalid && "border-destructive"
       )}
     >
@@ -322,7 +322,7 @@ export function QbTypeFields({
           </legend>
           <ol className="flex flex-col gap-3">
             {form.items.map((item, index) => (
-              <li key={index} className="flex flex-col gap-2.5 rounded-[10px] border bg-card p-3.5">
+              <li key={index} className="flex flex-col gap-2.5 clay border bg-card p-3.5">
                 <div className="flex items-center gap-2">
                   <label id={`qw-item-${index}-label`} htmlFor={`qw-item-${index}-text`} className="flex-1 text-sm font-semibold">
                     {fill(l.item, { n: num(index + 1) })}
@@ -392,7 +392,7 @@ export function QbTypeFields({
             {form.parts.map((part, index) => {
               const sampleOpen = part.sample !== "" || samples.includes(index);
               return (
-                <li key={index} className="flex flex-col gap-2.5 rounded-[10px] border bg-card p-3.5">
+                <li key={index} className="flex flex-col gap-2.5 clay border bg-card p-3.5">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <label id={`qw-part-${index}-label`} htmlFor={`qw-part-${index}`} className="flex-1 text-[15px] font-semibold">
                       {l.letters[index]} <span className="text-sm font-normal text-muted-foreground">{l.partKinds[index]}</span>
@@ -504,7 +504,7 @@ export function QbTypeFields({
               <label
                 key={label}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border px-4 font-semibold has-checked:border-success has-checked:bg-success has-checked:text-success-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
+                  "flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 font-semibold has-checked:border-success has-checked:bg-success has-checked:text-success-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
                   invalid("answer") && "border-destructive"
                 )}
               >
@@ -548,7 +548,7 @@ export function QbTypeFields({
           }
         >
           {showSuggestion && (
-            <p className="flex flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-primary/50 bg-secondary/50 py-1 pr-1 pl-2 text-sm font-semibold">
+            <p className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-primary/50 bg-secondary/50 py-1 pr-1 pl-2 text-sm font-semibold">
               <NibirFace className="size-7" />
               <span className="min-w-0 flex-1">{l.nibir.suggestion}</span>
               <button
@@ -564,7 +564,7 @@ export function QbTypeFields({
               <button
                 type="button"
                 onClick={() => setSuggestOff(true)}
-                className={cn("min-h-11 rounded-lg px-4 hover:bg-background", focusRing)}
+                className={cn("min-h-11 rounded-lg px-4 hover:bg-card", focusRing)}
               >
                 {l.nibir.no}
               </button>

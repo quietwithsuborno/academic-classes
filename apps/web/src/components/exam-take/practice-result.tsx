@@ -48,7 +48,7 @@ export async function PracticeResult({ practiceKey, line, result, prevBest, back
       <main className="mx-auto w-full max-w-[760px] flex-1 px-4 py-6 md:p-6">
         <section
           aria-labelledby="practice-score"
-          className="flex flex-col items-center gap-[18px] text-center md:rounded-[10px] md:border md:bg-card md:p-9"
+          className="flex flex-col items-center gap-[18px] text-center md:rounded-lg md:border md:bg-card md:p-9"
         >
           <p className="text-sm text-muted-foreground">{line}</p>
           <h1 id="practice-score" className="text-[52px] leading-none font-bold md:text-[60px]">
@@ -83,7 +83,7 @@ export async function PracticeResult({ practiceKey, line, result, prevBest, back
 
           <Link
             href={back.href}
-            className={cn("flex min-h-11 items-center gap-1.5 rounded-md px-2 text-[15px] font-semibold text-primary", focusRing)}
+            className={cn("flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[15px] font-semibold text-primary", focusRing)}
           >
             {back.label}
             <ArrowRightIcon aria-hidden="true" className="size-[18px]" />

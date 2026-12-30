@@ -79,7 +79,7 @@ export function LectureLayout({
       <div
         role="group"
         aria-label={labels.group}
-        className="sticky top-[calc(60px+56.25vw)] z-10 mt-2 flex border-b bg-background px-2 md:top-[calc(64px+56.25vw)] md:px-4 lg:hidden"
+        className="sticky top-[calc(60px+56.25vw)] z-10 mt-2 flex border-b bg-card px-2 md:top-[calc(64px+56.25vw)] md:px-4 lg:hidden"
       >
         {tabs.map((tab) => (
           <button

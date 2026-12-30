@@ -25,9 +25,9 @@ export type PurchaseActionsData =
   | { kind: "enrolled"; note: string; startLabel: string; startHref: string };
 
 const primaryButton =
-  "flex h-[52px] w-full items-center justify-center gap-2 rounded-[10px] bg-primary text-[17px] font-semibold text-primary-foreground shadow-[0_6px_16px_rgb(204_0_102/0.22)] transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[17px] font-semibold text-primary-foreground clay-fill transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const outlineButton =
-  "flex h-[52px] w-full items-center justify-center gap-2 rounded-[10px] border-[1.5px] border-primary bg-card text-[17px] font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "flex h-[52px] w-full items-center justify-center gap-2 clay border-[1.5px] border-primary bg-card text-[17px] font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function PurchaseActions({ data }: { data: PurchaseActionsData }) {
   return (
@@ -35,7 +35,7 @@ export function PurchaseActions({ data }: { data: PurchaseActionsData }) {
       {data.kind === "paid" && <PaidActions data={data} />}
 
       {data.kind === "soon" && (
-        <p className="flex min-h-[52px] items-center justify-center gap-2 rounded-[10px] bg-muted px-4 text-center text-[16px] font-semibold text-muted-foreground">
+        <p className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-muted px-4 text-center text-[16px] font-semibold text-muted-foreground">
           <ClockIcon aria-hidden="true" className="size-5 shrink-0" />
           {data.text}
         </p>
@@ -47,7 +47,7 @@ export function PurchaseActions({ data }: { data: PurchaseActionsData }) {
       {/* ম্যানুয়াল পেমেন্ট যাচাই বাকি (FR-PAY-05, 06): কেনার button নেই */}
       {data.kind === "pending" && (
         <>
-          <div role="status" className="flex gap-3 rounded-[10px] bg-secondary p-3.5 text-secondary-foreground">
+          <div role="status" className="flex gap-3 rounded-lg bg-secondary p-3.5 text-secondary-foreground">
             <ClockIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
             <div className="flex flex-col gap-1">
               <p className="text-[16px] font-bold">{data.title}</p>
@@ -163,7 +163,7 @@ function PaidActions({ data }: { data: Extract<PurchaseActionsData, { kind: "pai
       {data.howToBuyVideo && (
         <VideoButton
           video={data.howToBuyVideo}
-          className="flex min-h-11 items-center justify-center gap-1.5 rounded-md text-[15px] font-semibold hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <PlayIcon aria-hidden="true" className="size-4 fill-current" />
           {data.labels.howToBuy}

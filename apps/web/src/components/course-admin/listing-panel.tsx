@@ -80,7 +80,7 @@ function GradeField({ grades }: { grades: StaffGrade[] | null }) {
     return (
       <div className="flex min-w-0 flex-col gap-1.5 text-sm font-semibold">
         {t("grade")}
-        <p className="flex min-h-11 items-center rounded-[10px] border bg-muted px-3 text-[15px] font-normal">{localize(grade.name, locale)}</p>
+        <p className="flex min-h-11 items-center rounded-lg border bg-muted px-3 text-[15px] font-normal">{localize(grade.name, locale)}</p>
       </div>
     );
   }
@@ -128,7 +128,7 @@ function DisplayPicker({ siteDefault }: { siteDefault: SiteDisplay["course"] }) 
             sideOffset={6}
             collisionPadding={16}
             aria-labelledby="course-display-label"
-            className="z-40 flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) min-w-[270px] flex-col overflow-y-auto rounded-[10px] border bg-popover px-4 py-2 text-popover-foreground shadow-lg outline-none"
+            className="z-40 flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) min-w-[270px] flex-col overflow-y-auto rounded-lg border bg-popover px-4 py-2 text-popover-foreground shadow-lg outline-none"
           >
             {displayKeys.map((key) => (
               <QbTick key={key} checked={isOn(key)} onChange={(next) => toggle(key, next)}>

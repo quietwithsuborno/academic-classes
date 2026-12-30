@@ -33,7 +33,7 @@ export async function getPurchaseContext() {
   const howToBuy: ReactNode = howToBuyId ? (
     <VideoButton
       video={{ videoId: howToBuyId, title: t("howToBuyTitle") }}
-      className={cn("flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md text-[15px] font-semibold hover:text-primary", focusRing)}
+      className={cn("flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full text-[15px] font-semibold hover:text-primary", focusRing)}
     >
       <PlayIcon aria-hidden="true" className="size-4 fill-current" />
       {t("howToBuy")}

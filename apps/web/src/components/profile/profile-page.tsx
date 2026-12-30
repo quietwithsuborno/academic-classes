@@ -18,13 +18,14 @@ import { getWhatsappHref } from "@/lib/public-site";
 import { getStudiedCourses } from "@/lib/study";
 import type { ProfileField } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { MascotCard } from "./mascot-card";
 import { LogoutRow } from "./logout-row";
 import { ProfileShell, type ProfileRow } from "./profile-shell";
 
 /** ছবি: সর্বোচ্চ কত MB (PF-B07; অস্থায়ী মান, spec-এ [৫]) */
 const PHOTO_MAX_MB = 5;
 
-const card = "rounded-[10px] border bg-card";
+const card = "clay border bg-card";
 const rowLink =
   "flex min-h-[54px] w-full items-center gap-3 border-b px-1 text-[15px] font-semibold transition-colors last:border-b-0 hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
@@ -43,6 +44,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Profile");
   const tp = await getTranslations("ProfilePrompt");
+  const tm = await getTranslations("Mascot");
   const n = (value: number) => formatNumber(value, locale);
 
   const whatsappHref = await getWhatsappHref();
@@ -140,7 +142,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
         <p className="text-[15px] text-muted-foreground">{t("noCourse.text")}</p>
         <Link
           href={routes.courses}
-          className="mt-1 flex h-11 items-center rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="mt-1 flex h-11 items-center rounded-full clay-fill bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {t("noCourse.action")}
         </Link>
@@ -290,6 +292,13 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
         },
         photoMaxBytes: PHOTO_MAX_MB * 1024 * 1024,
       }}
+      mascot={
+        <MascotCard
+          initial={auth.user.mascot}
+          viaApi={usesApi()}
+          labels={{ title: tm("title"), hint: tm("hint"), names: { boy: tm("boy"), girl: tm("girl") }, saved: tm("saved"), failed: tm("failed") }}
+        />
+      }
       side={side}
       links={links}
     />

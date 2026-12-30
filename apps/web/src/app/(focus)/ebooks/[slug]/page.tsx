@@ -61,13 +61,13 @@ export default async function EbookReaderPage({ params }: Props) {
         <FocusHeader {...header} titleAs="h1" />
         <main className="flex flex-1 items-start justify-center px-3 py-8 lg:items-center">
           <section className="flex w-full max-w-[460px] flex-col gap-3 rounded-2xl border bg-card p-5 sm:p-6">
-            <span className="inline-flex w-fit items-center gap-1 rounded-md bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
+            <span className="inline-flex w-fit items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
               <LockIcon aria-hidden="true" className="size-3" />
               {locked.withCourse}
             </span>
             <h2 className="text-xl font-bold">{tr("lockedTitle")}</h2>
             <p className="text-[15px]">{locked.lockedText}</p>
-            <ul className="divide-y rounded-[10px] border">
+            <ul className="divide-y rounded-lg border">
               {card.courses.map((course) => (
                 <li key={course.slug} className="flex items-center gap-3 p-3">
                   <CourseThumb src={course.imageUrl} className="h-12 w-[72px]" />

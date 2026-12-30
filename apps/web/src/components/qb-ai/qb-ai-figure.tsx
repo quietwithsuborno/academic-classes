@@ -169,7 +169,7 @@ export function QbAiFigure({
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <section aria-label={l.source} className="flex flex-col gap-2">
           <h3 className="text-sm font-semibold text-muted-foreground">{l.source}</h3>
-          <div className="rounded-[10px] border bg-background p-3 text-sm leading-relaxed">
+          <div className="rounded-lg border bg-card p-3 text-sm leading-relaxed">
             <p className="mb-2">{questionText}</p>
             <div ref={boxRef} style={style} className="relative touch-none select-none">
               <Circuit label={l.sourceLabel} className="w-full" />
@@ -191,7 +191,7 @@ export function QbAiFigure({
                   onKeyDown={keyMove(index)}
                   className={cn("absolute flex size-11 items-center justify-center", position, focusRing)}
                 >
-                  <span aria-hidden="true" className="size-4 rounded-full border-2 border-primary bg-background" />
+                  <span aria-hidden="true" className="size-4 rounded-full border-2 border-primary bg-card" />
                 </button>
               ))}
             </div>
@@ -200,7 +200,7 @@ export function QbAiFigure({
 
         <section aria-label={l.result} className="flex flex-col gap-2">
           <h3 className="text-sm font-semibold text-muted-foreground">{l.result}</h3>
-          <div className="flex items-center justify-center overflow-hidden rounded-[10px] border bg-background p-3">
+          <div className="flex items-center justify-center overflow-hidden rounded-lg border bg-card p-3">
             {/* কাটা অংশটুকু বড় করে: viewBox বদলে (ছবির মাপ 300 × 180) */}
             <Circuit
               label={l.resultLabel}
@@ -217,7 +217,7 @@ export function QbAiFigure({
             {l.straighten}
           </QbTick>
 
-          <div role="group" aria-label={l.nibirTitle} className="flex flex-col gap-2 rounded-[10px] border bg-muted/40 p-3">
+          <div role="group" aria-label={l.nibirTitle} className="flex flex-col gap-2 rounded-lg border bg-muted/40 p-3">
             <p className="flex items-center gap-2 text-[15px] font-bold">
               <NibirFace className="size-7" />
               {l.nibirTitle}
@@ -228,7 +228,7 @@ export function QbAiFigure({
                   key={chip}
                   type="button"
                   onClick={() => ask(chip)}
-                  className={cn("min-h-11 rounded-full border bg-background px-3.5 text-sm hover:border-primary", focusRing)}
+                  className={cn("min-h-11 rounded-full border bg-card px-3.5 text-sm hover:border-primary", focusRing)}
                 >
                   {chip}
                 </button>
@@ -238,8 +238,8 @@ export function QbAiFigure({
               <ol aria-live="polite" className="flex flex-col gap-1.5 text-sm">
                 {talk.map((entry, index) => (
                   <li key={index} className="flex flex-col gap-1.5">
-                    <span className="self-end rounded-[10px] bg-primary px-3 py-1.5 text-primary-foreground">{entry.me}</span>
-                    {entry.nibir && <span className="self-start rounded-[10px] bg-background px-3 py-1.5">{entry.nibir}</span>}
+                    <span className="self-end rounded-lg bg-primary px-3 py-1.5 text-primary-foreground">{entry.me}</span>
+                    {entry.nibir && <span className="self-start rounded-lg bg-card px-3 py-1.5">{entry.nibir}</span>}
                   </li>
                 ))}
               </ol>

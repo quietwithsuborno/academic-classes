@@ -176,7 +176,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0.5 left-0.5 size-5 rounded-full bg-background shadow transition-transform peer-checked:translate-x-5 motion-reduce:transition-none"
+          className="pointer-events-none absolute top-0.5 left-0.5 size-5 rounded-full bg-card shadow transition-transform peer-checked:translate-x-5 motion-reduce:transition-none"
         />
       </span>
       {labels.teacherMarks}
@@ -187,7 +187,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
   const details = (
     <div className="flex flex-col gap-4">
       {data.pending && (
-        <section className="flex flex-col gap-1.5 rounded-[10px] border bg-card p-4">
+        <section className="flex flex-col gap-1.5 clay border bg-card p-4">
           <h2 className="text-base font-bold">{labels.pendingTitle}</h2>
           <p className="text-[15px] font-semibold">{labels.pendingText}</p>
           <p className="text-sm text-muted-foreground">{labels.pendingNote}</p>
@@ -195,7 +195,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
       )}
 
       {data.questions && data.cqTotal && (
-        <section aria-labelledby="script-marks" className="rounded-[10px] border bg-card">
+        <section aria-labelledby="script-marks" className="clay border bg-card">
           <h2 id="script-marks" className="border-b px-4 py-2.5 text-base font-bold">
             {labels.marksTitle}
           </h2>
@@ -226,7 +226,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
             {page.commentsTitle}
           </h2>
           {!showMarks ? (
-            <p className="rounded-[10px] border border-dashed px-4 py-4 text-sm text-muted-foreground">{labels.hiddenNote}</p>
+            <p className="rounded-lg border border-dashed px-4 py-4 text-sm text-muted-foreground">{labels.hiddenNote}</p>
           ) : page.comments.length === 0 ? (
             <p className="text-sm text-muted-foreground">{labels.noPageComments}</p>
           ) : (
@@ -238,7 +238,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
                     onClick={() => onComment(comment.number)}
                     aria-pressed={selected === comment.number}
                     className={cn(
-                      "flex w-full items-start gap-2.5 rounded-[10px] border bg-card p-3 text-left text-[15px] transition-colors hover:border-destructive",
+                      "flex w-full items-start gap-2.5 clay border bg-card p-3 text-left text-[15px] transition-colors hover:border-destructive",
                       selected === comment.number && "border-destructive ring-1 ring-destructive",
                       focusRing
                     )}
@@ -260,7 +260,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
       )}
 
       {data.teacher && (
-        <section aria-labelledby="script-teacher" className="flex flex-col gap-1.5 rounded-[10px] border bg-card p-4">
+        <section aria-labelledby="script-teacher" className="flex flex-col gap-1.5 clay border bg-card p-4">
           <h2 id="script-teacher" className="text-sm font-semibold text-muted-foreground">
             {labels.teacherComment}
           </h2>
@@ -274,7 +274,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
           href={data.whatsapp.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn("flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-semibold text-whatsapp hover:border-whatsapp", focusRing)}
+          className={cn("flex min-h-11 items-center justify-center rounded-full border px-4 text-sm font-semibold text-whatsapp hover:border-whatsapp", focusRing)}
         >
           {data.whatsapp.label}
         </a>
@@ -356,7 +356,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
                 <p className="text-sm">{labels.pageErrorText}</p>
                 <RetryButton
                   className={cn(
-                    "mt-2 flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-70",
+                    "mt-2 flex h-11 items-center gap-2 rounded-full clay-fill bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-70",
                     focusRing
                   )}
                 >
@@ -406,12 +406,12 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
         </div>
 
         {/* ---------- নিচের বার (mobile/tablet) ---------- */}
-        <div className="flex items-center justify-between gap-2 border-t bg-background px-3 py-2 pb-[calc(8px+env(safe-area-inset-bottom))] lg:hidden">
+        <div className="flex items-center justify-between gap-2 border-t bg-card px-3 py-2 pb-[calc(8px+env(safe-area-inset-bottom))] lg:hidden">
           {pager}
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className={cn("flex h-11 items-center gap-1.5 rounded-lg border px-3.5 text-sm font-semibold hover:border-primary", focusRing)}
+            className={cn("flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold hover:border-primary", focusRing)}
           >
             <MessageSquareTextIcon aria-hidden="true" className="size-4" />
             {reviewed ? page.commentsButton : labels.pendingTitle}
@@ -430,7 +430,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(40_40_40/0.45)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! lg:hidden" />
           <Dialog.Content
             aria-describedby={undefined}
-            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80dvh] flex-col rounded-t-2xl bg-background shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none! lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80dvh] flex-col rounded-t-2xl bg-card shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none! lg:hidden"
           >
             <div className="flex items-center justify-between gap-3 border-b px-4 py-2">
               <Dialog.Title className="text-base font-bold">{labels.sheetTitle}</Dialog.Title>

@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // লগইন করা থাকলে প্রোফাইল থেকে নাম আর নম্বর (cookie, D-09)
 export const instant = false;
 
-const card = "rounded-[10px] border bg-card p-4 sm:p-5 lg:p-6";
+const card = "clay border bg-card p-4 sm:p-5 lg:p-6";
 
 type Channel = {
   key: string;
@@ -97,7 +97,7 @@ export default async function ContactPage() {
                 href={channel.href}
                 {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={cn(
-                  "flex h-full items-center gap-3.5 rounded-[10px] border p-4 transition-colors lg:gap-4 lg:p-5",
+                  "flex h-full items-center gap-3.5 rounded-lg border p-4 transition-colors lg:gap-4 lg:p-5",
                   channel.emphasis
                     ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
                     : "bg-card hover:border-primary",
@@ -244,7 +244,7 @@ export default async function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className={cn(
-                            "flex h-11 items-center gap-2 rounded-lg border bg-card px-3.5 transition-colors hover:border-primary hover:text-primary",
+                            "flex h-11 items-center gap-2 rounded-full border bg-card px-3.5 transition-colors hover:border-primary hover:text-primary",
                             focusRing
                           )}
                         >

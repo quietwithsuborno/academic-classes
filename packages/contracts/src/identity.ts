@@ -47,6 +47,15 @@ export const sessionEndReasons = [
 ] as const;
 export type SessionEndReason = (typeof sessionEndReasons)[number];
 
+/** The character that greets a student. */
+export const mascots = ["boy", "girl"] as const;
+export const mascotSchema = z.enum(mascots);
+export type Mascot = z.infer<typeof mascotSchema>;
+
+/** Body of PUT /me/mascot. */
+export const mascotRequestSchema = z.object({ mascot: mascotSchema });
+export type MascotRequest = z.infer<typeof mascotRequestSchema>;
+
 /** Answer of GET /auth/session. */
 export const sessionResponseSchema = z.object({
   /** Empty when nobody is logged in. */
@@ -56,6 +65,8 @@ export const sessionResponseSchema = z.object({
       name: z.string(),
       email: z.string(),
       avatarUrl: z.string().nullable(),
+      /** Empty until the person chooses one. */
+      mascot: mascotSchema.nullable(),
       staff: z
         .object({ role: staffRoleSchema, permissions: z.array(permissionSchema) })
         .nullable(),

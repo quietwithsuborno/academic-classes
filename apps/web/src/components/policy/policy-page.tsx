@@ -80,7 +80,7 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
         {loaded.state === "failed" ? (
           <LoadFailed className="mt-5 lg:mt-6" />
         ) : !policy ? (
-          <section className="mt-5 flex max-w-[640px] flex-col items-start gap-3 rounded-[10px] border bg-card p-5 lg:mt-6 lg:p-7">
+          <section className="mt-5 flex max-w-[640px] flex-col items-start gap-3 clay border bg-card p-5 lg:mt-6 lg:p-7">
             <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
               <FileClockIcon aria-hidden="true" className="size-6" />
             </span>
@@ -96,7 +96,7 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
             <div className="mt-5 grid gap-5 lg:mt-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:items-start lg:gap-12">
               <PolicyContents title={t("contents")} sections={sections.map(({ id, label }) => ({ id, label }))} />
               <div className="flex max-w-[760px] flex-col gap-7">
-                <section aria-labelledby="policy-summary" className="rounded-[10px] bg-muted p-4 lg:p-5">
+                <section aria-labelledby="policy-summary" className="rounded-lg bg-muted p-4 lg:p-5">
                   <h2 id="policy-summary" className="mb-2 text-lg font-bold lg:text-xl">
                     {t("summary")}
                   </h2>
@@ -132,7 +132,7 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
 
                 <section
                   aria-labelledby="policy-question"
-                  className="flex flex-col gap-3 rounded-[10px] border bg-card p-4 sm:flex-row sm:items-center sm:justify-between lg:p-5"
+                  className="flex flex-col gap-3 clay border bg-card p-4 sm:flex-row sm:items-center sm:justify-between lg:p-5"
                 >
                   <div>
                     <h2 id="policy-question" className="text-lg font-bold">

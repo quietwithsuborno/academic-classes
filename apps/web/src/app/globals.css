@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-hind-siliguri);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-baloo-da), var(--font-hind-siliguri);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -43,6 +43,14 @@
   --color-brand-bright: var(--brand-bright);
   --color-brand-deep: var(--brand-deep);
   --color-whatsapp: var(--whatsapp);
+  --color-band: var(--band);
+  --color-hero: var(--hero);
+  --color-footer: var(--footer);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-yellow: var(--tint-yellow);
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-mint: var(--tint-mint);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
@@ -56,78 +64,98 @@
 
 /* ---------- Light mode ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #222222;            /* wireframe text */
+  --background: #fbe6f0;
+  --foreground: #2d1524;
   --card: #ffffff;
-  --card-foreground: #222222;
+  --card-foreground: #2d1524;
   --popover: #ffffff;
-  --popover-foreground: #222222;
+  --popover-foreground: #2d1524;
 
   --primary: #cc0066;               /* brand pink; white text = 5.60:1 */
   --primary-foreground: #ffffff;
-  --secondary: #fdeef5;             /* হালকা pink পটভূমি */
-  --secondary-foreground: #b6005b;  /* 5.96:1 */
-  --muted: #f4f4f4;                 /* wireframe section background */
-  --muted-foreground: #555555;      /* 7.46:1 সাদার উপর */
-  --accent: #fdeef5;                /* hover-এর হালকা pink */
-  --accent-foreground: #b6005b;
+  --secondary: #fde4ee;
+  --secondary-foreground: #a30052;
+  --muted: #f8e1eb;
+  --muted-foreground: #6b4a5d;
+  --accent: #fdeaf3;
+  --accent-foreground: #a30052;
   --destructive: oklch(0.577 0.245 27.325);
   --success: #047857;               /* সফল/সঠিক/ফ্রি — এক সবুজ (আগের emerald-700); 5.48:1 সাদার উপর */
   --success-foreground: #ffffff;
 
-  --border: #dcdcdc;
-  --input: #b0b0b0;
+  --border: #efd2e0;
+  --input: #b07a96;
   --ring: #cc0066;
 
   --brand-bright: #ea205d;          /* gradient-এর দুই প্রান্ত */
   --brand-deep: #b6005b;            /* gradient-এর মাঝখান */
   --whatsapp: #25d366;
+  --whatsapp-shadow: 0 12px 20px -8px rgb(10 90 45 / 0.6), inset 0 -5px 8px rgb(0 70 30 / 0.25), inset 0 4px 6px rgb(255 255 255 / 0.5);
 
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 1rem;
 
-  --sidebar: #fafafa;
-  --sidebar-foreground: #222222;
-  --sidebar-primary: #cc0066;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fdeef5;
-  --sidebar-accent-foreground: #b6005b;
+  --sidebar: #cc0066;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #a30052;
+  --sidebar-accent: #ad0056;
+  --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #dcdcdc;
   --sidebar-ring: #cc0066;
+
+  /* নতুন look (D-303, D-305): নরম রং, মাটির মতো ফোলা ছায়া */
+  --neon-from: #8b3dff;             /* নিয়ন আলোর দুই রং */
+  --neon-to: #00d5ff;
+  --band: #fff4f9;                  /* page-এর ভেতরের হালকা ভাগ */
+  --hero: #ffd3e4;
+  --tint-pink: #ffdcea;
+  --tint-violet: #e6dcff;
+  --tint-yellow: #ffeab8;
+  --tint-blue: #d3e7ff;
+  --tint-mint: #cff3e1;
+  --sidebar-shadow: 0 20px 34px -16px rgb(150 0 75 / 0.6), inset 0 -10px 18px rgb(90 0 45 / 0.28), inset 0 6px 10px rgb(255 255 255 / 0.28);
+  --footer: #3b0a25;
+  --clay-shadow: 0 14px 30px -14px rgb(140 30 90 / 0.22), inset 0 -5px 0 rgb(140 30 90 / 0.05);
+  --clay-shadow-hover: 0 20px 34px -14px rgb(140 30 90 / 0.34), inset 0 -5px 0 rgb(140 30 90 / 0.05);
+  --clay-shadow-tint: 0 16px 28px -14px rgb(90 30 90 / 0.3), inset 0 -7px 12px rgb(90 20 80 / 0.07), inset 0 5px 8px rgb(255 255 255 / 0.75);
+  --clay-shadow-fill: 0 10px 18px -8px rgb(204 0 102 / 0.6), inset 0 -4px 6px rgb(90 0 45 / 0.3), inset 0 3px 4px rgb(255 255 255 / 0.35);
+  --clay-shadow-soft: 0 8px 14px -10px rgb(140 30 90 / 0.5), inset 0 -3px 5px rgb(140 30 90 / 0.08);
 }
 
 /* ---------- Dark mode ---------- */
 .dark {
-  --background: #121212;
-  --foreground: #f2f2f2;            /* 16.7:1 */
-  --card: #1c1c1c;
-  --card-foreground: #f2f2f2;
-  --popover: #1c1c1c;
-  --popover-foreground: #f2f2f2;
+  --background: #1b0f17;
+  --foreground: #fbeaf3;
+  --card: #2c1a25;
+  --card-foreground: #fbeaf3;
+  --popover: #2c1a25;
+  --popover-foreground: #fbeaf3;
 
   --primary: #ff5c9d;               /* গাঢ় পটভূমিতে পড়ার মতো উজ্জ্বল pink; 6.49:1 */
-  --primary-foreground: #121212;    /* pink button-এ গাঢ় লেখা; 6.49:1 */
-  --secondary: #3a1a2a;
+  --primary-foreground: #2a0616;
+  --secondary: #4a1f35;
   --secondary-foreground: #ffd1e3;  /* 11.4:1 */
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;      /* 7.43:1 */
-  --accent: #3a1a2a;
+  --muted: #3b2432;
+  --muted-foreground: #cdaebe;
+  --accent: #4a1f35;
   --accent-foreground: #ffd1e3;
   --destructive: oklch(0.704 0.191 22.216);
   --success: #34d399;               /* আগের emerald-400 */
-  --success-foreground: #121212;    /* সবুজের উপর গাঢ় লেখা, primary-র মতো */
+  --success-foreground: #0b2a1e;
 
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 20%);
+  --border: #50344a;
+  --input: #9b7489;
   --ring: #ff5c9d;
 
   --brand-bright: #ea205d;
   --brand-deep: #b6005b;
   --whatsapp: #25d366;
+  --whatsapp-shadow: 0 12px 20px -8px rgb(10 90 45 / 0.6), inset 0 -5px 8px rgb(0 70 30 / 0.25), inset 0 4px 6px rgb(255 255 255 / 0.5);
 
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -135,14 +163,31 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
 
-  --sidebar: #1c1c1c;
-  --sidebar-foreground: #f2f2f2;
-  --sidebar-primary: #ff5c9d;
-  --sidebar-primary-foreground: #121212;
-  --sidebar-accent: #3a1a2a;
-  --sidebar-accent-foreground: #ffd1e3;
+  --sidebar: #8f0049;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #8f0049;
+  --sidebar-accent: #73003a;
+  --sidebar-accent-foreground: #ffffff;
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: #ff5c9d;
+
+  --neon-from: #b388ff;
+  --neon-to: #6ee7ff;
+  --band: #23141d;
+  --hero: #3a1428;
+  --tint-pink: #52223b;
+  --tint-violet: #3a2e5c;
+  --tint-yellow: #4b3a16;
+  --tint-blue: #21395a;
+  --tint-mint: #1c4636;
+  --sidebar-shadow: 0 20px 34px -16px rgb(150 0 75 / 0.6), inset 0 -10px 18px rgb(90 0 45 / 0.28), inset 0 6px 10px rgb(255 255 255 / 0.28);
+  --footer: #3b0a25;
+  --clay-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.6), inset 0 -5px 0 rgb(0 0 0 / 0.16);
+  --clay-shadow-hover: 0 20px 34px -14px rgb(0 0 0 / 0.8), inset 0 -5px 0 rgb(0 0 0 / 0.16);
+  --clay-shadow-tint: 0 16px 28px -14px rgb(0 0 0 / 0.6), inset 0 -7px 12px rgb(0 0 0 / 0.18), inset 0 3px 6px rgb(255 255 255 / 0.1);
+  --clay-shadow-fill: 0 10px 18px -8px rgb(0 0 0 / 0.7), inset 0 -4px 6px rgb(90 0 45 / 0.3), inset 0 3px 4px rgb(255 255 255 / 0.35);
+  --clay-shadow-soft: 0 8px 14px -10px rgb(0 0 0 / 0.7), inset 0 -3px 5px rgb(0 0 0 / 0.16);
 }
 
 @layer base {
@@ -158,6 +203,11 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
   /* Keyboard focus-এর সাধারণ চিহ্ন: ২px pink outline (accessibility নিয়ম, D-132)। যেসব link/button-এ নিজের
      focus class নেই (header-এর link, filter chip, footer-এর link…), সেখানে browser-এর পাতলা default ring-এর
      বদলে এটা। Base layer-এ, তাই component-এর নিজের class (shadcn-এর ring, `outline-none`) সবসময় জেতে। */
@@ -165,7 +215,212 @@
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+  /* লেখার ঘর: mouse রাখলে কিনারা, লিখতে গেলে চারপাশে হালকা আলো (D-306) */
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  textarea,
+  select {
+    transition:
+      border-color 150ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):focus,
+  textarea:focus,
+  select:focus {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
 }
+/* ---------- নতুন look-এর উপাদান (D-303, D-305) ---------- */
+/* `clay` = card: গোল কোণ, নরম ছায়া। Border-এর রং স্বচ্ছ, তাই বাছা card-এ `border-primary` দিলে শুধু তখনই দেখা যায়।
+   `clay-tint` = রঙিন card-এর ছায়া (`bg-tint-*`-এর সাথে), `clay-fill` = ভরা pink button, `clay-soft` = সাদা button। */
+@utility clay {
+  border-radius: 1.5rem;
+  border-color: transparent;
+  box-shadow: var(--clay-shadow);
+  /* `:where`: `shadow-none`-এর মতো class যেন এটাকে হারাতে পারে */
+  @media (hover: hover) {
+    &:where(:hover) {
+      box-shadow: var(--clay-shadow-hover);
+    }
+  }
+}
+@utility clay-tint {
+  border-radius: 1.5rem;
+  box-shadow: var(--clay-shadow-tint);
+}
+@utility clay-fill {
+  @apply neon;
+  box-shadow: var(--clay-shadow-fill);
+}
+@utility clay-soft {
+  @apply neon;
+  box-shadow: var(--clay-shadow-soft);
+}
+
+/* ---------- নিয়ন আলো (D-306) ---------- */
+/* Mouse রাখলে কিনারা ঘুরে একটা আলো দৌড়ায় (button, আর চাপা যায় এমন card)। আলোটা ::after-এর conic-gradient, mask দিয়ে শুধু
+   কিনারাটুকু দেখা যায়। কোণটা @property দিয়ে ঘোরে, এটা D-39-এর ব্যতিক্রম (transform না): শুধু hover-এর সময়, একবারে একটা
+   ছোট জিনিসে। Touch screen-এ নেই; motion কমানো থাকলে আলো স্থির। */
+@property --neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes neon-run {
+  to {
+    --neon-angle: 360deg;
+  }
+}
+@utility neon {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: var(--neon-inset, -3px);
+    padding: 3px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--neon-angle),
+      transparent 0 45%,
+      var(--neon-from) 65%,
+      var(--neon-to) 85%,
+      transparent
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    /* আলোর আভা */
+    filter: drop-shadow(0 0 6px var(--neon-to));
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled)::after {
+      opacity: 1;
+      animation: neon-run 1.8s linear infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover:not(:disabled)::after {
+      animation: none;
+    }
+  }
+}
+
+/* ---------- ছোট নড়াচড়া (D-306) ---------- */
+/* সবগুলো শুধু translate/rotate/scale আর opacity (D-39), আর motion কমানো থাকলে কিছুই চলে না। */
+@media (prefers-reduced-motion: no-preference) {
+  /* চাপলে একটু দেবে যায় */
+  button:enabled:active,
+  a.neon:active,
+  summary:active {
+    scale: 0.97;
+  }
+  /* Button-এর icon আর 3D ছবি: hover-এ জেগে ওঠে */
+  .neon > svg,
+  .icon-play > svg,
+  .clay-pic {
+    transition:
+      scale 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      rotate 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @media (hover: hover) {
+    .neon:hover:not(:disabled) > svg,
+    .icon-play:hover > svg {
+      scale: 1.15;
+      rotate: -8deg;
+    }
+    :is(a, button, .clay, .clay-tint):hover .clay-pic {
+      scale: 1.1;
+      rotate: -6deg;
+    }
+  }
+  /* Card: mouse রাখলে ছায়া গভীর হয় */
+  .clay {
+    transition:
+      box-shadow 250ms ease-out,
+      translate 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+  /* Scroll করে নিচে নামলে অংশটা ভেসে ওঠে। JavaScript নেই; যে browser পারে না, সেখানে সাধারণভাবে দেখায়। */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .reveal {
+        animation: reveal-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+}
+@media (hover: hover) {
+  tbody tr {
+    transition: background-color 150ms ease-out;
+  }
+  tbody tr:hover {
+    background-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+@media print {
+  .clay,
+  .clay-tint {
+    box-shadow: none;
+  }
+}
+@theme inline {
+  /* মাস্কট: card-এর পেছন থেকে উঠে আসে, তারপর তিনবার দোলে আর থামে */
+  --animate-mascot-in: mascot-in 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both, mascot-sway 1.6s ease-in-out 0.8s 3;
+  /* ঘণ্টা: hover-এ একবার বেজে ওঠা */
+  --animate-ring: bell-ring 0.7s ease-in-out;
+  /* সংখ্যার ছোট গোল badge: নতুন এলে ফুটে ওঠে */
+  --animate-pop: badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes mascot-in {
+    from {
+      transform: translateY(70%);
+    }
+  }
+  @keyframes mascot-sway {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    30% {
+      rotate: -3deg;
+    }
+    70% {
+      rotate: 3deg;
+    }
+  }
+  @keyframes bell-ring {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 16deg;
+    }
+    45% {
+      rotate: -13deg;
+    }
+    70% {
+      rotate: 7deg;
+    }
+  }
+  @keyframes badge-pop {
+    from {
+      scale: 0;
+    }
+  }
+}
+
 /* ---------- Page-এর ভেতরে মসৃণ scroll (D-28) ---------- */
 /* "#courses"-এর মতো link চাপলে page লাফ না দিয়ে মসৃণভাবে নামে (B-08)।
    Reduce motion চালু থাকলে স্বাভাবিক লাফ। */

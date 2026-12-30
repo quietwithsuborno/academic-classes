@@ -54,14 +54,14 @@ export function PolicyContents({ title, sections }: { title: string; sections: S
 
   return (
     <>
-      <nav aria-label={title} className="hidden rounded-[10px] border bg-card py-4 lg:sticky lg:top-24 lg:block">
+      <nav aria-label={title} className="hidden clay border bg-card py-4 lg:sticky lg:top-24 lg:block">
         <p className="mb-1 px-4 font-bold">{title}</p>
         {list}
       </nav>
-      <details className="group rounded-[10px] border bg-card lg:hidden">
+      <details className="group clay border bg-card lg:hidden">
         <summary
           className={cn(
-            "flex min-h-12 cursor-pointer list-none items-center justify-between rounded-[10px] px-4 font-bold [&::-webkit-details-marker]:hidden",
+            "flex min-h-12 cursor-pointer list-none items-center justify-between rounded-lg px-4 font-bold [&::-webkit-details-marker]:hidden",
             focusRing
           )}
         >

@@ -26,7 +26,7 @@ export async function SubjectFilterChip({ filter, clearHref }: { filter: Subject
     <Link
       href={clearHref}
       aria-label={t("clearSubject", { subject: filter.name })}
-      className="flex h-11 w-fit items-center gap-1.5 rounded-md border border-primary bg-secondary pr-3 pl-4 text-[15px] font-semibold text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="flex h-11 w-fit items-center gap-1.5 rounded-full border border-primary bg-secondary pr-3 pl-4 text-[15px] font-semibold text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {t("subjectOnly", { subject: filter.name })}
       <XIcon aria-hidden="true" className="size-4" />

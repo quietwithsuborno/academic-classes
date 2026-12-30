@@ -60,7 +60,7 @@ export function CourseBrowser({ courses, gradeNames, limit, labels }: Props) {
                 aria-pressed={isActive}
                 onClick={() => setPriceFilter(key)}
                 className={cn(
-                  "h-11 rounded-md border px-4 text-[15px] transition-colors lg:px-[18px]",
+                  "h-11 rounded-full border px-4 text-[15px] transition-colors lg:px-[18px]",
                   isActive
                     ? "border-primary bg-primary font-semibold text-primary-foreground"
                     : "border-input bg-card hover:border-primary hover:text-primary"
@@ -79,7 +79,7 @@ export function CourseBrowser({ courses, gradeNames, limit, labels }: Props) {
               type="button"
               onClick={() => setSelectedGrade(null)}
               aria-label={labels.clearGrade[selectedGrade]}
-              className="flex h-11 items-center gap-1.5 rounded-md border border-primary bg-secondary pr-3 pl-4 text-[15px] font-semibold text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+              className="flex h-11 items-center gap-1.5 rounded-full border border-primary bg-secondary pr-3 pl-4 text-[15px] font-semibold text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               {selectedGradeName}
               <XIcon aria-hidden="true" className="size-4" />

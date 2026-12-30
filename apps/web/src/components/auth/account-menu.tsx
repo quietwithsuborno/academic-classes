@@ -46,7 +46,7 @@ export function AccountMenu({
           // ৪৪px চাপার জায়গা, ভেতরে ৪০px গোল ছবি (আগের মাপ, D-12)
           "group relative flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           showName &&
-            "w-auto max-w-56 gap-2 border bg-background pr-2.5 pl-1 transition-colors hover:border-primary/60 data-[state=open]:border-primary",
+            "w-auto max-w-56 gap-2 border bg-card pr-2.5 pl-1 transition-colors hover:border-primary/60 data-[state=open]:border-primary",
           className
         )}
       >
@@ -80,7 +80,7 @@ export function AccountMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-48 rounded-[10px] border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+          className="z-50 min-w-48 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
         >
           <DropdownMenu.Label className="truncate px-3 py-2 text-sm font-semibold">{name}</DropdownMenu.Label>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />

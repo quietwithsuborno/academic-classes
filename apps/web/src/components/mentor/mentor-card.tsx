@@ -24,13 +24,13 @@ export function MentorCard({ mentor, compact = false }: { mentor: MentorCardData
     <Link
       href={mentor.href}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground",
+        "group flex h-full flex-col clay border bg-card p-2.5 text-card-foreground lg:p-3",
         cardHover,
         "focus-visible:-translate-y-0.5 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:focus-visible:translate-y-0"
       )}
     >
       {/* overflow-hidden: zoom-এর সময় বড় হওয়া ছবি এই বর্গের বাইরে যায় না, নিচের লেখা ঢাকে না */}
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <div className="relative aspect-square overflow-hidden rounded-[18px] bg-muted">
         {/* alt ফাঁকা: নাম ঠিক নিচেই লেখা, screen reader-কে একই নাম দুইবার শোনাতে হয় না */}
         <Image
           src={mentor.photoUrl}
@@ -40,7 +40,7 @@ export function MentorCard({ mentor, compact = false }: { mentor: MentorCardData
           className="object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
         />
       </div>
-      <div className={cn("flex flex-col gap-0.5 p-2.5", !compact && "lg:gap-1 lg:p-4")}>
+      <div className={cn("flex flex-col gap-0.5 px-1 pt-2.5 pb-1", !compact && "lg:gap-1 lg:pt-3.5")}>
         <h3 className={cn("flex items-start gap-0.5 text-[15px] leading-snug font-semibold", !compact && "lg:text-lg")}>
           <span className="min-w-0">{mentor.name}</span>
           <ChevronRightIcon

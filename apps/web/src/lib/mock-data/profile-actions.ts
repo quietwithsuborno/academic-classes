@@ -10,6 +10,7 @@ import {
   type ProfileError,
   type ProfileTextField,
 } from "@/lib/profile-validation";
+import { isMascot } from "@/lib/mascot";
 import type { ProfileField, StudentProfile } from "@/lib/types";
 import { getMockGrades, getMockGroups } from "./grades";
 import { MOCK_PROFILE_COOKIE, getMockProfile, type MockProfileRecord } from "./profile";
@@ -95,5 +96,13 @@ export async function mockFinishProfilePopup(values: unknown): Promise<void> {
       profile = withField(profile, field, value) ?? profile;
     }
   }
-  await writeRecord({ profile, popupPending: false });
+  await writeRecord({ ...record, profile, popupPending: false });
+}
+
+/** বাছা চরিত্র (D-304) */
+export async function mockSaveMascot(mascot: unknown): Promise<boolean> {
+  const record = await getMockProfile();
+  if (!record || !isMascot(mascot)) return false;
+  await writeRecord({ ...record, mascot });
+  return true;
 }

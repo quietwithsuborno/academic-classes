@@ -175,7 +175,7 @@ function Warnings() {
         ].filter((text) => typeof text === "string");
   if (warnings.length === 0) return null;
   return (
-    <div className="flex items-start gap-2.5 rounded-[10px] border-[1.5px] border-foreground px-3.5 py-3 text-[15px]">
+    <div className="flex items-start gap-2.5 rounded-lg border-[1.5px] border-foreground px-3.5 py-3 text-[15px]">
       <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-[18px] shrink-0" />
       <div className="min-w-0">
         <b>{t("warnings")}</b>

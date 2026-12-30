@@ -49,7 +49,7 @@ export type QbInlineEditorLabels = {
 export type NibirField = "text" | "opt0" | "opt1" | "opt2" | "opt3" | "explanation" | "part0" | "part1" | "part2" | "part3" | "topic";
 
 const field =
-  "w-full rounded-[10px] border border-input bg-background px-3 py-2.5 text-[15px] leading-relaxed outline-none transition-colors focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none aria-invalid:border-destructive";
+  "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] leading-relaxed outline-none transition-colors focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none aria-invalid:border-destructive";
 const labelText = "text-sm font-semibold text-muted-foreground";
 
 // Q-01-এর সারির ভেতরের এডিট (spec 3.1, wireframe Main/Q01-Draft): ফেরত আসা বা খসড়া প্রশ্ন সেখানেই ঠিক করে পাঠানো।

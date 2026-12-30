@@ -61,7 +61,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
     <aside
       aria-label={data.labels.region}
       className={cn(
-        "overflow-hidden rounded-[10px] border bg-card text-card-foreground",
+        "overflow-hidden clay border bg-card text-card-foreground",
         cardShadow,
         className
       )}
@@ -72,7 +72,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
         {/* নিচু desktop screen-এ (উচ্চতা < ৮৩০px; CSS media query, JavaScript না — D-89, D-97)
             ব্যানার ২১:৯, "কোর্সে যা থাকছে" লুকানো, padding কম */}
         {/* ব্যানার (১৬:৯); overview ভিডিও থাকলে এটাই thumbnail, মাঝে play icon (C-B12, P3-7) */}
-        <div className="relative aspect-video overflow-hidden rounded-[10px] bg-muted lg:rounded-none lg:border-b lg:[@media(max-height:829px)]:aspect-[21/9]">
+        <div className="relative aspect-video overflow-hidden rounded-lg bg-muted lg:rounded-none lg:border-b lg:[@media(max-height:829px)]:aspect-[21/9]">
           {data.overviewVideo ? (
             <BannerVideo
               videoId={data.overviewVideo.videoId}
@@ -92,7 +92,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
           {(data.gradeName || data.badgeText || data.deliveryText || data.rating) && (
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
             {data.gradeName && (
-              <span className="rounded bg-secondary px-2 py-px text-[13px] whitespace-nowrap text-secondary-foreground">
+              <span className="rounded-full bg-secondary px-2 py-px text-[13px] whitespace-nowrap text-secondary-foreground">
                 {data.gradeName}
               </span>
             )}
@@ -107,7 +107,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
               </span>
             )}
             {data.deliveryText && (
-              <span className="rounded bg-muted px-2 py-px text-[13px] whitespace-nowrap text-muted-foreground">
+              <span className="rounded-full bg-muted px-2 py-px text-[13px] whitespace-nowrap text-muted-foreground">
                 {data.deliveryText}
               </span>
             )}

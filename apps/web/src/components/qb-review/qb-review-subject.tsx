@@ -27,7 +27,7 @@ export function QbReviewSubject({
             const next = options.find((item) => item.value === event.target.value);
             if (next) router.push(next.href, { scroll: false });
           }}
-          className={cn("h-11 min-w-44 appearance-none rounded-[10px] border bg-card pr-9 pl-3 text-[15px] font-normal", focusRing)}
+          className={cn("h-11 min-w-44 appearance-none rounded-lg border bg-card pr-9 pl-3 text-[15px] font-normal", focusRing)}
         >
           {options.map((item) => (
             <option key={item.value} value={item.value}>

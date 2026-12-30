@@ -33,7 +33,7 @@ export function CourseTable({ query, first, more: firstMore }: { query: CourseQu
   const link = cn("inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-primary", focusRing);
   return (
     <div className="flex flex-col items-start gap-4">
-      <table aria-label={t("tableLabel")} className="hidden w-full border-separate border-spacing-0 overflow-clip rounded-[10px] border bg-card text-[15px] md:table">
+      <table aria-label={t("tableLabel")} className="hidden w-full border-separate border-spacing-0 overflow-clip clay border bg-card text-[15px] md:table">
         <thead className="bg-muted text-left text-sm text-muted-foreground">
           <tr>
             {[
@@ -70,7 +70,7 @@ export function CourseTable({ query, first, more: firstMore }: { query: CourseQu
 
       <ul aria-label={t("tableLabel")} className="flex w-full flex-col gap-3 md:hidden">
         {rows.map((row) => (
-          <li key={row.id} className="flex flex-col gap-1 rounded-[10px] border bg-card px-4 py-2.5">
+          <li key={row.id} className="flex flex-col gap-1 clay border bg-card px-4 py-2.5">
             <span className="flex items-center justify-between gap-3">
               <Link href={routes.staffCourse(row.id)} className={cn(link, "min-w-0")}>
                 {row.title}

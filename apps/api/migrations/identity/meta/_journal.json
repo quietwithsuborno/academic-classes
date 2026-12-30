@@ -15,6 +15,13 @@
       "when": 1798038661482,
       "tag": "0001_staff_role_grant",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798616770457,
+      "tag": "0002_user_mascot",
+      "breakpoints": true
     }
   ]
 }

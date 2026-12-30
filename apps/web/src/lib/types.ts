@@ -15,11 +15,16 @@ export type { Locale };
 export type AuthStatus = "visitor" | "user" | "student";
 export type LoggedInStatus = Exclude<AuthStatus, "visitor">;
 
+/** শিক্ষার্থীর বাছা চরিত্র (D-304) */
+export type Mascot = "boy" | "girl";
+
 export interface AuthUser {
   id: string;
   name: string;
   /** ছবি না থাকলে null; তখন নামের প্রথম অক্ষর দেখানো হবে */
   avatarUrl: string | null;
+  /** null = এখনো বাছেনি; তখন দুজনকেই দেখায় */
+  mascot: Mascot | null;
 }
 
 export type AuthState =
@@ -1143,7 +1148,7 @@ export type QbPermission =
   | "topics" //       অধ্যায়, টপিক, প্রশ্নের ধরন (Q-08)
   | "aiUsage"; //     AI-এর ব্যবহার (Q06-Cost)
 
-export interface StaffUser extends AuthUser {
+export interface StaffUser extends Omit<AuthUser, "mascot"> {
   role: StaffRole;
   permissions: QbPermission[];
   /**

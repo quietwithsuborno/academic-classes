@@ -59,7 +59,7 @@ function Avatar({ row, className }: { row: RankingRow; className: string }) {
 
 // নিজের সারি: গোলাপি border, হালকা গোলাপি পটভূমি, বাঁ দিকে মোটা গোলাপি দাগ (D-215)
 const meClass =
-  "relative rounded-[10px] border-[1.5px] border-primary bg-accent shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.45)]";
+  "relative rounded-lg border-[1.5px] border-primary bg-accent shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.12)] dark:shadow-[inset_4px_0_0_var(--color-primary),0_6px_18px_rgb(0_0_0/0.45)]";
 
 /** "তালিকায় নিজেকে দেখো" চাপলে এই দাগ জ্বলে-নেভে (`findMe`, opacity-র animation) */
 function MeFlash() {
@@ -112,7 +112,7 @@ export function RankingList({
       role="row"
       aria-current={row.isMe || undefined}
       data-me-row={row.isMe ? "" : undefined}
-      className={cn(gridClass(cellCount), "items-center py-2.5", row.isMe ? meClass : "border-b border-border/60")}
+      className={cn(gridClass(cellCount), "items-center py-2.5", row.isMe ? meClass : "rounded-2xl bg-card")}
     >
       {row.isMe && <MeFlash />}
       <span role="cell">
@@ -135,7 +135,7 @@ export function RankingList({
       key={row.id}
       aria-current={row.isMe || undefined}
       data-me-row={row.isMe ? "" : undefined}
-      className={cn("flex items-center gap-2.5 px-2.5 py-2", row.isMe ? meClass : "border-b border-border/60")}
+      className={cn("flex items-center gap-2.5 px-2.5 py-2", row.isMe ? meClass : "rounded-2xl bg-card")}
     >
       {row.isMe && <MeFlash />}
       <Circle row={row} className="size-[34px]" />

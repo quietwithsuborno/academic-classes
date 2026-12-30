@@ -22,9 +22,9 @@ export function QbStatCard({
   return (
     <Link
       href={href}
-      className={cn("flex min-h-[84px] items-center gap-3.5 rounded-[10px] border bg-card px-4 py-3.5 text-card-foreground", cardHover, focusRing)}
+      className={cn("flex min-h-[84px] items-center gap-3.5 clay border bg-card px-4 py-3.5 text-card-foreground", cardHover, focusRing)}
     >
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-secondary text-primary">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
         <Icon aria-hidden="true" className="size-[22px]" />
       </span>
       <span className="flex min-w-0 flex-wrap gap-x-1.5 leading-snug">

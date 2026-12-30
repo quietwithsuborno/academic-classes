@@ -38,7 +38,7 @@ export function LectureChapters({
   const positions = lecturesOf(subject);
 
   return (
-    <section aria-labelledby="lecture-chapters" className="flex flex-col gap-1 rounded-[10px] border bg-card px-2 pt-3 pb-2">
+    <section aria-labelledby="lecture-chapters" className="flex flex-col gap-1 clay border bg-card px-2 pt-3 pb-2">
       <h2 id="lecture-chapters" className="px-3 pb-1 text-base font-bold">
         {title}
       </h2>
@@ -143,7 +143,7 @@ export function LectureChapters({
                       </>
                     );
                     // তালিকা overflow কাটে, তাই focus-এর দাগ ভেতরের দিকে
-                    const row = cn("flex min-h-14 items-center gap-3 rounded-[10px] px-2.5 py-2", focusRing, "focus-visible:-outline-offset-2");
+                    const row = cn("flex min-h-14 items-center gap-3 rounded-lg px-2.5 py-2", focusRing, "focus-visible:-outline-offset-2");
                     return (
                       <li key={lecture.id}>
                         {closed ? (

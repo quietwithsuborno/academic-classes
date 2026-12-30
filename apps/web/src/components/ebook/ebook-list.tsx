@@ -170,12 +170,12 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
                 key={ebook.id}
                 className="scroll-mt-24 animate-in duration-300 fade-in slide-in-from-bottom-2 motion-reduce:animate-none"
               >
-                <article className="flex h-full flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground">
+                <article className="flex h-full flex-col clay border bg-card p-2.5 text-card-foreground lg:p-3">
                   <div className="relative">
                     <EbookCover subject={ebook.subjectName} />
                     <span
                       className={cn(
-                        "absolute top-2 left-2 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold",
+                        "absolute top-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
                         ebook.isFree
                           ? "border bg-card text-foreground"
                           : "bg-foreground text-background"
@@ -220,7 +220,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
         </>
       ) : (
         // ফিল্টারে কিছু নেই, বা কোনো ই-বুক প্রকাশ হয়নি (wireframe 05–08)
-        <div className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed px-4 py-14 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-4 py-14 text-center">
           <p className="text-lg font-bold">{labels.emptyTitle}</p>
           <p className="text-muted-foreground">{labels.emptyText}</p>
           <Link href={coursesHref} className={cn(filledButtonLg, "mt-3")}>
@@ -239,7 +239,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
               className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[460px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto rounded-2xl bg-card p-5 text-card-foreground shadow-[0_20px_50px_rgb(0_0_0/0.35)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! sm:p-6 dark:border"
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex items-center gap-1 rounded-md bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
+                <span className="inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
                   <LockIcon aria-hidden="true" className="size-3" />
                   {labels.withCourse}
                 </span>
@@ -255,7 +255,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
               </div>
               <Dialog.Title className="text-xl font-bold">{locked.title}</Dialog.Title>
               <p className="text-[15px]">{labels.lockedText}</p>
-              <ul className="divide-y rounded-[10px] border">
+              <ul className="divide-y rounded-lg border">
                 {locked.courses.map((course) => (
                   <li key={course.slug} className="flex items-center gap-3 p-3">
                     <CourseThumb src={course.imageUrl} className="h-12 w-[72px]" />

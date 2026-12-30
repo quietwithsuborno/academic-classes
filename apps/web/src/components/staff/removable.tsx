@@ -46,7 +46,7 @@ export function RemoveButton({ label, onClick }: { label: string; onClick: () =>
       type="button"
       onClick={onClick}
       aria-label={label}
-      className={cn("grid size-11 shrink-0 place-items-center rounded-[10px] border hover:bg-muted", focusRing)}
+      className={cn("grid size-11 shrink-0 place-items-center rounded-lg border hover:bg-muted", focusRing)}
     >
       <Trash2Icon aria-hidden="true" className="size-[18px]" />
     </button>

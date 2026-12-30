@@ -167,7 +167,7 @@ export function LiveVideo({
   const silent = muted || volume === 0;
 
   return (
-    <div className={cn("flex flex-col bg-black text-white", full ? "min-h-0 flex-1" : "shrink-0 lg:overflow-hidden lg:rounded-[10px]")}>
+    <div className={cn("flex flex-col bg-black text-white", full ? "min-h-0 flex-1" : "shrink-0 lg:overflow-hidden lg:rounded-lg")}>
       <div
         ref={hostRef}
         role="region"

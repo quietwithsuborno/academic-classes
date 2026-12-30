@@ -38,7 +38,7 @@ export function FocusHeader({
   const Icon = icon === "exit" ? XIcon : ChevronLeftIcon;
   const Title = titleAs;
   return (
-    <header className="sticky top-0 z-30 flex h-[60px] shrink-0 items-center gap-1.5 border-b bg-background pr-2.5 pl-1 md:h-16 md:gap-4 md:pr-6 md:pl-4">
+    <header className="sticky top-0 z-30 flex h-[60px] shrink-0 items-center gap-1.5 bg-card shadow-[0_10px_24px_-18px_rgb(140_30_90/0.6)] pr-2.5 pl-1 md:h-16 md:gap-4 md:pr-6 md:pl-4">
       {backButton ?? (
         <Link href={backHref} aria-label={backLabel} className={focusHeaderBackClass}>
           <Icon aria-hidden="true" className="size-[22px]" />

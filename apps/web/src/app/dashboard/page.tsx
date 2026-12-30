@@ -7,6 +7,7 @@ import { ContinueWatching, type ContinueCard } from "@/components/dashboard/cont
 import { LiveSessions, type LiveSessionCard } from "@/components/dashboard/live-sessions";
 import { NoticeBox } from "@/components/dashboard/notice-box";
 import { RecentActivity, type ActivityRow } from "@/components/dashboard/recent-activity";
+import { Greeting } from "@/components/dashboard/greeting";
 import { SummaryCards, type SummaryCard } from "@/components/dashboard/summary-cards";
 import { TodayTasks, type TodayTask } from "@/components/dashboard/today-tasks";
 import { dashboardSettings, routes, siteConfig } from "@/config/site";
@@ -60,7 +61,7 @@ export default async function DashboardPage() {
   await connection();
   const rawLocale = await getLocale();
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-  if (usesApi()) return <CoursesDashboard name={user.name} locale={locale} />;
+  if (usesApi()) return <CoursesDashboard name={user.name} mascot={user.mascot} locale={locale} />;
   const t = await getTranslations("Dashboard");
   const n = (value: number) => formatNumber(value, locale);
 
@@ -89,7 +90,6 @@ export default async function DashboardPage() {
       value: n(summary.activeCourseCount),
       label: t("summary.activeCourses"),
       shortLabel: t("summary.activeCoursesShort"),
-      highlight: true,
     },
     {
       key: "homework",
@@ -298,10 +298,7 @@ export default async function DashboardPage() {
           দুটো `display: contents` (নিজেরা box না), তাই ভেতরের অংশ বাইরের তালিকায় `order` মেনে বসে (D-141)। */}
       <div className="contents lg:order-1 lg:flex lg:flex-col lg:gap-6 xl:flex-row xl:items-stretch">
         <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:justify-between lg:gap-4">
-          <div className="order-1">
-            <h1 className="text-[21px] leading-snug font-bold lg:text-[32px]">
-              {t(`greeting.${currentDayPart()}`, { name: firstName })}
-            </h1>
+          <Greeting className="order-1" title={t(`greeting.${currentDayPart()}`, { name: firstName })} mascot={user.mascot}>
             {isProfileIncomplete(profile?.profile) && (
               <Link
                 href={routes.profile}
@@ -311,10 +308,10 @@ export default async function DashboardPage() {
                 <span aria-hidden="true">&nbsp;→</span>
               </Link>
             )}
-          </div>
+          </Greeting>
           {/* Desktop-এ card-গুলো নোটিশের উচ্চতা পর্যন্ত বাকি জায়গা ভরে (client 12 Dec, D-195): আগে স্বাগতম আর card-এর
               মাঝে খালি জায়গা থাকত */}
-          <SummaryCards className="order-3 lg:order-2 lg:flex lg:flex-1 lg:flex-col" cards={summaryCards} label={t("summaryLabel")} />
+          <SummaryCards className="relative z-10 order-3 lg:order-2 lg:flex lg:flex-1 lg:flex-col" cards={summaryCards} label={t("summaryLabel")} />
         </div>
         <NoticeBox
           className="hidden lg:block xl:w-[360px] xl:shrink-0 min-[1400px]:w-[420px]"

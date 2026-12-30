@@ -6,8 +6,8 @@ import type { RankingRow } from "./ranking-list";
 // ক্রম ১–২–৩, চোখে সাজানো শুধু CSS `order`-এ। ৩ জনের কম হলে দেখানো হয় না।
 const places = [
   { order: "order-2", height: "h-20 md:h-24", tone: "bg-primary text-primary-foreground" },
-  { order: "order-1", height: "h-14 md:h-16", tone: "bg-secondary text-secondary-foreground" },
-  { order: "order-3", height: "h-10 md:h-12", tone: "bg-muted text-foreground" },
+  { order: "order-1", height: "h-14 md:h-16", tone: "bg-tint-violet text-secondary-foreground" },
+  { order: "order-3", height: "h-10 md:h-12", tone: "bg-tint-yellow text-foreground" },
 ];
 
 export function Podium({ rows, label }: { rows: RankingRow[]; label: string }) {
@@ -29,7 +29,7 @@ export function Podium({ rows, label }: { rows: RankingRow[]; label: string }) {
             <span
               aria-hidden="true"
               className={cn(
-                "grid place-items-center rounded-full bg-secondary font-bold text-secondary-foreground",
+                "grid place-items-center rounded-full bg-card font-bold text-secondary-foreground",
                 index === 0 ? "size-14 border-2 border-primary text-xl" : "size-11 text-base"
               )}
             >
@@ -39,7 +39,7 @@ export function Podium({ rows, label }: { rows: RankingRow[]; label: string }) {
             <span className="text-[13px] text-muted-foreground">{row.value}</span>
             <span
               className={cn(
-                "mt-0.5 flex w-full items-center justify-center rounded-t-[10px] text-xl font-bold md:text-2xl",
+                "mt-0.5 flex w-full items-center justify-center rounded-t-2xl text-xl font-bold md:text-2xl",
                 place.height,
                 place.tone
               )}

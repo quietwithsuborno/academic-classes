@@ -1,3 +1,4 @@
+import { sideNavFrame, sideNavPanel } from "@/components/common/side-nav";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QbIcon } from "@/components/question-bank/qb-icon";
 import { qbNav } from "@/components/question-bank/qb-nav";
@@ -71,9 +72,9 @@ export default async function QuestionBankLayout({ children }: { children: React
         otherArea={adminHref ? { href: adminHref, label: (await getTranslations("Admin"))("title") } : null}
       />
       <div className="lg:flex">
-        <nav aria-label={t("menu")} className="hidden w-[230px] shrink-0 border-r px-3.5 py-5 lg:block print:hidden">
-          <div className="sticky top-[93px]">
-            <StaffNavList items={nav} />
+        <nav aria-label={t("menu")} className={sideNavFrame}>
+          <div className={sideNavPanel}>
+            <StaffNavList items={nav} onPink />
           </div>
         </nav>
         {/* Portal-এর মতো (D-195): sidebar-এর পাশে content বাঁয়ে লাগানো, ১১৮০px (২xl-এ ১৪০০px) */}

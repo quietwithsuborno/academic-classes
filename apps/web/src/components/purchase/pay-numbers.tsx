@@ -105,7 +105,7 @@ export function PayNumbers({ order, onChoose }: { order: OrderToPay; onChoose: (
                   onChoose(number.id);
                 }}
                 className={cn(
-                  "min-h-11 rounded-lg border-[1.5px] px-4 text-[15px] font-semibold transition-colors motion-reduce:transition-none",
+                  "min-h-11 rounded-full border-[1.5px] px-4 text-[15px] font-semibold transition-colors motion-reduce:transition-none",
                   number === chosen ? "border-primary bg-secondary text-secondary-foreground" : "border-input hover:border-primary/60",
                   focusRing
                 )}

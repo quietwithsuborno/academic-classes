@@ -99,7 +99,7 @@ export function ClassChangeDialog({ gradeId, gradeName, onClose }: { gradeId: st
               const firstFree = plan.choices.find((choice) => !used.includes(choice.id)) ?? plan.choices[0];
               return (
                 <li key={subject.id}>
-                  <fieldset className="flex min-w-0 flex-col rounded-[10px] border px-3.5 pt-1 pb-3">
+                  <fieldset className="flex min-w-0 flex-col rounded-lg border px-3.5 pt-1 pb-3">
                     <legend className="px-1 text-[15px] font-bold">{localize(subject.name, locale)}</legend>
                     <p className="text-sm text-muted-foreground">
                       {isEmpty ? t("emptySubject") : t("inside", { chapters: subject.chapters, lectures: subject.lectures })}

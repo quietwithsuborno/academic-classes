@@ -75,7 +75,7 @@ export function SolutionBody({ mcq, cq, tabs }: Props) {
                   onClick={() => setFilter(item.key)}
                   className={cn(
                     "flex min-h-11 shrink-0 items-center rounded-full border-[1.5px] px-4 text-[15px] whitespace-nowrap transition-colors motion-reduce:transition-none",
-                    filter === item.key ? "border-primary bg-primary font-semibold text-primary-foreground" : "hover:border-primary",
+                    filter === item.key ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card hover:border-primary",
                     focusRing
                   )}
                 >

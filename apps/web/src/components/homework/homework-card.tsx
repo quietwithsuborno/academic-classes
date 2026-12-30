@@ -51,14 +51,14 @@ function Shell({
   faded?: boolean;
 }) {
   return (
-    <article className={cn("rounded-[10px] border bg-card p-4", urgent && "border-2 border-primary")}>
+    <article className={cn("clay border bg-card p-4", urgent && "border-2 border-primary")}>
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
         <div className={cn("flex min-w-0 flex-1 flex-col items-start gap-2", faded && "opacity-70")}>
           {top}
           <h2 className="text-[17px] leading-snug font-bold">{item.title}</h2>
           <p className="flex flex-wrap gap-1.5 text-sm font-semibold">
-            <span className="rounded-md border border-transparent bg-muted px-2.5 py-1">{item.subjectName}</span>
-            <span className="rounded-md border px-2.5 py-1">{item.courseName}</span>
+            <span className="rounded-full border border-transparent bg-muted px-2.5 py-1">{item.subjectName}</span>
+            <span className="rounded-full border px-2.5 py-1">{item.courseName}</span>
           </p>
           <p className="text-sm text-muted-foreground">{note}</p>
         </div>

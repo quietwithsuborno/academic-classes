@@ -121,7 +121,7 @@ async function MentorDetailContent({ params }: Props) {
   ].filter((item) => item !== null);
 
   const listCard = (id: string, title: string, items: string[], icon: "education" | "experience") => (
-    <section aria-labelledby={id} className="rounded-[10px] border bg-card p-5">
+    <section aria-labelledby={id} className="clay border bg-card p-5">
       <h2 id={id} className="text-lg font-bold">
         {title}
       </h2>
@@ -150,13 +150,13 @@ async function MentorDetailContent({ params }: Props) {
           <div className="mx-auto max-w-page px-4 pt-4 pb-6 lg:px-6 lg:pt-6 lg:pb-10">
             <Link
               href={routes.mentors}
-              className="-ml-1 inline-flex min-h-11 items-center gap-0.5 rounded-md px-1 text-[15px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+              className="-ml-1 inline-flex min-h-11 items-center gap-0.5 rounded-full px-1 text-[15px] font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
             >
               <ChevronLeftIcon aria-hidden="true" className="size-4" />
               {t("allMentors")}
             </Link>
             <div className="mt-2 flex flex-col items-center gap-5 md:flex-row md:items-start md:gap-8 lg:gap-10">
-              <div className="relative aspect-square w-[180px] shrink-0 overflow-hidden rounded-[10px] border bg-card md:w-[240px] lg:w-[300px]">
+              <div className="relative aspect-square w-[180px] shrink-0 overflow-hidden clay border bg-card md:w-[240px] lg:w-[300px]">
                 <Image src={mentor.photoUrl} alt="" fill priority sizes="(min-width: 1024px) 300px, (min-width: 768px) 240px, 180px" className="object-cover" />
               </div>
               <div className="flex w-full min-w-0 flex-col items-center gap-3 text-center md:items-start md:text-left">
@@ -184,7 +184,7 @@ async function MentorDetailContent({ params }: Props) {
                     {videoId && (
                       <VideoButton
                         video={{ videoId, title: t("video.title", { name }) }}
-                        className="flex h-12 items-center gap-2 rounded-lg bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary max-md:flex-1 max-md:justify-center"
+                        className="flex h-12 items-center gap-2 rounded-full clay-fill bg-primary px-5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary max-md:flex-1 max-md:justify-center"
                       >
                         <PlayCircleIcon aria-hidden="true" className="size-5" />
                         {t("video.button")}
@@ -243,7 +243,7 @@ async function MentorDetailContent({ params }: Props) {
                   ))}
                 </ul>
               ) : (
-                <div className="mt-4 flex flex-col items-start gap-3 rounded-[10px] border bg-card p-5">
+                <div className="mt-4 flex flex-col items-start gap-3 clay border bg-card p-5">
                   <p className="text-[15px] text-muted-foreground">{t("noCourses")}</p>
                   <Link
                     href={routes.courses}

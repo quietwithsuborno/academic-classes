@@ -67,11 +67,11 @@ export async function ChapterList({
             <details
               open={isCurrent}
               className={cn(
-                "group rounded-[10px] border bg-card",
+                "group clay border bg-card",
                 isCurrent && "border-primary/60 shadow-[0_4px_14px_rgb(0_0_0/0.10)] dark:shadow-[0_4px_14px_rgb(0_0_0/0.45)]"
               )}
             >
-              <summary className="flex min-h-[70px] cursor-pointer list-none items-center gap-2.5 rounded-[10px] px-3 py-2.5 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-4 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-[70px] cursor-pointer list-none items-center gap-2.5 rounded-lg px-3 py-2.5 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-4 [&::-webkit-details-marker]:hidden">
                 <div className="min-w-0 flex-1">
                   <p className="text-[13px] text-muted-foreground">{t("chapter", { number: n(chapter.number) })}</p>
                   <h3 className="text-base leading-snug font-bold lg:text-[17px]">{localize(chapter.title, locale)}</h3>
@@ -113,7 +113,7 @@ export async function ChapterList({
               <Link
                 href={routes.courseArchive(data.course.slug, subject.id, oldChapter.id)}
                 className={cn(
-                  "mx-3 flex min-h-11 items-center gap-2 rounded-b-[10px] border border-t-0 bg-muted px-3 text-sm font-semibold text-primary hover:underline lg:mx-4",
+                  "mx-3 flex min-h-11 items-center gap-2 rounded-b-2xl border border-t-0 bg-muted px-3 text-sm font-semibold text-primary hover:underline lg:mx-4",
                   focusRing
                 )}
               >

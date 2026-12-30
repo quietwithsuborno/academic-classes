@@ -82,7 +82,7 @@ export function ReportButton({
         <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/50" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-48px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto rounded-2xl border bg-background p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-[26px]"
+          className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-48px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto rounded-2xl border bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-[26px]"
         >
           {status === "sent" ? (
             <>
@@ -107,7 +107,7 @@ export function ReportButton({
                   <label
                     key={key}
                     className={cn(
-                      "flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] border-[1.5px] px-3.5 py-1.5 text-[15px] transition-colors hover:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary motion-reduce:transition-none",
+                      "flex min-h-11 cursor-pointer items-center gap-3 rounded-full border-[1.5px] px-3.5 py-1.5 text-[15px] transition-colors hover:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary motion-reduce:transition-none",
                       reason === key && "border-primary bg-accent font-semibold text-accent-foreground"
                     )}
                   >
@@ -130,7 +130,7 @@ export function ReportButton({
                   value={note}
                   placeholder={labels.placeholder}
                   onChange={(event) => setNote([...event.target.value].slice(0, maxLength).join(""))}
-                  className="min-h-16 w-full resize-y rounded-lg border border-input bg-background px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
+                  className="min-h-16 w-full resize-y rounded-lg border border-input bg-card px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
                 />
               </label>
               {status === "failed" && (

@@ -13,16 +13,16 @@ import { NoticeButton } from "./notice-button";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const detailsButton = cn(
-  "flex min-h-12 items-center justify-center rounded-lg border-[1.5px] border-primary bg-background px-2 py-1.5 text-center text-[15px] font-semibold text-primary transition-colors hover:bg-accent",
+  "flex min-h-12 items-center justify-center rounded-full border-[1.5px] border-primary bg-card px-2 py-1.5 text-center text-[15px] font-semibold text-primary transition-colors hover:bg-accent",
   focus
 );
 const bigButton = cn(
-  "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-3 py-1.5 text-center text-[15px] leading-snug font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:text-base",
+  "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full clay-fill bg-primary px-3 py-1.5 text-center text-[15px] leading-snug font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:text-base",
   focus
 );
-const classBox = "flex flex-col gap-3 rounded-[10px] p-3.5 md:flex-row md:items-center";
+const classBox = "flex flex-col gap-3 rounded-lg p-3.5 md:flex-row md:items-center";
 const classPill =
-  "flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 text-[15px] font-semibold whitespace-nowrap";
+  "flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap";
 
 // D-09-এর উপরের box-এর button: রেকর্ডেড কোর্সে যেখানে থেমেছিল (CC-B01), লাইভ কোর্সে পরের বা চলমান ক্লাস (CC-B07);
 // পাশে "বিস্তারিত দেখো" (D-11)। দেখার সময় শেষ হলে বা পেমেন্ট যাচাই চললে শুধু "বিস্তারিত দেখো"।
@@ -66,7 +66,7 @@ export async function CourseActions({ data, subject }: { data: LoadedCourse; sub
             )}
           >
             {info}
-            <span className={cn(classPill, "bg-background text-primary")}>
+            <span className={cn(classPill, "bg-card text-primary")}>
               {t("joinClass")}
               <ChevronRightIcon aria-hidden="true" className="size-[18px]" />
             </span>

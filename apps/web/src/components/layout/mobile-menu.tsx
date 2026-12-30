@@ -55,13 +55,13 @@ export function MobileMenu({ items, openLabel, title, logoutLabel, cart }: Props
   const cartContent = (
     <>
       <ShoppingCartIcon aria-hidden="true" className="size-5" />
-      <span className="flex-1">{cart.text}</span>
+      <span className="flex-1 text-left">{cart.text}</span>
       {cart.countText && (
         <span
           aria-hidden="true"
           className={cn(
             "flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold",
-            cartActive ? "bg-background text-primary" : "bg-primary text-primary-foreground"
+            cartActive ? "bg-card text-primary" : "bg-primary text-primary-foreground"
           )}
         >
           {cart.countText}
