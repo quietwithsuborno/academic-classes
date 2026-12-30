@@ -9,7 +9,7 @@ import { leaderboardSettings, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockLeaderboards } from "@/lib/mock-data/leaderboard";
 import { shortName } from "@/lib/person-name";
@@ -43,7 +43,7 @@ export default function LeaderboardPage({ searchParams }: Props) {
 // তিনটাই শিরোনামের সারিতে ডানে (D-213; আগে কোর্সের chip), "তোমার অবস্থান", মেধাক্রম।
 // `?exam=<id>` (রেজাল্ট page-এর মেধাক্রম) এলে সেই কোর্স ও পরীক্ষা বাছাই করে খোলে (LB-B03)। সব লেখা এখানে, server-এ।
 async function LeaderboardContent({ searchParams }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   // পরীক্ষার তারিখ আজ থেকে গোনা (D-96)
   await connection();
   const { exam: examParam } = await searchParams;

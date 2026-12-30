@@ -19,8 +19,8 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { currentYear } from "@/lib/schedule-format";
 import { localize } from "@/lib/localized";
-import { getMockAuth } from "@/lib/mock-data/auth";
-import { getMockCourseAccess } from "@/lib/mock-data/course-access";
+import { getAuth } from "@/lib/auth";
+import { getCourseAccess } from "@/lib/buying";
 import { getCoursesOfMentor, getDisplay, getGrades, getMentor, getMentors } from "@/lib/public-site";
 import { getYouTubeId } from "@/lib/youtube";
 import { outlineButton } from "@/components/common/buttons";
@@ -97,7 +97,7 @@ async function MentorDetailContent({ params }: Props) {
   const shown = display.mentor;
   const courses = loadedCourses ?? [];
   const cards = await buildCourseCards(courses, getGradeNames(grades ?? [], locale), locale);
-  const enrolled = await Promise.all(courses.map(async (course) => (await getMockCourseAccess(course.slug)).enrolled));
+  const enrolled = await Promise.all(courses.map(async (course) => (await getCourseAccess(course)).enrolled));
 
   const moreMentors = (shown.showMoreMentors && mentors ? mentors : [])
     .filter((item) => item.slug !== mentor.slug)
@@ -143,7 +143,7 @@ async function MentorDetailContent({ params }: Props) {
   const sectionTitle = "text-[22px] font-bold lg:text-[26px]";
 
   return (
-    <VideoDialogProvider isLoggedIn={(await getMockAuth()).status !== "visitor"} labels={{ close: t("video.close") }}>
+    <VideoDialogProvider isLoggedIn={(await getAuth()).status !== "visitor"} labels={{ close: t("video.close") }}>
       <main className="pb-10 lg:pb-16">
         {/* ---------- পরিচয় (MD-B01–B04) ---------- */}
         <section aria-labelledby="mentor-name" className="border-b bg-muted">

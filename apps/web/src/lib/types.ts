@@ -451,6 +451,8 @@ export interface LearningLecture extends CourseLecture {
   endsAt: string | null;
   mentorName: LocalizedText | null;
   practice: { questionCount: number; bestScore: number | null } | null;
+  /** ভিডিও বা খোলার তারিখ এখনো নেই, তাই বন্ধ */
+  isUndated?: boolean;
   /** শুধু আর্কাইভে (D-243): কোন সালের ক্লাস */
   recordedYear?: number;
 }
@@ -479,6 +481,8 @@ export interface CourseLearning {
   courseSlug: string;
   layout: CourseLayout;
   access: LearningAccess;
+  /** কোনটা দেখা হয়েছে তার হিসাব আছে কি না; না থাকলে অগ্রগতির কিছু দেখানো হয় না */
+  tracksProgress: boolean;
   /** কোর্স কবে পর্যন্ত চলবে, পুরোনো হলে কবে শেষ হয়েছে (ISO) */
   endsAt: string | null;
   watchUntil: string | null;
@@ -940,14 +944,25 @@ export type PaymentMethod = "bkash" | "manual";
 
 /**
  * অর্ডারের অবস্থা (PU-B10–B15): checking = bKash-এর উত্তর এখনো আসেনি (ব্যর্থ দেখায় না); reviewing = ম্যানুয়াল
- * তথ্য জমা, Admin দেখছেন; paid = সফল; rejected = ম্যানুয়াল মেলেনি; failed = bKash-এ হয়নি; expired = সময় শেষ
+ * তথ্য জমা, Admin দেখছেন; paid = সফল; rejected = ম্যানুয়াল মেলেনি; failed = bKash-এ হয়নি; expired = সময় শেষ;
+ * needsProof = অর্ডার হয়েছে, টাকার তথ্য বাকি; activating = টাকা মিলেছে, কোর্স কয়েক সেকেন্ডে চালু; cancelled = টাকা ভুল
+ * করে মেলানো হয়েছিল, পরে বাতিল
  */
-export type PaymentStatus = "checking" | "reviewing" | "paid" | "rejected" | "failed" | "expired";
+export type PaymentStatus =
+  | "checking"
+  | "reviewing"
+  | "paid"
+  | "rejected"
+  | "failed"
+  | "expired"
+  | "needsProof"
+  | "activating"
+  | "cancelled";
 
 /** ম্যানুয়াল পেমেন্টের প্রমাণ: তিনটার যেকোনো একটা (PU-B09) */
 export type ManualProofKind = "transactionId" | "sender" | "lastDigits";
 
-/** Backend এলে `/me/orders`; দাম অর্ডার তৈরির মুহূর্তের, server থেকে (PU-B06) */
+/** Mock-এর অর্ডার (cookie-তে)। Page যা দেখে তা `lib/buying.ts`-এর `StudentOrder`। */
 export interface PaymentOrder {
   /** অর্ডার নম্বর, যেমন "AC-1024" */
   id: string;

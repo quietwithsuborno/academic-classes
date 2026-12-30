@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { SolutionView } from "@/components/exam-take/solution-view";
 import { routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockLecturePracticeSeed } from "@/lib/mock-data/exams";
 import { getMockLecturePracticeSet, getMockPracticeState, getMockSavedSelfPracticeSet, isMcqOnly } from "@/lib/mock-data/practice";
 import { getMockPracticeSolution } from "@/lib/mock-data/solution";
@@ -22,7 +22,7 @@ export const instant = false;
 
 // D-08 প্র্যাকটিসের সমাধান (XM-B14, B16): জমার সাথে সাথে খোলে, শেষ জমার উত্তর ধরে।
 export default async function PracticeSolutionPage({ params }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   await connection();
   const { practiceId } = await params;
   const set = (await getMockSavedSelfPracticeSet(practiceId)) ?? (await getMockLecturePracticeSet(practiceId, getMockLecturePracticeSeed));

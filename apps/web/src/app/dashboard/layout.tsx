@@ -4,13 +4,15 @@ import { PortalSidebar } from "@/components/portal/portal-sidebar";
 import { PortalTabBar } from "@/components/portal/portal-tab-bar";
 import { PortalTopbar } from "@/components/portal/portal-topbar";
 import { PortalWhatsApp } from "@/components/portal/portal-whatsapp";
+import { BellWatcher } from "@/components/notifications/bell-watcher";
 import { buildNotificationRows } from "@/components/notifications/notification-rows";
-import { dashboardSettings, portalMoreKeys, portalNav, portalTabKeys, routes } from "@/config/site";
+import { dashboardSettings, portalKeysWithApi, portalMoreKeys, portalNav, portalTabKeys, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { usesApi } from "@/lib/api/session";
+import { requireStudent } from "@/lib/auth";
 import { getMockDashboardSummary } from "@/lib/mock-data/dashboard";
-import { getMockNotifications } from "@/lib/mock-data/notifications";
+import { getBellNotifications } from "@/lib/notifications";
 import { getDisplay, getSiteContact } from "@/lib/public-site";
 
 // Student portal-এর shell (D-0): উপরের বার, desktop-এ বাম sidebar, mobile/tablet-এ নিচের ভাসমান tab bar,
@@ -30,8 +32,8 @@ export default async function PortalLayout({ children }: { children: React.React
   const thero = await getTranslations("Hero");
 
   const [summary, notifications, contact, { everyPage }] = await Promise.all([
-    getMockDashboardSummary(),
-    getMockNotifications(),
+    usesApi() ? null : getMockDashboardSummary(),
+    getBellNotifications(),
     getSiteContact(),
     getDisplay(),
   ]);
@@ -42,12 +44,14 @@ export default async function PortalLayout({ children }: { children: React.React
   const readItems = notifications.filter((item) => item.read).slice(0, dashboardSettings.bellReadCount);
   const bellItems = [...unreadItems, ...readItems].slice(0, dashboardSettings.bellMaxItems);
   const bellRows = await buildNotificationRows(bellItems, locale);
-  const nav = portalNav.map((item) => ({ ...item, label: t(`nav.${item.key}`) }));
+  const shown = usesApi() ? portalNav.filter((item) => portalKeysWithApi.includes(item.key)) : portalNav;
+  const nav = shown.map((item) => ({ ...item, label: t(`nav.${item.key}`) }));
   const pick = (keys: string[]) => nav.filter((item) => keys.includes(item.key));
-  const homework = summary.homeworkPending;
+  const homework = summary?.homeworkPending ?? 0;
 
   return (
     <>
+      {usesApi() && <BellWatcher unread={unreadCount} />}
       <PortalTopbar user={user} locale={locale} booksHref={booksHref} unreadCount={unreadCount} bellRows={bellRows} display={everyPage} />
       <div className="lg:flex">
         <PortalSidebar items={nav} label={t("studentMenu")} />

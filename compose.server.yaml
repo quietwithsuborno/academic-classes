@@ -64,9 +64,21 @@ services:
       caddy: { condition: service_healthy }
       storage: { condition: service_healthy }
 
+  # Opens the courses that were paid and writes the notifications. It has no port. Without it
+  # nothing is lost: the events wait in the database until it is back.
+  worker:
+    <<: *api
+    command: ["node", "--enable-source-maps", "dist/worker.js"]
+    environment:
+      DATABASE_URL: postgres://ac_app:local_app@postgres:5432/academic_classes
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # After the Worker, so nobody writes an event that no Worker knows yet.
   api:
     <<: *api
     depends_on:
+      worker: { condition: service_started }
       migrate: { condition: service_completed_successfully }
       storage-setup: { condition: service_completed_successfully }
       valkey: { condition: service_healthy }

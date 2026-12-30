@@ -8,9 +8,8 @@ import { buildNotificationRows } from "@/components/notifications/notification-r
 import { dashboardSettings, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatNumber } from "@/lib/format";
-import { requireStudent } from "@/lib/mock-data/auth";
-import { getMockNotifications } from "@/lib/mock-data/notifications";
-import { getMockPageSettings } from "@/lib/mock-data/pages";
+import { requireStudent } from "@/lib/auth";
+import { getNotifications } from "@/lib/notifications";
 import { cn } from "@/lib/utils";
 import { filledButton } from "@/components/common/buttons";
 
@@ -30,9 +29,9 @@ export default async function NotificationsPage() {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Notifications");
 
-  const [items, mockPages] = await Promise.all([getMockNotifications(), getMockPageSettings()]);
+  const items = await getNotifications();
 
-  if (mockPages.notificationsError) {
+  if (!items) {
     return (
       <StateBox title={t("pageTitle")} icon={<WifiOffIcon aria-hidden="true" className="size-8 text-muted-foreground" />}>
         <p className="text-base font-semibold text-foreground">{t("errorTitle")}</p>

@@ -58,7 +58,7 @@ export function OrderLines({
   totalText,
   compact = false,
 }: {
-  lines: { slug: string; title: string; priceText: string; imageUrl: string }[];
+  lines: { slug: string; title: string; priceText: string; imageUrl?: string }[];
   totalLabel: string;
   totalText: string;
   compact?: boolean;
@@ -68,7 +68,7 @@ export function OrderLines({
       <ul className="divide-y">
         {lines.map((line) => (
           <li key={line.slug} className="flex items-center gap-3 py-3">
-            {!compact && <CourseThumb src={line.imageUrl} className="h-10 w-16" />}
+            {!compact && line.imageUrl && <CourseThumb src={line.imageUrl} className="h-10 w-16" />}
             <span className="min-w-0 flex-1 text-[15px] font-semibold">{line.title}</span>
             <span className="shrink-0 text-[15px] font-semibold">{line.priceText}</span>
           </li>

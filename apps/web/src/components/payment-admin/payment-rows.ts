@@ -1,0 +1,141 @@
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import type { AttemptList, PaymentList } from "@/lib/api/staff-types";
+import { formatPrice } from "@/lib/format";
+import { localize } from "@/lib/localized";
+import type { PaymentOutcome } from "@/lib/payment-check";
+import { formatClock, formatDateTime, formatFullDate, toDhakaInput } from "@/lib/schedule-format";
+import { formatRelativeShort } from "@/lib/time-ago";
+
+// G-26 আর G-27-এর সারি, লেখা server-এ তৈরি। নম্বর আর ID ইংরেজি অঙ্কে, provider-এর app-এর সাথে মেলাতে সহজ।
+
+export type AttemptRow = {
+  id: string;
+  name: string;
+  orderNumber: string;
+  courses: { id: string; title: string; price: string }[];
+  totalTaka: number;
+  price: string;
+  /** সারির এক লাইন ("bKash · 8N7A6B5C4D") */
+  given: string;
+  /** খোলা সারিতে */
+  gave: string;
+  sentTo: string;
+  sentAt: string;
+  ago: string;
+  /** ঘরগুলোর শুরুর মান */
+  sentOn: string;
+  transactionId: string;
+  numberId: string;
+  isOwn: boolean;
+  ownsAll: boolean;
+};
+export type NumberOption = { value: string; label: string; provider: PaymentList["payments"][number]["number"]["provider"] };
+export type AttemptPage = { rows: AttemptRow[]; more: boolean; waiting: number; numbers: NumberOption[] };
+
+const fullMoment = (iso: string, locale: Locale) => `${formatFullDate(iso, locale)}, ${formatClock(iso, locale)}`;
+
+export async function buildAttempts({ attempts, more, waiting, numbers }: AttemptList, locale: Locale): Promise<AttemptPage> {
+  const t = await getTranslations("PaymentAdmin");
+  const rows = attempts.map((attempt): AttemptRow => {
+    const { transactionId, sender, student, sentAt } = attempt;
+    const number = numbers.find(({ id }) => id === attempt.numberId);
+    const provider = number && t(`providers.${number.provider}`);
+    const from = sender && (sender.length <= 4 ? t("lastDigits", { digits: sender }) : t("number", { number: sender }));
+    return {
+      id: attempt.id,
+      name: student.name,
+      orderNumber: attempt.orderNumber,
+      courses: attempt.courses.map(({ id, title, priceTaka }) => ({ id, title: localize(title, locale), price: formatPrice(priceTaka, locale) })),
+      totalTaka: attempt.totalTaka,
+      price: formatPrice(attempt.totalTaka, locale),
+      given: [provider, transactionId ?? (sender && sender.length > 4 ? sender : from)].filter(Boolean).join(" · "),
+      gave: [transactionId && t("transactionIdIs", { id: transactionId }), from].filter(Boolean).join(", "),
+      sentTo: number ? `${provider}, ${number.number}` : t("notSaid"),
+      sentAt: fullMoment(sentAt, locale),
+      ago: formatRelativeShort(sentAt, locale),
+      sentOn: toDhakaInput(sentAt).slice(0, 10),
+      transactionId: transactionId ?? "",
+      numberId: number?.id ?? "",
+      isOwn: attempt.isOwn,
+      ownsAll: attempt.ownsAll,
+    };
+  });
+  return {
+    rows,
+    more,
+    waiting,
+    numbers: numbers.map(({ id, provider, number, active }) => {
+      const label = `${t(`providers.${provider}`)} · ${number}`;
+      return { value: id, provider, label: active ? label : t("oldNumber", { number: label }) };
+    }),
+  };
+}
+
+export type PaymentRow = {
+  id: string;
+  name: string;
+  orderNumber: string;
+  courses: string;
+  received: string;
+  outcome: PaymentOutcome;
+  /** কয়েক সেকেন্ড, Worker কোর্স খোলা পর্যন্ত */
+  activating: boolean;
+  /** দাম আর টাকা না মিললে, বা কিছু চালু না হলে */
+  mark: string | null;
+  provider: string;
+  checkedAt: string;
+  details: [name: string, value: string][][];
+};
+
+export async function buildPayments({ payments }: PaymentList, locale: Locale): Promise<PaymentRow[]> {
+  const t = await getTranslations("PaymentAdmin");
+  return payments.map((payment): PaymentRow => {
+    const { amountTaka, totalTaka, outcome, number } = payment;
+    const came = formatPrice(amountTaka, locale);
+    const taka = formatPrice(Math.abs(amountTaka - totalTaka), locale);
+    const activating = outcome === "settled" && payment.courses.some(({ isOpen }) => !isOpen);
+    const courses = payment.courses.map(({ title }) => localize(title, locale)).join(", ");
+    const provider = t(`providers.${number.provider}`);
+    const checkedAt = fullMoment(payment.checkedAt, locale);
+    const state = outcome === "underpaid" ? "closed" : outcome === "alreadyOwned" ? "owned" : activating ? "activating" : "open";
+    return {
+      id: payment.id,
+      name: payment.student.name,
+      orderNumber: payment.orderNumber,
+      courses,
+      received: came,
+      outcome,
+      activating,
+      mark:
+        outcome === "underpaid"
+          ? t("mark.less", { taka })
+          : outcome === "alreadyOwned"
+            ? t("mark.owned")
+            : activating
+              ? t("mark.activating")
+              : amountTaka > totalTaka
+                ? t("mark.more", { taka })
+                : null,
+      provider,
+      checkedAt,
+      details: [
+        [
+          [t("detail.order"), payment.orderNumber],
+          [t("detail.course"), courses],
+          [t("detail.state"), t(`detail.${state}`)],
+          [
+            t("detail.received"),
+            amountTaka === totalTaka ? came : t(amountTaka < totalTaka ? "detail.less" : "detail.more", { came, taka }),
+          ],
+        ],
+        [
+          [t("detail.number"), `${provider} · ${number.number}`],
+          [t("detail.transactionId"), payment.transactionId],
+          [t("detail.receivedAt"), formatDateTime(payment.receivedAt, locale)],
+          [t("detail.checkedBy"), `${payment.checkedBy}, ${checkedAt}`],
+        ],
+      ],
+    };
+  });
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CheckIcon, ChevronRightIcon, ClockIcon, HistoryIcon, LockIcon } from "lucide-react";
 import { focusRing } from "@/components/common/buttons";
 import { archiveSettings, routes } from "@/config/site";
-import { lectureStatus, nextLiveClass, progressOf, resumeTarget } from "@/lib/course-learning";
+import { lectureStatus, nextLiveClass, progressOf, resumeTarget, upcomingTime } from "@/lib/course-learning";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { formatMonthYear } from "@/lib/schedule-format";
@@ -54,6 +54,7 @@ export async function ChapterList({
         const { completed, total } = progressOf(chapter.lectures);
         const scheduled = total > 0 && statuses.every((status) => status === "scheduled");
         const locked = total > 0 && statuses.every((status) => status === "locked");
+        const opensAt = chapter.lectures.map((lecture) => upcomingTime(lecture, now)).find((time) => time !== null);
         const done = total > 0 && completed === total;
         const Icon = scheduled ? ClockIcon : locked ? LockIcon : done ? CheckIcon : null;
         const isCurrent = chapter.id === current?.id;
@@ -84,8 +85,12 @@ export async function ChapterList({
                   {Icon && <Icon aria-hidden="true" className={cn("size-4", Icon === CheckIcon && "text-primary")} />}
                   {locked && <span className="sr-only">{t("status.locked")}</span>}
                   {scheduled
-                    ? t(live ? "startsIn" : "opensIn", { month: formatMonthYear(chapter.lectures[0].startsAt ?? "", locale) })
-                    : t(live ? "chapterWatched" : "chapterDone", { completed: n(completed), total: n(total) })}
+                    ? opensAt
+                      ? t(live ? "startsIn" : "opensIn", { month: formatMonthYear(opensAt, locale) })
+                      : t("opensLater")
+                    : !learning.tracksProgress
+                      ? t("lectureCount", { count: n(total) })
+                      : t(live ? "chapterWatched" : "chapterDone", { completed: n(completed), total: n(total) })}
                 </span>
                 <ChevronRightIcon
                   aria-hidden="true"

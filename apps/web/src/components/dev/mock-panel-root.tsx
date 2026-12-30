@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { getMockAuth } from "@/lib/mock-data/auth";
+import { usesApi } from "@/lib/api/session";
+import { getAuth } from "@/lib/auth";
 import { getMockLiveSettings } from "@/lib/mock-data/live-class";
 import { getMockPurchaseSettings } from "@/lib/mock-data/orders";
 import { getMockPageSettings } from "@/lib/mock-data/pages";
@@ -12,11 +13,12 @@ import { MockPanel } from "./mock-panel";
 // Development-এর Mock panel (A-4, D-05): backend আসার আগে visitor/user/student আর A-05 code না ছুঁয়ে বদলানো।
 // Root layout-এ; আসল site-এ (production, `MOCK_PANEL` ছাড়া) কিছুই render করে না। লেখা server-এ (D-32)।
 export async function MockPanelRoot() {
-  if (!isMockPanelEnabled()) return null;
+  // API থাকলে কে login করা, কী কিনেছে সব সেখান থেকে; এখানকার বাছাই কিছু বদলাত না
+  if (usesApi() || !isMockPanelEnabled()) return null;
   const [t, troles, auth, settings, changesLeft, live, purchase, pages, staff] = await Promise.all([
     getTranslations("MockPanel"),
     getTranslations("Staff.roles"),
-    getMockAuth(),
+    getAuth(),
     getMockSettings(),
     getMockDeviceChangesLeft(),
     getMockLiveSettings(),

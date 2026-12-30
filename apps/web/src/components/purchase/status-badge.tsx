@@ -9,6 +9,9 @@ const tone: Record<PaymentStatus, string> = {
   rejected: "bg-destructive/10 text-destructive",
   failed: "bg-destructive/10 text-destructive",
   expired: "bg-muted text-muted-foreground",
+  needsProof: "bg-secondary text-secondary-foreground",
+  activating: "bg-success/10 text-success dark:bg-success/15",
+  cancelled: "bg-muted text-muted-foreground",
 };
 
 export function StatusBadge({ status, label, className }: { status: PaymentStatus; label: string; className?: string }) {

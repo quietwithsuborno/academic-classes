@@ -87,10 +87,15 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     // Not forget(): that would keep the cache off for a minute, and hide mistakes that need it.
     await app.get<Redis>(VALKEY).del(accountKey(id));
 
-    const call = async (method: string, path: string, body?: object): Promise<Answer> => {
+    const call = async (
+      method: string,
+      path: string,
+      body?: object,
+      headers?: Record<string, string>,
+    ): Promise<Answer> => {
       const response = await browser.fetch(path, {
         method,
-        headers: { origin: WEB_ORIGIN, "content-type": "application/json" },
+        headers: { origin: WEB_ORIGIN, "content-type": "application/json", ...headers },
         body: body && JSON.stringify(body),
       });
       const text = await response.text();
@@ -106,6 +111,8 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     app,
     db,
     url,
+    ownerUrl,
+    appUrl,
     storage,
     person,
     setRole,

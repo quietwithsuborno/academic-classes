@@ -8,7 +8,7 @@ import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockQuestionBank } from "@/lib/mock-data/course-subjects";
 import { getMockLiveExams, getMockPracticeExams, getMockSelfPractices } from "@/lib/mock-data/exams";
 import { getMockFilterCourses } from "@/lib/mock-data/filter-courses";
@@ -49,7 +49,7 @@ export default function ExamsPage({ searchParams }: Props) {
 
 // D-04 পরীক্ষা (spec 9, 8 Dec 2026): কোর্স ও বিষয়ের filter, তারপর প্র্যাকটিস / লাইভ / আসন্ন tab। সব লেখা এখানে, server-এ।
 async function ExamsContent({ searchParams }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   // পরীক্ষার সময় এখনকার থেকে (D-96)
   await connection();
   const params = await searchParams;

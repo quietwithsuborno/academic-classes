@@ -15,7 +15,7 @@ import { mistakesSettings, questionReportSettings, routes, siteConfig } from "@/
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourseSubjects } from "@/lib/mock-data/course-subjects";
 import { getMockMistakes, getMockReportedQuestions } from "@/lib/mock-data/mistakes";
 
@@ -43,7 +43,7 @@ export default function MistakesPage({ searchParams }: Props) {
 
 // D-19 ভুলের খাতা (D-242): সব পরীক্ষা ও প্র্যাকটিসের ভুল MCQ এক জায়গায়; আবার করে ঠিক হলে তালিকা থেকে সরে।
 async function MistakesContent({ searchParams }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   // প্র্যাকটিস আর পরীক্ষার mock সময় এখনকার থেকে (D-96)
   await connection();
   const { exam } = await searchParams;

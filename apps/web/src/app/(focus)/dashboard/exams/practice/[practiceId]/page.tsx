@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { PracticeView } from "@/components/exam-take/practice-view";
 import { routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockLecturePracticeSeed, getMockSelfPractices } from "@/lib/mock-data/exams";
 import { getMockLecturePracticeSet, getMockPracticeState, getMockSavedSelfPracticeSet } from "@/lib/mock-data/practice";
 
@@ -22,7 +22,7 @@ export const instant = false;
 // D-08 প্র্যাকটিস (XM-B14): লেকচারের (id = লেকচারের id), বা নিজে বাছা প্র্যাকটিস জমার পরে তার key।
 // জমা থাকলে ফল, নইলে প্রশ্ন। D-04-এর "দেওয়া প্র্যাকটিস"-এর নমুনা সারি (sp_…) আবার একই বাছাইয়ে খোলে।
 export default async function PracticePage({ params }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   await connection();
   const { practiceId } = await params;
 

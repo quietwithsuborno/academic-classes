@@ -75,6 +75,10 @@ export const parseEnv = (source: NodeJS.ProcessEnv): Env => parse(envSchema, sou
 export const parseStorageEnv = (source: NodeJS.ProcessEnv) =>
   parse(storageSchema.extend({ WEB_ORIGIN: settingsSchema.shape.WEB_ORIGIN }), source);
 
+/** Only what the Worker needs. */
+export const parseWorkerEnv = (source: NodeJS.ProcessEnv) =>
+  parse(settingsSchema.pick({ LOG_LEVEL: true, DATABASE_URL: true }), source);
+
 function parse<T>(schema: z.ZodType<T>, source: NodeJS.ProcessEnv): T {
   const result = schema.safeParse(source);
   if (result.success) return result.data;

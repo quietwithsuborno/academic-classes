@@ -5,10 +5,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { VideoButton, VideoDialogProvider } from "@/components/video/video-dialog";
 import { courseDetailSettings, routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
+import type { StudentOrder } from "@/lib/buying";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMockCourses } from "@/lib/mock-data/courses";
 import { getWhatsappHref } from "@/lib/public-site";
+import type { LocalizedText } from "@/lib/types";
 import { getYouTubeId } from "@/lib/youtube";
 import { cn } from "@/lib/utils";
 import { focusRing, textLink } from "./purchase-parts";
@@ -19,12 +20,13 @@ export async function getPurchaseContext() {
   const rawLocale = await getLocale();
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Purchase");
-  const courses = getMockCourses();
   const price = (value: number) => formatPrice(value, locale);
-  const courseTitle = (slug: string) => {
-    const course = courses.find((item) => item.slug === slug);
-    return course ? localize(course.title, locale) : slug;
-  };
+  const title = (text: LocalizedText) => localize(text, locale);
+  /** Badge-এর লেখা; টাকা কম এলে বা কোর্স আগেই থাকলে "মেলেনি" ভুল কথা */
+  const statusText = ({ status, rejection }: StudentOrder) =>
+    status === "rejected" && (rejection?.code === "underpaid" || rejection?.code === "alreadyOwned")
+      ? t(`status.${rejection.code}`)
+      : t(`status.${status}`);
   const stepLabels = { label: t("steps.label"), steps: [t("steps.cart"), t("steps.payment"), t("steps.done")] };
 
   const howToBuyId = getYouTubeId(courseDetailSettings.howToBuyVideoUrl);
@@ -68,5 +70,5 @@ export async function getPurchaseContext() {
     </VideoDialogProvider>
   );
 
-  return { locale, t, courses, price, courseTitle, stepLabels, howToBuy, help, terms, withVideo };
+  return { locale, t, price, title, statusText, stepLabels, howToBuy, help, terms, withVideo };
 }

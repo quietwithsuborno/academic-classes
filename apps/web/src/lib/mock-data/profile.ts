@@ -4,6 +4,7 @@
 // Backend এলে: `/me/profile` (তথ্য) আর UI-50-এর নিয়মে popup দেখানোর হিসাব।
 
 import { cookies } from "next/headers";
+import { usesApi } from "@/lib/api/session";
 import { emptyProfile, isProfileField } from "@/lib/profile-validation";
 import type { StudentProfile } from "@/lib/types";
 import { getMockAccount, mockUsers, type MockAccount } from "./auth";
@@ -58,6 +59,7 @@ export function parseProfileRecord(value: string | undefined): MockProfileRecord
 
 /** Login করা account-এর তথ্য (visitor-এ null) */
 export async function getMockProfile(): Promise<MockProfileRecord | null> {
-  if (!(await getMockAccount())) return null;
+  // শিক্ষার্থীর তথ্য রাখার API এখনো নেই; browser-এ রাখলে মনে হতো জমা হয়েছে
+  if (usesApi() || !(await getMockAccount())) return null;
   return parseProfileRecord((await cookies()).get(MOCK_PROFILE_COOKIE)?.value);
 }

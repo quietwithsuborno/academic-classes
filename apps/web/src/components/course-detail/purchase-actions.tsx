@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { CheckIcon, ClockIcon, LoaderCircleIcon, PlayIcon, ShoppingCartIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { VideoButton, type VideoRequest } from "@/components/video/video-dialog";
@@ -17,7 +18,7 @@ export type PurchaseActionsData =
       howToBuyVideo: VideoRequest | null;
       labels: { buyNow: string; addToCart: string; inCart: string; viewCart: string; howToBuy: string };
     }
-  /** Admin-এর নতুন কোর্স, কেনার ব্যবস্থা (ধাপ ৩) আসার আগে */
+  /** পরীক্ষা দিয়ে পরের লেকচার খোলে এমন কোর্স (Layout-2); পরীক্ষা আসে ধাপ ৪-৫-এ, তার আগে বিক্রি বন্ধ (D-301) */
   | { kind: "soon"; text: string }
   | { kind: "free"; labels: { freeEnroll: string } }
   | { kind: "pending"; title: string; text: string; statusHref: string; statusLabel: string }
@@ -60,7 +61,19 @@ export function PurchaseActions({ data }: { data: PurchaseActionsData }) {
       )}
 
       {data.kind === "enrolled" && <EnrolledActions data={data} />}
+
+      <BuyingProblemLine />
     </div>
+  );
+}
+
+function BuyingProblemLine() {
+  const { problem } = useCoursePurchase();
+  const t = useTranslations("Purchase.problems");
+  return (
+    <p role="alert" className="text-sm font-semibold text-destructive empty:hidden">
+      {problem && t(problem)}
+    </p>
   );
 }
 

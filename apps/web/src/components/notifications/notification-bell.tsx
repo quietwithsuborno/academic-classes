@@ -3,11 +3,11 @@
 import { useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { BellIcon } from "lucide-react";
-import { mockMarkAllNotificationsRead } from "@/lib/mock-data/notifications-actions";
 import { cn } from "@/lib/utils";
 import { filledButton } from "@/components/common/buttons";
 import { NotificationIcon, useOpenNotification } from "./notification-item";
 import type { NotificationRow } from "./notification-rows";
+import { useMarkRead } from "./use-mark-read";
 
 export type NotificationBellLabels = {
   /** "নোটিফিকেশন, ৩টি নতুন" */
@@ -41,6 +41,7 @@ export function NotificationBell({
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [isPending, startTransition] = useTransition();
+  const markRead = useMarkRead();
   const close = () => setOpen(false);
   const { open: openRow } = useOpenNotification(close);
   const hasUnread = rows.some((row) => row.unread);
@@ -94,7 +95,7 @@ export function NotificationBell({
               <button
                 type="button"
                 disabled={isPending}
-                onClick={() => startTransition(() => mockMarkAllNotificationsRead())}
+                onClick={() => startTransition(() => markRead())}
                 className="flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
               >
                 {labels.markAll}

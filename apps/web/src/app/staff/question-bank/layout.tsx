@@ -50,7 +50,13 @@ export default async function QuestionBankLayout({ children }: { children: React
 
   const permissions = (await getSession())?.user?.staff?.permissions ?? [];
   const worksOnCourses = permissions.some((permission) => permission === "catalog.manageCourses" || permission === "catalog.editOwnCourse");
-  const adminHref = worksOnCourses ? routes.staffCourses : permissions.includes("site.edit") ? routes.staffMentors : null;
+  const adminHref = worksOnCourses
+    ? routes.staffCourses
+    : permissions.includes("site.edit")
+      ? routes.staffMentors
+      : permissions.includes("commerce.verifyPayments")
+        ? routes.staffPayments
+        : null;
 
   return (
     <>

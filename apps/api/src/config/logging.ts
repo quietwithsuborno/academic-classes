@@ -6,7 +6,7 @@ import type { Env } from "./env.js";
  * A failed query carries the values it was sent with, such as email addresses. Keeps only what
  * helps to find the mistake. Pino has already turned the error into a plain object here.
  */
-function withoutQueryValues(error: { raw?: unknown; stack?: string }) {
+export function withoutQueryValues(error: { raw?: unknown; stack?: string }) {
   const failed = error.raw;
   if (!(failed instanceof DrizzleQueryError)) return error;
   const cause = (failed.cause ?? {}) as { message?: string; code?: string; constraint?: string };

@@ -7,15 +7,15 @@ import { routes } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMockAuth, getMockAccount } from "@/lib/mock-data/auth";
-import { getMockCourses } from "@/lib/mock-data/courses";
-import { getSession } from "@/lib/api/session";
+import { getAuth } from "@/lib/auth";
+import { getMockAccount } from "@/lib/mock-data/auth";
+import { getSession, usesApi } from "@/lib/api/session";
 import { MAX_DEVICES, getMockProfileDevices } from "@/lib/mock-data/devices";
-import { getMockEnrolledCourses } from "@/lib/mock-data/enrolled-courses";
 import { getMockGrades, getMockGroups } from "@/lib/mock-data/grades";
 import { getMockProfile, mockAccountInfo } from "@/lib/mock-data/profile";
 import { emptyProfile, gradeHasGroups } from "@/lib/profile-validation";
 import { getWhatsappHref } from "@/lib/public-site";
+import { getStudiedCourses } from "@/lib/study";
 import type { ProfileField } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { LogoutRow } from "./logout-row";
@@ -32,7 +32,7 @@ const rowLink =
 // না কেনা user-এর জন্য public header-footer-এ (`/profile`, PF-B09) — একই page, শুধু পাশের box আলাদা। ভুল ঠিকানায়
 // এলে ঠিকটায় পাঠায়; visitor-কে home-এ। সব লেখা server-এ, click-এর অংশ client (`ProfileShell`)।
 export async function ProfilePage({ place }: { place: "portal" | "public" }) {
-  const auth = await getMockAuth();
+  const auth = await getAuth();
   if (auth.status === "visitor") redirect(routes.home);
   if (place === "portal" && auth.status !== "student") redirect(routes.accountProfile);
   if (place === "public" && auth.status === "student") redirect(routes.profile);
@@ -59,11 +59,11 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
   const showGroup = profile.gradeSlug === null || gradeHasGroups(grades, profile.gradeSlug);
 
   // ভর্তি হওয়া কোর্স: শুধু চলমান (11 Dec-এর spec); পুরোনো কোর্স "আমার কোর্স"-এর পুরোনো tab-এ
-  const courseTitles = new Map(getMockCourses().map((course) => [course.slug, localize(course.title, locale)]));
-  const courseNames = (await getMockEnrolledCourses())
-    .filter((course) => course.status === "active")
-    .map((course) => courseTitles.get(course.courseSlug))
-    .filter((name): name is string => Boolean(name));
+  const courses = await getStudiedCourses();
+  const courseNames =
+    courses.state === "ok"
+      ? courses.data.filter((course) => course.status === "active").map((course) => localize(course.title, locale))
+      : [];
 
   // ৭টা ঘর (বিভাগ নেই এমন শ্রেণিতে ৬টা, PF-B01); কোনটা দেওয়া
   const institutionKind = grade?.institution ?? "any";
@@ -76,11 +76,13 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
     ...(showGroup ? [{ field: "groupSlug" as const, label: tp("group"), value: group && localize(group.name, locale) }] : []),
     { field: "institutionName", label: tp(`institution.${institutionKind}`), value: profile.institutionName },
   ];
+  // শিক্ষার্থীর তথ্য রাখার API এখনো নেই: নাম আসে Google থেকে, বাকি ঘর, ছবি বদলানো আর Student ID দেখানো হয় না
+  const canEdit = !usesApi();
   const given = fieldRows.filter((row) => row.value).length;
   const total = fieldRows.length;
 
   const rows: ProfileRow[] = [
-    ...fieldRows.map((row) => ({
+    ...fieldRows.filter((row) => canEdit || row.field === "fullName").map((row) => ({
       key: row.field,
       label: row.label,
       values: row.value ? [row.value] : [],
@@ -181,7 +183,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
       title={t("title")}
       rows={rows}
       completeness={
-        given < total
+        canEdit && given < total
           ? {
               percent: Math.round((given / total) * 100),
               title: t("completeness.title", { total: n(total), given: n(given) }),
@@ -194,8 +196,9 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
         userId: auth.user.id,
         name: auth.user.name,
         email: info.email,
-        studentId: t("studentId", { id: info.studentId }),
+        studentId: canEdit ? t("studentId", { id: info.studentId }) : null,
       }}
+      canEdit={canEdit}
       form={{
         initial: profile,
         guardianLocked: profile.guardianMobile !== null,

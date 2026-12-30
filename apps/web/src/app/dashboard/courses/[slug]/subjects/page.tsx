@@ -4,13 +4,14 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ProgressBar } from "@/components/common/progress-bar";
 import { CourseBanner } from "@/components/course-learn/course-header";
+import { LoadFailed } from "@/components/common/load-failed";
 import { loadCourse } from "@/components/course-learn/load-course";
 import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { progressOf } from "@/lib/course-learning";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMockCourseDetail } from "@/lib/mock-data/course-details";
+import { getStudyTitle } from "@/lib/study";
 import { cn } from "@/lib/utils";
 import { cardHover } from "@/components/common/card";
 
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const t = await getTranslations("CourseLearn");
   const rawLocale = await getLocale();
-  const course = getMockCourseDetail(slug)?.course;
-  const name = course ? localize(course.title, isLocale(rawLocale) ? rawLocale : defaultLocale) : t("pageTitle");
+  const title = await getStudyTitle(slug);
+  const name = title ? localize(title, isLocale(rawLocale) ? rawLocale : defaultLocale) : t("pageTitle");
   return { title: `${t("subjects")}: ${name} | ${siteConfig.name}` };
 }
 
@@ -43,6 +44,7 @@ export default function CourseSubjectsPage(props: Props) {
 // Card-এর ছবি এখনো ঠিক হয়নি, তাই রং আর নাম (D-160)।
 async function CourseSubjectsContent({ params }: Props) {
   const data = await loadCourse(params);
+  if (!data) return <LoadFailed />;
   const { course, learning, locale } = data;
   const t = await getTranslations("CourseLearn");
   const n = (value: number) => formatNumber(value, locale);
@@ -83,12 +85,16 @@ async function CourseSubjectsContent({ params }: Props) {
                     </span>
                   )}
                   <span className="flex flex-col gap-1.5 p-2.5 lg:p-3.5">
-                    <span className="flex items-center gap-2">
-                      <ProgressBar value={percent} label={t("progressOf", { name })} className="h-1.5 flex-1" />
-                      <span className="text-sm font-bold">{formatPercent(percent, locale)}</span>
-                    </span>
+                    {learning.tracksProgress && (
+                      <span className="flex items-center gap-2">
+                        <ProgressBar value={percent} label={t("progressOf", { name })} className="h-1.5 flex-1" />
+                        <span className="text-sm font-bold">{formatPercent(percent, locale)}</span>
+                      </span>
+                    )}
                     <span className="text-[13px] text-muted-foreground">
-                      {t(learning.layout === 4 ? "done.class" : "done.lecture", { completed: n(completed), total: n(total) })}
+                      {!learning.tracksProgress
+                        ? t("lectureCount", { count: n(total) })
+                        : t(learning.layout === 4 ? "done.class" : "done.lecture", { completed: n(completed), total: n(total) })}
                     </span>
                   </span>
                 </Link>

@@ -2,27 +2,32 @@
 
 import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { CheckIcon, CopyIcon, Loader2Icon } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Loader2Icon } from "lucide-react";
 import { normalizeManualProof } from "@/lib/payment-validation";
-import { mockSubmitManual } from "@/lib/mock-data/orders-actions";
 import type { ManualProofKind } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { MobileBar, focusRing, purchaseCard } from "./purchase-parts";
 import { filledButtonLg } from "@/components/common/buttons";
+import { type CopyRow, CopyRows } from "./copy-rows";
+import { type OrderToPay, PayNumbers } from "./pay-numbers";
+import { useBuying } from "./use-buying";
 
 type KindLabels = { tab: string; label: string; placeholder: string; hint: string; error: string; inputMode: "text" | "numeric" | "tel" };
 
 // C-03 ম্যানুয়াল পেমেন্ট (PU-B08–B10): ধাপ ১ নম্বর আর টাকা "কপি" করে পাঠানো, ধাপ ২ তিনটার যেকোনো একটা তথ্য।
 // ফাঁকা থাকলে "জমা দাও" বন্ধ; ভুল হলে ঘরের নিচে লাল লেখা (ঘর ছাড়লে বা জমা চাপলে)। বাংলা/English অঙ্ক দুটোই চলে।
 export function ManualForm({
+  order,
   copyRows,
   retryOrderId,
   paymentHref,
   aside,
   labels,
 }: {
-  /** ধাপ ১-এর "কপি" করার লাইন: লেবেল, দেখানোর লেখা, কপি হওয়া লেখা */
-  copyRows: { label: string; display: string; value: string }[];
+  /** আসল অর্ডার; demo-তে null, তখন `copyRows` আর `retryOrderId` */
+  order: OrderToPay | null;
+  copyRows: CopyRow[];
   retryOrderId: string | null;
   /** অর্ডার নম্বর বসানোর জায়গা `{id}` */
   paymentHref: string;
@@ -53,8 +58,10 @@ export function ManualForm({
   const [kind, setKind] = useState<ManualProofKind>("transactionId");
   const [value, setValue] = useState("");
   const [touched, setTouched] = useState(false);
-  const [copiedRow, setCopiedRow] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [numberId, setNumberId] = useState<string | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const buying = useBuying();
+  const problemText = useTranslations("Purchase.problems");
   const [isPending, startTransition] = useTransition();
 
   const current = labels.kinds[kind];
@@ -62,27 +69,14 @@ export function ManualForm({
   const showError = touched && value.trim() !== "" && !valid;
   const errorId = "manual-proof-error";
 
-  const copy = async (row: { label: string; value: string }) => {
-    try {
-      await navigator.clipboard.writeText(row.value);
-      setCopiedRow(row.label);
-      window.setTimeout(() => setCopiedRow((label) => (label === row.label ? null : label)), 2000);
-    } catch {
-      // Clipboard বন্ধ থাকলে লেখা দেখা যায়, নিজে লিখে নিতে পারে
-    }
-  };
-
   const submit = () => {
     setTouched(true);
     if (!valid || isPending) return;
-    setFailed(false);
+    setFailed(null);
     startTransition(async () => {
-      const orderId = await mockSubmitManual(kind, value, retryOrderId ?? undefined);
-      if (!orderId) {
-        setFailed(true);
-        return;
-      }
-      router.push(paymentHref.replace("{id}", orderId));
+      const answer = await buying.sendProof(order?.id ?? retryOrderId, { kind, value, numberId });
+      if (!answer.ok) return setFailed(answer.problem === "failed" ? labels.failed : problemText(answer.problem));
+      router.push(paymentHref.replace("{id}", answer.data));
     });
   };
 
@@ -114,36 +108,14 @@ export function ManualForm({
             <StepNumber>{labels.stepNumbers[0]}</StepNumber>
             {labels.step1}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">{labels.step1Text}</p>
-          <ul className="mt-3 flex flex-col gap-2">
-            {copyRows.map((row) => (
-              <li key={row.label} className="flex items-center gap-3 rounded-lg bg-muted px-3 py-2">
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xs text-muted-foreground">{row.label}</span>
-                  <span className="text-lg font-bold tracking-wide">{row.display}</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => copy(row)}
-                  className={cn(
-                    "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border bg-card px-3 text-sm font-semibold hover:border-primary hover:text-primary",
-                    focusRing
-                  )}
-                >
-                  {copiedRow === row.label ? (
-                    <CheckIcon aria-hidden="true" className="size-4" />
-                  ) : (
-                    <CopyIcon aria-hidden="true" className="size-4" />
-                  )}
-                  {copiedRow === row.label ? labels.copied : labels.copy}
-                  <span className="sr-only">: {row.label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <p aria-live="polite" className="sr-only">
-            {copiedRow ? `${copiedRow} ${labels.copied}` : ""}
-          </p>
+          {order ? (
+            <PayNumbers order={order} onChoose={setNumberId} />
+          ) : (
+            <>
+              <p className="mt-1 text-sm text-muted-foreground">{labels.step1Text}</p>
+              <CopyRows rows={copyRows} labels={labels} />
+            </>
+          )}
         </section>
 
         <section className={cn(purchaseCard, "p-4 md:p-5")}>
@@ -205,7 +177,7 @@ export function ManualForm({
         {aside}
         {failed && (
           <p role="alert" className="mt-3 text-sm font-semibold text-destructive">
-            {labels.failed}
+            {failed}
           </p>
         )}
         <div className="mt-4 hidden lg:block">{submitButton("w-full")}</div>

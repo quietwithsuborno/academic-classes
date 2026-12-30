@@ -15,7 +15,9 @@
     "profile": "Profile",
     "logout": "Log out",
     "accountMenu": "Account menu: {name}",
-    "cartCount": "Cart, {count, plural, one {# course} other {# courses}}"
+    "cartCount": "Cart, {count, plural, one {# course} other {# courses}}",
+    "myPayments": "My payments",
+    "paymentNews": "New update"
   },
   "Hero": {
     "sectionLabel": "Introduction",
@@ -508,7 +510,8 @@
         "homework": "Homework",
         "practice": "Practice exam"
       }
-    }
+    },
+    "yourCourses": "Your courses"
   },
   "MyCourses": {
     "pageTitle": "My Courses",
@@ -1023,7 +1026,9 @@
       "note": "These are classes from earlier years. If a chapter hasn't been taught in the new course yet, you can watch it here first. Watching these doesn't change your course progress.",
       "year": "{year} class",
       "chapterLink": "Watch past classes"
-    }
+    },
+    "opensLater": "The opening date will be announced",
+    "lectureCount": "{count} lectures"
   },
   "Profile": {
     "title": "My profile",
@@ -1246,7 +1251,8 @@
       "more": "Browse more courses",
       "emptyTitle": "Your cart is empty",
       "emptyText": "Add the courses you like to your cart and buy them together.",
-      "browse": "Browse courses"
+      "browse": "Browse courses",
+      "closed": "Buying is closed right now. Your cart stays as it is; check again later."
     },
     "checkout": {
       "title": "Checkout",
@@ -1265,7 +1271,9 @@
       "terms": "By continuing you accept the <terms>terms</terms> and <refund>refund policy</refund>.",
       "redirecting": "Taking you to bKash…",
       "redirectingText": "{amount} · Don't close this page. You'll come back here after paying.",
-      "failed": "Couldn't start the payment. Try again, or pay manually."
+      "failed": "Couldn't start the payment. Try again, or pay manually.",
+      "manualOnly": "The next step shows our number. Send the money there and submit the details. We verify and unlock within {hours} hours.",
+      "making": "Making your order…"
     },
     "manual": {
       "title": "Manual payment",
@@ -1287,7 +1295,7 @@
           "label": "Transaction ID",
           "placeholder": "e.g. 8N7A6B5C4D",
           "hint": "You'll find it in the payment SMS or the app's transaction list.",
-          "error": "Enter an 8–12 character Transaction ID"
+          "error": "That doesn't look right. Copy the whole ID from the SMS"
         },
         "sender": {
           "tab": "Sender number",
@@ -1309,7 +1317,18 @@
       "submit": "Submit",
       "submitting": "Submitting…",
       "submitHint": "\"Submit\" turns on once you enter a detail.",
-      "failed": "Couldn't submit. Check the details and try again."
+      "failed": "Couldn't submit. Check the details and try again.",
+      "sendMoney": "Use Send Money from the {provider} app.",
+      "payment": "Use Payment from the {provider} app.",
+      "whichProvider": "Which one will you use?",
+      "whichSent": "Which one did you send to?",
+      "loading": "Getting the number…",
+      "sentTo": "The number you sent to",
+      "dontResend": "Don't send money again",
+      "dontResendRejected": "If you already sent the money, don't send it again; just give the right details.",
+      "dontResendLate": "The time to send money is over. If you already sent it, give its details by {time}.",
+      "payBy": "This price holds until {time}. Send the money by then.",
+      "backToPayments": "My payments"
     },
     "result": {
       "metaTitle": "Payment {id}",
@@ -1339,7 +1358,7 @@
       "rejectedTitle": "Payment not matched",
       "rejectedText": "We couldn't find a payment matching your details.",
       "expiredTitle": "Time ran out",
-      "expiredText": "The time to pay for this order has run out. Start again from the cart to buy.",
+      "expiredText": "Time ran out. If you already sent money, don't send it again. Make a new order and give the earlier Transaction ID.",
       "goCourses": "Go to my courses",
       "myPayments": "See my payments",
       "home": "Go home",
@@ -1347,8 +1366,23 @@
       "payManual": "Pay manually",
       "resubmit": "Submit details again",
       "browse": "Browse courses",
-      "goCart": "Go to cart",
-      "notFound": "This order wasn't found."
+      "notFound": "This order wasn't found.",
+      "needsProofTitle": "Payment details needed",
+      "needsProofText": "Send the money and give its details. The course can't unlock without them.",
+      "lateProofText": "The time to send money is over. If you already sent it, give its details by {time}; don't send any more.",
+      "giveProof": "Pay and give details",
+      "giveProofOnly": "Give payment details",
+      "activatingTitle": "Payment matched",
+      "activatingText": "Your course is unlocking. It takes a few seconds; this page will update by itself.",
+      "cancelledTitle": "Order cancelled",
+      "cancelledText": "The payment for this order was cancelled. Contact us to know why.",
+      "reorder": "Add to cart again",
+      "payBy": "Pay by",
+      "until": "until {time}",
+      "underpaidTitle": "Less money arrived",
+      "underpaidText": "{came} arrived, {less} less. Don't send the rest separately. We'll contact you.",
+      "alreadyOwnedTitle": "You already have this course",
+      "alreadyOwnedText": "We received your money, but you already had the course. We'll contact you."
     },
     "status": {
       "checking": "Matching",
@@ -1356,7 +1390,12 @@
       "paid": "Successful",
       "rejected": "Not matched",
       "failed": "Not paid",
-      "expired": "Expired"
+      "expired": "Expired",
+      "needsProof": "Details needed",
+      "activating": "Unlocking",
+      "cancelled": "Cancelled",
+      "underpaid": "Less money",
+      "alreadyOwned": "Already owned"
     },
     "payments": {
       "title": "My payments",
@@ -1366,9 +1405,27 @@
       "resubmit": "Submit again",
       "emptyTitle": "No payments yet",
       "emptyText": "When you buy a course, its status shows here.",
-      "browse": "Browse courses"
+      "browse": "Browse courses",
+      "giveProof": "Give details",
+      "older": "See older orders",
+      "newest": "Back to the newest"
     },
-    "videoClose": "Close"
+    "videoClose": "Close",
+    "problems": {
+      "failed": "That didn't work. Check your internet and try again.",
+      "priceChanged": "The price has just changed. Check the new price and press again.",
+      "notForSale": "This course can't be bought right now.",
+      "alreadyHave": "You already have this course.",
+      "closed": "Buying is closed right now. Don't send money; check again later.",
+      "tooMany": "You have several unfinished orders. Finish those first in \"My payments\".",
+      "orderClosed": "This order's time is over. If you already sent money, don't send it again; make a new order and give the earlier Transaction ID.",
+      "alreadySent": "Your details are already submitted and being checked."
+    },
+    "providers": {
+      "bkash": "bKash",
+      "nagad": "Nagad",
+      "rocket": "Rocket"
+    }
   },
   "Ebooks": {
     "pageTitle": "E-books",
@@ -1517,6 +1574,12 @@
       "goneText": "It was removed, or it isn't for your course.",
       "goneCta": "See all notifications",
       "metaTitle": "Notice"
+    },
+    "payment": {
+      "opened": "Your course is unlocked",
+      "openedText": "You can start classes right now",
+      "problem": "There's a problem with your payment",
+      "problemText": "See what happened and what to do"
     }
   },
   "Script": {
@@ -1909,6 +1972,10 @@
       "back": "Back to archive",
       "chapters": "Archive chapters",
       "files": "Class files ({count})"
+    },
+    "parts": {
+      "label": "Parts of the video",
+      "one": "Part {number}"
     }
   },
   "QuestionReport": {
@@ -3630,6 +3697,7 @@
     "menu": "Admin menu",
     "openMenu": "Open the admin menu",
     "nav": {
+      "payments": "Payments",
       "courses": "Courses",
       "grades": "Classes and subjects",
       "mentors": "Mentors",
@@ -4272,7 +4340,8 @@
       "faqs": "Common questions",
       "policies": "Policies",
       "contact": "Contact and links",
-      "display": "What to show"
+      "display": "What to show",
+      "numbers": "Payment numbers"
     },
     "home": {
       "banners": "Banners",
@@ -4578,6 +4647,161 @@
           "auto": []
         }
       }
+    },
+    "numbers": {
+      "title": "Payment numbers",
+      "hint": "Students see these numbers when they buy. A change goes to the site at once, there is no draft.",
+      "allEmpty": "There is no number, so nobody can buy a course now.",
+      "none": "There is no number, so students do not see this one.",
+      "change": "Change",
+      "add": "Add a number",
+      "number": "{provider} number",
+      "numberHint": "Leave it empty and students will not see this one any more.",
+      "kind": "What the student presses",
+      "kinds": {
+        "sendMoney": "Send Money",
+        "payment": "Payment"
+      },
+      "next": "Continue",
+      "badNumber": "Write a mobile number of 11 digits, for example 01712345678",
+      "badRocket": "Write a Rocket number of 11 or 12 digits.",
+      "same": "You did not change anything.",
+      "askTitle": "Change the {provider} number?",
+      "old": "Now",
+      "new": "New",
+      "nothing": "None",
+      "askText": "Money for new purchases goes to the new number from now on. Compare it digit by digit.",
+      "askTextNone": "Students will not see {provider} any more.",
+      "confirm": "Yes, change it",
+      "saved": "The {provider} number has changed.",
+      "conflict": "The number was changed once more in between. Open the page again."
+    }
+  },
+  "PaymentAdmin": {
+    "title": "Payments",
+    "parts": "Parts of payments",
+    "toCheck": "To check",
+    "toCheckCount": "To check, {countText} left",
+    "done": "Paid",
+    "doneList": "Finished payments",
+    "col": {
+      "student": "Student",
+      "course": "Course",
+      "price": "Price",
+      "given": "Details given",
+      "sentAt": "Sent on",
+      "received": "Received",
+      "via": "Through",
+      "checkedAt": "Date and time"
+    },
+    "providers": {
+      "bkash": "bKash",
+      "nagad": "Nagad",
+      "rocket": "Rocket"
+    },
+    "lastDigits": "Last digits {digits}",
+    "number": "Number {number}",
+    "transactionIdIs": "Transaction ID {id}",
+    "notSaid": "Not given",
+    "oldNumber": "{number} (not in use now)",
+    "emptyCheck": "There is nothing left to check.",
+    "emptyDone": "No payments yet.",
+    "emptyFilter": "No payment matches this search.",
+    "clearFilter": "Show all",
+    "more": "Show more",
+    "moreFailed": "The rest could not be loaded. Press again.",
+    "check": {
+      "youGave": "Details given",
+      "gave": "Details given",
+      "youSentTo": "Sent to",
+      "sentTo": "Sent to",
+      "own": "This is your own payment, so someone else will check it.",
+      "heading": "What you see in the provider's app",
+      "amount": "Amount received",
+      "amountError": "Write only digits.",
+      "transactionId": "Transaction ID",
+      "idMissing": "Required",
+      "idChecking": "Checking…",
+      "idNew": "Not used before",
+      "idUsed": "This ID was already used: {order}. Check whether you wrote the ID correctly.",
+      "idUsedSomewhere": "This ID was already used. Check whether you wrote the ID correctly.",
+      "receivingNumber": "To which number",
+      "choose": "Choose",
+      "receivedAt": "When the money came",
+      "date": "Date the money came",
+      "time": "Hour and minute the money came",
+      "future": "This time has not come yet.",
+      "opens": "The course opens within a few seconds.",
+      "opensMore": "The student gets a notification.",
+      "tooMuch": "The course opens. The list will say that {taka} too much came.",
+      "tooLittle": "{taka} is missing, so the course does not open.",
+      "tooLittleMore": "The student sees: \"{came} arrived, {taka} is missing. Please do not send the rest separately. We will contact you.\"",
+      "owned": "This student already has this course.",
+      "ownedMore": "Nothing new opens. The money is written down.",
+      "notFound": "Not found",
+      "confirm": "{taka} received, open the course",
+      "confirmEmpty": "Money received, open the course",
+      "confirmLess": "Too little came, tell the student",
+      "confirmOwned": "Already bought, tell the student"
+    },
+    "reject": {
+      "title": "Money not found",
+      "label": "The student will see this",
+      "textId": "We could not find {taka} with this Transaction ID. Please check the ID again, or give the number you sent it from.",
+      "textSender": "We could not find {taka} from this number. Please check the number again, or give the Transaction ID.",
+      "until": "The student can answer until {date}.",
+      "send": "Tell the student"
+    },
+    "result": {
+      "settled": "The payment of {name} is checked.",
+      "settledMore": "The course is opening.",
+      "underpaid": "{name} was told that too little came.",
+      "alreadyOwned": "{name} was told that the course was bought before.",
+      "rejected": "{name} was told that the money was not found.",
+      "taken": "Someone else checked this just now.",
+      "changed": "Something changed in between. Look at the details below again before you press."
+    },
+    "errors": {
+      "offline": "No answer came. Press again, it will not be written twice.",
+      "loggedOut": "You are logged out. Log in on a new tab and press again.",
+      "forbidden": "You may not check payments any more.",
+      "failed": "That did not work. Try again in a moment."
+    },
+    "filter": {
+      "search": "Search by name, order number, email or Transaction ID",
+      "searchShort": "Name, number or ID",
+      "go": "Search",
+      "course": "Course",
+      "allCourses": "All courses",
+      "period": "Time",
+      "periods": {
+        "today": "Today",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "all": "All time"
+      }
+    },
+    "mark": {
+      "activating": "Course is opening",
+      "less": "{taka} missing, course not open",
+      "more": "{taka} too much",
+      "owned": "Bought before, nothing new opened"
+    },
+    "detail": {
+      "order": "Order number",
+      "course": "Course",
+      "state": "State of the course",
+      "open": "Open",
+      "activating": "Opening",
+      "closed": "Not open",
+      "owned": "Was open already",
+      "received": "Amount received",
+      "less": "{came} ({taka} missing)",
+      "more": "{came} ({taka} too much)",
+      "number": "To which number",
+      "transactionId": "Transaction ID",
+      "receivedAt": "Money came",
+      "checkedBy": "Checked by"
     }
   }
 }

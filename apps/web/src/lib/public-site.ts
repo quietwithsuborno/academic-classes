@@ -46,10 +46,6 @@ const dataOf = <T>(loaded: Loaded<T>): T | null => (loaded.state === "ok" ? load
 /** শিক্ষার্থীর রিভিউ আর মতামত API-তে আসে ধাপ ৬-এ; ততদিন আসল site-এ বানানো রিভিউ দেখানো যায় না */
 export const showsReviews = () => !usesApi();
 
-/** কেনা এখনো mock (ধাপ ৩), আর সে চেনে শুধু নমুনার কোর্সগুলো; Admin-এর নতুন কোর্স এখনো কেনা যায় না */
-export const canBuy = (courseSlug: string) =>
-  !usesApi() || getMockCourses().some((course) => course.slug === courseSlug);
-
 // ---------- "যা দেখাবে" ----------
 
 /** Admin কী দেখাতে চান (G-25)। যে অংশ এই file থেকেই আসে (banner, সংখ্যা, প্রশ্নোত্তর…) তার সুইচ এখানেই মানা হয়। */

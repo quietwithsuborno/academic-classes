@@ -1,3 +1,4 @@
 // The only file other modules may import.
 export { IdentityModule } from "./identity.module.js";
-export { authorize, authorizeSuperAdmin, findTeachers } from "./staff-rights.js";
+export { findPeople, peopleByIds } from "./people.js";
+export { authorize, authorizeSuperAdmin, findTeachers, requireActiveUser } from "./staff-rights.js";

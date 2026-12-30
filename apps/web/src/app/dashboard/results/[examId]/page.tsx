@@ -13,7 +13,7 @@ import { marksheetSettings, mistakesSettings, routes, siteConfig } from "@/confi
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockMistakes } from "@/lib/mock-data/mistakes";
 import { getMockMarksheet } from "@/lib/mock-data/results";
@@ -55,7 +55,7 @@ const totalCell = "px-3 py-2.5 text-base font-bold bg-muted";
 // MCQ অংশ (সঠিক/ভুল/উত্তর দাওনি, ভুলে কাটা), CQ অংশ (প্রশ্ন ধরে, শিক্ষকের মন্তব্য, দাগানো খাতা), আর মোট নম্বরের box —
 // desktop-এ ডানে, mobile-এ সবার উপরে। গোল চাকা, রঙিন দাগ, সবার গড় আর "ভুল ২টা আবার করো" (D-238) `marksheetSettings`-এ। শুধু MCQ বা শুধু CQ হলে অন্য অংশ নেই। শুধু প্রকাশিত পরীক্ষার; নইলে 404।
 async function MarksheetContent({ params }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   const { examId } = await params;
   // পরীক্ষার তারিখ আজ থেকে গোনা (D-96)
   await connection();

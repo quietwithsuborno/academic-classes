@@ -18,6 +18,7 @@ const isAfter = (iso: string | null, now: number) => iso !== null && Date.parse(
 
 /** লেকচার এখন পর্যন্ত আপলোড হয়েছে কিনা: রেকর্ডেড-এ খোলার তারিখ পার হলে, লাইভ কোর্সে ক্লাস শেষ হলে (রেকর্ডিং আছে) */
 export function isUploaded(learning: CourseLearning, lecture: LearningLecture, now: number) {
+  if (lecture.isUndated) return false;
   return learning.layout === 4 ? lecture.endsAt !== null && !isAfter(lecture.endsAt, now) : !isAfter(lecture.startsAt, now);
 }
 
@@ -31,7 +32,7 @@ export function lectureStatus(
   if (learning.access === "expired") return lecture.completed ? "completed" : "locked";
   if (learning.layout === 4 && !isAfter(lecture.startsAt, now) && isAfter(lecture.endsAt, now)) return "live";
   if (lecture.completed) return "completed";
-  if (isAfter(lecture.startsAt, now)) return "scheduled";
+  if (lecture.isUndated || isAfter(lecture.startsAt, now)) return "scheduled";
   if (learning.layout === 2) {
     // সবচেয়ে দূরের শেষ করা লেকচারের পরেরটা পর্যন্ত খোলা; তাই মাঝখানে নতুন লেকচার এলে এগিয়ে যাওয়া student-এর
     // কিছু বন্ধ হয় না (CC-B10)
@@ -76,6 +77,9 @@ export function nextLiveClass(learning: CourseLearning, now: number): NextClass 
 export function archiveLearning(learning: CourseLearning): CourseLearning {
   return { ...learning, layout: learning.layout === 4 ? 4 : 1, subjects: learning.archive };
 }
+
+/** সামনের খোলার বা ক্লাসের সময়; তারিখ না থাকলে বা পেরিয়ে গেলে null */
+export const upcomingTime = (lecture: LearningLecture, now: number) => (isAfter(lecture.startsAt, now) ? lecture.startsAt : null);
 
 export function progressOf(lectures: LearningLecture[]) {
   const completed = lectures.filter((lecture) => lecture.completed).length;

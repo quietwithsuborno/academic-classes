@@ -13,7 +13,7 @@ import { routes, routineSettings, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockStudentRoutines, routineEntryEnd } from "@/lib/mock-data/routine";
 import { currentTime, dayKey, daysFromToday, formatClock, formatDayParts, formatWeekdayDate, isPast } from "@/lib/schedule-format";
@@ -50,7 +50,7 @@ type Day = { key: string; heading: string; rows: RoutineRowData[] };
 // দিন ধরে সাজানো; শুরুতে আজ ও সামনের, নিচের button-এ আগেরগুলো (RT-B07)। কোন সারি "এখন চলছে", কোনটা আগের —
 // সব হিসাব এখানে, server-এ (বাংলাদেশের সময়ে); client শুধু chip আর খোলা/বন্ধ।
 async function RoutineContent({ searchParams }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   const params = await searchParams;
   const courseParam = String(params.course ?? "");
   // সারির সময় এখনকার সময় থেকে (D-96)

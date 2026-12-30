@@ -68,6 +68,8 @@ export const routes = {
   staffMentors: "/staff/mentors", //             G-24 মেন্টরের তালিকা
   staffMentor: (id: string) => `/staff/mentors/${id}`, // G-24 একজন মেন্টর
   staffSite: "/staff/site", //                   G-25 সাইটের লেখা (`?tab=`)
+  staffPayments: "/staff/payments", //           G-26 যাচাই করতে হবে
+  staffPaymentsDone: "/staff/payments/done", //  G-27 পেমেন্ট হয়ে গেছে
   // প্রশ্নব্যাংক (staff; Q-01–Q-08)
   questionBank: "/staff/question-bank", //       Q-01 ড্যাশবোর্ড
   qbQuestions: "/staff/question-bank/questions", // Q-02 সব প্রশ্ন
@@ -352,6 +354,8 @@ export const portalNav: { key: PortalNavKey; href: string }[] = [
   ...(mistakesSettings.enabled ? [{ key: "mistakes" as const, href: routes.mistakes }] : []),
   { key: "leaderboard", href: routes.leaderboard },
 ];
+/** যে page-এর তথ্য API-তে আছে; বাকিগুলো যার যার API এলে এখানে যোগ, ততদিন শুধু demo-তে */
+export const portalKeysWithApi: PortalNavKey[] = ["dashboard", "courses"];
 /** Mobile tab bar-এর মাঝের তিনটা (হোম আর "আরো"-র মাঝে); বাকিগুলো "আরো" sheet-এ (D-B15)। হোমওয়ার্কের জায়গায় "তোমার কোর্স" (D-236) */
 export const portalTabKeys: PortalNavKey[] = ["courses", "routine", "exams"];
 export const portalMoreKeys: PortalNavKey[] = ["homework", "results", "progress", "mistakes", "leaderboard"];

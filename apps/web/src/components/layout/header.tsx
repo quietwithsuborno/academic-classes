@@ -8,7 +8,10 @@ import { mainNav, routes } from "@/config/site";
 import { isLocale, defaultLocale } from "@/i18n/config";
 import { showsLanguageSwitch } from "@/lib/display";
 import { formatNumber } from "@/lib/format";
-import { getMockAuth, getMockCartCount } from "@/lib/mock-data/auth";
+import { usesApi } from "@/lib/api/session";
+import { getAuth } from "@/lib/auth";
+import { getCartCount } from "@/lib/buying";
+import { hasPaymentNews } from "@/lib/notifications";
 import { getDisplay, getSiteContact } from "@/lib/public-site";
 import { CartNavLink } from "./cart-nav-link";
 import { LanguageToggle } from "./language-toggle";
@@ -29,22 +32,28 @@ export async function Header() {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Header");
   const th = await getTranslations("Hero"); // বই ও স্টেশনারি, ই-বুক-এর লেখা hero-র সাথে একই
-  const auth = await getMockAuth();
+  const auth = await getAuth();
   const isLoggedIn = auth.status !== "visitor";
-  // Cart-এর সংখ্যা (D-122): cookie থেকে, চালু ভাষার অঙ্কে
-  const cartCount = await getMockCartCount();
+  // Cart-এর সংখ্যা (D-122), চালু ভাষার অঙ্কে
+  const cartCount = await getCartCount();
   const cartCountText = formatNumber(cartCount, locale);
   const cart = {
     // countText: বাংলা অঙ্ক ("২টি"); count: English-এর plural ("1 course" / "2 courses")
     label: cartCount > 0 ? t("cartCount", { count: cartCount, countText: cartCountText }) : t("cart"),
     countText: cartCount > 0 ? cartCountText : null,
   };
+  // কোর্স না থাকা user-এর ঘণ্টা নেই, তাই তার পেমেন্টের পথ আর খবর এই menu-তে
+  const payments =
+    usesApi() && auth.status === "user"
+      ? { href: routes.payments, label: t("myPayments"), newsText: (await hasPaymentNews()) ? t("paymentNews") : null }
+      : undefined;
   // Profile-এর ছবি + menu (user ও student); লেখা server-এ (D-32)
   const accountMenu = isLoggedIn ? (
     <AccountMenu
       userId={auth.user.id}
       name={auth.user.name}
       labels={{ trigger: t("accountMenu", { name: auth.user.name }), logout: t("logout") }}
+      payments={payments}
       // D-12: login করা সবার "আমার প্রোফাইল"; কোর্স না থাকলে public page-এ (PF-B09)
       profile={{
         href: auth.status === "student" ? routes.profile : routes.accountProfile,

@@ -15,7 +15,7 @@ import { routes, siteConfig } from "@/config/site";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { localize } from "@/lib/localized";
-import { getMockAuth } from "@/lib/mock-data/auth";
+import { getAuth } from "@/lib/auth";
 import { getMockEbook } from "@/lib/mock-data/ebooks";
 import { getMockPageSettings } from "@/lib/mock-data/pages";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ export default async function EbookReaderPage({ params }: Props) {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Ebooks");
   const tr = await getTranslations("Ebooks.reader");
-  const [auth, mockPages, [card]] = await Promise.all([getMockAuth(), getMockPageSettings(), buildEbookCards([ebook])]);
+  const [auth, mockPages, [card]] = await Promise.all([getAuth(), getMockPageSettings(), buildEbookCards([ebook])]);
   const isVisitor = auth.status === "visitor";
 
   const header = {

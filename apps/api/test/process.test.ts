@@ -8,6 +8,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 // Runs the built API as its own process. "pnpm test" builds it first.
 const main = fileURLToPath(new URL("../dist/main.js", import.meta.url));
 
+/** Loading all the code takes half a minute on a computer that is short of memory. */
+const START_TIMEOUT = 60_000;
+
 let child: ChildProcess | undefined;
 
 afterEach(async () => {
@@ -56,7 +59,7 @@ async function startReady() {
   });
   const url = `http://127.0.0.1:${port}`;
   await vi.waitFor(async () => expect((await fetch(`${url}/health/ready`)).status).toBe(200), {
-    timeout: 15_000,
+    timeout: START_TIMEOUT,
     interval: 100,
   });
   return { ...api, url };
@@ -69,7 +72,7 @@ describe("the API process", () => {
     expect(code).toBe(1);
     expect(api.output()).toContain("DATABASE_URL");
     expect(api.output()).not.toContain("secret-pw");
-  });
+  }, START_TIMEOUT);
 
   it("logs each request with its id but never login tokens", async () => {
     const api = await startReady();
@@ -83,7 +86,7 @@ describe("the API process", () => {
     expect(response.headers.get("location")).toContain("secret-word");
     await vi.waitFor(() => expect(api.output()).toContain(id));
     expect(api.output()).not.toMatch(/secret-/);
-  });
+  }, START_TIMEOUT + 15_000);
 
   // Windows has no SIGTERM: kill() ends the process at once.
   it.skipIf(process.platform === "win32")("closes its connections on SIGTERM", async () => {
@@ -92,5 +95,5 @@ describe("the API process", () => {
     const [code] = await once(api.child, "close");
     expect(code).toBe(0);
     expect(api.output()).toContain("Connections closed");
-  });
+  }, START_TIMEOUT + 15_000);
 });

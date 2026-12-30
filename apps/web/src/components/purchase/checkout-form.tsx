@@ -3,12 +3,14 @@
 import { useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { AlertTriangleIcon, Loader2Icon } from "lucide-react";
 import { mockStartBkash } from "@/lib/mock-data/orders-actions";
 import type { PaymentMethod } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { MobileBar, purchaseCard, textLink } from "./purchase-parts";
 import { filledButtonLg } from "@/components/common/buttons";
+import { useBuying } from "./use-buying";
 
 /** "bKash-এ নিয়ে যাচ্ছি" কতক্ষণ দেখায়, তারপর (mock-এ) ফলের page */
 const REDIRECT_MS = 1200;
@@ -16,7 +18,8 @@ const REDIRECT_MS = 1200;
 // C-02 চেকআউট (PU-B05–B07): bKash (শুরুতে বাছা) বা ম্যানুয়াল। bKash বন্ধ থাকলে বাছা যায় না, ম্যানুয়াল নিজে থেকে।
 // bKash চাপলে "নিয়ে যাচ্ছি", দুবার চাপলেও একটাই অর্ডার (চাপার পর button বন্ধ)।
 export function CheckoutForm({
-  bkashDown,
+  bkash,
+  order,
   orderCard,
   manualHref,
   cartHref,
@@ -25,9 +28,13 @@ export function CheckoutForm({
   terms,
   labels,
 }: {
-  bkashDown: boolean;
+  /** "none": bKash-এর সরাসরি পেমেন্ট এখনো নেই (client-এর merchant account লাগবে), তখন এটা দেখায়ই না */
+  bkash: "open" | "down" | "none";
+  /** দেখানো দামগুলো; থাকলে "পরের ধাপ"-এ আগে অর্ডার হয়। Demo-তে অর্ডার হয় টাকার তথ্য দিলে, তাই null। */
+  order: { courseId: string; priceTaka: number }[] | null;
   /** ডানের "অর্ডার" card-এর কোর্সের তালিকা আর মোট (server-এ বানানো) */
   orderCard: ReactNode;
+  /** অর্ডার নম্বর বসানোর জায়গা `{id}` */
   manualHref: string;
   cartHref: string;
   /** অর্ডার নম্বর বসানোর জায়গা `{id}` */
@@ -52,23 +59,27 @@ export function CheckoutForm({
     redirecting: string;
     redirectingText: string;
     failed: string;
+    making: string;
   };
 }) {
   const router = useRouter();
-  const [method, setMethod] = useState<PaymentMethod>(bkashDown ? "manual" : "bkash");
+  const buying = useBuying();
+  const problemText = useTranslations("Purchase.problems");
+  const bkashDown = bkash === "down";
+  const [method, setMethod] = useState<PaymentMethod>(bkash === "open" ? "bkash" : "manual");
   const [redirecting, setRedirecting] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   const payWithBkash = () => {
     if (redirecting || isPending) return;
     setRedirecting(true);
-    setError(false);
+    setError(null);
     startTransition(async () => {
       const orderId = await mockStartBkash();
       if (!orderId) {
         setRedirecting(false);
-        setError(true);
+        setError(labels.failed);
         return;
       }
       // আসলে এখানে bKash-এর নিজের page; mock-এ একটু পরে ফেরত
@@ -77,11 +88,29 @@ export function CheckoutForm({
     });
   };
 
+  // একই চাপ দুবার গেলেও একটাই অর্ডার (Idempotency-Key)। দাম এর মাঝে বদলালে অর্ডার হয় না, নতুন দাম দেখায়।
+  const makeOrder = (lines: NonNullable<typeof order>) => {
+    if (isPending) return;
+    setError(null);
+    startTransition(async () => {
+      const answer = await buying.makeOrder(lines);
+      if (answer.ok) router.push(manualHref.replace("{id}", answer.data.id));
+      else setError(problemText(answer.problem));
+      // হলে header-এর কার্টের সংখ্যা কমে, না হলে নতুন দাম আসে
+      router.refresh();
+    });
+  };
+
   const mainAction = (className?: string) =>
     method === "bkash" ? (
       <button type="button" onClick={payWithBkash} disabled={redirecting} className={cn(filledButtonLg, className)}>
         {redirecting && <Loader2Icon aria-hidden="true" className="size-5 motion-safe:animate-spin" />}
         {labels.payBkash}
+      </button>
+    ) : order ? (
+      <button type="button" onClick={() => makeOrder(order)} disabled={isPending} className={cn(filledButtonLg, className)}>
+        {isPending && <Loader2Icon aria-hidden="true" className="size-5 motion-safe:animate-spin" />}
+        {isPending ? labels.making : labels.goManual}
       </button>
     ) : (
       <Link href={manualHref} className={cn(filledButtonLg, className)}>
@@ -125,7 +154,7 @@ export function CheckoutForm({
             </p>
           )}
           <div className="flex flex-col gap-3">
-            {option(
+            {bkash !== "none" && option(
               "bkash",
               <>
                 {labels.bkash}
@@ -157,7 +186,7 @@ export function CheckoutForm({
         {orderCard}
         {error && (
           <p role="alert" className="mt-3 text-sm font-semibold text-destructive">
-            {labels.failed}
+            {error}
           </p>
         )}
         <div className="mt-4 hidden lg:block">{mainAction("w-full")}</div>

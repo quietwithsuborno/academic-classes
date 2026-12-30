@@ -18,6 +18,9 @@ export const LectureViewContext = createContext<{
   registerPlayer: (control: PlayerControl | null) => void;
   /** ভিডিওর এখনকার অবস্থান (পূর্ণ সেকেন্ড) */
   getTime: () => number;
+  /** ভিডিও কয়েক অংশে থাকলে কোনটা চলছে (০ থেকে) */
+  part: number;
+  setPart: (value: number) => void;
   /** সেই মুহূর্তে গিয়ে চালায়, ভিডিও চোখের সামনে আনে */
   playFrom: (seconds: number) => void;
 }>({
@@ -28,6 +31,8 @@ export const LectureViewContext = createContext<{
   registerPlayer: () => {},
   getTime: () => 0,
   playFrom: () => {},
+  part: 0,
+  setPart: () => {},
 });
 
 export const useLectureView = () => useContext(LectureViewContext);

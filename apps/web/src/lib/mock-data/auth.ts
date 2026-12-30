@@ -13,9 +13,9 @@
 // দুটোই শুধু শুরুর মান: development-এ বাঁ পাশের "Mock" panel থেকে বদলানো যায় (cookie, `mock-session.ts`, A-4)।
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { routes } from "@/config/site";
-import { getSession } from "@/lib/api/session";
+import { getSession, usesApi } from "@/lib/api/session";
 import type { AuthState, AuthUser, LoggedInStatus } from "@/lib/types";
 
 export const MOCK_AUTH_COOKIE = "mock_auth";
@@ -57,16 +57,15 @@ export function parseSlugList(value: string | undefined): string[] {
 }
 
 /**
- * Login করা mock account (না থাকলে null) — cart/enrolled-এর জন্য। API থাকলে login আছে কি না তা আসল session থেকে;
- * কোর্স আর cart তখনও এই cookie-গুলোতে (Enrollment-এর backend, ধাপ ৩)।
+ * Login করা mock account (না থাকলে null) — cart/enrolled-এর জন্য। API থাকলে cart, কোর্স আর অর্ডার সেখান থেকে আসে
+ * (`lib/auth.ts`, `lib/buying.ts`), তাই এখানে সব ফাঁকা: কোনো নমুনা আসল site-এ চলে আসে না।
  */
 export async function getMockAccount(): Promise<{ account: MockAccount; enrolled: string[]; cart: string[] } | null> {
   const session = await getSession();
-  if (session && !session.user) return null;
+  if (session) return session.user ? { account: "user", enrolled: [], cart: [] } : null;
   const store = await cookies();
-  const saved = store.get(MOCK_AUTH_COOKIE)?.value;
-  const account = isMockAccount(saved) ? saved : session ? "user" : null;
-  if (!account) return null;
+  const account = store.get(MOCK_AUTH_COOKIE)?.value;
+  if (!isMockAccount(account)) return null;
   return {
     account,
     enrolled: parseSlugList(store.get(MOCK_ENROLLED_COOKIE)?.value),
@@ -88,28 +87,29 @@ function nameFromProfileCookie(value: string | undefined): string | null {
   }
 }
 
-/** কে login করা: API থাকলে আসল session, না থাকলে mock account। "student" কি না তা এখনো mock। */
+/** কে login করা, আর তার নাম। Page-এর জন্য `lib/auth.ts`-এর `getAuth`: API থাকলে "student" কি না সেটা সে জানে। */
 export async function getMockAuth(): Promise<AuthState> {
   const data = await getMockAccount();
   if (!data) return { status: "visitor" };
   const user = (await getSession())?.user;
-  const base = user ? { id: user.id, name: user.name, avatarUrl: user.avatarUrl } : mockUsers[data.account];
+  if (user) return { status: "user", user: { id: user.id, name: user.name, avatarUrl: user.avatarUrl } };
+  const base = mockUsers[data.account];
   const name = nameFromProfileCookie((await cookies()).get("mock_profile")?.value) ?? base.name;
   return { status: data.enrolled.length > 0 ? "student" : "user", user: { ...base, name } };
+}
+
+/**
+ * Portal-এর যে page এখনো শুধু mock (পরীক্ষা, হোমওয়ার্ক, রেজাল্ট, রুটিন…; ধাপ ৪-৬): API থাকলে page-টাই নেই, আর menu-তেও
+ * নেই (`portalNav`)। আসল তথ্যে চলা page-এর পাহারা `lib/auth.ts`-এর `requireStudent`।
+ */
+export async function requireDemoStudent(): Promise<AuthUser> {
+  if (usesApi()) notFound();
+  const auth = await getMockAuth();
+  if (auth.status !== "student") redirect(routes.courses);
+  return auth.user;
 }
 
 /** Header-এর cart-এর সংখ্যা (visitor-এ ০); backend এলে `/cart` */
 export async function getMockCartCount(): Promise<number> {
   return (await getMockAccount())?.cart.length ?? 0;
-}
-
-/**
- * Student portal-এর পাহারা (D-B17 #2, D-135): student না হলে (visitor বা কোর্স নেই এমন user) কোর্সের তালিকায়
- * (P-02) পাঠায়। শুধু button লুকানো যথেষ্ট না, তাই server-এ — portal-এর layout আর প্রতিটা page নিজে ডাকে
- * (layout নতুন page-এ গেলে আবার চলে না, Next.js-এর authentication guide)। Backend এলে session যাচাই।
- */
-export async function requireStudent(): Promise<AuthUser> {
-  const auth = await getMockAuth();
-  if (auth.status !== "student") redirect(routes.courses);
-  return auth.user;
 }

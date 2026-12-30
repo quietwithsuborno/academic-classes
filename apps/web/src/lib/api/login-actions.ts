@@ -1,22 +1,20 @@
 "use server";
 
 import { getLocale } from "next-intl/server";
+import { getAuth } from "@/lib/auth";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { buildDeviceLimitPrompt } from "@/lib/mock-data/devices";
-import { getMockSettings, setMockAccountCookies } from "@/lib/mock-data/mock-session";
 import type { DeviceLimitPrompt, LoginResult } from "@/lib/types";
 import { getSession, serverApi, usesApi } from "./session";
 
 /**
- * Google থেকে সফল হয়ে ফেরার পর। কে login করা তা API-র session থেকে; কোর্স, cart আর প্রোফাইলের তথ্য এখনো mock,
- * তাই নতুন login-এ সেগুলো শুরু থেকে বসে। আসলে login না থাকলে null।
+ * Google থেকে সফল হয়ে ফেরার পর: কে login করা আর তার কোর্স আছে কি না, সব API থেকে। তথ্যের popup (A-04) আসে না,
+ * কারণ সেগুলো রাখার API এখনো নেই। আসলে login না থাকলে null।
  */
 export async function completeApiLogin(): Promise<Exclude<LoginResult, { status: "device-limit" }> | null> {
-  const user = (await getSession())?.user;
-  if (!user) return null;
-  // Staff-কে শিক্ষার্থীর তথ্যের popup (A-04) দেখানো হয় না
-  if (user.staff) return { ...(await setMockAccountCookies("user", { profilePopup: false })), isStaff: true };
-  return setMockAccountCookies((await getMockSettings()).loginAs, { profilePopup: true });
+  const [session, { status }] = await Promise.all([getSession(), getAuth()]);
+  if (!session?.user || status === "visitor") return null;
+  return { status, profilePending: false, isStaff: Boolean(session.user.staff) };
 }
 
 /** A-05-এর তালিকা, মাঝপথে আটকে থাকা login-এর জন্য; সেই login-এর সময় পেরোলে null */

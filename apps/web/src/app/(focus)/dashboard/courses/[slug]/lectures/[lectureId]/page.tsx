@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { LoadFailed } from "@/components/common/load-failed";
 import { FocusHeader } from "@/components/common/focus-header";
 import { lectureNotice, lectureTitle } from "@/components/course-learn/lecture-text";
 import { loadCourse } from "@/components/course-learn/load-course";
@@ -12,9 +13,12 @@ import { LectureFiles, type LectureFileItem } from "@/components/lecture/lecture
 import { LectureNotes } from "@/components/lecture/lecture-notes";
 import { LectureLayout } from "@/components/lecture/lecture-layout";
 import type { PlayerNav } from "@/components/lecture/lecture-player";
+import { LectureParts } from "@/components/lecture/lecture-parts";
 import { LectureSession } from "@/components/lecture/lecture-session";
 import { PortalBell } from "@/components/notifications/portal-bell";
 import { archiveSettings, lectureSettings, routes, siteConfig } from "@/config/site";
+import { loadLectureVideo } from "@/lib/api/me";
+import { usesApi } from "@/lib/api/session";
 import { allLectures, archiveLearning, lecturesOf, lectureStatus, progressOf } from "@/lib/course-learning";
 import { formatNumber, formatYear } from "@/lib/format";
 import { localize } from "@/lib/localized";
@@ -45,9 +49,16 @@ export default function LecturePage({ params, searchParams }: Props) {
   );
 }
 
+const LectureFailed = () => (
+  <main className="grid min-h-dvh place-items-center bg-background px-4">
+    <LoadFailed />
+  </main>
+);
+
 async function LectureContent({ params, searchParams }: Props) {
   const { lectureId } = await params;
   const loaded = await loadCourse(params);
+  if (!loaded) return <LectureFailed />;
   const find = (source: CourseLearning) =>
     source.subjects
       .flatMap((subject) => lecturesOf(subject).map((position) => ({ ...position, subject })))
@@ -70,11 +81,17 @@ async function LectureContent({ params, searchParams }: Props) {
   const n = (value: number) => formatNumber(value, locale);
   const backLabel = t(archive ? "archive.back" : "back");
   const teacher = localize(lecture.mentorName ?? learning.mentorNames[0] ?? { bn: "" }, locale);
-  const watch = await getMockLectureWatch(course.slug, subject, lecture, teacher, now);
+  // PDF, মন্তব্য আর হোমওয়ার্ক API-তে এখনো নেই; আসল ভিডিওর সাথে নমুনা দেখানো যায় না
+  const watch = usesApi() ? null : await getMockLectureWatch(course.slug, subject, lecture, teacher, now);
+  const video = watch ? null : await loadLectureVideo(lecture.id);
+  // তালিকা আসার পরে কোর্স বা তারিখ বদলেছে
+  if (video?.state === "missing") redirect(back);
+  if (video?.state === "failed") return <LectureFailed />;
   const { t: startParam } = await searchParams;
   // Save হওয়া অবস্থান link-এর `t`-এর চেয়ে নতুন (একই link আবার খুললে বা reload-এ), তাই আগে সেটা
   const startAt = lecture.resumeAtSeconds || Math.max(0, Math.floor(Number(startParam) || 0));
-  const videoId = getYouTubeId(watch.videoUrl);
+  const sampleId = watch && getYouTubeId(watch.videoUrl);
+  const videoIds = video ? video.data.videoIds : sampleId ? [sampleId] : [];
   const progress = progressOf(allLectures(learning));
   const title = lectureTitle(tc, data, found);
   // আগের/পরের ভিডিও = একই অধ্যায়ের আগের/পরের লেকচার (spec); বন্ধ বা প্রকাশ না হলে button নিষ্ক্রিয়
@@ -111,7 +128,7 @@ async function LectureContent({ params, searchParams }: Props) {
   const fileMeta = (pageCount: number) => (lectureSettings.showFileMeta ? t("files.pdf", { count: n(pageCount) }) : null);
   const items: LectureFileItem[] = [];
   for (const key of ["slides", "classNote", "handNote"] as const) {
-    const file = watch.files[key];
+    const file = watch?.files[key];
     if (!file) continue;
     items.push({
       key,
@@ -144,7 +161,7 @@ async function LectureContent({ params, searchParams }: Props) {
       preview: null,
     });
   }
-  if (watch.homework) {
+  if (watch?.homework) {
     items.push({
       key: "homework",
       icon: "homework",
@@ -172,7 +189,7 @@ async function LectureContent({ params, searchParams }: Props) {
           </>
         }
       >
-        {lectureSettings.showCourseProgress && !archive && (
+        {lectureSettings.showCourseProgress && learning.tracksProgress && !archive && (
           <span className="hidden shrink-0 items-center gap-2.5 lg:flex">
             <span
               role="progressbar"
@@ -199,11 +216,11 @@ async function LectureContent({ params, searchParams }: Props) {
           group: t("tabs.label"),
           chapters: t("tabs.chapters"),
           notes: t("notes.title"),
-          comments: t("tabs.comments", { count: n(watch.commentCount) }),
+          comments: t("tabs.comments", { count: n(watch?.commentCount ?? 0) }),
           files: t(archive ? "archive.files" : "tabs.files", { count: n(items.length) }),
         }}
         video={
-          videoId ? (
+          videoIds.length > 0 ? (
             <LectureSession
               key={lecture.id}
               courseSlug={course.slug}
@@ -211,9 +228,10 @@ async function LectureContent({ params, searchParams }: Props) {
               endNotice={endNotice}
               nextNotice={nextNotice}
               saveEvery={lectureSettings.saveEverySeconds}
-              videoId={videoId}
+              videoIds={videoIds}
+              savesProgress={learning.tracksProgress}
               startAt={startAt}
-              durationSeconds={watch.durationSeconds}
+              durationSeconds={watch?.durationSeconds ?? (lecture.durationMinutes ?? 0) * 60}
               locale={locale}
               prev={neighbour(-1)}
               next={neighbour(1)}
@@ -264,11 +282,18 @@ async function LectureContent({ params, searchParams }: Props) {
               </p>
             )}
             <h1 className="text-[19px] leading-snug font-semibold lg:text-[22px]">{title}</h1>
+            {videoIds.length > 1 && (
+              <LectureParts
+                label={t("parts.label")}
+                names={videoIds.map((_, index) => t("parts.one", { number: n(index + 1) }))}
+              />
+            )}
           </>
         }
         chapters={<LectureChapters data={data} subject={subject} currentId={lecture.id} t={t} tc={tc} title={t(archive ? "archive.chapters" : "chapters.title")} />}
         notes={
-          lectureSettings.showNotes ? (
+          // নোট শুধু এই browser-এ থাকে; আসল শিক্ষার্থী ভাবত জমা আছে
+          lectureSettings.showNotes && watch ? (
             <LectureNotes
               key={lecture.id}
               lectureId={lecture.id}
@@ -292,7 +317,7 @@ async function LectureContent({ params, searchParams }: Props) {
           ) : null
         }
         comments={
-          (archive ? archiveSettings : lectureSettings).showComments ? (
+          (archive ? archiveSettings : lectureSettings).showComments && watch ? (
             <LectureComments watch={watch} locale={locale} t={t} />
           ) : null
         }

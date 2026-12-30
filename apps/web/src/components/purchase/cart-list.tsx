@@ -3,20 +3,20 @@
 import { useState, useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ShoppingCartIcon, Trash2Icon, Undo2Icon } from "lucide-react";
-import { mockAddToCart } from "@/lib/mock-data/auth-actions";
-import { mockRemoveFromCart } from "@/lib/mock-data/orders-actions";
 import { cn } from "@/lib/utils";
 import { CourseThumb, MobileBar, focusRing, purchaseCard, textLink } from "./purchase-parts";
 import { filledButtonLg } from "@/components/common/buttons";
+import { type CourseRef, useBuying } from "./use-buying";
 
-export type CartLineView = {
-  slug: string;
+export type CartLineView = CourseRef & {
   title: string;
   href: string;
   meta: string;
-  imageUrl: string;
-  priceText: string;
+  /** সাইট থেকে সরানো কোর্সের ছবি নেই */
+  imageUrl: string | null;
+  priceText: string | null;
   /** "দাম বদলেছে, আগে ছিল ৳১,৫০০" (PU-B04) */
   changedText: string | null;
   available: boolean;
@@ -31,6 +31,7 @@ export function CartList({
   summary,
   checkoutHref,
   canCheckout,
+  closedText,
   howToBuy,
   labels,
 }: {
@@ -38,6 +39,8 @@ export function CartList({
   summary: { countText: string; totalText: string };
   checkoutHref: string;
   canCheckout: boolean;
+  /** এখন কেনা বন্ধ থাকলে */
+  closedText: string | null;
   /** "কীভাবে কিনবে? ভিডিও দেখো" (server-এ বানানো VideoButton) */
   howToBuy: ReactNode;
   labels: {
@@ -60,12 +63,21 @@ export function CartList({
   const [removed, setRemoved] = useState<CartLineView | null>(null);
   // Server থেকে নতুন তালিকা আসার আগেই লুকানো (চাপার সাথে সাথে সরে)
   const [hidden, setHidden] = useState<string[]>([]);
+  const buying = useBuying();
+  const problemText = useTranslations("Purchase.problems");
+  const [failed, setFailed] = useState(false);
+  const show = (line: CartLineView) => setHidden((list) => list.filter((slug) => slug !== line.slug));
 
   const remove = (line: CartLineView) => {
     setHidden((list) => [...list, line.slug]);
     setRemoved(line);
     startTransition(async () => {
-      await mockRemoveFromCart(line.slug);
+      const { ok } = await buying.removeFromCart(line);
+      setFailed(!ok);
+      if (!ok) {
+        show(line);
+        setRemoved(null);
+      }
       router.refresh();
     });
   };
@@ -75,8 +87,10 @@ export function CartList({
     const line = removed;
     setRemoved(null);
     startTransition(async () => {
-      await mockAddToCart(line.slug);
-      setHidden((list) => list.filter((slug) => slug !== line.slug));
+      const { ok } = await buying.addToCart(line);
+      setFailed(!ok);
+      if (ok) show(line);
+      else setRemoved(line);
       router.refresh();
     });
   };
@@ -84,6 +98,11 @@ export function CartList({
   const visible = lines.filter((line) => !hidden.includes(line.slug));
   const hasUnavailable = visible.some((line) => !line.available);
 
+  const failedNote = failed && (
+    <p role="alert" className="mb-3 text-sm font-semibold text-destructive">
+      {problemText("failed")}
+    </p>
+  );
   const undoBar = removed && (
     <p
       role="status"
@@ -105,6 +124,7 @@ export function CartList({
   if (visible.length === 0) {
     return (
       <>
+        {failedNote}
         {undoBar}
         <div className={cn(purchaseCard, "flex flex-col items-center gap-2 px-6 py-14 text-center")}>
           <ShoppingCartIcon aria-hidden="true" className="size-9 text-muted-foreground" />
@@ -121,15 +141,18 @@ export function CartList({
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start lg:gap-8">
       <div>
+        {failedNote}
         {undoBar}
         <ul aria-busy={isPending} className={cn(purchaseCard, "divide-y px-4 md:px-5")}>
           {visible.map((line, index) => (
             <li key={line.slug} className="flex gap-3 py-4 md:gap-4">
-              <CourseThumb
-                src={line.imageUrl}
-                eager={index === 0}
-                className={cn("h-16 w-24 md:h-24 md:w-40", !line.available && "opacity-50")}
-              />
+              {line.imageUrl && (
+                <CourseThumb
+                  src={line.imageUrl}
+                  eager={index === 0}
+                  className={cn("h-16 w-24 md:h-24 md:w-40", !line.available && "opacity-50")}
+                />
+              )}
               {/* Phone: নাম, দাম, "সরাও" নিচে নিচে (wireframe 02); md থেকে দাম ডানে (wireframe 01) */}
               <div className="grid min-w-0 flex-1 content-start gap-x-4 gap-y-1 md:grid-cols-[1fr_auto]">
                 <div className="min-w-0">
@@ -175,11 +198,15 @@ export function CartList({
           <span>{labels.total}</span>
           <span>{summary.totalText}</span>
         </p>
+        {closedText && <p className="mt-4 text-sm font-semibold">{closedText}</p>}
         <CheckoutLink href={checkoutHref} enabled={canCheckout && !isPending} label={labels.checkout} className="mt-4 w-full" />
         <div className="mt-3">{howToBuy}</div>
       </aside>
 
-      <div className="lg:hidden">{howToBuy}</div>
+      <div className="flex flex-col gap-3 lg:hidden">
+        {closedText && <p className="rounded-[10px] bg-muted px-4 py-3 text-sm font-semibold">{closedText}</p>}
+        {howToBuy}
+      </div>
       <MobileBar>
         <p className="min-w-0 flex-1 leading-tight">
           <span className="block text-xs text-muted-foreground">

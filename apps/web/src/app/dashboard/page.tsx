@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
+import { CoursesDashboard } from "@/components/dashboard/courses-dashboard";
 import { ContinueWatching, type ContinueCard } from "@/components/dashboard/continue-watching";
 import { LiveSessions, type LiveSessionCard } from "@/components/dashboard/live-sessions";
 import { NoticeBox } from "@/components/dashboard/notice-box";
@@ -12,7 +13,8 @@ import { dashboardSettings, routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent, formatPlaybackTime } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { usesApi } from "@/lib/api/session";
+import { requireStudent } from "@/lib/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import {
   getMockActivities,
@@ -58,6 +60,7 @@ export default async function DashboardPage() {
   await connection();
   const rawLocale = await getLocale();
   const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  if (usesApi()) return <CoursesDashboard name={user.name} locale={locale} />;
   const t = await getTranslations("Dashboard");
   const n = (value: number) => formatNumber(value, locale);
 

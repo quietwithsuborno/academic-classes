@@ -3,9 +3,9 @@
 import { useState, useTransition } from "react";
 import { CheckIcon, LoaderCircleIcon } from "lucide-react";
 import { LoadMoreButton } from "@/components/portal/load-more-button";
-import { mockMarkAllNotificationsRead } from "@/lib/mock-data/notifications-actions";
 import { NotificationItem, type NotificationItemLabels } from "./notification-item";
 import type { NotificationGroup, NotificationRow } from "./notification-rows";
+import { useMarkRead } from "./use-mark-read";
 
 export type NotificationListLabels = NotificationItemLabels & {
   title: string;
@@ -33,6 +33,7 @@ export function NotificationList({
 }) {
   const [shownRead, setShownRead] = useState(pageSize);
   const [isPending, startTransition] = useTransition();
+  const markRead = useMarkRead();
 
   const unread = rows.filter((row) => row.unread);
   const read = rows.filter((row) => !row.unread);
@@ -49,7 +50,7 @@ export function NotificationList({
           <button
             type="button"
             disabled={isPending}
-            onClick={() => startTransition(() => mockMarkAllNotificationsRead())}
+            onClick={() => startTransition(() => markRead())}
             className="flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
           >
             {isPending ? (

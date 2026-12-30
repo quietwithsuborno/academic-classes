@@ -52,6 +52,8 @@ export class CoursePublisher {
       if (isDeepStrictEqual(current, next)) return saved;
 
       if (access === "teach" && needsAdmin(current, next)) throw new ApiError("NEEDS_ADMIN");
+      // Someone may have this course, and nobody can go on in that layout before there are exams.
+      if (next.layout === 2 && live.layout !== 2) throw new ApiError("COURSE_STATE");
       if (!keepsEverything(syllabus, next)) throw ApiError.invalid("value.subjects");
       expectKnownSubjects(live, next, offeredSubjects(classes, outline.qbClassId));
       // Written back to what the site shows already: then nothing waits.

@@ -6,7 +6,7 @@ type Entry = {
   /** Empty when a server command did it. */
   actorId: string | null;
   action: AuditAction;
-  target: { type: "user" | "invitation" | "course" | "grade" | "mentor" | "site"; id: string };
+  target: { type: "user" | "invitation" | "course" | "grade" | "mentor" | "site" | "paymentNumber" | "order" | "event"; id: string };
   reason?: string;
   /** The values before and after. */
   details: Record<string, unknown>;

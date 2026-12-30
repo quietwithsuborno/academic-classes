@@ -10,7 +10,7 @@ import { examTakeSettings, openQuestionConfig, routes, siteConfig } from "@/conf
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatNumber, getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockExamToTake, getMockLiveExam, nowIso } from "@/lib/mock-data/exam-attempt";
 import { getMockExamCqQuestions, getMockExamQuestions } from "@/lib/mock-data/exam-questions";
 import { formatClock } from "@/lib/schedule-format";
@@ -29,7 +29,7 @@ export const instant = false;
 // শুরু না করলে "শুরুর আগে", শুরু করলে পরীক্ষা: MCQ (XM-2), timer/internet/বের হওয়া (XM-3), জমা (XM-4), CQ ও খাতা (XM-5);
 // জমা দিলে জমার পরের page।
 export default async function TakeExamPage({ params }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   await connection();
   const { examId } = await params;
   const live = await getMockLiveExam(examId);

@@ -3,5 +3,6 @@ export { CatalogModule } from "./catalog.module.js";
 export { courseAccess, discardedCourseIds, lockCourse } from "./course-access.js";
 export { copyCourse, findCourseImage } from "./course-copy.js";
 export { applyCourseDrafts, resetCourseDrafts } from "./course-drafts.js";
-export { findPublicCourse, isOnSite, publicCourseIds } from "./public-courses.js";
+export { courseCards, findCourseByAddress, findPublicCourse, isOnSite, publicCourseIds } from "./public-courses.js";
+export { type CourseOffer, courseOffers } from "./course-offers.js";
 export { changeGrade, findCourseClass, findGradeClass } from "./course-class.js";

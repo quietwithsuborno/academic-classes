@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { quickActions } from "@/config/site";
-import { getMockAuth } from "@/lib/mock-data/auth";
+import { usesApi } from "@/lib/api/session";
+import { getAuth } from "@/lib/auth";
 import { getDisplay, getWhatsappHref } from "@/lib/public-site";
 import { FloatingDock, type FloatingDockAction } from "./floating-dock";
 
@@ -24,9 +25,9 @@ export function FloatingActions(props: Props) {
 
 async function FloatingActionsContent({ triggerId = null }: Props) {
   const t = await getTranslations("QuickActions");
-  const [auth, whatsappHref, { everyPage }] = await Promise.all([getMockAuth(), getWhatsappHref(), getDisplay()]);
+  const [auth, whatsappHref, { everyPage }] = await Promise.all([getAuth(), getWhatsappHref(), getDisplay()]);
 
-  const quick = everyPage.showBottomBar ? quickActions[auth.status] : [];
+  const quick = everyPage.showBottomBar ? quickActions[auth.status].filter(({ key }) => key !== "examLeaderboard" || !usesApi()) : [];
   const actions: FloatingDockAction[] = quick.map((action) => ({
     key: action.key,
     href: action.href,

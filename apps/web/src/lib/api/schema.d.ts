@@ -724,6 +724,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/courses/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicSyllabusController_ownCourse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/subject-usage": {
         parameters: {
             query?: never;
@@ -1492,6 +1508,262 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCoursesController_read"];
+        put?: never;
+        post: operations["MyOrdersController_takeFreeCourse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/cart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyOrdersController_readCart"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/cart/{courseId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["MyOrdersController_addToCart"];
+        post?: never;
+        delete: operations["MyOrdersController_removeFromCart"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyOrdersController_list"];
+        put?: never;
+        post: operations["MyOrdersController_order"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyOrdersController_find"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orders/{id}/instructions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["MyOrdersController_instructions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orders/{id}/proof": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["MyOrdersController_submitProof"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentChecksController_waiting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/transaction-ids": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentChecksController_transactionId"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-attempts/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentChecksController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-attempts/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentChecksController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentChecksController_payments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-numbers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentNumbersController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/payment-numbers/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["PaymentNumbersController_change"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["NotificationsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/notifications/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["NotificationsController_markRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1499,7 +1771,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "LECTURE_LOCKED" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
+                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "LECTURE_LOCKED" | "LECTURE_NOT_OPEN" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "BUYING_CLOSED" | "COURSE_NOT_FOR_SALE" | "ALREADY_HAVE_COURSE" | "PRICE_CHANGED" | "TOO_MANY_OPEN_ORDERS" | "ORDER_CLOSED" | "PROOF_PENDING" | "OWN_ORDER" | "TRANSACTION_ID_TAKEN" | "KEY_REUSED" | "STATE_CHANGED" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
                 requestId: string;
                 fields?: {
                     path: string;
@@ -3982,6 +4254,80 @@ export interface operations {
                 content: {
                     "application/json": {
                         videoIds: string[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PublicSyllabusController_ownCourse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        slug: string;
+                        title: {
+                            bn: string;
+                            en?: string;
+                        };
+                        syllabus: {
+                            layout: 1 | 2 | 3 | 4;
+                            subjects: {
+                                /** Format: uuid */
+                                id: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                chapters: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    title: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                    lectures: {
+                                        /** Format: uuid */
+                                        id: string;
+                                        title: {
+                                            bn: string;
+                                            en?: string;
+                                        };
+                                        isFree: boolean;
+                                        /** Format: date-time */
+                                        opensAt: string | null;
+                                        parts: number;
+                                        durationSeconds: number | null;
+                                        topics: {
+                                            bn: string;
+                                            en?: string;
+                                        }[];
+                                    }[];
+                                }[];
+                            }[];
+                        };
                     };
                 };
             };
@@ -9555,6 +9901,1028 @@ export interface operations {
                         }[];
                     };
                 };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyCoursesController_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            id: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            grade: {
+                                slug: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            };
+                            image: {
+                                /** Format: uri */
+                                url: string;
+                                width: number;
+                                height: number;
+                            };
+                            onSite: boolean;
+                            /** Format: date-time */
+                            since: string;
+                            /** Format: date */
+                            lastDay: string | null;
+                            isOpen: boolean;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_takeFreeCourse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    courseId: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_readCart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            courseId: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            priceTaka: number | null;
+                            canBuy: boolean;
+                        }[];
+                        buyingOpen: boolean;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_addToCart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            courseId: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            priceTaka: number | null;
+                            canBuy: boolean;
+                        }[];
+                        buyingOpen: boolean;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_removeFromCart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                courseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            courseId: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            priceTaka: number | null;
+                            canBuy: boolean;
+                        }[];
+                        buyingOpen: boolean;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_list: {
+        parameters: {
+            query?: {
+                after?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        orders: {
+                            /** Format: uuid */
+                            id: string;
+                            number: string;
+                            /** @enum {string} */
+                            status: "needsProof" | "reviewing" | "rejected" | "expired" | "activating" | "paid" | "cancelled";
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            priceEndsAt: string;
+                            /** Format: date-time */
+                            proofEndsAt: string;
+                            totalTaka: number;
+                            items: {
+                                /** Format: uuid */
+                                courseId: string;
+                                slug: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                priceTaka: number;
+                            }[];
+                            shownNumbers: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                provider: "bkash" | "nagad" | "rocket";
+                                number: string;
+                                /** @enum {string} */
+                                kind: "sendMoney" | "payment";
+                            }[];
+                            proof: {
+                                /** Format: date-time */
+                                sentAt: string;
+                                transactionId: string | null;
+                                sender: string | null;
+                                rejection: {
+                                    /** @enum {string} */
+                                    code: "notFound" | "underpaid" | "alreadyOwned" | "other";
+                                    reason: string | null;
+                                    receivedTaka: number | null;
+                                } | null;
+                            } | null;
+                        }[];
+                        more: boolean;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_order: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    courses: {
+                        /** Format: uuid */
+                        courseId: string;
+                        priceTaka: number;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        status: "needsProof" | "reviewing" | "rejected" | "expired" | "activating" | "paid" | "cancelled";
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        priceEndsAt: string;
+                        /** Format: date-time */
+                        proofEndsAt: string;
+                        totalTaka: number;
+                        items: {
+                            /** Format: uuid */
+                            courseId: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            priceTaka: number;
+                        }[];
+                        shownNumbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                        }[];
+                        proof: {
+                            /** Format: date-time */
+                            sentAt: string;
+                            transactionId: string | null;
+                            sender: string | null;
+                            rejection: {
+                                /** @enum {string} */
+                                code: "notFound" | "underpaid" | "alreadyOwned" | "other";
+                                reason: string | null;
+                                receivedTaka: number | null;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_find: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        status: "needsProof" | "reviewing" | "rejected" | "expired" | "activating" | "paid" | "cancelled";
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        priceEndsAt: string;
+                        /** Format: date-time */
+                        proofEndsAt: string;
+                        totalTaka: number;
+                        items: {
+                            /** Format: uuid */
+                            courseId: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            priceTaka: number;
+                        }[];
+                        shownNumbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                        }[];
+                        proof: {
+                            /** Format: date-time */
+                            sentAt: string;
+                            transactionId: string | null;
+                            sender: string | null;
+                            rejection: {
+                                /** @enum {string} */
+                                code: "notFound" | "underpaid" | "alreadyOwned" | "other";
+                                reason: string | null;
+                                receivedTaka: number | null;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_instructions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        totalTaka: number;
+                        numbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyOrdersController_submitProof: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    transactionId?: string;
+                    senderPhone?: string;
+                    lastDigits?: string;
+                    /** Format: uuid */
+                    numberId?: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        number: string;
+                        /** @enum {string} */
+                        status: "needsProof" | "reviewing" | "rejected" | "expired" | "activating" | "paid" | "cancelled";
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        priceEndsAt: string;
+                        /** Format: date-time */
+                        proofEndsAt: string;
+                        totalTaka: number;
+                        items: {
+                            /** Format: uuid */
+                            courseId: string;
+                            slug: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            priceTaka: number;
+                        }[];
+                        shownNumbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                        }[];
+                        proof: {
+                            /** Format: date-time */
+                            sentAt: string;
+                            transactionId: string | null;
+                            sender: string | null;
+                            rejection: {
+                                /** @enum {string} */
+                                code: "notFound" | "underpaid" | "alreadyOwned" | "other";
+                                reason: string | null;
+                                receivedTaka: number | null;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentChecksController_waiting: {
+        parameters: {
+            query?: {
+                after?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        attempts: {
+                            /** Format: uuid */
+                            id: string;
+                            orderNumber: string;
+                            student: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                email: string;
+                            };
+                            courses: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                priceTaka: number;
+                            }[];
+                            totalTaka: number;
+                            /** Format: date-time */
+                            sentAt: string;
+                            transactionId: string | null;
+                            sender: string | null;
+                            /** Format: uuid */
+                            numberId: string | null;
+                            isOwn: boolean;
+                            ownsAll: boolean;
+                        }[];
+                        more: boolean;
+                        waiting: number;
+                        numbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                            active: boolean;
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentChecksController_transactionId: {
+        parameters: {
+            query: {
+                provider: "bkash" | "nagad" | "rocket";
+                id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        usedBy: string | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentChecksController_confirm: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    numberId: string;
+                    amountTaka: number;
+                    transactionId: string;
+                    /** Format: date-time */
+                    receivedAt: string;
+                    /** @enum {string} */
+                    outcome: "settled" | "underpaid" | "alreadyOwned";
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentChecksController_reject: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentChecksController_payments: {
+        parameters: {
+            query?: {
+                search?: string;
+                courseId?: string;
+                period?: "today" | "thisMonth" | "lastMonth" | "all";
+                after?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        payments: {
+                            /** Format: uuid */
+                            id: string;
+                            orderNumber: string;
+                            student: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                email: string;
+                            };
+                            courses: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                isOpen: boolean;
+                            }[];
+                            /** @enum {string} */
+                            outcome: "settled" | "underpaid" | "alreadyOwned";
+                            amountTaka: number;
+                            totalTaka: number;
+                            number: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                provider: "bkash" | "nagad" | "rocket";
+                                number: string;
+                                /** @enum {string} */
+                                kind: "sendMoney" | "payment";
+                            };
+                            transactionId: string;
+                            /** Format: date-time */
+                            receivedAt: string;
+                            /** Format: date-time */
+                            checkedAt: string;
+                            checkedBy: string;
+                        }[];
+                        more: boolean;
+                        waiting: number;
+                        courses: {
+                            /** Format: uuid */
+                            id: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentNumbersController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        numbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentNumbersController_change: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                provider: "bkash" | "nagad" | "rocket";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    from: string | null;
+                    to: {
+                        number: string;
+                        /** @enum {string} */
+                        kind: "sendMoney" | "payment";
+                    } | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        numbers: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            provider: "bkash" | "nagad" | "rocket";
+                            number: string;
+                            /** @enum {string} */
+                            kind: "sendMoney" | "payment";
+                        }[];
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        notifications: ({
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            isRead: boolean;
+                            /** @enum {string} */
+                            kind: "courseOpened";
+                            /** Format: uuid */
+                            courseId: string;
+                        } | {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            isRead: boolean;
+                            /** @enum {string} */
+                            kind: "proofRejected";
+                            /** Format: uuid */
+                            orderId: string;
+                        })[];
+                        unread: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    NotificationsController_markRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    id?: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Every error */
             default: {

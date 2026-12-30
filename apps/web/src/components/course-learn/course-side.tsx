@@ -6,6 +6,7 @@ import { routes } from "@/config/site";
 import { isUploaded, lecturesOf } from "@/lib/course-learning";
 import { formatNumber } from "@/lib/format";
 import { countMockHeldLiveExams } from "@/lib/mock-data/live-exams";
+import { usesApi } from "@/lib/api/session";
 import type { LearningSubject } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import type { LoadedCourse } from "./load-course";
@@ -43,6 +44,8 @@ export async function CourseSide({
     chapter.lectures.some((lecture) => isUploaded(learning, lecture, now))
   ).length;
   const minutes = uploaded.reduce((sum, { lecture }) => sum + (lecture.durationMinutes ?? 0), 0);
+  // পরীক্ষা, রুটিন আর হোমওয়ার্ক API-তে এখনো নেই
+  const showsExams = !usesApi();
   const practiceCount = uploaded.filter(({ lecture }) => lecture.practice).length;
   const liveExamCount = countMockHeldLiveExams(course.slug, subject.id);
 
@@ -52,8 +55,12 @@ export async function CourseSide({
       t(learning.layout === 4 ? "classes" : "lectures"),
       t("lectureValue", { count: n(uploaded.length), hours: n(Math.round(minutes / 60)) }),
     ],
-    [t("practice"), t("count", { count: n(practiceCount) })],
-    [t("liveExams"), t("count", { count: n(liveExamCount) })],
+    ...(showsExams
+      ? ([
+          [t("practice"), t("count", { count: n(practiceCount) })],
+          [t("liveExams"), t("count", { count: n(liveExamCount) })],
+        ] satisfies [string, string][])
+      : []),
   ];
 
   return (
@@ -71,7 +78,7 @@ export async function CourseSide({
           ))}
         </dl>
       </section>
-      <nav aria-labelledby="course-links-title" className={cn("hidden xl:block", box)}>
+      {showsExams && <nav aria-labelledby="course-links-title" className={cn("hidden xl:block", box)}>
         <h2 id="course-links-title" className={heading}>
           {t("links")}
         </h2>
@@ -89,7 +96,7 @@ export async function CourseSide({
             </li>
           ))}
         </ul>
-      </nav>
+      </nav>}
       {bottom}
     </aside>
   );
@@ -97,6 +104,7 @@ export async function CourseSide({
 
 /** Mobile থেকে ছোট desktop: "এই বিষয়ের" link এক সারি chip */
 export async function CourseLinkChips({ slug, subjectId }: { slug: string; subjectId: string }) {
+  if (usesApi()) return null;
   const t = await getTranslations("CourseLearn.info");
   return (
     <nav aria-label={t("links")} className="xl:hidden">

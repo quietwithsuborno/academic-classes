@@ -1,4 +1,4 @@
-import { BookOpenIcon, GraduationCapIcon, LibraryIcon, PanelsTopLeftIcon, UsersIcon } from "lucide-react";
+import { BookOpenIcon, GraduationCapIcon, LibraryIcon, PanelsTopLeftIcon, UsersIcon, WalletIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QbToastRegion } from "@/components/question-bank/qb-toast";
 import type { StaffNavLink } from "@/components/staff/staff-nav";
@@ -18,6 +18,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
   const t = await getTranslations("Admin");
   const nav: StaffNavLink[] = [
+    ...(user.checksPayments
+      ? [{ key: "payments", href: routes.staffPayments, label: t("nav.payments"), icon: <WalletIcon aria-hidden="true" />, countText: null }]
+      : []),
     ...(user.worksOnCourses
       ? [{ key: "courses", href: routes.staffCourses, label: t("nav.courses"), icon: <BookOpenIcon aria-hidden="true" />, countText: null }]
       : []),

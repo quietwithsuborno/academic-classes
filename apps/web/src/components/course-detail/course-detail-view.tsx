@@ -26,10 +26,11 @@ import { localize } from "@/lib/localized";
 import { daysAgo, daysFromToday, dayKey, formatClock, formatDateTime, formatWeekdayDate, isPast } from "@/lib/schedule-format";
 import { formatTimeAgo } from "@/lib/time-ago";
 import { getYouTubeId } from "@/lib/youtube";
-import { getMockAuth } from "@/lib/mock-data/auth";
-import { getMockCourseAccess } from "@/lib/mock-data/course-access";
+import { getAuth } from "@/lib/auth";
+import { usesApi } from "@/lib/api/session";
+import { getCourseAccess } from "@/lib/buying";
 import { getMockMyReview } from "@/lib/mock-data/reviews";
-import { canBuy, type CoursePageData, getDisplay, getGrades, getMentors, getRelatedCourses, getWhatsappHref, showsReviews } from "@/lib/public-site";
+import { type CoursePageData, getDisplay, getGrades, getMentors, getRelatedCourses, getWhatsappHref, showsReviews } from "@/lib/public-site";
 import { getInitial } from "@/lib/person-name";
 import { hideContacts } from "@/lib/review-text";
 import { cn } from "@/lib/utils";
@@ -81,11 +82,11 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   const howToBuyVideo = howToBuyVideoId ? { videoId: howToBuyVideoId, title: t("video.howToBuyTitle") } : null;
 
   // ---------- অবস্থা (spec 3.4): enrolled > পেমেন্ট যাচাই বাকি > ফ্রি > পেইড (cart-এ থাকুক বা না থাকুক) ----------
-  const auth = await getMockAuth();
+  const auth = await getAuth();
   // Login করা (user বা student, D-115) হলেই কিনতে/cart-এ নিতে পারে
   const isLoggedIn = auth.status !== "visitor";
-  const access = await getMockCourseAccess(course.slug);
-  const purchaseState = access.enrolled ? "enrolled" : access.paymentPending ? "pending" : !canBuy(course.slug) ? "soon" : isFree ? "free" : "paid";
+  const access = await getCourseAccess(course);
+  const purchaseState = access.enrolled ? "enrolled" : access.paymentPending ? "pending" : usesApi() && detail.layout === 2 ? "soon" : isFree ? "free" : "paid";
   // শুরু করা থাকলে "ক্লাস চালিয়ে যাও" → D-09, শেষ দেখা লেকচার নিয়ে
   const startLabelKey = access.watchedLectureIds.length > 0 ? "continueClass" : "startClass";
 
@@ -246,7 +247,9 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
       : [];
   const dashboardActions: FloatingDockAction[] = [
     { key: "dashboard", href: routes.dashboard, emphasis: "outline", label: tq("dashboard") },
-    { key: "examLeaderboard", href: openQuestionConfig.examLeaderboardHref, emphasis: "outline", label: tq("examLeaderboard") },
+    ...(usesApi()
+      ? []
+      : [{ key: "examLeaderboard", href: openQuestionConfig.examLeaderboardHref, emphasis: "outline", label: tq("examLeaderboard") } as const]),
   ];
   const priceText = noPriceText ?? formatPrice(course.price, locale);
   const buyNowAction: FloatingDockAction = {
@@ -298,7 +301,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   // ---------- রিভিউ (C-B18) ----------
   const reviewPreview = courseDetailSettings.reviewPreview;
   // D-17: নিজের রিভিউ (ভর্তি হলে) গড়, সংখ্যা আর ভাগে ধরা, আর তালিকার আগে "বদলাও/মুছে ফেলো" সহ (RV-B06, B07)
-  const myReview = access.enrolled ? await getMockMyReview(course.slug) : null;
+  const myReview = access.enrolled && showsReviews() ? await getMockMyReview(course.slug) : null;
   const reviewCount = detail.reviewCount + (myReview ? 1 : 0);
   const averageRating = myReview && reviewCount > 0 ? (course.rating * detail.reviewCount + myReview.rating) / reviewCount : course.rating;
   const ratingBreakdown = { ...detail.ratingBreakdown };
@@ -535,7 +538,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
         lecture: { loading: t("video.loading"), failed: t("video.failed"), retry: t("video.retry") },
       }}
     >
-      <CoursePurchaseProvider courseSlug={course.slug} initialInCart={access.inCart} isLoggedIn={isLoggedIn}>
+      <CoursePurchaseProvider course={{ id: course.id, slug: course.slug }} initialInCart={access.inCart} isLoggedIn={isLoggedIn}>
         {/* overflow-x-clip: mobile-এ card-এর pink ঢেউ কিনারার বাইরে গেলে পাশের scroll তৈরি না হয়
             (clip, hidden না — hidden দিলে ভেতরের sticky কাজ করত না) */}
         {/* pb-28 (mobile): page-এর শেষ অংশ ভাসমান ৩ button-এর (~৯৮px) নিচে ঢাকা না পড়ে (P-03-এ footer নেই)।

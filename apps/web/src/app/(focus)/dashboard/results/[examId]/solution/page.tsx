@@ -6,7 +6,7 @@ import { SolutionView } from "@/components/exam-take/solution-view";
 import { routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockMarksheet } from "@/lib/mock-data/results";
 import { getMockExamSolution } from "@/lib/mock-data/solution";
 
@@ -23,7 +23,7 @@ export const instant = false;
 // D-08 লাইভ পরীক্ষার সমাধান (XM-B16, RS-B07), D-06-এর রেজাল্ট আর মার্কশিট থেকে। Window শেষের পরের পরীক্ষাগুলোই
 // রেজাল্টে আসে, তাই এখানে আলাদা সময় দেখা নেই; দাওনি এমন পরীক্ষারও খোলে (UI-67)। ফেরা: মার্কশিট থাকলে সেখানে।
 export default async function ExamSolutionPage({ params }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   // মার্কশিটের তারিখ আজ থেকে গোনা (D-96)
   await connection();
   const { examId } = await params;

@@ -1,5 +1,5 @@
 import type { getTranslations } from "next-intl/server";
-import { lectureStatus, type LecturePosition } from "@/lib/course-learning";
+import { lectureStatus, upcomingTime, type LecturePosition } from "@/lib/course-learning";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { formatDateTime } from "@/lib/schedule-format";
@@ -36,7 +36,9 @@ export function closedReason(
   const { lecture, lectureNumber, chapter } = position;
   const status = lectureStatus(learning, subject, lecture, now);
   if (status === "scheduled") {
-    return t(learning.layout === 4 ? "startsOn" : "opensOn", { date: formatDateTime(lecture.startsAt ?? "", locale) });
+    const startsAt = upcomingTime(lecture, now);
+    if (!startsAt) return t("opensLater");
+    return t(learning.layout === 4 ? "startsOn" : "opensOn", { date: formatDateTime(startsAt, locale) });
   }
   if (learning.access === "expired") return t("banner.expired");
   if (status !== "locked") return null;
@@ -56,6 +58,7 @@ export function lectureNotice(
 ): LectureNotice {
   const { learning, locale, now } = data;
   const scheduled = lectureStatus(learning, subject, position.lecture, now) === "scheduled";
+  const startsAt = upcomingTime(position.lecture, now);
   return {
     icon: scheduled ? "clock" : "lock",
     title: next
@@ -72,8 +75,8 @@ export function lectureNotice(
     // প্রকাশের তারিখ শুধু তারিখ থাকলে; তালাবন্ধ (আগেরটা শেষ হয়নি) লেকচারে `startsAt` নেই → কারণটা (D-200;
     // আগে `formatDateTime("")` থেকে "RangeError: Invalid time value")
     detail:
-      next && position.lecture.startsAt
-        ? t("notice.publishOn", { date: formatDateTime(position.lecture.startsAt, locale) })
+      next && startsAt
+        ? t("notice.publishOn", { date: formatDateTime(startsAt, locale) })
         : closedReason(t, data, subject, position),
     action: next?.action ?? null,
     ok: t("notice.ok"),

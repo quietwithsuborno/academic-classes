@@ -13,12 +13,14 @@ export type PhotoLabels = PhotoDialogLabels & { change: string };
 // Student ID; তথ্য বাকি থাকলে নিচে "৭টির মধ্যে ৪টি দেওয়া"। ক্যামেরা চাপলে "ছবি বদলাও" popup।
 export function PhotoCard({
   person,
+  canEdit,
   completeness,
   labels,
   maxBytes,
   className,
 }: {
-  person: { userId: string; name: string; email: string; studentId: string };
+  person: { userId: string; name: string; email: string; studentId: string | null };
+  canEdit: boolean;
   completeness: { percent: number; title: string; hint: string; label: string } | null;
   labels: PhotoLabels;
   maxBytes: number;
@@ -30,19 +32,19 @@ export function PhotoCard({
       <div className="flex items-center gap-4">
         <div className="relative shrink-0">
           <UserAvatar userId={person.userId} name={person.name} className="size-[84px] text-3xl lg:size-[88px]" />
-          <button
+          {canEdit && <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label={labels.change}
             className="absolute -right-1.5 -bottom-1.5 flex size-11 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <CameraIcon aria-hidden="true" className="size-[18px]" />
-          </button>
+          </button>}
         </div>
         <div className="min-w-0">
           <p className="text-lg leading-snug font-bold break-words">{person.name}</p>
           <p className="truncate text-sm text-muted-foreground">{person.email}</p>
-          <p className="text-sm text-muted-foreground">{person.studentId}</p>
+          {person.studentId && <p className="text-sm text-muted-foreground">{person.studentId}</p>}
         </div>
       </div>
       {completeness && <Completeness completeness={completeness} />}

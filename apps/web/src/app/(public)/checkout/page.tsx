@@ -7,8 +7,11 @@ import { OrderLines, PurchaseLoginGate, PurchaseSteps, purchaseMain } from "@/co
 import { openQuestionConfig, routes, siteConfig } from "@/config/site";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMockAuth } from "@/lib/mock-data/auth";
-import { cartTotal, getMockCartLines, getMockPurchaseSettings } from "@/lib/mock-data/orders";
+import { getAuth } from "@/lib/auth";
+import { usesApi } from "@/lib/api/session";
+import { buyable, cartTotal, getCart } from "@/lib/buying";
+import { getMockPurchaseSettings } from "@/lib/mock-data/orders";
+import { LoadFailed } from "@/components/common/load-failed";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Purchase");
@@ -21,13 +24,21 @@ export const instant = false;
 // কোর্সটা কার্টে যোগ করে সরাসরি এখানে আনে, কার্টের বাকি কোর্সও অর্ডারে থাকে (UI-83)।
 export default async function CheckoutPage() {
   const { t, locale, price, stepLabels, howToBuy, terms, withVideo } = await getPurchaseContext();
-  const auth = await getMockAuth();
+  const auth = await getAuth();
   if (auth.status === "visitor") {
     return <PurchaseLoginGate title={t("loginTitle")} text={t("loginText")} login={t("login")} />;
   }
-  const lines = (await getMockCartLines()).filter((line) => line.available);
-  if (lines.length === 0) redirect(routes.cart);
-  const { bkashDown } = await getMockPurchaseSettings();
+  const cart = await getCart();
+  if (cart.state !== "ok") {
+    return (
+      <main className={purchaseMain}>
+        <LoadFailed />
+      </main>
+    );
+  }
+  const lines = buyable(cart.data.lines);
+  if (lines.length === 0 || !cart.data.buyingOpen) redirect(routes.cart);
+  const bkash = usesApi() ? "none" : (await getMockPurchaseSettings()).bkashDown ? "down" : "open";
   const totalText = price(cartTotal(lines));
   const hours = formatNumber(openQuestionConfig.paymentReviewHours, locale);
 
@@ -36,20 +47,21 @@ export default async function CheckoutPage() {
       <PurchaseSteps current={2} labels={stepLabels} />
       <h1 className="mb-4 text-[22px] font-bold lg:mb-5 lg:text-[30px]">{t("checkout.title")}</h1>
       <CheckoutForm
-        bkashDown={bkashDown}
+        bkash={bkash}
+        order={usesApi() ? lines.map(({ courseId, price }) => ({ courseId, priceTaka: price })) : null}
         orderCard={
           <OrderLines
             lines={lines.map((line) => ({
-              slug: line.course.slug,
-              title: localize(line.course.title, locale),
+              slug: line.slug,
+              title: localize(line.title, locale),
               priceText: price(line.price),
-              imageUrl: line.course.imageUrl,
+              imageUrl: line.course?.imageUrl,
             }))}
             totalLabel={t("total")}
             totalText={totalText}
           />
         }
-        manualHref={routes.manualPayment()}
+        manualHref={usesApi() ? routes.manualPayment("{id}") : routes.manualPayment()}
         cartHref={routes.cart}
         paymentHref={routes.paymentResult("{id}")}
         howToBuy={howToBuy}
@@ -61,7 +73,7 @@ export default async function CheckoutPage() {
           closed: t("checkout.closed"),
           bkashText: t("checkout.bkashText"),
           manual: t("checkout.manual"),
-          manualText: t("checkout.manualText", { hours }),
+          manualText: t(bkash === "none" ? "checkout.manualOnly" : "checkout.manualText", { hours }),
           bkashDown: t("checkout.bkashDown"),
           order: t("checkout.order"),
           changeCart: t("checkout.changeCart"),
@@ -72,6 +84,7 @@ export default async function CheckoutPage() {
           redirecting: t("checkout.redirecting"),
           redirectingText: t("checkout.redirectingText", { amount: totalText }),
           failed: t("checkout.failed"),
+          making: t("checkout.making"),
         }}
       />
     </main>

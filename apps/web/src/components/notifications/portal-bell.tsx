@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import { dashboardSettings, routes } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { formatNumber } from "@/lib/format";
-import { getMockNotifications } from "@/lib/mock-data/notifications";
+import { usesApi } from "@/lib/api/session";
+import { getBellNotifications } from "@/lib/notifications";
+import { BellWatcher } from "./bell-watcher";
 import { NotificationBell } from "./notification-bell";
 import { buildNotificationRows } from "./notification-rows";
 
@@ -13,26 +15,29 @@ import { buildNotificationRows } from "./notification-rows";
 export async function PortalBell({ locale }: { locale: Locale }) {
   const t = await getTranslations("Portal");
   const tn = await getTranslations("Notifications");
-  const notifications = await getMockNotifications();
+  const notifications = await getBellNotifications();
   const unread = notifications.filter((item) => !item.read);
   const read = notifications.filter((item) => item.read).slice(0, dashboardSettings.bellReadCount);
   const rows = await buildNotificationRows([...unread, ...read].slice(0, dashboardSettings.bellMaxItems), locale);
   const count = unread.length;
   return (
-    <NotificationBell
-      href={routes.notifications}
-      countText={count > 0 ? formatNumber(count, locale) : null}
-      rows={rows}
-      labels={{
-        bell: count > 0 ? t("notificationsCount", { count, countText: formatNumber(count, locale) }) : t("notifications"),
-        title: tn("pageTitle"),
-        markAll: tn("markAll"),
-        all: tn("allNotifications"),
-        empty: tn("previewEmpty"),
-        unread: tn("unread"),
-        urgent: tn("urgent"),
-        joinClass: tn("joinClass"),
-      }}
-    />
+    <>
+      {usesApi() && <BellWatcher unread={count} />}
+      <NotificationBell
+        href={routes.notifications}
+        countText={count > 0 ? formatNumber(count, locale) : null}
+        rows={rows}
+        labels={{
+          bell: count > 0 ? t("notificationsCount", { count, countText: formatNumber(count, locale) }) : t("notifications"),
+          title: tn("pageTitle"),
+          markAll: tn("markAll"),
+          all: tn("allNotifications"),
+          empty: tn("previewEmpty"),
+          unread: tn("unread"),
+          urgent: tn("urgent"),
+          joinClass: tn("joinClass"),
+        }}
+      />
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { type MyCourseDetails, myCourseDetailsSchema } from "@academic-classes/contracts/enrollment";
 import {
   type CourseTotals,
   courseTotalsSchema,
@@ -11,8 +12,9 @@ import {
   slugParamsSchema,
 } from "@academic-classes/contracts/public";
 import { Controller, Get, Param } from "@nestjs/common";
-import { LoggedIn, Public } from "../../http/access.js";
+import { CurrentUser, LoggedIn, Public } from "../../http/access.js";
 import { Answers } from "../../http/answers.js";
+import type { SignedInUser } from "../../http/authenticator.js";
 import { RateLimitPerPerson } from "../../http/rate-limit.guard.js";
 import { PublicSyllabusReader } from "./public-syllabus.js";
 
@@ -38,7 +40,20 @@ export class PublicSyllabusController {
   @RateLimitPerPerson(60)
   @Answers(lectureVideoSchema)
   @Get("lectures/:id/video")
-  video(@Param({ schema: lectureVideoParamsSchema }) { id }: LectureVideoParams): Promise<LectureVideo> {
-    return this.reader.video(id);
+  video(
+    @CurrentUser() user: SignedInUser,
+    @Param({ schema: lectureVideoParamsSchema }) { id }: LectureVideoParams,
+  ): Promise<LectureVideo> {
+    return this.reader.video(user.id, id);
+  }
+
+  @LoggedIn()
+  @Answers(myCourseDetailsSchema)
+  @Get("me/courses/:slug")
+  ownCourse(
+    @CurrentUser() user: SignedInUser,
+    @Param({ schema: slugParamsSchema }) { slug }: SlugParams,
+  ): Promise<MyCourseDetails> {
+    return this.reader.readOwn(user.id, slug);
   }
 }

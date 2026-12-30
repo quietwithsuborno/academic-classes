@@ -87,6 +87,11 @@ export function formatDayParts(iso: string, locale: Locale): { weekday: string; 
   return { weekday: get("weekday"), day: get("day") };
 }
 
+/** আজ থেকে এত দিন পরের সময় */
+export function daysFromNow(days: number): string {
+  return new Date(Date.now() + days * 86_400_000).toISOString();
+}
+
 /** সময়টা এখন থেকে আগে কিনা */
 export function isPast(iso: string): boolean {
   return new Date(iso).getTime() < Date.now();

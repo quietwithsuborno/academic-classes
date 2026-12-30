@@ -9,17 +9,17 @@ import { EmptyNote } from "@/components/common/empty-state";
 export type EnrolledCourseCard = {
   slug: string;
   name: string;
-  /** নামের আগে ছোট tag: "ফ্রি" / "লাইভ" / "রেকর্ডেড" (D-199); লাইভ pink ভরা */
-  kind: { label: string; live: boolean };
+  /** নামের আগে ছোট tag: "ফ্রি" / "লাইভ" / "রেকর্ডেড" (D-199); লাইভ pink ভরা; জানা না থাকলে null */
+  kind: { label: string; live: boolean } | null;
   imageUrl: string;
-  progressPercent: number;
-  percentText: string;
+  /** null = হিসাব রাখা হয় না */
+  progress: { percent: number; text: string } | null;
   /** কোর্সের ভেতরের page (D-09) — ছবি/নাম আর প্রধান button */
   href: string;
 } & (
   | { status: "active"; detailsHref: string }
-  /** পুরোনো: "শেষ হয়েছে জুন ২০২৬"; দেখা না গেলে তালা আর ধূসর button (MC-B05) */
-  | { status: "old"; endedText: string; canWatch: boolean }
+  /** পুরোনো: "শেষ হয়েছে জুন ২০২৬" (তারিখ না থাকলে null); দেখা না গেলে তালা আর ধূসর button (MC-B05) */
+  | { status: "old"; endedText: string | null; canWatch: boolean }
 );
 
 type Labels = {
@@ -80,7 +80,7 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
                     {course.name}
                   </Link>
                 </h3>
-                <span
+                {course.kind && <span
                   className={cn(
                     "mt-px shrink-0 rounded px-1.5 py-px text-[11px] leading-snug font-semibold md:mt-0.5 md:text-xs",
                     course.kind.live ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
@@ -88,13 +88,13 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
                 >
                   {course.kind.live && <span aria-hidden="true">● </span>}
                   {course.kind.label}
-                </span>
+                </span>}
               </div>
-              <span className="flex items-center gap-2.5">
-                <ProgressBar value={course.progressPercent} label={labels.progress} className="flex-1" />
-                <span className="text-sm font-bold whitespace-nowrap">{course.percentText}</span>
-              </span>
-              {course.status === "old" && (
+              {course.progress && <span className="flex items-center gap-2.5">
+                <ProgressBar value={course.progress.percent} label={labels.progress} className="flex-1" />
+                <span className="text-sm font-bold whitespace-nowrap">{course.progress.text}</span>
+              </span>}
+              {course.status === "old" && course.endedText && (
                 <span className="flex items-center gap-1.5 text-xs text-muted-foreground md:gap-2 md:text-sm">
                   <CalendarCheckIcon aria-hidden="true" className="size-4 shrink-0" />
                   {course.endedText}
@@ -105,7 +105,7 @@ export function EnrolledCourseList({ courses, labels }: { courses: EnrolledCours
               {course.status === "active" ? (
                 <span className="flex flex-col gap-1.5 md:grid md:max-w-[400px] md:grid-cols-2 md:gap-2.5">
                   <Link href={course.href} className={cn(buttonClass, "bg-primary text-primary-foreground hover:bg-primary/90")}>
-                    {course.progressPercent > 0 ? labels.continue : labels.start}
+                    {!course.progress ? labels.watchLectures : course.progress.percent > 0 ? labels.continue : labels.start}
                   </Link>
                   <Link
                     href={course.detailsHref}

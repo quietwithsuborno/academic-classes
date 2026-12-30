@@ -7,7 +7,7 @@ import { FloatingActions } from "@/components/layout/floating-actions";
 import { openQuestionConfig, routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { localize } from "@/lib/localized";
-import { getMockAuth } from "@/lib/mock-data/auth";
+import { getAuth } from "@/lib/auth";
 import { ebookSubjects, getMockEbooks } from "@/lib/mock-data/ebooks";
 import { getMockGrades } from "@/lib/mock-data/grades";
 import { getMockPageSettings } from "@/lib/mock-data/pages";
@@ -25,7 +25,7 @@ export const instant = false;
 export default async function EbooksPage() {
   const locale = await getCurrentLocale();
   const t = await getTranslations("Ebooks");
-  const [auth, mockPages] = await Promise.all([getMockAuth(), getMockPageSettings()]);
+  const [auth, mockPages] = await Promise.all([getAuth(), getMockPageSettings()]);
   const ebooks = await buildEbookCards(mockPages.ebooksEmpty ? [] : getMockEbooks());
   const lockedLabels = await getEbookLockedLabels();
   const range = (length: number) => Array.from({ length }, (_, count) => count);

@@ -23,6 +23,16 @@ export async function authorizeSuperAdmin(tx: Transaction, userId: string) {
   if (account?.staffRole !== "superAdmin") throw new ApiError("FORBIDDEN");
 }
 
+/** For what everyone may do with their own things. Until the transaction ends nobody can suspend them. */
+export async function requireActiveUser(tx: Transaction, userId: string) {
+  const [user] = await tx
+    .select({ status: users.status })
+    .from(users)
+    .where(eq(users.id, userId))
+    .for("share");
+  if (user?.status !== "active") throw new ApiError("FORBIDDEN");
+}
+
 async function lockAccount(tx: Transaction, userId: string): Promise<Account | undefined> {
   // First the lock, then a new query: only that one sees what we may have waited for.
   await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for("share");

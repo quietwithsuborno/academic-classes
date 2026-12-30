@@ -8,13 +8,29 @@
       "types": "./dist/catalog.d.ts",
       "default": "./dist/catalog.js"
     },
+    "./commerce": {
+      "types": "./dist/commerce.d.ts",
+      "default": "./dist/commerce.js"
+    },
+    "./commerce-staff": {
+      "types": "./dist/commerce-staff.d.ts",
+      "default": "./dist/commerce-staff.js"
+    },
     "./display": {
       "types": "./dist/display.d.ts",
       "default": "./dist/display.js"
     },
+    "./enrollment": {
+      "types": "./dist/enrollment.d.ts",
+      "default": "./dist/enrollment.js"
+    },
     "./errors": {
       "types": "./dist/errors.d.ts",
       "default": "./dist/errors.js"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "default": "./dist/events.js"
     },
     "./files": {
       "types": "./dist/files.d.ts",
@@ -27,6 +43,10 @@
     "./learning": {
       "types": "./dist/learning.d.ts",
       "default": "./dist/learning.js"
+    },
+    "./notification": {
+      "types": "./dist/notification.d.ts",
+      "default": "./dist/notification.js"
     },
     "./public": {
       "types": "./dist/public.d.ts",

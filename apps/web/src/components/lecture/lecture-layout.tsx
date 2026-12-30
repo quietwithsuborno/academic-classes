@@ -36,6 +36,7 @@ export function LectureLayout({
   // "বড় করে দেখো" (desktop): ভিডিও দুই কলাম জুড়ে, অধ্যায় আর button নামের পাশে নেমে আসে (YouTube-এর theater)
   const [theater, setTheater] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [part, setPart] = useState(0);
   const player = useRef<PlayerControl | null>(null);
   const registerPlayer = useCallback((control: PlayerControl | null) => {
     player.current = control;
@@ -43,8 +44,8 @@ export function LectureLayout({
   const getTime = useCallback(() => player.current?.getTime() ?? 0, []);
   const playFrom = useCallback((seconds: number) => player.current?.playFrom(seconds), []);
   const view = useMemo(
-    () => ({ theater, setTheater, ended, setEnded, registerPlayer, getTime, playFrom }),
-    [theater, ended, registerPlayer, getTime, playFrom]
+    () => ({ theater, setTheater, ended, setEnded, registerPlayer, getTime, playFrom, part, setPart }),
+    [theater, ended, part, registerPlayer, getTime, playFrom]
   );
   const tabs: { key: Section; label: string }[] = [
     { key: "chapters", label: labels.chapters },

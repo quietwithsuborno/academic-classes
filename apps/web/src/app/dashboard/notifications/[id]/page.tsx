@@ -11,7 +11,7 @@ import { routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatFileSize } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockNotification } from "@/lib/mock-data/notifications";
 import { formatClock, formatDateTime } from "@/lib/schedule-format";
@@ -34,7 +34,7 @@ export const instant = false;
 // D-13-এর ভেতরে একটা নোটিশ পুরোটা (আগের D-14, canvas D14-Notice / D14-Gone): শিরোনাম, জরুরি, কে দিয়েছেন,
 // কোর্স · সময় · বদলানো হলে কখন, পুরো লেখা, link, ছবি, ফাইল। না থাকলে বা অন্য কোর্সের হলে "নোটিশটা আর নেই"।
 export default async function NoticePage({ params }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   // সময় বাংলাদেশে, এখনকার mock data (D-96)
   await connection();
   const { id } = await params;

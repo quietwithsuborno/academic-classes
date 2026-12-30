@@ -16,9 +16,9 @@ export function isManualProofKind(value: unknown): value is ManualProofKind {
 export function normalizeManualProof(kind: ManualProofKind, raw: string): string | null {
   const value = toEnglishDigits(raw).trim();
   if (kind === "transactionId") {
-    // bKash/Nagad-এর Transaction ID: ৮–১২টা অক্ষর বা অঙ্ক
+    // লম্বা কত হয় তা কোনো provider বলে না, তাই শুধু খুব ছোটটা আটকানো (আধা লেখা বা ভুল ঘর)
     const id = value.replace(/\s/g, "").toUpperCase();
-    return /^[A-Z0-9]{8,12}$/.test(id) ? id : null;
+    return /^[A-Z0-9]{6,64}$/.test(id) ? id : null;
   }
   if (kind === "sender") {
     const mobile = normalizeMobile(value);

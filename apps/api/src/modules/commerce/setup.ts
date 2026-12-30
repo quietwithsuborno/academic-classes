@@ -1,2 +1,3 @@
-// For the commands in src/cli. Nothing here loads NestJS, so they start fast.
+// For the commands in src/cli and the Worker. Nothing here loads NestJS, so they start fast.
 export { commerceMigrations } from "./migrations.js";
+export { outbox as commerceOutbox } from "./schema.js";

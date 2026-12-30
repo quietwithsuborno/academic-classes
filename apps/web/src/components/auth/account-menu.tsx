@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
-import { ChevronDownIcon, LogOutIcon, UserRoundIcon } from "lucide-react";
+import { ChevronDownIcon, LogOutIcon, ReceiptTextIcon, UserRoundIcon } from "lucide-react";
 import { UserAvatar } from "@/components/profile/user-avatar";
 import { cn } from "@/lib/utils";
 import { requestAuthFocus, useAuthFocusTarget } from "./auth-focus";
@@ -16,6 +16,7 @@ export function AccountMenu({
   name,
   labels,
   profile,
+  payments,
   showName = false,
   className,
 }: {
@@ -25,6 +26,8 @@ export function AccountMenu({
   labels: { trigger: string; logout: string };
   /** "আমার প্রোফাইল" link (portal-এ); না দিলে নেই */
   profile?: { href: string; label: string };
+  /** "আমার পেমেন্ট" link; `newsText` থাকলে ছবিতে আর link-এ বিন্দু (টাকা মেলেনি, এমন না-পড়া খবর) */
+  payments?: { href: string; label: string; newsText: string | null };
   /** ছবির পাশে নাম আর ▾, গোল-কোণা বাক্সে (portal-এর desktop বার, wireframe D-01) */
   showName?: boolean;
   className?: string;
@@ -38,10 +41,10 @@ export function AccountMenu({
       <DropdownMenu.Trigger
         ref={triggerRef}
         data-auth-target="account"
-        aria-label={labels.trigger}
+        aria-label={payments?.newsText ? `${labels.trigger}, ${payments.newsText}` : labels.trigger}
         className={cn(
           // ৪৪px চাপার জায়গা, ভেতরে ৪০px গোল ছবি (আগের মাপ, D-12)
-          "group flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+          "group relative flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           showName &&
             "w-auto max-w-56 gap-2 border bg-background pr-2.5 pl-1 transition-colors hover:border-primary/60 data-[state=open]:border-primary",
           className
@@ -57,6 +60,9 @@ export function AccountMenu({
               : "group-hover:ring-2 group-hover:ring-primary/40 group-data-[state=open]:ring-2 group-data-[state=open]:ring-primary"
           )}
         />
+        {payments?.newsText && (
+          <span aria-hidden="true" className="absolute top-0 right-0 size-3 rounded-full border-2 border-background bg-primary" />
+        )}
         {showName && (
           <>
             <span aria-hidden="true" className="truncate text-[15px] font-medium">
@@ -83,6 +89,19 @@ export function AccountMenu({
               <Link href={profile.href}>
                 <UserRoundIcon aria-hidden="true" className="size-[18px]" />
                 {profile.label}
+              </Link>
+            </DropdownMenu.Item>
+          )}
+          {payments && (
+            <DropdownMenu.Item asChild className={itemClass}>
+              <Link href={payments.href}>
+                <ReceiptTextIcon aria-hidden="true" className="size-[18px]" />
+                {payments.label}
+                {payments.newsText && (
+                  <span className="ml-auto rounded-full bg-primary px-2 text-xs leading-5 font-semibold text-primary-foreground">
+                    {payments.newsText}
+                  </span>
+                )}
               </Link>
             </DropdownMenu.Item>
           )}

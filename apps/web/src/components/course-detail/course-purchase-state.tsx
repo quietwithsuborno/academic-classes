@@ -3,9 +3,9 @@
 import { createContext, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { mockAddToCart, mockEnrollFree } from "@/lib/mock-data/auth-actions";
 import { useLoginDialog } from "@/components/auth/login-dialog";
 import { useLoginIntent } from "@/components/auth/login-intent";
+import { type BuyingProblem, type CourseRef, useBuying } from "@/components/purchase/use-buying";
 
 type CoursePurchaseState = {
   inCart: boolean;
@@ -22,6 +22,8 @@ type CoursePurchaseState = {
   enrollFree: () => void;
   /** এনরোল চলছে (button-এ অপেক্ষার চিহ্ন) */
   isEnrolling: boolean;
+  /** শেষ চাপে কাজ হয়নি কেন; কিছু না হলে null */
+  problem: BuyingProblem | null;
   /** এনরোলের পর একবার true দেয় — নতুন "ক্লাস শুরু করো" button focus নেয় (আগের button মুছে যায়) */
   takeEnrollFocus: () => boolean;
   /** কেনার card-এর button screen-এর উপর দিয়ে বেরিয়ে গেছে — mobile-এর ভাসমান button তখন দেখা দেয় (C-B04) */
@@ -33,15 +35,15 @@ const CoursePurchaseContext = createContext<CoursePurchaseState | null>(null);
 
 // P-03-এর কেনার card আর mobile-এর ভাসমান button দুজনেরই যা জানা দরকার (spec 3.4, C-B04):
 // - Cart: card-এ "কার্টে যোগ করুন" চাপলে card-এ "কার্টে আছে ✓", ভাসমান ২য় button "কার্ট দেখো",
-//   আর mock cart (cookie)-এ সেভ → header-এর সংখ্যা বাড়ে (D-123)। Backend এলে শুধু server action বদলাবে।
+//   আর cart-এ সেভ (`useBuying`) → header-এর সংখ্যা বাড়ে (D-123)।
 // - Card পার হয়েছে কিনা: `PurchaseCardWatch` (card-এর ভেতরে) জানায়, ভাসমান button শোনে।
 export function CoursePurchaseProvider({
-  courseSlug,
+  course,
   initialInCart,
   isLoggedIn,
   children,
 }: {
-  courseSlug: string;
+  course: CourseRef;
   initialInCart: boolean;
   /** Login করা (user বা student) থাকলে true */
   isLoggedIn: boolean;
@@ -52,8 +54,17 @@ export function CoursePurchaseProvider({
   const openLogin = useLoginDialog();
   const router = useRouter();
   const [, startSaving] = useTransition();
+  const buying = useBuying();
+  const courseSlug = course.slug;
+  const [problem, setProblem] = useState<BuyingProblem | null>(null);
+  /** ব্যর্থ হলে কারণ দেখায়, আর page নতুন হয়: হয়তো কোর্সটা আগেই কেনা, বা দাম বদলেছে */
+  const succeeded = (outcome: Awaited<ReturnType<typeof buying.addToCart>>) => {
+    setProblem(outcome.ok ? null : outcome.problem);
+    if (!outcome.ok) router.refresh();
+    return outcome.ok;
+  };
 
-  // Cart-এ যোগ (D-123): card সাথে সাথে বদলায় (optimistic), পেছনে server action cookie-তে সেভ করে,
+  // Cart-এ যোগ (D-123): card সাথে সাথে বদলায় (optimistic), পেছনে সেভ হয়, না হলে আগের অবস্থায় ফেরে;
   // তারপর `router.refresh()` — header-এর cart-এর সংখ্যা বাড়ে (D-122)।
   const onAddedRef = useRef<(() => void) | undefined>(undefined);
   const saveToCart = () => {
@@ -61,8 +72,8 @@ export function CoursePurchaseProvider({
     flushSync(() => setInCart(true));
     onAddedRef.current?.();
     startSaving(async () => {
-      await mockAddToCart(courseSlug);
-      router.refresh();
+      if (succeeded(await buying.addToCart(course))) router.refresh();
+      else setInCart(initialInCart);
     });
   };
   const addToCart = (onAdded?: () => void) => {
@@ -75,7 +86,7 @@ export function CoursePurchaseProvider({
   const enrollFocusRef = useRef(false);
   const enroll = () =>
     startEnrolling(async () => {
-      await mockEnrollFree(courseSlug);
+      if (!succeeded(await buying.takeFree(course))) return;
       enrollFocusRef.current = true;
       router.refresh();
     });
@@ -91,8 +102,9 @@ export function CoursePurchaseProvider({
 
   const goBuy = (href: string) =>
     startSaving(async () => {
-      await mockAddToCart(courseSlug);
+      if (!succeeded(await buying.addToCart(course))) return;
       router.push(href);
+      router.refresh(); // header-এর সংখ্যা
     });
   const buyNow = (href: string) => {
     if (isLoggedIn) goBuy(href);
@@ -116,6 +128,7 @@ export function CoursePurchaseProvider({
         buyNow,
         enrollFree,
         isEnrolling,
+        problem,
         takeEnrollFocus,
         cardPassed,
         setCardPassed,

@@ -150,14 +150,14 @@ export const audit = async (id: string, action: string) => {
 export const weekly = { startsOn: "2027-01-02", time: "19:00", days: ["saturday", "tuesday"] };
 
 /** Until some query of this database waits for a lock. */
-export async function waitForLock() {
+export async function waitForLock(timeout = 1_000) {
   await expect
     .poll(async () => {
       const { rows } = await staff.db.execute(
         sql`select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock'`,
       );
       return rows.length;
-    })
+    }, { timeout })
     .toBeGreaterThan(0);
 }
 

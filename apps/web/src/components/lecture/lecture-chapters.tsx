@@ -61,7 +61,7 @@ export function LectureChapters({
                       <span className="text-[15px] font-bold">{localize(chapter.title, locale)}</span>
                     </span>
                     <span className="text-[13px] whitespace-nowrap text-muted-foreground">
-                      {t(completed === total && total > 0 ? "chapters.allDone" : completed > 0 ? "chapters.done" : "chapters.count", count)}
+                      {learning.tracksProgress ? t(completed === total && total > 0 ? "chapters.allDone" : completed > 0 ? "chapters.done" : "chapters.count", count) : tc("lectureCount", { count: n(total) })}
                     </span>
                   </>
                 }

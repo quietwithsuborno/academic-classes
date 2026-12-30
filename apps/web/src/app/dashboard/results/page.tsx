@@ -12,7 +12,7 @@ import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourseSubjects } from "@/lib/mock-data/course-subjects";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockResults } from "@/lib/mock-data/results";
@@ -47,7 +47,7 @@ export default function ResultsPage({ searchParams }: Props) {
 // নিচে রেজাল্টের তালিকা নতুনটা আগে। প্রকাশিত / খাতা দেখা চলছে / অংশ নাওনি — অবস্থা ধরে নম্বর, মেধাক্রম আর button
 // (RS-B03); সব লেখা এখানে, server-এ।
 async function ResultsContent({ searchParams }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   const params = await searchParams;
   const courseParam = String(params.course ?? "");
   // পরীক্ষার তারিখ আজ থেকে গোনা (D-96)

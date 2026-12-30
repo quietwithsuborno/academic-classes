@@ -45,6 +45,7 @@ export async function getMockCourseLearning(courseSlug: string): Promise<CourseL
     courseSlug,
     layout: detail.layout,
     access,
+    tracksProgress: true,
     endsAt: enrolled?.endedAt ?? (access === "active" ? ACTIVE_UNTIL : null),
     watchUntil: enrolled?.watchUntil ?? null,
     mentorNames: mentors,

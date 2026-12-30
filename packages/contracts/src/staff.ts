@@ -153,6 +153,10 @@ export const auditActions = [
   "settings.changed",
   "qb.classChanged",
   "qb.subjectChanged",
+  "paymentNumber.changed",
+  "payment.confirmed",
+  "payment.rejected",
+  "event.replayed",
 ] as const;
 export type AuditAction = (typeof auditActions)[number];
 

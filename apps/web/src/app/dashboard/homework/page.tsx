@@ -8,7 +8,7 @@ import { routes, siteConfig } from "@/config/site";
 import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
 import { formatFileSize, formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockFilterCourses } from "@/lib/mock-data/filter-courses";
 import { getMockHomework } from "@/lib/mock-data/homework";
 import { currentTime, formatClock, formatDayMonth, formatSessionDay } from "@/lib/schedule-format";
@@ -37,7 +37,7 @@ export default function HomeworkPage({ searchParams }: Props) {
 
 // D-05 হোমওয়ার্ক (spec, 8 Dec 2026): কোর্স ও বিষয়ের filter, তারপর বাকি / জমা দেওয়া tab। সব লেখা এখানে, server-এ।
 async function HomeworkContent({ searchParams }: Props) {
-  await requireStudent();
+  await requireDemoStudent();
   // শেষ সময় এখনকার থেকে (D-96)
   await connection();
   const params = await searchParams;

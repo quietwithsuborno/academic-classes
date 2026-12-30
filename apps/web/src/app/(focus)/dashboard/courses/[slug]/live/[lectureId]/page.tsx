@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { CalendarIcon, CheckIcon, HourglassIcon } from "lucide-react";
+import { usesApi } from "@/lib/api/session";
 import { loadCourse } from "@/components/course-learn/load-course";
 import { RefreshAt } from "@/components/course-learn/refresh-at";
 import { LiveRoom, type LivePhase } from "@/components/live-class/live-room";
@@ -12,7 +13,7 @@ import { liveClassConfig, routes, siteConfig } from "@/config/site";
 import { allLectures, lecturesOf } from "@/lib/course-learning";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import {
   MOCK_LIVE_VIDEO_URL,
   MOCK_LIVE_VIEWERS,
@@ -51,8 +52,12 @@ const DAY = 86_400_000;
 async function LiveClassContent({ params }: Props) {
   const { lectureId } = await params;
   // ভর্তি না হলে P-03, login না থাকলে আগের নিয়মে (LC-B02, D-B17)
-  const { course, learning, locale, now } = await loadCourse(params);
-  const user = await requireStudent();
+  // লাইভ ক্লাসের API এখনো নেই
+  if (usesApi()) notFound();
+  const loaded = await loadCourse(params);
+  if (!loaded) notFound();
+  const { course, learning, locale, now } = loaded;
+  const user = await requireDemoStudent();
   const back = routes.courseLearn(course.slug);
 
   const found = learning.subjects

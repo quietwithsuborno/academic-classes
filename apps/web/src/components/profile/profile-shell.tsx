@@ -47,6 +47,7 @@ export function ProfileShell({
   rows,
   completeness,
   person,
+  canEdit,
   form,
   labels,
   side,
@@ -56,7 +57,9 @@ export function ProfileShell({
   title: string;
   rows: ProfileRow[];
   completeness: { percent: number; title: string; hint: string; label: string } | null;
-  person: { userId: string; name: string; email: string; studentId: string };
+  person: { userId: string; name: string; email: string; studentId: string | null };
+  /** false: তথ্য শুধু দেখা যায় */
+  canEdit: boolean;
   form: ProfileFormData;
   labels: Labels;
   side: ReactNode;
@@ -133,7 +136,7 @@ export function ProfileShell({
                 <h2 id="profile-info" className="text-lg font-bold">
                   {labels.infoTitle}
                 </h2>
-                <button
+                {canEdit && <button
                   ref={editButtonRef}
                   type="button"
                   onClick={() => startEdit(null)}
@@ -142,7 +145,7 @@ export function ProfileShell({
                 >
                   <PencilIcon aria-hidden="true" className="size-4" />
                   {labels.edit}
-                </button>
+                </button>}
               </div>
               <dl className="mt-2">
                 {rows.map((row) => (
@@ -186,6 +189,7 @@ export function ProfileShell({
           <PhotoCard
             className={cn("order-1 lg:order-none", hideWhileEditing)}
             person={person}
+            canEdit={canEdit}
             completeness={completeness}
             labels={labels.photo}
             maxBytes={labels.photoMaxBytes}

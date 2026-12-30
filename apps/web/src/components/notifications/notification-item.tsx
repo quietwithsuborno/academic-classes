@@ -14,11 +14,11 @@ import {
   RadioIcon,
   SquarePlayIcon,
 } from "lucide-react";
-import { mockMarkNotificationRead } from "@/lib/mock-data/notifications-actions";
 import type { NotificationKind } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { filledButton } from "@/components/common/buttons";
 import type { NotificationRow } from "./notification-rows";
+import { useMarkRead } from "./use-mark-read";
 
 const icons: Record<NotificationKind, typeof RadioIcon> = {
   "live-class": RadioIcon,
@@ -42,22 +42,23 @@ export function NotificationIcon({ kind, className }: { kind: NotificationKind; 
 }
 
 /**
- * চাপলে আগে "পড়া হয়েছে" (mock cookie), তারপর সেই page-এ। Ctrl/⌘-click বা নতুন tab-এ খুললে শুধু চিহ্ন দেয়,
+ * চাপলে আগে "পড়া হয়েছে" , তারপর সেই page-এ। Ctrl/⌘-click বা নতুন tab-এ খুললে শুধু চিহ্ন দেয়,
  * browser নিজের মতো খোলে।
  */
 export function useOpenNotification(onOpen?: () => void) {
   const router = useRouter();
+  const markRead = useMarkRead();
   const [isPending, startTransition] = useTransition();
   const open = (event: MouseEvent<HTMLAnchorElement>, row: Pick<NotificationRow, "id" | "href" | "unread">) => {
     onOpen?.();
     if (!row.unread) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      void mockMarkNotificationRead(row.id);
+      void markRead(row.id);
       return;
     }
     event.preventDefault();
     startTransition(async () => {
-      await mockMarkNotificationRead(row.id);
+      await markRead(row.id);
       router.push(row.href);
     });
   };

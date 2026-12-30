@@ -25,6 +25,8 @@ export const errorCodes = [
   "SUBJECTS_UNDECIDED",
   /** A paid lecture of a course this person does not have. */
   "LECTURE_LOCKED",
+  /** This person has the course, but the lecture opens later. */
+  "LECTURE_NOT_OPEN",
   /** The waiting changes hold something a Teacher may not put on the site. */
   "NEEDS_ADMIN",
   /** No such video or playlist, or it is private. */
@@ -36,6 +38,26 @@ export const errorCodes = [
   /** The place where images are kept does not answer. */
   "STORAGE_UNAVAILABLE",
   "IN_USE",
+  /** There is no number to send money to now. */
+  "BUYING_CLOSED",
+  /** "fields" names the courses, here and in the next two. */
+  "COURSE_NOT_FOR_SALE",
+  "ALREADY_HAVE_COURSE",
+  /** The course has another price than the one this person saw. */
+  "PRICE_CHANGED",
+  "TOO_MANY_OPEN_ORDERS",
+  /** Too late for this order, or it is already paid. */
+  "ORDER_CLOSED",
+  /** The staff are still looking at the proof before this one. */
+  "PROOF_PENDING",
+  /** Nobody decides on what they bought themselves. */
+  "OWN_ORDER",
+  /** Money with this Transaction ID is already written down. */
+  "TRANSACTION_ID_TAKEN",
+  /** This Idempotency-Key belongs to another request. */
+  "KEY_REUSED",
+  /** Something changed in between. Read it again before trying again. */
+  "STATE_CHANGED",
   "PAYLOAD_TOO_LARGE",
   "RATE_LIMITED",
   "INTERNAL",

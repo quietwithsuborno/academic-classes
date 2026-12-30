@@ -3,10 +3,14 @@ import { notFound, redirect } from "next/navigation";
 import { routes } from "@/config/site";
 import { getSession, serverApi, usesApi } from "./session";
 import type {
+  AttemptList,
   CourseTeacher,
   MentorAccount,
   MentorDetails,
   MentorSubject,
+  PaymentList,
+  PaymentNumber,
+  PaymentPeriod,
   QbClass,
   SiteDraft,
   SiteTab,
@@ -33,20 +37,35 @@ export async function requireStaffUser() {
     manages,
     worksOnCourses: manages || permissions.includes("catalog.editOwnCourse"),
     editsSite: permissions.includes("site.edit"),
+    checksPayments: permissions.includes("commerce.verifyPayments"),
+    /** পেমেন্ট নম্বর শুধু এঁর */
+    isSuperAdmin: user.staff.role === "superAdmin",
   };
 }
 
 /** Admin-এর অংশে যাঁর কিছু না কিছু কাজ আছে; বাকিরা প্রশ্নব্যাংকে */
 export async function requireAdminStaff() {
   const user = await requireStaffUser();
-  if (!user.worksOnCourses && !user.editsSite) redirect(routes.questionBank);
+  if (!user.worksOnCourses && !user.editsSite && !user.checksPayments) redirect(routes.questionBank);
+  return user;
+}
+
+/** এই অংশে কাজ না থাকলে যেখানে কাজ আছে সেখানে */
+function sendHome(user: Awaited<ReturnType<typeof requireStaffUser>>): never {
+  redirect(user.worksOnCourses ? routes.staffCourses : user.editsSite ? routes.staffMentors : routes.staffPayments);
+}
+
+/** যিনি পেমেন্ট যাচাই করেন */
+export async function requirePaymentChecker() {
+  const user = await requireAdminStaff();
+  if (!user.checksPayments) sendHome(user);
   return user;
 }
 
 /** যিনি মেন্টর আর সাইটের লেখা বদলান */
 export async function requireSiteEditor() {
   const user = await requireAdminStaff();
-  if (!user.editsSite) redirect(routes.staffCourses);
+  if (!user.editsSite) sendHome(user);
   return user;
 }
 
@@ -56,7 +75,7 @@ export async function requireSiteEditor() {
  */
 export async function requireCourseStaff() {
   const user = await requireAdminStaff();
-  if (!user.worksOnCourses) redirect(routes.staffMentors);
+  if (!user.worksOnCourses) sendHome(user);
   return user;
 }
 
@@ -170,3 +189,18 @@ export type CourseQuery = { after?: string; status?: StaffCourse["status"]; grad
 
 export const loadStaffCourses = (query: CourseQuery) =>
   load("the courses", async () => (await (await serverApi()).GET("/api/v1/staff/courses", { params: { query }, signal: timeLimit() })).data);
+
+/** G-26: যাচাই বাকি, পুরোনো আগে */
+export const loadAttempts = (after?: string): Promise<AttemptList | null> =>
+  load("the payments to check", async () =>
+    (await (await serverApi()).GET("/api/v1/staff/payment-attempts", { params: { query: { after } }, signal: timeLimit() })).data,
+  );
+
+export type PaymentQuery = { search?: string; courseId?: string; period?: PaymentPeriod; after?: string };
+
+/** G-27: যে টাকা এসেছে, নতুন আগে */
+export const loadPayments = (query: PaymentQuery): Promise<PaymentList | null> =>
+  load("the payments", async () => (await (await serverApi()).GET("/api/v1/staff/payments", { params: { query }, signal: timeLimit() })).data);
+
+export const loadPaymentNumbers = (): Promise<PaymentNumber[] | null> =>
+  load("our payment numbers", async () => (await (await serverApi()).GET("/api/v1/staff/payment-numbers", { signal: timeLimit() })).data?.numbers);

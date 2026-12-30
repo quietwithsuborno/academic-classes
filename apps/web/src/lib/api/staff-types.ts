@@ -32,6 +32,12 @@ export type StaffPerson = Answer<"/api/v1/users">["users"][number];
 export type StoredImage = NonNullable<StaffCourse["image"]>;
 export type ImagePurpose = Json<paths["/api/v1/staff/files"]["post"]["requestBody"]>["purpose"];
 
+export type AttemptList = Answer<"/api/v1/staff/payment-attempts">;
+export type PaymentList = Answer<"/api/v1/staff/payments">;
+export type PaymentPeriod = NonNullable<NonNullable<paths["/api/v1/staff/payments"]["get"]["parameters"]["query"]>["period"]>;
+export type PaymentNumber = Answer<"/api/v1/staff/payment-numbers">["numbers"][number];
+export type PaymentProvider = PaymentNumber["provider"];
+
 type Numbers = "version" | "draftVersion";
 /** একটা কোর্সের দুই ভাগ, যেভাবে save হয়: বর্ণনা (Teacher-ও বদলান) আর বাকিটা (শুধু Admin) */
 export type CourseContent = Omit<

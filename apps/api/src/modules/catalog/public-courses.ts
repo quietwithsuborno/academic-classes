@@ -119,6 +119,38 @@ export async function findPublicCourse(db: Pick<Database, "select">, slug: strin
   return course;
 }
 
+/** Also a course that has left the site, for the people who have it. */
+export async function findCourseByAddress(db: Pick<Database, "select">, slug: string) {
+  const [course] = await db
+    .select({ id: courses.id, slug: courses.slug, title: courses.title })
+    .from(courses)
+    .where(and(inArray(courses.status, ["published", "archived"]), hadAddress(db, slug)));
+  return course;
+}
+
+/** How these courses look in a list, also the ones that have left the site. */
+export async function courseCards(
+  db: Pick<Database, "select">,
+  fileStore: FileStore,
+  ids: string[],
+) {
+  const rows = await db
+    .select({
+      ...getTableColumns(courses),
+      grade: { slug: grades.slug, name: grades.name },
+    })
+    .from(courses)
+    .innerJoin(grades, eq(grades.id, courses.gradeId))
+    .where(inArray(courses.id, ids));
+  const images = await fileStore.views(
+    db,
+    rows.map(({ imageFileId }) => imageFileId),
+  );
+  return new Map(
+    rows.map((row) => [row.id, { ...asCard(row, images), onSite: row.status === "published" }]),
+  );
+}
+
 export async function isOnSite(db: Pick<Database, "select">, courseId: string): Promise<boolean> {
   const rows = await db
     .select({ one: sql`1` })

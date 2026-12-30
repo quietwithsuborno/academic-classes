@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ReceiptIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { getPurchaseContext } from "@/components/purchase/purchase-context";
 import { PurchaseLoginGate, focusRing, purchaseCard, purchaseMain } from "@/components/purchase/purchase-parts";
-import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
+import { filledButtonLg, outlineButton, outlineButtonLg } from "@/components/common/buttons";
+import { ReviewWatcher } from "@/components/purchase/order-checker";
 import { StatusBadge } from "@/components/purchase/status-badge";
 import { routes, siteConfig } from "@/config/site";
 import { formatDigits } from "@/lib/format";
-import { getMockAuth } from "@/lib/mock-data/auth";
-import { getMockOrders } from "@/lib/mock-data/orders";
+import { usesApi } from "@/lib/api/session";
+import { getAuth } from "@/lib/auth";
+import { canSendAgain, getOrders, type StudentOrder } from "@/lib/buying";
+import { LoadFailed } from "@/components/common/load-failed";
 import { formatDayMonth } from "@/lib/schedule-format";
-import type { PaymentOrder } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,22 +26,35 @@ export const instant = false;
 
 // C-04 আমার পেমেন্ট (PU-B15): সব অর্ডার, নতুন আগে; কোর্স না থাকা user-ও দেখে (যাচাই চলার সময় সে এখনো
 // student না), তাই portal-এর বাইরে public page (D-178)। প্রতিটা সারিতে অবস্থা আর পরের কাজ।
-export default async function PaymentsPage() {
-  const { t, locale, price, courseTitle, help } = await getPurchaseContext();
-  const auth = await getMockAuth();
+export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ after?: string | string[] }> }) {
+  const { t, locale, price, title, statusText, help } = await getPurchaseContext();
+  const auth = await getAuth();
   if (auth.status === "visitor") {
     return <PurchaseLoginGate title={t("loginTitle")} text={t("loginText")} login={t("login")} />;
   }
-  const orders = await getMockOrders();
+  const { after } = await searchParams;
+  const list = await getOrders(typeof after === "string" ? after : undefined);
+  // ঠিকানায় ভুল `after`
+  if (list.state === "missing") redirect(routes.payments);
+  if (list.state === "failed") {
+    return (
+      <main className={purchaseMain}>
+        <LoadFailed />
+      </main>
+    );
+  }
+  const { orders, more } = list.data;
 
-  const actionOf = (order: PaymentOrder) => {
-    if (order.status === "paid") return { href: routes.courseLearn(order.courseSlugs[0]), label: t("payments.goClass") };
-    if (order.status === "rejected") return { href: routes.manualPayment(order.id), label: t("payments.resubmit") };
+  const actionOf = (order: StudentOrder) => {
+    if (order.status === "paid") return { href: routes.courseLearn(order.items[0].slug), label: t("payments.goClass") };
+    if (canSendAgain(order)) return { href: routes.manualPayment(order.id), label: t("payments.resubmit") };
+    if (order.status === "needsProof") return { href: routes.manualPayment(order.id), label: t("payments.giveProof") };
     return { href: routes.paymentResult(order.id), label: t("payments.view") };
   };
 
   return (
     <main className={purchaseMain}>
+      {usesApi() && orders.some(({ status }) => status === "reviewing" || status === "activating") && <ReviewWatcher />}
       <div className="mx-auto max-w-[860px]">
         <h1 className="mb-4 text-[22px] font-bold lg:mb-5 lg:text-[30px]">{t("payments.title")}</h1>
         {orders.length === 0 ? (
@@ -54,7 +70,7 @@ export default async function PaymentsPage() {
           <ul className={cn(purchaseCard, "divide-y")}>
             {orders.map((order) => {
               const action = actionOf(order);
-              const id = formatDigits(order.id, locale);
+              const id = formatDigits(order.number, locale);
               return (
                 <li
                   key={order.id}
@@ -68,14 +84,14 @@ export default async function PaymentsPage() {
                       </Link>{" "}
                       · {formatDayMonth(order.createdAt, locale)}
                     </p>
-                    <p className="mt-0.5 text-base font-bold">{order.courseSlugs.map(courseTitle).join(", ")}</p>
+                    <p className="mt-0.5 text-base font-bold">{order.items.map((item) => title(item.title)).join(", ")}</p>
                   </div>
                   <p className="text-right text-base font-bold md:order-none">{price(order.amount)}</p>
-                  <StatusBadge status={order.status} label={t(`status.${order.status}`)} className="justify-self-start md:justify-self-auto" />
+                  <StatusBadge status={order.status} label={statusText(order)} className="justify-self-start md:justify-self-auto" />
                   <Link
                     href={action.href}
                     className={cn(
-                      order.status === "rejected" ? filledButtonLg : outlineButtonLg,
+                      canSendAgain(order) || order.status === "needsProof" ? filledButtonLg : outlineButtonLg,
                       "min-h-11 justify-self-end px-4 text-sm"
                     )}
                   >
@@ -85,6 +101,20 @@ export default async function PaymentsPage() {
               );
             })}
           </ul>
+        )}
+        {(more || after) && (
+          <nav aria-label={t("payments.title")} className="mt-3 flex flex-wrap justify-between gap-3">
+            {after && (
+              <Link href={routes.payments} className={outlineButton}>
+                {t("payments.newest")}
+              </Link>
+            )}
+            {more && (
+              <Link href={`${routes.payments}?after=${orders.at(-1)?.id}`} className={cn(outlineButton, "ml-auto")}>
+                {t("payments.older")}
+              </Link>
+            )}
+          </nav>
         )}
         <p className="mt-4 text-center text-sm">{help}</p>
       </div>

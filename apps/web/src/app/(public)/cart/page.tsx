@@ -3,13 +3,15 @@ import { getTranslations } from "next-intl/server";
 import { CartList } from "@/components/purchase/cart-list";
 import { getPurchaseContext } from "@/components/purchase/purchase-context";
 import { PurchaseLoginGate, PurchaseSteps, purchaseMain } from "@/components/purchase/purchase-parts";
-import { getGradeNames } from "@/components/course/course-card-data";
+import { LoadFailed } from "@/components/common/load-failed";
+import { getGradeName, getGradeNames } from "@/components/course/course-card-data";
 import { routes, siteConfig } from "@/config/site";
 import { formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { getMockAuth } from "@/lib/mock-data/auth";
-import { getMockGrades } from "@/lib/mock-data/grades";
-import { cartTotal, getMockCartLines } from "@/lib/mock-data/orders";
+import type { Course } from "@/lib/types";
+import { getAuth } from "@/lib/auth";
+import { buyable, cartTotal, getCart } from "@/lib/buying";
+import { getGrades } from "@/lib/public-site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Purchase");
@@ -23,15 +25,29 @@ export const instant = false;
 // (phone-এ নিচের বার)। দাম বদলালে বা কোর্স বন্ধ হলে লাইনেই লেখা।
 export default async function CartPage() {
   const { t, locale, price, stepLabels, howToBuy, withVideo } = await getPurchaseContext();
-  const auth = await getMockAuth();
+  const auth = await getAuth();
   if (auth.status === "visitor") {
     return <PurchaseLoginGate title={t("loginTitle")} text={t("loginText")} login={t("login")} />;
   }
 
-  const lines = await getMockCartLines();
-  const gradeNames = getGradeNames(getMockGrades(), locale);
-  const available = lines.filter((line) => line.available);
+  const [cart, grades] = await Promise.all([getCart(), getGrades()]);
+  if (cart.state !== "ok") {
+    return (
+      <main className={purchaseMain}>
+        <LoadFailed />
+      </main>
+    );
+  }
+  const { lines, buyingOpen } = cart.data;
+  const gradeNames = getGradeNames(grades ?? [], locale);
+  const available = buyable(lines);
   const count = formatNumber(available.length, locale);
+  /** "এসএসসি · ৪২টি লেকচার"; লেকচারের সংখ্যা জানা না থাকলে শুধু শ্রেণি */
+  const metaOf = (course: Course) => {
+    const grade = getGradeName(course, gradeNames, locale) ?? "";
+    if (course.lectureCount === 0) return grade;
+    return t("cart.meta", { grade, count: formatNumber(course.lectureCount, locale), n: course.lectureCount });
+  };
 
   return withVideo(
     <main className={purchaseMain}>
@@ -43,27 +59,26 @@ export default async function CartPage() {
       </h1>
       <CartList
         lines={lines.map((line) => {
-          const title = localize(line.course.title, locale);
+          const title = localize(line.title, locale);
+          const { course } = line;
           return {
-            slug: line.course.slug,
+            id: line.courseId,
+            slug: line.slug,
             title,
-            href: routes.courseDetail(line.course.slug),
-            meta: t("cart.meta", {
-              grade: gradeNames[line.course.gradeSlug] ?? "",
-              count: formatNumber(line.course.lectureCount, locale),
-              n: line.course.lectureCount,
-            }),
-            imageUrl: line.course.imageUrl,
-            priceText: price(line.price),
+            href: routes.courseDetail(line.slug),
+            meta: course ? metaOf(course) : "",
+            imageUrl: course?.imageUrl ?? null,
+            priceText: line.price === null ? null : price(line.price),
             changedText: line.previousPrice === null ? null : t("cart.changed", { price: price(line.previousPrice) }),
-            available: line.available,
+            available: line.price !== null,
             removeLabel: t("cart.removeLabel", { title }),
             removedText: t("cart.removed", { title }),
           };
         })}
         summary={{ countText: t("cart.count", { count, n: available.length }), totalText: price(cartTotal(lines)) }}
         checkoutHref={routes.checkout}
-        canCheckout={available.length > 0}
+        canCheckout={buyingOpen && available.length > 0}
+        closedText={buyingOpen ? null : t("cart.closed")}
         howToBuy={howToBuy}
         labels={{
           remove: t("cart.remove"),

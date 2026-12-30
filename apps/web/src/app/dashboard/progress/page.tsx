@@ -13,7 +13,7 @@ import { progressSettings, routes, siteConfig } from "@/config/site";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { localize } from "@/lib/localized";
-import { requireStudent } from "@/lib/mock-data/auth";
+import { requireDemoStudent } from "@/lib/mock-data/auth";
 import { getMockCourses } from "@/lib/mock-data/courses";
 import { getMockProgress } from "@/lib/mock-data/progress";
 import { formatDayMonth } from "@/lib/schedule-format";
@@ -34,7 +34,7 @@ const levelOf = (percent: number | null): ChapterLevel =>
 // অধ্যায়। দুর্বল অধ্যায়ে "এই অধ্যায়টা আবার দেখো" আর "প্র্যাকটিস করো"। সব server-এ; client শুধু কোর্সের dropdown।
 export default async function ProgressPage() {
   if (!progressSettings.enabled) notFound();
-  await requireStudent();
+  await requireDemoStudent();
   // পরীক্ষার তারিখ আজ থেকে গোনা (D-96)
   await connection();
   const locale = await getCurrentLocale();
