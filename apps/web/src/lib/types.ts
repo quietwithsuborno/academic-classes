@@ -73,7 +73,8 @@ export interface DeviceLimitPrompt {
 
 /** Google login-এর ফল: login হয়েছে, নাকি device-এর সীমায় আটকে A-05 popup */
 export type LoginResult =
-  | { status: LoggedInStatus; profilePending: boolean; isStaff?: boolean }
+  /** `staffHome`: staff হলে সাধারণ login-এর পর যে page খোলে */
+  | { status: LoggedInStatus; profilePending: boolean; staffHome?: string }
   | { status: "device-limit"; prompt: DeviceLimitPrompt };
 
 // ---------- Navigation ----------

@@ -1,5 +1,5 @@
 import { sideNavFrame, sideNavPanel } from "@/components/common/side-nav";
-import { BookOpenIcon, GraduationCapIcon, LibraryIcon, PanelsTopLeftIcon, UserCogIcon, UsersIcon, WalletIcon } from "lucide-react";
+import { BookOpenIcon, GraduationCapIcon, PanelsTopLeftIcon, UserCogIcon, UsersIcon, WalletIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QbToastRegion } from "@/components/question-bank/qb-toast";
 import type { StaffNavLink } from "@/components/staff/staff-nav";
@@ -7,10 +7,10 @@ import { StaffNavList } from "@/components/staff/staff-nav-list";
 import { StaffTopbar } from "@/components/staff/staff-topbar";
 import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { requireAdminStaff } from "@/lib/api/staff";
+import { adminHome, requireAdminStaff } from "@/lib/api/staff";
 
 // Admin-এর shell (wireframe G-22): প্রশ্নব্যাংকের মতোই উপরের বার আর বাঁয়ে sidebar। Teacher শুধু নিজের কোর্স পান।
-// যাঁর যে অংশে কাজ আছে, menu-তে শুধু সেগুলো।
+// যাঁর যে অংশে কাজ আছে, menu-তে শুধু সেগুলো। প্রশ্নব্যাংক এখানে নেই, উপরের বারের button-এ (D-314)।
 export const instant = false;
 
 export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
@@ -37,8 +37,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
     ...(user.isSuperAdmin
       ? [{ key: "members", href: routes.staffMembers, label: t("nav.members"), icon: <UserCogIcon aria-hidden="true" />, countText: null }]
       : []),
-    { key: "questionBank", href: routes.questionBank, label: t("nav.questionBank"), icon: <LibraryIcon aria-hidden="true" />, countText: null },
   ];
+
+  const homeHref = adminHome(user.staff.permissions) ?? routes.questionBank;
 
   return (
     <>
@@ -46,11 +47,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
         user={{ id: user.id, name: user.name, role: user.staff.role }}
         locale={locale}
         nav={nav}
-        homeHref={nav[0].href}
-        title={t("short")}
+        homeHref={homeHref}
+        area="admin"
+        adminHref={homeHref}
         menuTitle={t("menu")}
         openMenuLabel={t("openMenu")}
-        otherArea={{ href: routes.questionBank, label: t("nav.questionBank") }}
       />
       <div className="lg:flex lg:min-h-[calc(100dvh-74px)]">
         <nav aria-label={t("menu")} className={sideNavFrame}>

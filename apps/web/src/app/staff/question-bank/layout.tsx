@@ -10,6 +10,7 @@ import { StaffTopbar } from "@/components/staff/staff-topbar";
 import { routes } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { getSession } from "@/lib/api/session";
+import { adminHome } from "@/lib/api/staff";
 import { formatNumber } from "@/lib/format";
 import { getMockQbMenuCounts } from "@/lib/mock-data/question-bank";
 import { hasQbPermission, requireStaff } from "@/lib/mock-data/staff";
@@ -49,15 +50,7 @@ export default async function QuestionBankLayout({ children }: { children: React
       };
     });
 
-  const permissions = (await getSession())?.user?.staff?.permissions ?? [];
-  const worksOnCourses = permissions.some((permission) => permission === "catalog.manageCourses" || permission === "catalog.editOwnCourse");
-  const adminHref = worksOnCourses
-    ? routes.staffCourses
-    : permissions.includes("site.edit")
-      ? routes.staffMentors
-      : permissions.includes("commerce.verifyPayments")
-        ? routes.staffPayments
-        : null;
+  const adminHref = adminHome((await getSession())?.user?.staff?.permissions ?? []);
 
   return (
     <>
@@ -66,10 +59,10 @@ export default async function QuestionBankLayout({ children }: { children: React
         locale={locale}
         nav={nav}
         homeHref={routes.questionBank}
-        title={t("title")}
+        area="questionBank"
+        adminHref={adminHref}
         menuTitle={t("menu")}
         openMenuLabel={t("openMenu")}
-        otherArea={adminHref ? { href: adminHref, label: (await getTranslations("Admin"))("title") } : null}
       />
       <div className="lg:flex">
         <nav aria-label={t("menu")} className={sideNavFrame}>

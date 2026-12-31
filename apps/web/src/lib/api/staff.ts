@@ -50,6 +50,19 @@ export async function requireStaffUser() {
   };
 }
 
+/** Admin-এ ঢুকলে যে page খোলে: তাঁর menu-র প্রথমটা (D-313); কোথাও কাজ না থাকলে null */
+export function adminHome(permissions: readonly string[]) {
+  if (permissions.includes("commerce.verifyPayments")) return routes.staffPayments;
+  if (permissions.includes("catalog.manageCourses") || permissions.includes("catalog.editOwnCourse")) return routes.staffCourses;
+  if (permissions.includes("site.edit")) return routes.staffMentors;
+  return null;
+}
+
+/** Login-এর পর staff যেখানে যান: Super Admin Admin-এ, বাকিরা প্রশ্নব্যাংকে (D-312) */
+export function staffHome({ role, permissions }: { role: string; permissions: readonly string[] }) {
+  return (role === "superAdmin" && adminHome(permissions)) || routes.questionBank;
+}
+
 /** Admin-এর অংশে যাঁর কিছু না কিছু কাজ আছে; বাকিরা প্রশ্নব্যাংকে */
 export async function requireAdminStaff() {
   const user = await requireStaffUser();
@@ -59,7 +72,7 @@ export async function requireAdminStaff() {
 
 /** এই অংশে কাজ না থাকলে যেখানে কাজ আছে সেখানে */
 function sendHome(user: Awaited<ReturnType<typeof requireStaffUser>>): never {
-  redirect(user.worksOnCourses ? routes.staffCourses : user.editsSite ? routes.staffMentors : routes.staffPayments);
+  redirect(adminHome(user.staff.permissions) ?? routes.questionBank);
 }
 
 /** যিনি পেমেন্ট যাচাই করেন */

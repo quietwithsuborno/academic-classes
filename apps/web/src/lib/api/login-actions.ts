@@ -8,6 +8,7 @@ import { buildDeviceLimitPrompt } from "@/lib/mock-data/devices";
 import type { DeviceLimitPrompt, LoginResult } from "@/lib/types";
 import { MASCOT_PROMPT_COOKIE } from "./mascot-prompt";
 import { getSession, serverApi, usesApi } from "./session";
+import { staffHome } from "./staff";
 
 /**
  * Google থেকে সফল হয়ে ফেরার পর: কে login করা আর তার কোর্স আছে কি না, সব API থেকে। তথ্যের popup-এর (A-04)
@@ -19,7 +20,7 @@ export async function completeApiLogin(): Promise<Exclude<LoginResult, { status:
   const { staff, mascot } = session.user;
   const asksMascot = !staff && !mascot;
   if (asksMascot) (await cookies()).set(MASCOT_PROMPT_COOKIE, "1", { path: "/", maxAge: 60 * 60, sameSite: "lax", httpOnly: true });
-  return { status, profilePending: asksMascot, isStaff: Boolean(staff) };
+  return { status, profilePending: asksMascot, staffHome: staff ? staffHome(staff) : undefined };
 }
 
 /** চরিত্র বাছার popup শেষ: বেছে, বা না বেছে বন্ধ করে */

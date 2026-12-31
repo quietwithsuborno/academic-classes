@@ -2065,6 +2065,11 @@
     "goToPractice": "Practise"
   },
   "Staff": {
+    "areas": {
+      "label": "Go to",
+      "questionBank": "Question Bank",
+      "admin": "Admin"
+    },
     "roles": {
       "superAdmin": "Super Admin",
       "subAdmin": "Sub Admin",
@@ -3703,8 +3708,6 @@
     }
   },
   "Admin": {
-    "title": "Courses and site",
-    "short": "Admin",
     "menu": "Admin menu",
     "openMenu": "Open the admin menu",
     "nav": {
@@ -3713,8 +3716,7 @@
       "grades": "Classes and subjects",
       "mentors": "Mentors",
       "site": "Site text",
-      "members": "Staff",
-      "questionBank": "Question Bank"
+      "members": "Staff"
     },
     "cancel": "Cancel",
     "close": "Close",

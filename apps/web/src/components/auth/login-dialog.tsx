@@ -127,7 +127,7 @@ export function LoginDialogProvider({
     else run();
   };
 
-  // Login-এর ফল নিয়ে পরের কাজ (Google আর A-05-এর "লগআউট করো" দুটোরই)। সাধারণ login-এ staff → প্রশ্নব্যাংক,
+  // Login-এর ফল নিয়ে পরের কাজ (Google আর A-05-এর "লগআউট করো" দুটোরই)। সাধারণ login-এ Super Admin → Admin, বাকি staff → প্রশ্নব্যাংক (D-312),
   // student → Dashboard, user → একই page (spec D-B17); কোনো কাজের জন্য হলে একই page + সেই কাজ (D-118)।
   const finishLogin = (result: LoginResult) => {
     // Student আগেই ২টা device-এ: login হয়নি, popup খোলা থেকে A-05 দেখায় (A-B17)। Server বাকি ০ বলে
@@ -136,7 +136,7 @@ export function LoginDialogProvider({
       show({ kind: "deviceLimit", prompt: result.prompt });
       return;
     }
-    const { status, profilePending, isStaff } = result;
+    const { status, profilePending, staffHome } = result;
     const intent = intentRef.current;
     intentRef.current = null;
     if (intent) {
@@ -149,7 +149,7 @@ export function LoginDialogProvider({
     } else {
       returnFocusRef.current = null; // "লগইন" button আর থাকবে না…
       requestAuthFocus("account"); // …তাই focus নতুন profile ছবিতে (A1-5)
-      if (isStaff) router.push(routes.questionBank);
+      if (staffHome) router.push(staffHome);
       else if (status === "student") router.push(routes.dashboard);
       else router.refresh();
     }

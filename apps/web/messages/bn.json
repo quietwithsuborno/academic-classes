@@ -2065,6 +2065,11 @@
     "goToPractice": "প্র্যাকটিস করো"
   },
   "Staff": {
+    "areas": {
+      "label": "কোন অংশে যাবেন",
+      "questionBank": "প্রশ্নব্যাংক",
+      "admin": "Admin"
+    },
     "roles": {
       "superAdmin": "Super Admin",
       "subAdmin": "Sub Admin",
@@ -3703,8 +3708,6 @@
     }
   },
   "Admin": {
-    "title": "কোর্স ও সাইট",
-    "short": "Admin",
     "menu": "Admin মেনু",
     "openMenu": "Admin মেনু খুলুন",
     "nav": {
@@ -3713,8 +3716,7 @@
       "grades": "শ্রেণি ও বিষয়",
       "mentors": "মেন্টর",
       "site": "সাইটের লেখা",
-      "members": "Staff",
-      "questionBank": "প্রশ্নব্যাংক"
+      "members": "Staff"
     },
     "cancel": "বাতিল",
     "close": "বন্ধ করুন",
