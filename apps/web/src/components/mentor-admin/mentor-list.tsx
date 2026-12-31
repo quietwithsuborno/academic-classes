@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
+import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { focusRing } from "@/components/common/buttons";
@@ -19,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { NewMentorButton } from "./new-mentor-dialog";
 import { SubjectList } from "./subject-list";
 
-const columns = "md:grid md:grid-cols-[40px_minmax(0,5fr)_minmax(0,3fr)_120px] md:items-center md:gap-3";
+const columns = "md:grid md:grid-cols-[40px_minmax(0,5fr)_minmax(0,3fr)_120px_24px] md:items-center md:gap-3";
 
 // G-24 মেন্টরের তালিকা (AS-B18)। ক্রম সাথে সাথে জমা হয় আর সাইটেও সেটাই।
 export function MentorList({ mentors: first, subjects: firstSubjects }: { mentors: StaffMentor[]; subjects: MentorSubject[] }) {
@@ -50,6 +51,7 @@ export function MentorList({ mentors: first, subjects: firstSubjects }: { mentor
             <span>{t("colName")}</span>
             <span>{t("colSubject")}</span>
             <span>{t("colSite")}</span>
+            <span />
           </div>
           <SortGroup
             kind="mentor"
@@ -60,8 +62,8 @@ export function MentorList({ mentors: first, subjects: firstSubjects }: { mentor
             }}
           >
             <ul aria-label={t("list")} className="divide-y">
-              {sorted.map((mentor) => (
-                <MentorRow key={mentor.id} mentor={mentor} sortable={sorted.length > 1} />
+              {sorted.map((mentor, index) => (
+                <MentorRow key={mentor.id} mentor={mentor} index={index} sortable={sorted.length > 1} />
               ))}
             </ul>
           </SortGroup>
@@ -77,20 +79,31 @@ export function MentorList({ mentors: first, subjects: firstSubjects }: { mentor
   );
 }
 
-function MentorRow({ mentor, sortable }: { mentor: StaffMentor; sortable: boolean }) {
+function MentorRow({ mentor, index, sortable }: { mentor: StaffMentor; index: number; sortable: boolean }) {
   const t = useTranslations("MentorAdmin");
   const locale = useLocale() as Locale;
   const sortClass = useSortClass("mentor", mentor.id);
   const name = localize(mentor.name, locale) || t("noName");
   return (
-    <li {...sortItem("mentor", "mentors", mentor.id)} className={cn("flex items-center gap-2 px-2.5 py-2 text-[15px]", columns, sortClass)}>
-      {sortable ? <SortHandle kind="mentor" itemKey={mentor.id} label={t("handle", { name })} /> : <span className="hidden md:block" />}
+    <li
+      {...sortItem("mentor", "mentors", mentor.id)}
+      style={{ "--i": index } as CSSProperties}
+      className={cn("list-row relative flex items-center gap-2 px-2.5 py-2 text-[15px]", columns, sortClass)}
+    >
+      {/* পুরো সারি নামের link-এর `after` দিয়ে চাপা যায়; টানার হাতল তার উপরে */}
+      {sortable ? (
+        <span className="relative z-1">
+          <SortHandle kind="mentor" itemKey={mentor.id} label={t("handle", { name })} />
+        </span>
+      ) : (
+        <span className="hidden md:block" />
+      )}
       <span className="flex min-w-0 flex-1 items-center gap-3">
         <PersonPhoto name={name} photoUrl={mentor.photo?.url} />
         <span className="min-w-0">
           <Link
             href={routes.staffMentor(mentor.id)}
-            className={cn("inline-flex min-h-11 items-center font-semibold break-words underline underline-offset-4 hover:text-primary", focusRing)}
+            className={cn("list-name inline-flex min-h-11 items-center font-semibold break-words after:absolute after:inset-0", focusRing)}
           >
             {name}
           </Link>
@@ -101,6 +114,7 @@ function MentorRow({ mentor, sortable }: { mentor: StaffMentor; sortable: boolea
       <span>
         <StaffBadge on={!mentor.isHidden}>{t(mentor.isHidden ? "hidden" : "shown")}</StaffBadge>
       </span>
+      <ChevronRightIcon aria-hidden="true" className="list-go size-5 shrink-0 text-muted-foreground" />
     </li>
   );
 }

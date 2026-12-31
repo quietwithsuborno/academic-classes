@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState, useTransition } from "react";
+import { type ReactNode, useRef, useState, useTransition } from "react";
 import { AlertDialog } from "radix-ui";
 import { filledButton, outlineButton } from "@/components/common/buttons";
 
@@ -11,6 +11,7 @@ export function StaffConfirm({
   children,
   confirmLabel,
   cancelLabel,
+  canConfirm = true,
   onConfirm,
   onClose,
 }: {
@@ -18,10 +19,13 @@ export function StaffConfirm({
   children?: ReactNode;
   confirmLabel: string;
   cancelLabel: string;
+  /** false: ভেতরের কোনো ঘর এখনো বাকি */
+  canConfirm?: boolean;
   /** কাজ হলে null, না হলে কারণ */
   onConfirm: () => Promise<string | null>;
   onClose: () => void;
 }) {
+  const opener = useRef<Element | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const confirm = () =>
@@ -35,7 +39,17 @@ export function StaffConfirm({
     <AlertDialog.Root open onOpenChange={(open) => !open && !isPending && onClose()}>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
-        <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground outline-none md:p-6">
+        <AlertDialog.Content
+          onOpenAutoFocus={() => {
+            opener.current = document.activeElement;
+          }}
+          onCloseAutoFocus={(event) => {
+            // Radix-এর নিজের Trigger নেই, তাই যে বোতাম থেকে খোলা সেখানে হাতে ফেরানো
+            event.preventDefault();
+            if (opener.current instanceof HTMLElement) opener.current.focus();
+          }}
+          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground outline-none md:p-6"
+        >
           <AlertDialog.Title className="text-lg font-bold">{title}</AlertDialog.Title>
           <AlertDialog.Description asChild>
             <div className="flex flex-col gap-2 text-[15px] empty:hidden">{children}</div>
@@ -49,7 +63,7 @@ export function StaffConfirm({
             <AlertDialog.Cancel disabled={isPending} className={outlineButton}>
               {cancelLabel}
             </AlertDialog.Cancel>
-            <button type="button" disabled={isPending} onClick={confirm} className={filledButton}>
+            <button type="button" disabled={isPending || !canConfirm} onClick={confirm} className={filledButton}>
               {confirmLabel}
             </button>
           </div>

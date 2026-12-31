@@ -35,10 +35,10 @@ export function StaffTabs({
                 if (tab.name !== current) window.history.pushState(null, "", `?${param}=${tab.name}`);
               }}
               className={cn(
-                "flex min-h-12 items-center border-b-[3px] gap-1.5 px-3 text-[15px] whitespace-nowrap md:px-4 md:text-base",
+                "flex min-h-12 items-center border-b-[3px] transition-colors gap-1.5 px-3 text-[15px] whitespace-nowrap md:px-4 md:text-base",
                 focusRing,
                 "focus-visible:-outline-offset-2",
-                tab.name === current ? "border-primary font-bold" : "border-transparent font-medium text-muted-foreground hover:text-foreground",
+                tab.name === current ? "border-primary font-bold" : "border-transparent font-medium text-muted-foreground hover:border-primary/40 hover:text-foreground",
               )}
             >
               {tab.label}

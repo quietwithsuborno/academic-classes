@@ -38,6 +38,19 @@ export type PaymentPeriod = NonNullable<NonNullable<paths["/api/v1/staff/payment
 export type PaymentNumber = Answer<"/api/v1/staff/payment-numbers">["numbers"][number];
 export type PaymentProvider = PaymentNumber["provider"];
 
+type Query<Path extends GetPath> = paths[Path] extends { get: { parameters: { query?: infer Q } } } ? NonNullable<Q> : never;
+/** Staff-এর তালিকা, একজন, আমন্ত্রণ আর ইতিহাস (G-28–G-30) */
+export type MemberList = Answer<"/api/v1/staff-members">;
+export type MemberQuery = Query<"/api/v1/staff-members">;
+export type MemberRole = MemberList["staff"][number]["staffRole"];
+/** একটা Gmail-এর অবস্থা, staff করার আগে */
+export type MemberLookup = Answer<"/api/v1/staff-members/lookup">;
+export type MemberDetails = Answer<"/api/v1/staff-members/{id}">;
+export type MemberCourse = Answer<"/api/v1/staff-members/{id}/courses">["courses"][number];
+export type Invitation = Answer<"/api/v1/staff-invitations">["invitations"][number];
+export type History = Answer<"/api/v1/audit-log">;
+export type HistoryQuery = Query<"/api/v1/audit-log">;
+
 type Numbers = "version" | "draftVersion";
 /** একটা কোর্সের দুই ভাগ, যেভাবে save হয়: বর্ণনা (Teacher-ও বদলান) আর বাকিটা (শুধু Admin) */
 export type CourseContent = Omit<

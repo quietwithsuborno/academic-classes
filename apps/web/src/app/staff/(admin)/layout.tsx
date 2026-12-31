@@ -1,5 +1,5 @@
 import { sideNavFrame, sideNavPanel } from "@/components/common/side-nav";
-import { BookOpenIcon, GraduationCapIcon, LibraryIcon, PanelsTopLeftIcon, UsersIcon, WalletIcon } from "lucide-react";
+import { BookOpenIcon, GraduationCapIcon, LibraryIcon, PanelsTopLeftIcon, UserCogIcon, UsersIcon, WalletIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { QbToastRegion } from "@/components/question-bank/qb-toast";
 import type { StaffNavLink } from "@/components/staff/staff-nav";
@@ -33,6 +33,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/staff">) {
           { key: "mentors", href: routes.staffMentors, label: t("nav.mentors"), icon: <UsersIcon aria-hidden="true" />, countText: null },
           { key: "site", href: routes.staffSite, label: t("nav.site"), icon: <PanelsTopLeftIcon aria-hidden="true" />, countText: null },
         ]
+      : []),
+    ...(user.isSuperAdmin
+      ? [{ key: "members", href: routes.staffMembers, label: t("nav.members"), icon: <UserCogIcon aria-hidden="true" />, countText: null }]
       : []),
     { key: "questionBank", href: routes.questionBank, label: t("nav.questionBank"), icon: <LibraryIcon aria-hidden="true" />, countText: null },
   ];

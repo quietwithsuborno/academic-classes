@@ -73,7 +73,7 @@ async function StaffCourses({ searchParams }: Pick<PageProps<"/staff/courses">, 
         <EmptyNote>{t(query.search || query.grade || query.status ? "emptyFilter" : manages ? "empty" : "emptyTeacher")}</EmptyNote>
       ) : (
         // নতুন তথ্য এলে "আরও দেখুন"-এর পুরোনো সারি যাতে না থাকে
-        <CourseTable key={JSON.stringify([query, rows])} query={query} first={rows} more={list?.more ?? false} />
+        <CourseTable key={JSON.stringify([query, rows])} query={query} first={rows} more={list?.more ?? false} isOwn={!manages} />
       )}
     </div>
   );

@@ -67,6 +67,25 @@ export function formatDateTime(iso: string, locale: Locale): string {
   return `${day}, ${formatClock(iso, locale)}`;
 }
 
+/** "আজ, সকাল ১০:৩০" / "গতকাল, রাত ৯:১০" / "২৯ ডিসেম্বর, বিকাল ৪:২০"; আগের বছরের হলে সালও */
+export function formatRecentMoment(iso: string, locale: Locale): string {
+  const days = daysFromToday(iso);
+  if (days === 0 || days === -1) {
+    const day = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "auto" }).format(days, "day");
+    return `${day[0].toUpperCase()}${day.slice(1)}, ${formatClock(iso, locale)}`;
+  }
+  if (dayKey(iso).slice(0, 4) === dayKey(Date.now()).slice(0, 4)) return formatDateTime(iso, locale);
+  return `${formatFullDate(iso, locale)}, ${formatClock(iso, locale)}`;
+}
+
+/** "১৩ জানুয়ারির" ("১৩ জানুয়ারির মধ্যে"); English-এ শুধু "January 13" */
+export function formatDayMonthOf(iso: string, locale: Locale): string {
+  const day = formatDayMonth(iso, locale);
+  if (locale !== "bn") return day;
+  if (/ই$/.test(day)) return `${day}য়ের`;
+  return `${day}${/[িে]$/.test(day) ? "র" : "ের"}`;
+}
+
 /** বাংলাদেশের সময়ে দিনটা ("2026-12-03"), দিন ধরে ভাগ করতে */
 export function dayKey(iso: string | number): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date(iso));

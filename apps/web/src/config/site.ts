@@ -70,6 +70,9 @@ export const routes = {
   staffSite: "/staff/site", //                   G-25 সাইটের লেখা (`?tab=`)
   staffPayments: "/staff/payments", //           G-26 যাচাই করতে হবে
   staffPaymentsDone: "/staff/payments/done", //  G-27 পেমেন্ট হয়ে গেছে
+  staffMembers: "/staff/members", //             G-28 সব staff
+  staffMember: (id: string) => `/staff/members/${id}`, // G-29 একজন staff
+  staffHistory: "/staff/members/history", //     G-30 ইতিহাস
   // প্রশ্নব্যাংক (staff; Q-01–Q-08)
   questionBank: "/staff/question-bank", //       Q-01 ড্যাশবোর্ড
   qbQuestions: "/staff/question-bank/questions", // Q-02 সব প্রশ্ন

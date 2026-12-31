@@ -5,6 +5,13 @@ import { getSession, serverApi, usesApi } from "./session";
 import type {
   AttemptList,
   CourseTeacher,
+  History,
+  HistoryQuery,
+  Invitation,
+  MemberCourse,
+  MemberDetails,
+  MemberList,
+  MemberQuery,
   MentorAccount,
   MentorDetails,
   MentorSubject,
@@ -38,7 +45,7 @@ export async function requireStaffUser() {
     worksOnCourses: manages || permissions.includes("catalog.editOwnCourse"),
     editsSite: permissions.includes("site.edit"),
     checksPayments: permissions.includes("commerce.verifyPayments"),
-    /** পেমেন্ট নম্বর শুধু এঁর */
+    /** পেমেন্ট নম্বর আর Staff শুধু এঁর */
     isSuperAdmin: user.staff.role === "superAdmin",
   };
 }
@@ -66,6 +73,13 @@ export async function requirePaymentChecker() {
 export async function requireSiteEditor() {
   const user = await requireAdminStaff();
   if (!user.editsSite) sendHome(user);
+  return user;
+}
+
+/** যিনি staff যোগ করেন, সরান আর তাঁদের ইতিহাস দেখেন */
+export async function requireSuperAdmin() {
+  const user = await requireAdminStaff();
+  if (!user.isSuperAdmin) sendHome(user);
   return user;
 }
 
@@ -204,3 +218,37 @@ export const loadPayments = (query: PaymentQuery): Promise<PaymentList | null> =
 
 export const loadPaymentNumbers = (): Promise<PaymentNumber[] | null> =>
   load("our payment numbers", async () => (await (await serverApi()).GET("/api/v1/staff/payment-numbers", { signal: timeLimit() })).data?.numbers);
+
+/** G-28: সব role এক তালিকায় */
+export const loadMembers = (query: MemberQuery): Promise<MemberList | null> =>
+  load("the staff", async () => (await (await serverApi()).GET("/api/v1/staff-members", { params: { query }, signal: timeLimit() })).data);
+
+/** যাঁরা এখনো login করেননি */
+export const loadInvitations = cache((): Promise<Invitation[] | null> =>
+  load("the invitations", async () => (await (await serverApi()).GET("/api/v1/staff-invitations", { signal: timeLimit() })).data?.invitations),
+);
+
+/** G-29। `missing`: এই id-র কেউ staff না */
+export const loadMember = cache(async (id: string): Promise<Found<MemberDetails>> => {
+  if (!isId(id)) return { state: "missing" };
+  try {
+    const { data, response } = await (await serverApi()).GET("/api/v1/staff-members/{id}", { params: { path: { id } }, signal: timeLimit() });
+    if (response.status === 404) return { state: "missing" };
+    if (data) return { state: "ok", data };
+    console.error("A staff member could not be loaded", response.status);
+  } catch (error) {
+    console.error("A staff member could not be loaded", error);
+  }
+  return { state: "failed" };
+});
+
+export const loadMemberCourses = (id: string): Promise<MemberCourse[] | null> =>
+  load(
+    "the courses of a Teacher",
+    async () =>
+      (await (await serverApi()).GET("/api/v1/staff-members/{id}/courses", { params: { path: { id } }, signal: timeLimit() })).data?.courses,
+  );
+
+/** G-30, আর `userId` দিলে একজনের ইতিহাস; নতুন আগে */
+export const loadHistory = (query: HistoryQuery): Promise<History | null> =>
+  load("the history", async () => (await (await serverApi()).GET("/api/v1/audit-log", { params: { query }, signal: timeLimit() })).data);

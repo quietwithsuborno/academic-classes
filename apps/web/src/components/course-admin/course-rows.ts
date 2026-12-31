@@ -14,7 +14,12 @@ export type CourseRow = {
   status: StaffCourse["status"];
   statusLabel: string;
   changed: string;
+  /** Teacher-এর নিজের তালিকার কলাম (ST-B19) */
+  own: { paid: string | null; kind: string; price: string; published: string };
 };
+
+/** API-র layout ৪ মানে লাইভ কোর্স, বাকিগুলো রেকর্ডেড */
+const LIVE_LAYOUT = 4;
 
 export async function buildCourseRows(courses: StaffCourseRow[], locale: Locale): Promise<CourseRow[]> {
   const t = await getTranslations("CourseAdmin");
@@ -25,7 +30,7 @@ export async function buildCourseRows(courses: StaffCourseRow[], locale: Locale)
     // অনেক আগের হলে সাল ছাড়া বোঝা যায় না
     return day > -180 ? formatDayMonth(iso, locale) : formatFullDate(iso, locale);
   };
-  return courses.map(({ id, title, grade, priceTaka, status, updatedAt }) => ({
+  return courses.map(({ id, title, grade, priceTaka, status, layout, firstPublishedAt, updatedAt }) => ({
     id,
     title: localize(title, locale) || t("noName"),
     grade: localize(grade.name, locale),
@@ -33,5 +38,11 @@ export async function buildCourseRows(courses: StaffCourseRow[], locale: Locale)
     status,
     statusLabel: t(`status.${status}`),
     changed: changed(updatedAt),
+    own: {
+      paid: priceTaka === null ? null : t(priceTaka === 0 ? "free" : "paid"),
+      kind: t(layout === LIVE_LAYOUT ? "live" : "recorded"),
+      price: priceTaka === null ? t("noPrice") : formatPrice(priceTaka, locale),
+      published: firstPublishedAt ? formatFullDate(firstPublishedAt, locale) : t("neverPublished"),
+    },
   }));
 }

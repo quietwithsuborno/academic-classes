@@ -2,13 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { LoaderCircleIcon, SearchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { focusRing } from "@/components/common/buttons";
-import { qbInputClass, QbSelect } from "@/components/qb-papers/qb-paper-fields";
+import { QbSelect } from "@/components/qb-papers/qb-paper-fields";
+import { StaffSearch } from "@/components/staff/staff-search";
 import { routes } from "@/config/site";
 import type { CourseQuery } from "@/lib/api/staff";
-import { cn } from "@/lib/utils";
 
 type Option = { value: string; label: string };
 
@@ -27,31 +25,15 @@ export function CourseFilters({ query, grades, statuses }: { query: CourseQuery;
 
   return (
     <div className="flex flex-wrap items-end gap-3">
-      <form
-        role="search"
-        className="relative min-w-0 flex-[1_1_260px]"
-        onSubmit={(event) => {
-          event.preventDefault();
-          show({});
-        }}
-      >
-        <input
-          type="search"
-          value={search}
-          maxLength={100}
-          onChange={(event) => setSearch(event.target.value)}
-          aria-label={t("search")}
-          placeholder={t("search")}
-          className={cn(qbInputClass, "pr-12")}
-        />
-        <button type="submit" aria-label={t("searchGo")} className={cn("absolute top-0 right-0 grid size-11 place-items-center rounded-lg", focusRing)}>
-          {isPending ? (
-            <LoaderCircleIcon aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" />
-          ) : (
-            <SearchIcon aria-hidden="true" className="size-5" />
-          )}
-        </button>
-      </form>
+      <StaffSearch
+        value={search}
+        onChange={setSearch}
+        onGo={() => show({})}
+        label={t("search")}
+        goLabel={t("searchGo")}
+        isPending={isPending}
+        className="flex-[1_1_260px]"
+      />
       <QbSelect
         label={t("grade")}
         value={query.grade ?? ""}

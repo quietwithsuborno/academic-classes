@@ -393,6 +393,27 @@
       translate 200ms ease-out,
       border-color 200ms ease-out;
   }
+  /* তালিকার সারি (D-308): page খুললে একটার পর একটা ভেসে ওঠে (`--i` = কত নম্বর), mouse রাখলে নাম আর তীর সরে।
+     Fill `backwards`, তাই শেষ হলে সারি টেনে সাজানোর নড়াচড়ায় বাধা দেয় না। */
+  .list-row {
+    animation: row-rise 320ms ease-out calc(min(var(--i, 0), 12) * 35ms) backwards;
+  }
+  .list-name,
+  .list-go {
+    transition:
+      translate 200ms ease-out,
+      color 150ms ease-out;
+  }
+  @media (hover: hover) {
+    .list-row:hover .list-name,
+    .list-row:hover .list-go {
+      translate: 4px 0;
+    }
+  }
+  /* চাপলে খোলা অংশ (পেমেন্টের বিস্তারিত) */
+  .unfold {
+    animation: row-rise 220ms ease-out backwards;
+  }
   /* Scroll করে নিচে নামলে অংশটা ভেসে ওঠে। JavaScript নেই; যে browser পারে না, সেখানে সাধারণভাবে দেখায়। */
   @supports (animation-timeline: view()) {
     @media screen {
@@ -405,11 +426,23 @@
   }
 }
 @media (hover: hover) {
-  tbody tr {
+  tbody tr,
+  .list-row {
     transition: background-color 150ms ease-out;
   }
-  tbody tr:hover {
+  tbody tr:hover,
+  .list-row:not([data-open]):hover {
     background-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .list-row:hover .list-name,
+  .list-row:hover .list-go {
+    color: var(--primary);
+  }
+}
+@keyframes row-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
   }
 }
 @keyframes reveal-up {

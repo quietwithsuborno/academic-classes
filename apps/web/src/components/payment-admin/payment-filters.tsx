@@ -2,14 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { LoaderCircleIcon, SearchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { focusRing } from "@/components/common/buttons";
-import { qbInputClass, QbSelect } from "@/components/qb-papers/qb-paper-fields";
+import { QbSelect } from "@/components/qb-papers/qb-paper-fields";
+import { StaffSearch } from "@/components/staff/staff-search";
 import { routes } from "@/config/site";
 import type { PaymentQuery } from "@/lib/api/staff";
 import type { PaymentPeriod } from "@/lib/api/staff-types";
-import { cn } from "@/lib/utils";
 
 const periods: PaymentPeriod[] = ["today", "thisMonth", "lastMonth", "all"];
 
@@ -28,31 +26,16 @@ export function PaymentFilters({ query, courses }: { query: PaymentQuery; course
   };
   return (
     <div className="flex min-w-[min(100%,300px)] flex-[0_1_620px] flex-wrap justify-end gap-2 pt-1 pb-1.5">
-      <form
-        role="search"
-        className="relative min-w-0 flex-[1_1_200px]"
-        onSubmit={(event) => {
-          event.preventDefault();
-          show({});
-        }}
-      >
-        <input
-          type="search"
-          value={search}
-          maxLength={100}
-          onChange={(event) => setSearch(event.target.value)}
-          aria-label={t("search")}
-          placeholder={t("searchShort")}
-          className={cn(qbInputClass, "pr-12")}
-        />
-        <button type="submit" aria-label={t("go")} className={cn("absolute top-0 right-0 grid size-11 place-items-center rounded-lg", focusRing)}>
-          {isPending ? (
-            <LoaderCircleIcon aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" />
-          ) : (
-            <SearchIcon aria-hidden="true" className="size-5" />
-          )}
-        </button>
-      </form>
+      <StaffSearch
+        value={search}
+        onChange={setSearch}
+        onGo={() => show({})}
+        label={t("search")}
+        placeholder={t("searchShort")}
+        goLabel={t("go")}
+        isPending={isPending}
+        className="flex-[1_1_200px]"
+      />
       <QbSelect
         label={t("course")}
         hideLabel

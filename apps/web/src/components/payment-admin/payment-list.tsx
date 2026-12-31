@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ChevronDownIcon } from "lucide-react";
 import { focusRing } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
@@ -37,10 +37,15 @@ export function PaymentRows({
         <span />
       </div>
       <ul aria-label={label}>
-        {rows.map(({ id, cells, details }) => {
+        {rows.map(({ id, cells, details }, index) => {
           const isOpen = id === openId;
           return (
-            <li key={id} className="border-t first:border-t-0 @min-[760px]:first:border-t">
+            <li
+              key={id}
+              data-open={isOpen || undefined}
+              className="list-row border-t first:border-t-0 @min-[760px]:first:border-t"
+              style={{ "--i": index } as CSSProperties}
+            >
               <button
                 type="button"
                 id={`payment-${id}`}
@@ -48,7 +53,7 @@ export function PaymentRows({
                 aria-controls={isOpen ? `payment-${id}-details` : undefined}
                 onClick={() => onOpen(isOpen ? null : id)}
                 className={cn(
-                  "grid min-h-16 w-full grid-cols-[minmax(0,1fr)_24px] gap-x-4 gap-y-1 px-4 py-3 text-left text-[15px] leading-normal hover:bg-muted/60",
+                  "grid min-h-16 w-full grid-cols-[minmax(0,1fr)_24px] gap-x-4 gap-y-1 px-4 py-3 text-left text-[15px] leading-normal",
                   wide,
                   focusRing,
                   "focus-visible:-outline-offset-2",
@@ -68,7 +73,7 @@ export function PaymentRows({
                 />
               </button>
               {isOpen && (
-                <div id={`payment-${id}-details`} role="region" aria-labelledby={`payment-${id}`} className="border-t bg-muted/40 px-4 pt-5 pb-6">
+                <div id={`payment-${id}-details`} role="region" aria-labelledby={`payment-${id}`} className="unfold border-t bg-muted/40 px-4 pt-5 pb-6">
                   {details}
                 </div>
               )}

@@ -14,6 +14,7 @@ type Shared = {
   className?: string;
   lang?: string;
   autoFocus?: boolean;
+  onBlur?: () => void;
 };
 
 function Frame({ label, hint, error, className, children }: Pick<Shared, "label" | "hint" | "error" | "className"> & { children: ReactNode }) {
@@ -32,13 +33,14 @@ function Frame({ label, hint, error, className, children }: Pick<Shared, "label"
 
 const control = (error: Shared["error"]) => cn(qbInputClass, "font-normal", error && "border-destructive");
 
-export function StaffTextField({ value, onChange, placeholder, lang, autoFocus, inputMode, ...frame }: Shared & { inputMode?: "numeric" | "url" }) {
+export function StaffTextField({ value, onChange, placeholder, lang, autoFocus, onBlur, inputMode, ...frame }: Shared & { inputMode?: "numeric" | "url" | "email" | "tel" }) {
   return (
     <Frame {...frame}>
       <input
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
         placeholder={placeholder}
         lang={lang}
         autoFocus={autoFocus}
@@ -51,12 +53,13 @@ export function StaffTextField({ value, onChange, placeholder, lang, autoFocus, 
   );
 }
 
-export function StaffTextArea({ value, onChange, placeholder, lang, autoFocus, rows = 4, ...frame }: Shared & { rows?: number }) {
+export function StaffTextArea({ value, onChange, placeholder, lang, autoFocus, onBlur, rows = 4, ...frame }: Shared & { rows?: number }) {
   return (
     <Frame {...frame}>
       <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
         placeholder={placeholder}
         lang={lang}
         autoFocus={autoFocus}
