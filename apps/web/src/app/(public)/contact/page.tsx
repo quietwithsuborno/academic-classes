@@ -9,6 +9,7 @@ import { FloatingActions } from "@/components/layout/floating-actions";
 import { SocialIcon } from "@/components/layout/social-icon";
 import { focusRing, textLink } from "@/components/purchase/purchase-parts";
 import { openQuestionConfig, routes, siteConfig } from "@/config/site";
+import { usesApi } from "@/lib/api/session";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatDigits, formatNumber } from "@/lib/format";
 import { localize } from "@/lib/localized";
@@ -43,6 +44,8 @@ export default async function ContactPage() {
   const t = await getTranslations("Contact");
   const profile = (await getMockProfile())?.profile;
   const [contact, { contact: shown }, faqs] = await Promise.all([getSiteContact(), getDisplay(), getFaqs()]);
+  // বার্তা নেওয়ার API এখনো নেই; form দেখালে বার্তা হারাত (D-302)
+  const showForm = shown.showForm && !usesApi();
   // Admin যা দেননি তার card বা অংশ থাকে না (G-25)
   const { whatsapp, phone, email, address, officeHours } = contact ?? {};
   const socialLinks = contact?.socialLinks.filter(({ icon }) => icon !== "whatsapp") ?? [];
@@ -130,10 +133,10 @@ export default async function ContactPage() {
         <div
           className={cn(
             "mt-5 grid gap-5 lg:mt-6 lg:items-start lg:gap-7",
-            shown.showForm && "lg:grid-cols-[minmax(0,1fr)_420px]"
+            showForm && "lg:grid-cols-[minmax(0,1fr)_420px]"
           )}
         >
-          {shown.showForm && (
+          {showForm && (
             <ContactForm
               initialName={profile?.fullName ?? ""}
               initialMobile={profile?.mobile ?? ""}
@@ -187,7 +190,7 @@ export default async function ContactPage() {
           )}
 
           {/* Form না থাকলে এই card-গুলোই পাশাপাশি */}
-          <div className={shown.showForm ? "flex flex-col gap-5" : "grid items-start gap-5 md:grid-cols-2"}>
+          <div className={showForm ? "flex flex-col gap-5" : "grid items-start gap-5 md:grid-cols-2"}>
             {/* ---------- ঠিকানা আর ম্যাপ ---------- */}
             {address && (
               <section aria-labelledby="contact-address" className={card}>

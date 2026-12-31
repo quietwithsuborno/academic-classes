@@ -18,7 +18,7 @@ export type PurchaseActionsData =
       howToBuyVideo: VideoRequest | null;
       labels: { buyNow: string; addToCart: string; inCart: string; viewCart: string; howToBuy: string };
     }
-  /** পরীক্ষা দিয়ে পরের লেকচার খোলে এমন কোর্স (Layout-2); পরীক্ষা আসে ধাপ ৪-৫-এ, তার আগে বিক্রি বন্ধ (D-301) */
+  /** যে কোর্সের মূল জিনিস এখনো নেই: Layout-2-এ পরীক্ষা (D-301), Layout-4-এ লাইভ ক্লাস (D-307)। তত দিন বিক্রি বন্ধ; আসল পাহারা API-র `for-sale.ts`-এ */
   | { kind: "soon"; text: string }
   | { kind: "free"; labels: { freeEnroll: string } }
   | { kind: "pending"; title: string; text: string; statusHref: string; statusLabel: string }

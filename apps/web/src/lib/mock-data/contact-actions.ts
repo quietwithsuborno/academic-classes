@@ -3,6 +3,7 @@
 import { getTranslations } from "next-intl/server";
 import { openQuestionConfig } from "@/config/site";
 import { normalizeMobile, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact-validation";
+import { usesApi } from "@/lib/api/session";
 import { getCurrentLocale } from "@/lib/current-locale";
 import { formatDigits, formatNumber } from "@/lib/format";
 import { getMockPageSettings } from "./pages";
@@ -14,6 +15,8 @@ export type ContactResult = { status: "sent"; sentText: string } | { status: "fa
  * এখন শুধু যাচাই করে "পেয়েছি" বলে। Mock panel-এর "বার্তা যাচ্ছে না" চালু থাকলে ব্যর্থ।
  */
 export async function mockSendContact(input: ContactInput): Promise<ContactResult> {
+  // আসল API-তে form লুকানো; আগে থেকে খোলা page থেকে এলে "পেয়েছি" বলা যায় না
+  if (usesApi()) return { status: "failed" };
   const data: ContactInput = {
     name: String(input?.name ?? ""),
     mobile: String(input?.mobile ?? ""),

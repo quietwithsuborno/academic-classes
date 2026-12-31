@@ -3,8 +3,11 @@ import { type CourseOffer, courseOffers } from "../catalog/index.js";
 import { accessTo } from "../enrollment/index.js";
 import { courseLayouts } from "../learning/index.js";
 
-/** Exams decide what opens next in this layout. Until those exist, a buyer would be stuck. */
-const UNSOLD_LAYOUT = 2;
+/**
+ * Not sold yet, because the buyer would not get what the course promises: in 2 the next lecture opens
+ * after an exam, and 4 has live classes. Neither exists so far. The page of a course has the same list.
+ */
+const UNSOLD_LAYOUTS = [2, 4];
 
 type Choice = {
   courseId: string;
@@ -30,7 +33,8 @@ export async function readChoices(
   const owned = await accessTo(db, userId, courseIds);
   return courseIds.map((courseId) => {
     const course = offers.get(courseId);
-    const offered = course?.status === "published" && layouts.get(courseId) !== UNSOLD_LAYOUT;
+    const layout = layouts.get(courseId) ?? 1;
+    const offered = course?.status === "published" && !UNSOLD_LAYOUTS.includes(layout);
     return {
       courseId,
       course,

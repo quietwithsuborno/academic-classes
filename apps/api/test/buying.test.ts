@@ -224,16 +224,37 @@ describe("an order", () => {
     const who = await staff.person();
     const archived = await courseFor(800);
     await move(archived, "archive");
-    const guided = await courseFor(800);
-    await staff.db.execute(sql`insert into learning.course_outlines (course_id, qb_class_id, layout)
-      values (${guided}, ${randomUUID()}, 2)
-      on conflict (course_id) do update set layout = 2`);
-    for (const id of [archived, guided, await newCourse(), randomUUID()])
+    for (const id of [archived, await newCourse(), randomUUID()])
       expect(await buy(who, [[physics, 1500], [id, 800]])).toMatchObject({
         status: 409,
         code: "COURSE_NOT_FOR_SALE",
         fields: ["courses.1"],
       });
+  });
+
+  it.each([
+    ["exams", 2],
+    ["live classes", 4],
+  ])("is refused for a course that waits for %s, also when it is free", async (_, layout) => {
+    const who = await staff.person();
+    const waiting = await courseFor(800);
+    // In the cart since before the course got this layout.
+    await who.call("PUT", `/me/cart/${waiting}`);
+    expect((await cartOf(who)).courses).toMatchObject([{ courseId: waiting, priceTaka: 800 }]);
+    await staff.db.execute(sql`insert into learning.course_outlines (course_id, qb_class_id, layout)
+      values (${waiting}, ${randomUUID()}, ${layout})
+      on conflict (course_id) do update set layout = ${layout}`);
+    expect((await cartOf(who)).courses).toMatchObject([{ courseId: waiting, priceTaka: null }]);
+    expect(await buy(who, [[physics, 1500], [waiting, 800]])).toMatchObject({
+      status: 409,
+      code: "COURSE_NOT_FOR_SALE",
+      fields: ["courses.1"],
+    });
+    await setPrice(waiting, 0);
+    expect(await press(who, "POST", "/me/courses", { courseId: waiting })).toMatchObject({
+      status: 409,
+      code: "COURSE_NOT_FOR_SALE",
+    });
   });
 
   it("is refused for a course this person has, until that ends", async () => {

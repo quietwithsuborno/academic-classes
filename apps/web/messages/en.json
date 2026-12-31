@@ -4050,7 +4050,7 @@
         "1": "Students see every lecture as soon as they enrol.",
         "2": "Finishing a lecture opens the next one.",
         "3": "Give the date and the days, and every lecture gets its own date. Open a lecture to change its date.",
-        "4": "Classes are held live. The page for setting live class times comes later."
+        "4": "Classes are held live. The page for setting live class times comes later. Until then, nobody can buy this course."
       },
       "startsOn": "First class",
       "time": "Time",

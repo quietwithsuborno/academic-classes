@@ -86,7 +86,7 @@ export async function CourseDetailView({ data, preview }: { data: CoursePageData
   // Login করা (user বা student, D-115) হলেই কিনতে/cart-এ নিতে পারে
   const isLoggedIn = auth.status !== "visitor";
   const access = await getCourseAccess(course);
-  const purchaseState = access.enrolled ? "enrolled" : access.paymentPending ? "pending" : usesApi() && detail.layout === 2 ? "soon" : isFree ? "free" : "paid";
+  const purchaseState = access.enrolled ? "enrolled" : access.paymentPending ? "pending" : usesApi() && (detail.layout === 2 || detail.layout === 4) ? "soon" : isFree ? "free" : "paid";
   // শুরু করা থাকলে "ক্লাস চালিয়ে যাও" → D-09, শেষ দেখা লেকচার নিয়ে
   const startLabelKey = access.watchedLectureIds.length > 0 ? "continueClass" : "startClass";
 
