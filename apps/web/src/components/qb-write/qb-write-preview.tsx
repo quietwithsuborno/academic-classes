@@ -84,7 +84,7 @@ export function QbWritePreview({ form, labels: l }: { form: QbWriteForm; labels:
         <h2 id="qw-preview" className="flex-1 text-lg font-bold">
           {l.title}
         </h2>
-        <div role="group" aria-label={l.device} className="inline-flex gap-1 rounded-lg bg-muted p-1">
+        <div role="group" aria-label={l.device} className="inline-flex gap-1 rounded-full bg-muted p-1">
           {(["phone", "computer"] as const).map((value) => (
             <button
               key={value}

@@ -46,7 +46,7 @@ export function QbTopicPicker({
   const router = useRouter();
   const go = (query: Record<string, string>) => router.push(`${hrefBase}?${new URLSearchParams(query).toString()}`, { scroll: false });
   const field =
-    "min-h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-50 sm:w-56";
+    "min-h-11 w-full min-w-0 clay-field px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary disabled:opacity-50 sm:w-56";
   return (
     <div className="flex flex-wrap gap-3">
       <label className="flex min-w-0 flex-[1_1_220px] items-center gap-2 sm:flex-none">
@@ -167,7 +167,7 @@ export function QbTopicBoard({
                         }
                       }}
                       className={cn(
-                        "flex min-h-14 items-center gap-3 clay border bg-card px-3.5 py-2.5 select-none hover:bg-muted/60 aria-[current=page]:border-2 aria-[current=page]:border-foreground aria-[current=page]:bg-muted",
+                        "flex min-h-14 items-center gap-3 clay border bg-card px-3.5 py-2.5 select-none hover:bg-muted/60 aria-[current=page]:border-2 aria-[current=page]:border-primary aria-[current=page]:bg-muted",
                         focusRing
                       )}
                     >

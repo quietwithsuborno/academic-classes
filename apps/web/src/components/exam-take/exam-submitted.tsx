@@ -61,7 +61,7 @@ export async function ExamSubmitted({ exam, submission, locale }: { exam: LiveEx
       <main className="mx-auto w-full max-w-[760px] flex-1 px-4 py-6 md:p-6">
         <section
           aria-labelledby="submitted-title"
-          className="flex flex-col items-center gap-[18px] text-center md:rounded-lg md:border md:bg-card md:p-9"
+          className="flex flex-col items-center gap-[18px] text-center md:clay md:border md:bg-card md:p-9"
         >
           <span className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <CheckIcon aria-hidden="true" className="size-8" strokeWidth={2.5} />

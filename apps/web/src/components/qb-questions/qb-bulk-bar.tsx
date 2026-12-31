@@ -205,7 +205,7 @@ function QbMoveDialog({
             // সফল হলে focus শিরোনামে যায় (focusAfterQbAction); radix যেন আবার সরিয়ে না নেয়
             if (done) event.preventDefault();
           }}
-          className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-2xl border bg-card p-5 text-card-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!">
+          className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100%-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 clay-dialog bg-card p-5 text-card-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!">
           <div>
             <Dialog.Title className="text-lg font-bold">{t("moveTitle")}</Dialog.Title>
             <Dialog.Description className="mt-1 text-sm text-muted-foreground">
@@ -222,7 +222,7 @@ function QbMoveDialog({
               }}
               aria-invalid={error !== null}
               aria-describedby={error ? "qb-move-error" : undefined}
-              className="min-h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
+              className="min-h-11 w-full clay-field px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
             >
               <option value="">{t("choose")}</option>
               {subject.chapters.map((chapter) => (

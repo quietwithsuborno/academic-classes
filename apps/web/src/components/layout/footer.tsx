@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { COPYRIGHT_YEAR, routes } from "@/config/site";
+import { COPYRIGHT_YEAR, routes, type SocialKey } from "@/config/site";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
@@ -21,6 +21,13 @@ import { SocialIcon } from "./social-icon";
 
 const linkClass =
   "flex min-h-11 items-center underline-offset-4 transition-colors hover:text-primary hover:underline lg:min-h-0";
+
+/** Footer সবসময় গাঢ় (`dark`), কিন্তু icon-এর ঘর হালকা রঙের, তাই `light-tints` (globals.css) */
+const socialTints: Record<SocialKey, string> = {
+  facebook: "light-tints bg-tint-blue",
+  youtube: "light-tints bg-tint-pink",
+  whatsapp: "light-tints bg-tint-mint",
+};
 
 export async function Footer() {
   const rawLocale = await getLocale();
@@ -47,7 +54,7 @@ export async function Footer() {
       {/* Mobile-এ নিচে ১০৪px ফাঁকা: ভাসমান ৩ button আর WhatsApp যেন © না ঢাকে (B-05) */}
       <div
         className={cn(
-          "mx-auto max-w-page px-4 pt-7 pb-[calc(28px+env(safe-area-inset-bottom))] lg:px-6 lg:pt-11",
+          "mx-auto max-w-page px-4 pt-9 pb-[calc(28px+env(safe-area-inset-bottom))] lg:px-6 lg:pt-14",
           hasFloating && "max-lg:pb-[calc(104px+env(safe-area-inset-bottom))]"
         )}
       >
@@ -62,7 +69,7 @@ export async function Footer() {
 
           {/* ২. যোগাযোগ */}
           <div className="flex flex-col gap-2.5 md:col-start-2 md:row-span-2 md:row-start-1 lg:col-auto lg:row-auto">
-            <h2 className="font-bold">{t("contactTitle")}</h2>
+            <h2 className="text-lg font-bold lg:text-xl">{t("contactTitle")}</h2>
             <address className="flex flex-col text-sm leading-relaxed text-muted-foreground not-italic lg:gap-1 lg:text-[15px]">
               {address && <span>{localize(address, locale)}</span>}
               {phone && (
@@ -81,7 +88,7 @@ export async function Footer() {
 
           {/* ৩. নীতিমালা: mobile-এ সবার শেষে (order-1), desktop-এ নিজের জায়গায় */}
           <nav aria-labelledby="footer-policies" className="order-1 flex flex-col gap-0 md:order-none md:col-start-3 md:row-start-1 lg:col-auto lg:row-auto lg:gap-2.5">
-            <h2 id="footer-policies" className="mb-1 font-bold lg:mb-0">
+            <h2 id="footer-policies" className="mb-1 text-lg font-bold lg:mb-0 lg:text-xl">
               {t("policiesTitle")}
             </h2>
             {policies.map((policy) => (
@@ -94,11 +101,11 @@ export async function Footer() {
           {/* ৪. সোশ্যাল মিডিয়া: শুধু icon, এক সারিতে (D-51); সব link নতুন tab-এ */}
           <nav aria-labelledby="footer-social" className="flex flex-col gap-1.5 md:col-start-3 md:row-start-2 lg:col-auto lg:row-auto lg:gap-2.5">
             {socialLinks.length > 0 && (
-              <h2 id="footer-social" className="font-bold">
+              <h2 id="footer-social" className="text-lg font-bold lg:text-xl">
                 {t("socialTitle")}
               </h2>
             )}
-            <ul className="-ml-2 flex flex-wrap gap-1 empty:hidden">
+            <ul className="flex flex-wrap gap-2.5 empty:hidden">
               {socialLinks.map((social) => (
                 <li key={social.id}>
                   {/* লেখা নেই, তাই নাম aria-label-এ: "Facebook (নতুন ট্যাবে খুলবে)" */}
@@ -108,9 +115,12 @@ export async function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`${localize(social.label, locale)} ${t("opensNewTab")}`}
                     title={localize(social.label, locale)}
-                    className="flex size-11 items-center justify-center rounded-full transition-transform duration-200 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    className={cn(
+                      "flex size-11 items-center justify-center rounded-[16px] transition-transform duration-200 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:scale-100",
+                      socialTints[social.icon]
+                    )}
                   >
-                    <SocialIcon name={social.icon} className="size-7" />
+                    <SocialIcon name={social.icon} className="size-6" />
                   </a>
                 </li>
               ))}

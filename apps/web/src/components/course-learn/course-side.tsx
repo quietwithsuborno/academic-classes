@@ -113,7 +113,7 @@ export async function CourseLinkChips({ slug, subjectId }: { slug: string; subje
           <li key={link.key} className="shrink-0">
             <Link
               href={link.href}
-              className="flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-input bg-card px-4 text-sm transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+              className="flex min-h-11 items-center gap-2 clay-soft rounded-full bg-card px-4 text-sm transition-colors hover:text-primary dark:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             >
               <PortalIcon name={link.key} className="size-4" />
               {link.label}

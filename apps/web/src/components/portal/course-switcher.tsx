@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { chipOff, chipOn } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 import { PortalSelect } from "./course-subject-filter";
 
@@ -62,7 +63,7 @@ export function CourseSwitcher({
         <div
           role="group"
           aria-label={groupLabel}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
         >
           {courses.map((course) => {
             const active = course.slug === current.slug;
@@ -76,8 +77,8 @@ export function CourseSwitcher({
                   "min-h-11 shrink-0 rounded-full border-[1.5px] px-4 text-sm transition-colors",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   active
-                    ? "border-primary bg-primary font-semibold text-primary-foreground"
-                    : "border-input bg-card hover:border-primary/60 hover:text-primary"
+                    ? chipOn
+                    : chipOff
                 )}
               >
                 {course.name}

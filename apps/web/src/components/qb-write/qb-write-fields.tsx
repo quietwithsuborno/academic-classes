@@ -101,7 +101,7 @@ export type QbFieldLabels = {
 };
 
 const qbBox =
-  "w-full min-w-0 rounded-lg border border-input bg-card px-3 py-2.5 text-[15px] aria-invalid:border-destructive";
+  "w-full min-w-0 clay-field px-3 py-2.5 text-[15px] aria-invalid:border-destructive";
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -557,7 +557,7 @@ export function QbTypeFields({
                   setSuggestOff(true);
                   askNibir(l.nibir.stepsText, `${form.explanation}<br>${linesHtml(l.nibir.steps)}`);
                 }}
-                className={cn("min-h-11 rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary/90", focusRing)}
+                className={cn("min-h-11 clay-fill rounded-full bg-primary px-4 text-primary-foreground hover:bg-primary/90", focusRing)}
               >
                 {l.nibir.yes}
               </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { focusRing } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 import { useLectureView } from "./lecture-view";
 
@@ -17,7 +17,7 @@ export function LectureParts({ label, names }: { label: string; names: string[] 
           onClick={() => setPart(index)}
           className={cn(
             "h-11 cursor-pointer rounded-full border-[1.5px] px-4 text-sm font-semibold transition-colors",
-            part === index ? "border-primary bg-secondary text-secondary-foreground" : "bg-card hover:border-primary hover:text-primary",
+            part === index ? chipOn : chipOff,
             focusRing
           )}
         >

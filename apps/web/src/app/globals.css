@@ -44,6 +44,8 @@
   --color-brand-deep: var(--brand-deep);
   --color-whatsapp: var(--whatsapp);
   --color-band: var(--band);
+  --color-field: var(--field);
+  --color-star: var(--star);
   --color-hero: var(--hero);
   --color-footer: var(--footer);
   --color-tint-pink: var(--tint-pink);
@@ -112,6 +114,10 @@
   --neon-from: #8b3dff;             /* নিয়ন আলোর দুই রং */
   --neon-to: #00d5ff;
   --band: #fff4f9;                  /* page-এর ভেতরের হালকা ভাগ */
+  --field: #ffffff;                 /* লেখার ঘর: page-এর ওপর সাদা, card বা dialog-এর ভেতরে `--field-in` */
+  --field-in: #fdeef5;
+  --field-shadow: inset 0 3px 6px rgb(140 30 90 / 0.13);
+  --star: #c26a00;                  /* রেটিং-এর তারা; রঙিন card-এও স্পষ্ট */
   --hero: #ffd3e4;
   --tint-pink: #ffdcea;
   --tint-violet: #e6dcff;
@@ -124,6 +130,7 @@
   --clay-shadow-hover: 0 20px 34px -14px rgb(140 30 90 / 0.34), inset 0 -5px 0 rgb(140 30 90 / 0.05);
   --clay-shadow-tint: 0 16px 28px -14px rgb(90 30 90 / 0.3), inset 0 -7px 12px rgb(90 20 80 / 0.07), inset 0 5px 8px rgb(255 255 255 / 0.75);
   --clay-shadow-fill: 0 10px 18px -8px rgb(204 0 102 / 0.6), inset 0 -4px 6px rgb(90 0 45 / 0.3), inset 0 3px 4px rgb(255 255 255 / 0.35);
+  --dialog-shadow: 0 30px 60px -20px rgb(90 10 50 / 0.5), inset 0 -6px 0 rgb(140 30 90 / 0.05);
   --clay-shadow-soft: 0 8px 14px -10px rgb(140 30 90 / 0.5), inset 0 -3px 5px rgb(140 30 90 / 0.08);
 }
 
@@ -175,6 +182,10 @@
   --neon-from: #b388ff;
   --neon-to: #6ee7ff;
   --band: #23141d;
+  --field: #2c1a25;
+  --field-in: #1f1219;
+  --field-shadow: inset 0 3px 6px rgb(0 0 0 / 0.4);
+  --star: #ffb938;
   --hero: #3a1428;
   --tint-pink: #52223b;
   --tint-violet: #3a2e5c;
@@ -187,6 +198,7 @@
   --clay-shadow-hover: 0 20px 34px -14px rgb(0 0 0 / 0.8), inset 0 -5px 0 rgb(0 0 0 / 0.16);
   --clay-shadow-tint: 0 16px 28px -14px rgb(0 0 0 / 0.6), inset 0 -7px 12px rgb(0 0 0 / 0.18), inset 0 3px 6px rgb(255 255 255 / 0.1);
   --clay-shadow-fill: 0 10px 18px -8px rgb(0 0 0 / 0.7), inset 0 -4px 6px rgb(90 0 45 / 0.3), inset 0 3px 4px rgb(255 255 255 / 0.35);
+  --dialog-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.9);
   --clay-shadow-soft: 0 8px 14px -10px rgb(0 0 0 / 0.7), inset 0 -3px 5px rgb(0 0 0 / 0.16);
 }
 
@@ -233,6 +245,7 @@
 /* `clay` = card: গোল কোণ, নরম ছায়া। Border-এর রং স্বচ্ছ, তাই বাছা card-এ `border-primary` দিলে শুধু তখনই দেখা যায়।
    `clay-tint` = রঙিন card-এর ছায়া (`bg-tint-*`-এর সাথে), `clay-fill` = ভরা pink button, `clay-soft` = সাদা button। */
 @utility clay {
+  --field: var(--field-in);
   border-radius: 1.5rem;
   border-color: transparent;
   box-shadow: var(--clay-shadow);
@@ -242,6 +255,43 @@
       box-shadow: var(--clay-shadow-hover);
     }
   }
+}
+/* লেখার ঘর (input, select, textarea): ভেতরে দেবে থাকা। ভুল হলে `aria-invalid` বা `border-destructive`-এ লাল কিনারা। */
+@utility clay-field {
+  border-radius: 1.125rem;
+  border-width: 1.5px;
+  border-color: transparent;
+  background-color: var(--field);
+  box-shadow: var(--field-shadow);
+  &:where(:hover:not(:disabled)) {
+    border-color: var(--input);
+  }
+  &:where(:focus, :focus-within) {
+    border-color: var(--primary);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent),
+      var(--field-shadow);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+}
+/* Dialog: বড় গোল কোণ, গভীর ছায়া; dark-এ হালকা কিনারা, নাহলে পেছনের সাথে মিশে যায়। */
+@utility clay-dialog {
+  --field: var(--field-in);
+  border-radius: 1.875rem;
+  border-width: 1px;
+  border-color: transparent;
+  box-shadow: var(--dialog-shadow);
+  &:where(.dark *) {
+    border-color: var(--border);
+  }
+}
+/* গাঢ় জায়গার ভেতরেও হালকা নরম রং (footer-এর সোশ্যাল icon) */
+@utility light-tints {
+  --tint-pink: #ffdcea;
+  --tint-blue: #d3e7ff;
+  --tint-mint: #cff3e1;
 }
 @utility clay-tint {
   border-radius: 1.5rem;

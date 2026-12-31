@@ -87,7 +87,7 @@ function MentorCard({ mentors, teachers }: { mentors: StaffMentor[] | null; teac
                   type="button"
                   onClick={() => edit({ mentorIds: mentorIds.filter((other) => other !== id) })}
                   aria-label={t("removeMentor", { name: person.name })}
-                  className={cn("grid size-11 shrink-0 place-items-center rounded-lg border hover:bg-muted", focusRing)}
+                  className={cn("grid size-11 shrink-0 place-items-center clay-soft rounded-full bg-card hover:text-primary dark:bg-muted", focusRing)}
                 >
                   <XIcon aria-hidden="true" className="size-[18px]" />
                 </button>

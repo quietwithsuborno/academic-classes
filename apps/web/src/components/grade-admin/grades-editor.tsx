@@ -99,8 +99,8 @@ function GradeButton({ saver, pressed, onClick }: { saver: GradeSaver; pressed: 
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "flex min-h-[60px] w-full items-center gap-3 rounded-lg border px-3.5 py-2 text-left",
-        pressed ? "border-foreground bg-muted" : "bg-card hover:bg-muted",
+        "flex min-h-[60px] w-full items-center gap-3 rounded-[18px] border-2 px-3.5 py-2 text-left",
+        pressed ? "border-primary bg-accent" : "border-transparent bg-card shadow-(--clay-shadow-soft) hover:bg-accent dark:bg-muted",
         focusRing,
       )}
     >

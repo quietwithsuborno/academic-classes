@@ -7,8 +7,10 @@ import { SectionHeading } from "./section-heading";
 /** 3D ছবি শুধু সাজ: পাশাপাশি দুটো card-এ এক ছবি না আসতে ক্রম ধরে ঘোরে */
 const pictures: Record<"class" | "exam", ClayPictureName[]> = {
   class: ["atom", "magnet", "flask", "dna"],
-  exam: ["calc", "practice", "marks"],
+  exam: ["calc", "marks", "practice"],
 };
+/** আসন্ন card-এর নরম রং, ক্রম ধরে */
+const tints = ["bg-tint-violet", "bg-tint-blue", "bg-tint-yellow", "bg-tint-mint"];
 
 export type LiveSessionCard = {
   id: string;
@@ -25,8 +27,8 @@ export type LiveSessionCard = {
   action?: { href: string; label: string };
 };
 
-// "এখন চলছে" (D-B06): মোটা pink border, button-সহ; "আসন্ন ক্লাস ও পরীক্ষা" (D-B23): পাতলা border, button নেই,
-// ডানে "পুরো রুটিন →"। দুটোতেই card পাশাপাশি (mobile-এও, D-B21); একটাই থাকলে পুরো চওড়া। ফাঁকা হলে section নেই।
+// "এখন চলছে" (D-B06): মোটা pink border, button-সহ; "আসন্ন ক্লাস ও পরীক্ষা" (D-B23): নরম রঙের card, button নেই,
+// ডানে "পুরো রুটিন"। দুটোতেই card পাশাপাশি (mobile-এও, D-B21); একটাই থাকলে পুরো চওড়া। ফাঁকা হলে section নেই।
 // সংখ্যা বিজোড় হলে শেষ ঘরে ফাঁকা জায়গা থাকত (D-235): বড় desktop-এ ৩টা হলে এক সারিতে ৩টা; বাকি জায়গায় শেষ card পুরো
 // চওড়া, button তার ডানে।
 export function LiveSessions({
@@ -63,17 +65,19 @@ export function LiveSessions({
           >
             <article
               className={cn(
-                "relative flex h-full flex-col gap-1 clay bg-card p-2.5 md:p-4 lg:gap-1.5",
-                isNow ? "border-[3px] border-primary" : "border md:flex-row md:items-center md:gap-3"
+                "relative flex h-full flex-col gap-1 lg:gap-1.5",
+                isNow
+                  ? "clay border-[3px] border-primary bg-card p-3 md:px-5 md:pt-[18px] md:pb-4"
+                  : cn("clay-tint px-3.5 pt-2.5 pb-3.5 md:flex-row md:items-center md:gap-3 md:py-3.5 md:pr-[22px] md:pl-3", tints[index % tints.length])
               )}
             >
-              {!isNow && <ClayPicture name={picture} className="-my-1 size-[72px] md:size-24" />}
+              {!isNow && <ClayPicture name={picture} className="size-20 md:size-[104px]" />}
               <div className={cn(isNow ? "contents" : "flex min-w-0 flex-col gap-1 lg:gap-1.5")}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span
                   className={cn(
-                    "rounded-full px-2.5 text-xs leading-5",
-                    isNow ? "bg-primary font-semibold text-primary-foreground" : "bg-muted text-foreground"
+                    "rounded-full px-2.5 text-xs leading-6 md:px-3 md:text-sm md:leading-[26px]",
+                    isNow ? "bg-primary font-semibold text-primary-foreground" : "bg-card font-semibold text-card-foreground"
                   )}
                 >
                   {isNow && <span aria-hidden="true">● </span>}
@@ -82,7 +86,7 @@ export function LiveSessions({
                 <span
                   className={cn(
                     "hidden md:inline",
-                    isNow ? "text-[13px] text-muted-foreground" : "text-sm font-bold"
+                    isNow ? "text-sm text-muted-foreground" : "text-[15px] font-bold"
                   )}
                 >
                   {session.time}
@@ -90,10 +94,10 @@ export function LiveSessions({
               </div>
               {/* আসন্ন-তে mobile-এ দিন-সময় নামের আগে (wireframe 02) */}
               {!isNow && <span className="text-[13px] leading-snug font-bold md:hidden">{session.timeShort}</span>}
-              <h3 className="text-sm leading-snug font-bold md:text-[17px]">{session.title}</h3>
-              {isNow && <span className="text-xs leading-snug text-muted-foreground md:hidden">{session.timeShort}</span>}
-              <span className="hidden text-sm text-muted-foreground md:block">{session.meta}</span>
-              {!isNow && <span className="truncate text-xs text-muted-foreground md:hidden">{session.courseName}</span>}
+              <h3 className="text-[15px] leading-snug font-bold md:text-[19px]">{session.title}</h3>
+              {isNow && <span className="text-[13px] leading-snug text-muted-foreground md:hidden">{session.timeShort}</span>}
+              <span className="hidden text-[15px] text-muted-foreground md:block">{session.meta}</span>
+              {!isNow && <span className="truncate text-[13px] text-muted-foreground md:hidden">{session.courseName}</span>}
               </div>
               {isNow && (
                 <div className="mt-auto flex flex-col-reverse items-stretch gap-1 md:flex-row md:items-end md:justify-between">

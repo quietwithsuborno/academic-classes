@@ -20,13 +20,13 @@ export function BackToTop({ label }: { label: string }) {
     <button
       type="button"
       onClick={handleClick}
-      className="group flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-white/30 px-3.5 text-sm font-semibold transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group flex h-11 shrink-0 items-center gap-1.5 rounded-md text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
+      {label}
       <ArrowUpIcon
         aria-hidden="true"
         className="size-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
       />
-      {label}
     </button>
   );
 }

@@ -236,7 +236,7 @@ export function EbookList({ ebooks, grades, subjects, pageSize, coursesHref, isV
           {locked && (
             <Dialog.Content
               aria-describedby={undefined}
-              className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[460px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto rounded-2xl bg-card p-5 text-card-foreground shadow-[0_20px_50px_rgb(0_0_0/0.35)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! sm:p-6 dark:border"
+              className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[460px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! sm:p-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
@@ -318,9 +318,9 @@ function FilterSelect({
         value={value ?? ""}
         onChange={(event) => onChange(event.target.value || null)}
         className={cn(
-          "h-12 w-full appearance-none rounded-lg border bg-card pr-10 pl-3.5 text-base transition-colors",
+          "h-12 w-full appearance-none clay-field pr-10 pl-3.5 text-base",
           // বাছা থাকলে গাঢ় border (spec)
-          value ? "border-2 border-foreground font-semibold" : "border-input hover:border-foreground/50",
+          value ? "border-foreground font-semibold" : "",
           focusRing
         )}
       >

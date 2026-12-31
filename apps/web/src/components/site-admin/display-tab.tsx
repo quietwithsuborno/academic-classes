@@ -35,7 +35,7 @@ export function DisplayTab({ saver }: TabProps<"display">) {
           className="lg:hidden"
         />
         <nav aria-label={t("pageList")} className="hidden lg:block">
-          <h2 className="px-3 pb-1.5 text-sm font-semibold text-muted-foreground">{t("everyone")}</h2>
+          <h2 className="px-4 pb-1.5 text-sm font-semibold text-muted-foreground">{t("everyone")}</h2>
           <ul className="flex flex-col gap-1">
             {pages.map((one) => (
               <li key={one}>
@@ -43,7 +43,7 @@ export function DisplayTab({ saver }: TabProps<"display">) {
                   type="button"
                   aria-pressed={one === page}
                   onClick={() => setPage(one)}
-                  className={cn("min-h-11 w-full rounded-lg px-3 text-left text-[15px]", one === page ? "bg-muted font-bold" : "hover:bg-muted", focusRing)}
+                  className={cn("min-h-11 w-full rounded-full px-4 text-left text-[15px]", one === page ? "bg-card font-bold text-primary shadow-(--clay-shadow-soft)" : "hover:bg-card", focusRing)}
                 >
                   {t(`pages.${one}.title`)}
                 </button>

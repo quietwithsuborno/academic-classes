@@ -31,7 +31,7 @@ export function PhotoCard({
     <section aria-label={person.name} className={cn("clay border bg-card p-4 lg:p-5", className)}>
       <div className="flex items-center gap-4">
         <div className="relative shrink-0">
-          <UserAvatar userId={person.userId} name={person.name} className="size-[84px] text-3xl lg:size-[88px]" />
+          <UserAvatar userId={person.userId} name={person.name} className="size-[88px] bg-tint-yellow font-heading text-4xl font-bold" />
           {canEdit && <button
             type="button"
             onClick={() => setOpen(true)}
@@ -42,7 +42,7 @@ export function PhotoCard({
           </button>}
         </div>
         <div className="min-w-0">
-          <p className="text-lg leading-snug font-bold break-words">{person.name}</p>
+          <p className="text-xl leading-snug font-bold break-words">{person.name}</p>
           <p className="truncate text-sm text-muted-foreground">{person.email}</p>
           {person.studentId && <p className="text-sm text-muted-foreground">{person.studentId}</p>}
         </div>

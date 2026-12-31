@@ -22,9 +22,9 @@ export async function MentorsSection() {
 
   return (
     <section aria-labelledby="mentors-heading" className="bg-band">
-      <div className="reveal mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-14">
+      <div className="reveal mx-auto max-w-page px-4 py-9 lg:px-6 lg:py-[72px]">
         <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-3 lg:mb-5">
-          <h2 id="mentors-heading" className="text-[22px] font-bold lg:text-[30px]">
+          <h2 id="mentors-heading" className="text-[26px] leading-tight font-bold lg:text-[36px]">
             {t("title")}
           </h2>
           <Link
@@ -47,7 +47,7 @@ export async function MentorsSection() {
         {/* Mobile-এ নিচে পুরো চওড়া button; desktop-এ link শিরোনামের পাশে */}
         <Link
           href={routes.mentors}
-          className={cn(outlineButtonLg, "mt-3.5 lg:hidden")}
+          className={cn(outlineButtonLg, "mt-4 w-full lg:hidden")}
         >
           {t("viewAll")}
         </Link>

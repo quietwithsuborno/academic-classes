@@ -65,7 +65,7 @@ export type ScriptViewData = {
 };
 
 const iconButton = cn(
-  "flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card transition-colors hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40",
+  "flex size-11 shrink-0 items-center justify-center clay-soft rounded-full bg-card transition-colors hover:text-primary dark:bg-muted disabled:pointer-events-none disabled:opacity-40",
   focusRing
 );
 
@@ -430,7 +430,7 @@ export function ScriptView({ data }: { data: ScriptViewData }) {
           <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(40_40_40/0.45)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! lg:hidden" />
           <Dialog.Content
             aria-describedby={undefined}
-            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80dvh] flex-col rounded-t-2xl bg-card shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none! lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80dvh] flex-col rounded-t-[30px] bg-card shadow-lg data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none! lg:hidden"
           >
             <div className="flex items-center justify-between gap-3 border-b px-4 py-2">
               <Dialog.Title className="text-base font-bold">{labels.sheetTitle}</Dialog.Title>

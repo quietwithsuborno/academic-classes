@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Loader2Icon } from "lucide-react";
-import { focusRing, outlineButton } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing, outlineButton } from "@/components/common/buttons";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import type { PayNumber } from "@/lib/buying";
 import { formatDigits, formatPrice } from "@/lib/format";
@@ -106,7 +106,7 @@ export function PayNumbers({ order, onChoose }: { order: OrderToPay; onChoose: (
                 }}
                 className={cn(
                   "min-h-11 rounded-full border-[1.5px] px-4 text-[15px] font-semibold transition-colors motion-reduce:transition-none",
-                  number === chosen ? "border-primary bg-secondary text-secondary-foreground" : "border-input hover:border-primary/60",
+                  number === chosen ? chipOn : chipOff,
                   focusRing
                 )}
               >

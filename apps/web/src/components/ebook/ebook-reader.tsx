@@ -75,7 +75,7 @@ export function EbookReader({ totalPages, downloadHref, downloadName, isVisitor,
   }
 
   const iconButton = cn(
-    "flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card transition-colors hover:border-primary hover:text-primary disabled:pointer-events-none disabled:opacity-40",
+    "flex size-11 shrink-0 items-center justify-center clay-soft rounded-full bg-card transition-colors hover:text-primary dark:bg-muted disabled:pointer-events-none disabled:opacity-40",
     focusRing
   );
 

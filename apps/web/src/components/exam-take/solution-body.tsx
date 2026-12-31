@@ -2,6 +2,7 @@
 
 import { type ReactNode, useState } from "react";
 import { focusRing } from "@/components/purchase/purchase-parts";
+import { chipOff, chipOn } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 import { EmptyNote } from "@/components/common/empty-state";
 
@@ -66,7 +67,7 @@ export function SolutionBody({ mcq, cq, tabs }: Props) {
           className="flex flex-col gap-3.5 md:gap-4"
         >
           {mcq.filters && (
-            <div role="group" aria-label={mcq.filterLabel} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 md:mx-0 md:flex-wrap md:px-0">
+            <div role="group" aria-label={mcq.filterLabel} className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-1 pb-3 md:mx-0 md:flex-wrap md:px-0">
               {mcq.filters.map((item) => (
                 <button
                   key={item.key}
@@ -75,7 +76,7 @@ export function SolutionBody({ mcq, cq, tabs }: Props) {
                   onClick={() => setFilter(item.key)}
                   className={cn(
                     "flex min-h-11 shrink-0 items-center rounded-full border-[1.5px] px-4 text-[15px] whitespace-nowrap transition-colors motion-reduce:transition-none",
-                    filter === item.key ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card hover:border-primary",
+                    filter === item.key ? chipOn : chipOff,
                     focusRing
                   )}
                 >

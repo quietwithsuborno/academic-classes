@@ -57,7 +57,7 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
     <div className="flex min-h-dvh flex-col">
       <FocusHeader title={t("header")} subtitle={courseName} backHref={routes.liveExams} backLabel={t("back")} />
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col px-4 pt-3.5 md:p-6">
-        <div className="flex flex-1 flex-col gap-3 md:flex-none md:gap-4 md:rounded-lg md:border md:bg-card md:p-8">
+        <div className="flex flex-1 flex-col gap-3 md:flex-none md:gap-4 md:clay md:border md:bg-card md:p-8">
           <div className="flex flex-wrap items-center gap-2">
             {examStartSettings.showTags && (
               <>
@@ -86,7 +86,7 @@ export async function ExamStart({ toTake, now }: { toTake: ExamToTake; now: stri
           </dl>
 
           {isLate && (
-            <div role="note" className="flex items-start gap-2.5 rounded-lg border border-primary/30 bg-accent px-3.5 py-3 text-[15px]">
+            <div role="note" className="flex items-start gap-2.5 rounded-[18px] bg-accent px-3.5 py-3 text-[15px]">
               <TimerIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
               <p>
                 <b>{t("late", { minutes: n(Math.floor(availableSeconds / 60)) })}</b>{" "}

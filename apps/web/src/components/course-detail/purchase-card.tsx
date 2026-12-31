@@ -117,7 +117,7 @@ export function PurchaseCard({ data, className }: { data: PurchaseCardData; clas
                 aria-label={data.rating.label}
                 className="ms-auto flex min-h-8 items-center gap-1 rounded text-sm font-semibold whitespace-nowrap hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <StarIcon aria-hidden="true" className="size-4 fill-amber-400 text-amber-400" />
+                <StarIcon aria-hidden="true" className="size-4 fill-star text-star" />
                 {data.rating.value}
                 <span className="font-normal text-muted-foreground">({data.rating.count})</span>
               </a>

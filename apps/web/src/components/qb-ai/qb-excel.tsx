@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition, type DragEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { CheckCircle2Icon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, FileSpreadsheetIcon, ListChecksIcon, SendIcon, PlusIcon, AlertTriangleIcon } from "lucide-react";
-import { filledButton, filledButtonLg, focusRing, outlineButton } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButton, filledButtonLg, focusRing, outlineButton } from "@/components/common/buttons";
 import { QbSelect, qbInputClass } from "@/components/qb-papers/qb-paper-fields";
 import { QbRow, QbRows } from "@/components/question-bank/qb-rows";
 import { showQbToast } from "@/components/question-bank/qb-toast";
@@ -476,7 +476,7 @@ export function QbExcel({
                   }}
                   className={cn(
                     "min-h-11 rounded-full border px-4 text-[15px] transition-colors motion-reduce:transition-none",
-                    group === key ? "border-foreground bg-foreground font-semibold text-background" : "bg-card hover:bg-muted",
+                    group === key ? chipOn : chipOff,
                     focusRing
                   )}
                 >
@@ -638,7 +638,7 @@ function QbExcelSample({
             onClick={() => onKind(key)}
             className={cn(
               "min-h-11 rounded-full border px-4 text-[15px]",
-              kind === key ? "border-foreground bg-foreground font-semibold text-background" : "bg-card hover:bg-muted",
+              kind === key ? chipOn : chipOff,
               focusRing
             )}
           >

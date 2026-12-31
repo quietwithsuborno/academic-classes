@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { CircleAlertIcon, XIcon } from "lucide-react";
 import { MascotPicker } from "@/components/common/mascot-picker";
-import { Button } from "@/components/ui/button";
+import { chipOff, chipOn, filledButtonLg } from "@/components/common/buttons";
 import { mockFinishProfilePopup, mockSaveProfileField } from "@/lib/mock-data/profile-actions";
 import { checkTextField, type ProfileError, type ProfileTextField } from "@/lib/profile-validation";
 import { saveMascot } from "@/lib/save-mascot";
@@ -195,9 +195,9 @@ export function ProfilePromptDialog({
           }}
           onInteractOutside={(event) => event.preventDefault()}
           className={cn(
-            // Mobile: দুই পাশে ১০px (wireframe ৩৭০/৩৯০), padding ১৮px; sm থেকে ৫৬০px, padding ৩০px।
+            // Mobile: দুই পাশে ১০px (wireframe ৩৭০/৩৯০), padding ১৮px; sm থেকে ৬০০px, padding ২৬px।
             // ছোট screen-এ (বা keyboard খুললে) popup-এর ভেতরে scroll (A-B12)।
-            "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3.5 overflow-y-auto overscroll-contain rounded-2xl bg-card p-[18px] text-card-foreground shadow-[0_20px_50px_rgb(0_0_0/0.35)] outline-none sm:p-[30px] dark:border",
+            "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[600px] -translate-x-1/2 -translate-y-1/2 flex-col gap-3.5 overflow-y-auto overscroll-contain clay-dialog bg-card p-[18px] text-card-foreground outline-none sm:rounded-[36px] sm:p-[26px]",
             "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none!"
           )}
         >
@@ -260,12 +260,9 @@ export function ProfilePromptDialog({
               placeholder: labels.institutionPlaceholder[institution],
               autoComplete: "organization",
             })}
-            <Button
-              type="submit"
-              className="mt-1 h-[50px] rounded-lg text-[17px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
+            <button type="submit" className={cn(filledButtonLg, "mt-1 min-h-[54px] w-full text-lg")}>
               {labels.save}
-            </Button>
+            </button>
           </form>
         </Dialog.Content>
       </Dialog.Portal>
@@ -300,12 +297,12 @@ export function TextField({ label, value, onChange, onBlur, error, ...props }: T
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "h-[46px] w-full rounded-lg bg-card px-3 text-base text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1",
+          "h-12 w-full clay-field px-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:-outline-offset-1",
           error
             ? "border-[2.5px] border-destructive focus-visible:outline-destructive"
-            : "border-[1.5px] border-input hover:border-foreground/40 focus-visible:border-primary focus-visible:outline-primary",
+            : "focus-visible:outline-primary",
           // D-12-এ অভিভাবকের নম্বর একবার দিলে বদলানো যায় না (PF-B05)
-          "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:hover:border-input"
+          "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
         )}
         {...props}
       />
@@ -347,10 +344,10 @@ export function ChoiceField({
               aria-pressed={isActive}
               onClick={() => onChoose(option.slug)}
               className={cn(
-                "min-h-11 flex-[1_1_96px] rounded-lg border-[1.5px] px-2 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                "min-h-11 rounded-full px-[18px] text-[15px] font-semibold transition-colors sm:text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 isActive
-                  ? "border-primary bg-primary font-semibold text-primary-foreground"
-                  : "border-input bg-card hover:border-primary hover:text-primary"
+                  ? chipOn
+                  : chipOff
               )}
             >
               {option.name}

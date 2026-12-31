@@ -63,7 +63,7 @@ export function PracticePanel({
     <div className="flex flex-col gap-3.5">
       {pending.length > 0 && (
         // ঘুরন্ত border: Dashboard-এর "বাকি" card-এর মতোই (D-137)
-        <section aria-labelledby="practice-pending" className="relative isolate overflow-hidden rounded-lg bg-primary p-[2px]">
+        <section aria-labelledby="practice-pending" className="relative isolate overflow-hidden rounded-3xl bg-primary p-[2px]">
           <span
             aria-hidden="true"
             className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[160%] -translate-1/2 animate-border-spin bg-[conic-gradient(var(--primary)_0deg_70deg,var(--border)_70deg_360deg)] motion-reduce:hidden"

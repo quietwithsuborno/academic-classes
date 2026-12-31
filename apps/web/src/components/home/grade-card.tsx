@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ChevronRightIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGradeFilter } from "./grade-filter-context";
-import { ClayPicture } from "@/components/common/clay-picture";
+import { ClayPicture, type ClayPictureName } from "@/components/common/clay-picture";
 import { cardHover } from "@/components/common/card";
 
 // একটা শ্রেণির card (wireframe 01, 02)।
@@ -21,10 +21,12 @@ export type GradeCardData = {
 };
 
 export const gradeCardFrame =
-  "group flex min-h-[140px] flex-col gap-2 clay-tint border-[3px] border-transparent p-4 text-card-foreground lg:min-h-[140px] lg:flex-row lg:items-center lg:gap-5 lg:py-4 lg:pr-7 lg:pl-5";
+  "group flex min-h-[140px] flex-col gap-2 clay-tint border-[3px] border-transparent p-4 text-card-foreground lg:min-h-[140px] lg:flex-row lg:items-center lg:gap-5 lg:py-[18px] lg:pr-7 lg:pl-[18px]";
 
 /** শ্রেণি card-এর নরম রং, ক্রম ধরে (admin-এর নমুনাতেও এটাই) */
-const tints = ["bg-tint-blue", "bg-tint-yellow", "bg-tint-mint", "bg-tint-violet"];
+const tints = ["bg-tint-yellow", "bg-tint-violet", "bg-tint-blue", "bg-tint-mint"];
+/** Admin ছবি না দিলে এগুলো, ক্রম ধরে */
+const pictures: ClayPictureName[] = ["books", "flask", "atom", "calc"];
 export const gradeTint = (index: number) => tints[index % tints.length];
 
 export function GradeCard({ grade, index }: { grade: GradeCardData; index: number }) {
@@ -61,35 +63,35 @@ export function GradeCard({ grade, index }: { grade: GradeCardData; index: numbe
         isSelected && "border-primary"
       )}
     >
-      <GradeCardFace grade={grade} />
+      <GradeCardFace grade={grade} index={index} />
     </a>
   );
 }
 
 /** Card-এর ভেতরটা; admin-এর "সাইটে যেমন দেখাবে"-ও (G-08) এটাই, শুধু চাপা যায় না */
-export function GradeCardFace({ grade }: { grade: Omit<GradeCardData, "slug"> }) {
+export function GradeCardFace({ grade, index = 0 }: { grade: Omit<GradeCardData, "slug">; index?: number }) {
   return (
     <>
       <span
         aria-hidden="true"
-        className="grid size-[84px] shrink-0 place-items-center overflow-hidden rounded-[22px] lg:size-[104px]"
+        className="grid size-[84px] shrink-0 place-items-center overflow-hidden rounded-[22px] lg:size-28"
       >
         {grade.iconUrl ? (
-          <Image src={grade.iconUrl} alt="" width={104} height={104} className="size-full object-cover" />
+          <Image src={grade.iconUrl} alt="" width={112} height={112} className="size-full object-cover" />
         ) : (
-          <ClayPicture name="books" className="size-full" />
+          <ClayPicture name={pictures[index % pictures.length]} className="size-full" />
         )}
       </span>
 
       {/* Mobile: নাম, তার নিচে বর্ণনা + ›; Desktop: নাম ও বর্ণনা মাঝে, › একদম ডানে */}
       <span className="flex flex-1 flex-col gap-2.5 lg:gap-0.5">
         <span className="font-heading text-[25px] leading-tight font-bold lg:text-[32px]">{grade.name}</span>
-        <span className="flex items-center justify-between gap-1.5 text-[13px] text-muted-foreground lg:text-sm">
+        <span className="flex items-center justify-between gap-1.5 text-sm lg:text-base">
           {grade.description}
           <ChevronRightIcon aria-hidden="true" className="size-5 shrink-0 text-secondary-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:hidden" />
         </span>
       </span>
-      <ChevronRightIcon aria-hidden="true" className="hidden size-5 shrink-0 text-secondary-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:block" />
+      <ChevronRightIcon aria-hidden="true" className="hidden size-[26px] shrink-0 text-secondary-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none lg:block" />
     </>
   );
 }

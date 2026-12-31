@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { flushSync } from "react-dom";
 import { DropdownMenu } from "radix-ui";
 import { CheckIcon, ChevronDownIcon, PlusIcon, SaveIcon, SendIcon } from "lucide-react";
-import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButton, focusRing, outlineButton } from "@/components/common/buttons";
 import { closeNibir } from "@/components/question-bank/nibir-store";
 import { showQbToast } from "@/components/question-bank/qb-toast";
 import { routes } from "@/config/site";
@@ -65,7 +65,7 @@ export type QbWriteLabels = {
   similar: QbSimilarLabels;
 };
 
-const select = "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 text-[15px] aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-60";
+const select = "h-11 w-full min-w-0 clay-field px-2.5 text-[15px] aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-60";
 
 export function QbWriteFormView({
   initial,
@@ -243,7 +243,7 @@ export function QbWriteFormView({
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-50 w-[min(340px,calc(100vw-32px))] rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+                  className="z-50 w-[min(340px,calc(100vw-32px))] clay-dialog rounded-[22px] bg-popover p-1.5 text-popover-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
                 >
                   <DropdownMenu.RadioGroup value={custom ? `custom:${custom.id}` : form.type} onValueChange={pickType}>
                     {[...mainTypes, ...moreTypes].map((type) => (
@@ -370,7 +370,7 @@ function TypeButton({ active, className, children, ...rest }: ComponentProps<"bu
       {...rest}
       className={cn(
         "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none",
-        active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent",
+        active ? chipOn : chipOff,
         focusRing,
         className
       )}

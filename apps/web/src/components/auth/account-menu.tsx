@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
 import { ChevronDownIcon, LogOutIcon, ReceiptTextIcon, UserRoundIcon } from "lucide-react";
 import { UserAvatar } from "@/components/profile/user-avatar";
+import type { Mascot } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { requestAuthFocus, useAuthFocusTarget } from "./auth-focus";
 import { useLogout } from "./use-logout";
@@ -14,6 +15,7 @@ import { useLogout } from "./use-logout";
 export function AccountMenu({
   userId,
   name,
+  mascot,
   labels,
   profile,
   payments,
@@ -23,6 +25,8 @@ export function AccountMenu({
   /** D-12-এ বদলানো ছবি খুঁজতে */
   userId: string;
   name: string;
+  /** ছবি না থাকলে বাছা চরিত্রের মুখ (D-304) */
+  mascot: Mascot | null;
   labels: { trigger: string; logout: string };
   /** "আমার প্রোফাইল" link (portal-এ); না দিলে নেই */
   profile?: { href: string; label: string };
@@ -53,6 +57,7 @@ export function AccountMenu({
         <UserAvatar
           userId={userId}
           name={name}
+          mascot={mascot}
           className={cn(
             "size-10 transition-shadow",
             showName
@@ -80,7 +85,7 @@ export function AccountMenu({
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-48 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+          className="z-50 min-w-48 clay-dialog rounded-[22px] bg-popover p-1.5 text-popover-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
         >
           <DropdownMenu.Label className="truncate px-3 py-2 text-sm font-semibold">{name}</DropdownMenu.Label>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />

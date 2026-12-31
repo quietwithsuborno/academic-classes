@@ -545,7 +545,7 @@ export function QbRichField({
         }
       }}
       className={cn(
-        "group min-w-0 rounded-lg border border-input bg-card focus-within:border-primary",
+        "group min-w-0 clay-field",
         invalid && "border-destructive",
         proposal && "border-primary"
       )}
@@ -560,7 +560,7 @@ export function QbRichField({
           aria-label={labels.font}
           value={active.font}
           onChange={(event) => applyFont(event.target.value)}
-          className={cn("h-10 max-w-40 rounded-lg border border-input bg-card px-1.5 text-sm", focusRing)}
+          className={cn("h-10 max-w-40 clay-field bg-card px-1.5 text-sm", focusRing)}
         >
           {qbWriteSettings.fonts.map((font) => (
             <option key={font.id} value={font.id}>
@@ -727,7 +727,7 @@ export function QbRichField({
           <Dialog.Content
             aria-describedby={undefined}
             onCloseAutoFocus={(event) => event.preventDefault()}
-            className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[720px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5 text-card-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-6"
+            className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[720px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-6"
           >
             <div className="flex items-center justify-between gap-3">
               <Dialog.Title className="text-lg font-bold">{labels.eq.title}</Dialog.Title>
@@ -762,7 +762,7 @@ function TableSize({ label, digits, value, onChange }: { label: string; digits: 
       <select
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className={cn("h-10 w-16 rounded-lg border border-input bg-card px-1.5 text-sm text-foreground", focusRing)}
+        className={cn("h-10 w-16 clay-field px-1.5 text-sm text-foreground", focusRing)}
       >
         {SIZES.map((count) => (
           <option key={count} value={count}>

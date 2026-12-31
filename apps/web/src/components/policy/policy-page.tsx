@@ -3,7 +3,7 @@ import { FileClockIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { FloatingActions } from "@/components/layout/floating-actions";
 import { focusRing, textLink } from "@/components/purchase/purchase-parts";
-import { filledButtonLg } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButtonLg } from "@/components/common/buttons";
 import { LoadFailed } from "@/components/common/load-failed";
 import { routes } from "@/config/site";
 import { formatNumber } from "@/lib/format";
@@ -50,7 +50,7 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
     <>
       <main className="mx-auto max-w-page px-4 pt-5 pb-12 lg:px-6 lg:pt-8 lg:pb-16">
         {/* তিনটা নীতির tab (link, আলাদা page): phone-এ জায়গা না ধরলে পাশে সরে */}
-        <nav aria-label={t("tabsLabel")} className="-mx-4 mb-4 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:mb-5 lg:px-0 [&::-webkit-scrollbar]:hidden">
+        <nav aria-label={t("tabsLabel")} className="-mx-4 mb-2 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] lg:mx-0 lg:mb-3 lg:px-0 [&::-webkit-scrollbar]:hidden">
           <ul className="flex w-max gap-2">
             {policyOrder.map((key) => {
               const isActive = key === policyKey;
@@ -62,8 +62,8 @@ export async function PolicyPage({ policyKey }: { policyKey: PolicyKey }) {
                     className={cn(
                       "flex h-11 items-center rounded-full border-[1.5px] px-4 text-[15px] whitespace-nowrap transition-colors lg:px-5",
                       isActive
-                        ? "border-primary bg-primary font-semibold text-primary-foreground"
-                        : "border-input bg-card hover:border-primary hover:text-primary",
+                        ? chipOn
+                        : chipOff,
                       focusRing
                     )}
                   >

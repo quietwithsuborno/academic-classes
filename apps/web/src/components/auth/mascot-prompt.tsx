@@ -69,7 +69,7 @@ export function MascotPromptDialog({ labels }: { labels: MascotPromptLabels }) {
             action?.();
           }}
           onInteractOutside={(event) => event.preventDefault()}
-          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto rounded-2xl bg-card p-[18px] text-card-foreground shadow-[0_20px_50px_rgb(0_0_0/0.35)] outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! sm:p-[30px]"
+          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto clay-dialog bg-card p-[18px] text-card-foreground outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! sm:p-[30px]"
         >
           <Dialog.Close
             aria-label={labels.close}

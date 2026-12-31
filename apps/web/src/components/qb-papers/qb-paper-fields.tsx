@@ -2,13 +2,13 @@
 
 import type { ReactNode } from "react";
 import { ChevronDownIcon } from "lucide-react";
-import { focusRing } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 
 // Q-07-এর ছোট ঘর (নিয়মের পাতা আর অনলাইন পরীক্ষার dialog দুই জায়গায়): select, টিক, chip।
 
 export const qbInputClass = cn(
-  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary",
+  "h-11 w-full min-w-0 clay-field px-3 text-[15px] outline-none focus-visible:border-primary",
   focusRing,
   "focus-visible:outline-offset-1"
 );
@@ -78,7 +78,7 @@ export function QbChip({ pressed, onClick, children }: { pressed: boolean; onCli
       onClick={onClick}
       className={cn(
         "min-h-11 rounded-full border px-4 text-[15px] transition-colors motion-reduce:transition-none",
-        pressed ? "border-foreground bg-foreground font-semibold text-background" : "bg-card hover:bg-muted",
+        pressed ? chipOn : chipOff,
         focusRing
       )}
     >

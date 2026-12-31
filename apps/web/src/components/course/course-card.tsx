@@ -45,7 +45,7 @@ export function CourseCard({
         className
       )}
     >
-      <div className="relative aspect-video overflow-hidden rounded-[18px] bg-muted">
+      <div className="relative aspect-video overflow-hidden rounded-[20px] bg-muted">
         {/* ছবি ছাড়া কোর্স সাইটে যায় না; শুধু admin-এর খসড়ায় ফাঁকা থাকতে পারে */}
         {course.imageUrl && (
           <Image
@@ -77,7 +77,7 @@ export function CourseCard({
             {course.deliveryText && <span className="rounded-full bg-muted px-2 py-px text-muted-foreground">{course.deliveryText}</span>}
           </span>
         )}
-        <h3 className="text-lg leading-snug font-semibold">{course.title}</h3>
+        <h3 className="text-[19px] leading-snug font-semibold">{course.title}</h3>
         {course.meta.length > 0 && (
           <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
             {course.meta.map((item) => (

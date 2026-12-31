@@ -229,7 +229,7 @@ function NibirPanel({ pin, labels }: { pin: ReturnType<typeof getNibir>["pins"][
       onKeyDown={(event) => {
         if (event.key === "Escape") close();
       }}
-      className="fixed right-3 bottom-[100px] z-40 flex max-h-[min(460px,calc(100dvh-180px))] w-[min(380px,calc(100vw-24px))] flex-col rounded-2xl border bg-card shadow-xl animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none lg:right-6"
+      className="fixed right-3 bottom-[100px] z-40 flex max-h-[min(460px,calc(100dvh-180px))] w-[min(380px,calc(100vw-24px))] flex-col clay-dialog bg-card animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none lg:right-6"
     >
       <header className="flex items-center gap-2 border-b py-2 pr-2 pl-3">
         <NibirFace className="size-7" />
@@ -277,7 +277,7 @@ function NibirPanel({ pin, labels }: { pin: ReturnType<typeof getNibir>["pins"][
           onChange={(event) => setText(event.target.value)}
           aria-label={labels.inputLabel}
           placeholder={labels.placeholder}
-          className="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+          className="min-h-11 min-w-0 flex-1 clay-field px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
         />
         <button type="submit" disabled={pin.thinking || text.trim() === ""} className={cn(filledButton, "px-3.5")}>
           <SendIcon aria-hidden="true" className="size-[18px]" />

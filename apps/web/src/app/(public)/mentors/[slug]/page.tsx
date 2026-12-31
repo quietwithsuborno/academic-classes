@@ -198,7 +198,7 @@ async function MentorDetailContent({ params }: Props) {
                         rel="noopener noreferrer"
                         aria-label={`${social.label} ${tf("opensNewTab")}`}
                         title={social.label}
-                        className="flex size-12 items-center justify-center rounded-lg border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="flex size-12 items-center justify-center clay-soft rounded-full bg-card transition-colors hover:text-primary dark:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <SocialIcon name={social.key} className="size-6" />
                       </a>

@@ -37,7 +37,7 @@ export function MascotCard({
   return (
     <section aria-labelledby="profile-mascot" className="clay flex flex-col gap-3 border bg-card p-4 lg:p-5">
       <div>
-        <h2 id="profile-mascot" className="text-lg font-bold">
+        <h2 id="profile-mascot" className="text-xl font-bold">
           {labels.title}
         </h2>
         <p className="text-sm text-muted-foreground">{labels.hint}</p>

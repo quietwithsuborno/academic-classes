@@ -116,7 +116,7 @@ export function ScoreTrend({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "pointer-events-none absolute top-full flex w-max max-w-[220px] flex-col gap-0.5 rounded-lg border bg-popover px-3 py-2 text-left text-[13px] text-popover-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none",
+                        "pointer-events-none absolute top-full flex w-max max-w-[220px] flex-col gap-0.5 clay-dialog rounded-[22px] bg-popover px-3 py-2 text-left text-[13px] text-popover-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none",
                         index === 0 ? "left-0" : index === last ? "right-0" : "left-1/2 -translate-x-1/2"
                       )}
                     >

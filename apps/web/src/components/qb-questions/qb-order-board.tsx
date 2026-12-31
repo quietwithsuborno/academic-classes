@@ -269,7 +269,7 @@ export function QbOrderBoard({
 }
 
 const field =
-  "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 text-[15px] font-normal text-foreground disabled:cursor-not-allowed disabled:opacity-60";
+  "h-11 w-full min-w-0 clay-field px-2.5 text-[15px] font-normal text-foreground disabled:cursor-not-allowed disabled:opacity-60";
 
 /** শ্রেণি → বিষয় → অধ্যায় → টপিক। টপিক বাছলে সেই টপিকের ক্রম খোলে (URL-এ `?topic=`) */
 function QbOrderTopicPicker({

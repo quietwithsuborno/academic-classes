@@ -62,7 +62,7 @@ export function LectureNotes({
   };
 
   return (
-    <section aria-labelledby="notes-title" className="flex flex-col gap-3 lg:rounded-lg lg:border lg:bg-card lg:p-4">
+    <section aria-labelledby="notes-title" className="flex flex-col gap-3 lg:clay lg:border lg:bg-card lg:p-4">
       <div className="flex flex-wrap items-baseline gap-x-2.5">
         <h2 id="notes-title" className="text-[17px] font-bold">
           {labels.title}
@@ -81,7 +81,7 @@ export function LectureNotes({
             else if (seconds === null) setSeconds(getTime());
             setText(value);
           }}
-          className="min-h-16 w-full resize-y rounded-lg border border-input bg-card px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
+          className="min-h-16 w-full resize-y clay-field px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
         />
         <div className="flex items-center justify-between gap-2">
           <p className="text-[13px] text-muted-foreground tabular-nums">
@@ -124,7 +124,7 @@ export function LectureNotes({
                 aria-label={fillText(labels.play, { time: time(note.seconds) })}
                 onClick={() => playFrom(note.seconds)}
                 className={cn(
-                  "flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-secondary px-3 text-sm font-bold text-secondary-foreground tabular-nums transition-colors hover:bg-primary hover:text-primary-foreground motion-reduce:transition-none",
+                  "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-secondary px-3 text-sm font-bold text-secondary-foreground tabular-nums transition-colors hover:bg-primary hover:text-primary-foreground motion-reduce:transition-none",
                   focusRing
                 )}
               >

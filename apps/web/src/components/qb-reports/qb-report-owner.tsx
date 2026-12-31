@@ -42,7 +42,7 @@ export function QbReportOwner({
               } else showQbToast(result.reason === "permission" ? labels.permission : labels.failed);
             });
           }}
-          className={cn("h-11 w-full min-w-0 appearance-none rounded-lg border bg-card pr-9 pl-3 text-[15px] font-normal sm:min-w-64", focusRing)}
+          className={cn("h-11 w-full min-w-0 appearance-none clay-field pr-9 pl-3 text-[15px] font-normal sm:min-w-64", focusRing)}
         >
           {options.map((item) => (
             <option key={item.value} value={item.value}>

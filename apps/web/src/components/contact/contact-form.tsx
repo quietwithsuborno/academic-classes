@@ -4,7 +4,7 @@ import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { AlertCircleIcon, CheckCircle2Icon, LoaderCircleIcon } from "lucide-react";
 import { focusRing } from "@/components/purchase/purchase-parts";
-import { filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButtonLg, outlineButtonLg } from "@/components/common/buttons";
 import { CONTACT_TOPICS, validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact-validation";
 import { mockSendContact } from "@/lib/mock-data/contact-actions";
 import type { ContactTopic } from "@/lib/types";
@@ -105,8 +105,8 @@ export function ContactForm({ initialName, initialMobile, labels }: Props) {
 
   const inputClass = (invalid: boolean) =>
     cn(
-      "w-full rounded-lg border bg-card px-3.5 text-base placeholder:text-muted-foreground",
-      invalid ? "border-destructive" : "border-input",
+      "w-full clay-field px-3.5 text-base placeholder:text-muted-foreground",
+      invalid && "border-destructive",
       focusRing
     );
 
@@ -210,12 +210,12 @@ export function ContactForm({ initialName, initialMobile, labels }: Props) {
                   <label
                     key={topic}
                     className={cn(
-                      "relative flex h-11 cursor-pointer items-center rounded-lg border-[1.5px] px-4 text-[15px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
+                      "relative flex h-11 cursor-pointer items-center rounded-full border-[1.5px] px-4 text-[15px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
                       checked
-                        ? "border-primary bg-primary font-semibold text-primary-foreground"
+                        ? chipOn
                         : errors.topic
                           ? "border-destructive bg-card"
-                          : "border-input bg-card hover:border-primary hover:text-primary"
+                          : chipOff
                     )}
                   >
                     <input

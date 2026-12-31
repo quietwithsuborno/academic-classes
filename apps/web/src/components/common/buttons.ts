@@ -23,5 +23,9 @@ export const outlineButton = cn(
 );
 export const disabledButton = cn(base, "bg-muted text-muted-foreground");
 
+// Filter আর বাছাইয়ের chip: বাছা = ভরা pink, বাকি = ফোলা, রং `--field` থেকে (page-এ সাদা, card-এর ভেতরে হালকা গোলাপি)। মাপ আর `rounded-full` যেখানে বসে সেখানে।
+export const chipOn = "clay-fill border-transparent bg-primary font-semibold text-primary-foreground";
+export const chipOff = "clay-soft border-transparent bg-field text-foreground hover:text-primary";
+
 export const filledButtonLg = cn(filledButton, large);
 export const outlineButtonLg = cn(outlineButton, large);

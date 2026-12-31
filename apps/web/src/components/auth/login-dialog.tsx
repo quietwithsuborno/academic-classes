@@ -288,7 +288,7 @@ export function LoginDialogProvider({
               className={cn(
                 // Mobile: দুই পাশে ১২px রেখে প্রায় পুরো চওড়া, padding ২২px; sm থেকে ৪৪০px, padding ৩২px।
                 // নিচু screen-এ (বা keyboard খুললে) popup-এর ভেতরে scroll (A-B09)।
-                "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-2xl bg-card text-card-foreground shadow-[0_20px_50px_rgb(0_0_0/0.35)] outline-none dark:border",
+                "fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto clay-dialog bg-card text-card-foreground outline-none",
                 // A-05 (wireframe 03/04): ৫০০px, padding phone-এ ২০px, sm থেকে ৩০px
                 view.kind === "deviceLimit" ? "max-w-[500px] p-5 sm:p-[30px]" : "max-w-[440px] p-[22px] sm:p-8",
                 "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none!"

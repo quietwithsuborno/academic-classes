@@ -40,7 +40,7 @@ export function PolicyContents({ title, sections }: { title: string; sections: S
               onClick={() => setActive(section.id)}
               className={cn(
                 "-ml-px flex min-h-11 items-center border-l-[3px] py-1.5 pr-2 pl-4 text-[15px] transition-colors hover:text-primary",
-                isActive ? "border-foreground font-semibold" : "border-transparent text-muted-foreground",
+                isActive ? "border-primary font-semibold" : "border-transparent text-muted-foreground",
                 focusRing
               )}
             >

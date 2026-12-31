@@ -409,7 +409,7 @@ export function QbBatchReview({
             aria-describedby="qb-batch-note-hint"
             placeholder={l.returnPlaceholder}
             className={cn(
-              "w-full rounded-lg border bg-card px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
+              "w-full clay-field px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
               noteError && "border-destructive"
             )}
           />

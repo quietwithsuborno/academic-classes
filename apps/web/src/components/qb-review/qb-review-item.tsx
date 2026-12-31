@@ -3,7 +3,7 @@
 import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CheckIcon, PencilIcon, SparklesIcon, Undo2Icon } from "lucide-react";
-import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButton, focusRing, outlineButton } from "@/components/common/buttons";
 import { closeNibir, getNibir, placeNibir } from "@/components/question-bank/nibir-store";
 import { showQbToast } from "@/components/question-bank/qb-toast";
 import { qbNibirTarget } from "@/components/qb-write/qb-nibir-talk";
@@ -145,7 +145,7 @@ export function QbReviewItem({
                     onClick={() => setWhy((list) => (on ? list.filter((item) => item !== reason.key) : [...list, reason.key]))}
                     className={cn(
                       "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-[15px] transition-colors motion-reduce:transition-none",
-                      on ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary",
+                      on ? chipOn : chipOff,
                       focusRing
                     )}
                   >
@@ -173,7 +173,7 @@ export function QbReviewItem({
             aria-describedby={`${base}-note-hint`}
             placeholder={l.ret.placeholder}
             className={cn(
-              "w-full rounded-lg border bg-card px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
+              "w-full clay-field px-3 py-2.5 text-[15px] focus-visible:outline-2 focus-visible:outline-primary",
               noteError && "border-destructive"
             )}
           />

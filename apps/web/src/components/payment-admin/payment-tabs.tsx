@@ -19,10 +19,10 @@ export function PaymentTabs({ current, waiting, children }: { current: "toCheck"
         aria-current={name === current ? "page" : undefined}
         aria-label={count ? t("toCheckCount", { countText }) : undefined}
         className={cn(
-          "flex min-h-12 items-center gap-2 px-3 text-[15px] whitespace-nowrap md:px-4 md:text-base",
+          "flex min-h-12 items-center border-b-[3px] gap-2 px-3 text-[15px] whitespace-nowrap md:px-4 md:text-base",
           focusRing,
           "focus-visible:-outline-offset-2",
-          name === current ? "font-bold shadow-[inset_0_-3px_0_var(--primary)]" : "font-medium text-muted-foreground hover:text-foreground",
+          name === current ? "border-primary font-bold" : "border-transparent font-medium text-muted-foreground hover:text-foreground",
         )}
       >
         {t(name)}

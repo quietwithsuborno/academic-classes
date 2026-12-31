@@ -2,7 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { filledButtonLg, focusRing } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButtonLg, focusRing } from "@/components/common/buttons";
 import { EmptyNote } from "@/components/common/empty-state";
 
 /** সপ্তাহের সারির এক দিন (D-240) */
@@ -62,9 +62,9 @@ export function RoutineTable({
                 aria-label={item.label}
                 onClick={() => setDayKey(active ? null : item.key)}
                 className={cn(
-                  "flex min-h-16 min-w-0 flex-col items-center justify-center rounded-lg border-[1.5px] px-0.5 py-1.5 leading-tight transition-colors motion-reduce:transition-none",
+                  "flex min-h-16 min-w-0 flex-col items-center justify-center rounded-[18px] border-[1.5px] px-0.5 py-1.5 leading-tight transition-colors motion-reduce:transition-none",
                   focusRing,
-                  active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"
+                  active ? chipOn : chipOff
                 )}
               >
                 <span className={cn("text-[12px] md:text-sm", !active && "text-muted-foreground")}>{item.weekday}</span>

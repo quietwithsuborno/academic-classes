@@ -116,14 +116,14 @@ export function ProfileShell({
           ref={focusElement}
           tabIndex={-1}
           role="status"
-          className="flex items-center gap-2 rounded-lg border border-primary/40 bg-accent px-4 py-3 font-semibold text-accent-foreground outline-none"
+          className="flex items-center gap-2 rounded-[18px] bg-accent px-4 py-3 font-semibold text-accent-foreground outline-none"
         >
           <CircleCheckIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
           {labels.saved}
         </p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-6">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-6">
         <div className={cn("lg:col-start-1 lg:row-start-1", student ? "order-2" : "order-3", "lg:order-none")}>
           {editing ? (
             <ProfileForm
@@ -136,7 +136,7 @@ export function ProfileShell({
           ) : (
             <section aria-labelledby="profile-info" className={cn(card, "p-4 lg:p-6")}>
               <div className="flex items-center justify-between gap-3">
-                <h2 id="profile-info" className="text-lg font-bold">
+                <h2 id="profile-info" className="text-xl font-bold lg:text-[22px]">
                   {labels.infoTitle}
                 </h2>
                 {canEdit && <button
@@ -144,7 +144,7 @@ export function ProfileShell({
                   type="button"
                   onClick={() => startEdit(null)}
                   aria-label={labels.editLabel}
-                  className="flex h-11 items-center gap-2 rounded-full border-[1.5px] border-primary px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="clay-soft flex h-11 items-center gap-2 rounded-full bg-card dark:bg-muted px-[18px] text-[15px] font-semibold text-secondary-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <PencilIcon aria-hidden="true" className="size-4" />
                   {labels.edit}
@@ -154,7 +154,7 @@ export function ProfileShell({
                 {rows.map((row) => (
                   <div
                     key={row.key}
-                    className="flex flex-col gap-0.5 border-b py-3 last:border-b-0 md:grid md:grid-cols-[minmax(0,240px)_minmax(0,1fr)_auto] md:items-center md:gap-4"
+                    className="flex flex-col gap-0.5 border-b-2 border-border/50 py-[13px] last:border-b-0 md:grid md:grid-cols-[minmax(0,240px)_minmax(0,1fr)_auto] md:items-center md:gap-4 lg:max-xl:grid-cols-[minmax(0,130px)_minmax(0,1fr)_auto]"
                   >
                     <dt className="text-sm text-muted-foreground md:text-[15px]">{row.label}</dt>
                     {row.values.length > 0 ? (
@@ -188,7 +188,7 @@ export function ProfileShell({
           )}
         </div>
 
-        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4">
+        <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-[18px]">
           <PhotoCard
             className={cn("order-1 lg:order-none", hideWhileEditing)}
             person={person}

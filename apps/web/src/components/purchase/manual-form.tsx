@@ -124,7 +124,7 @@ export function ManualForm({
             {labels.step2}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">{labels.step2Text}</p>
-          <div role="group" aria-label={labels.kindsLabel} className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+          <div role="group" aria-label={labels.kindsLabel} className="mt-3 grid grid-cols-3 gap-1 rounded-full bg-muted p-1">
             {(Object.keys(labels.kinds) as ManualProofKind[]).map((item) => (
               <button
                 key={item}
@@ -159,7 +159,7 @@ export function ManualForm({
             aria-invalid={showError}
             aria-describedby={showError ? errorId : undefined}
             className={cn(
-              "mt-1.5 h-12 w-full rounded-lg border bg-card px-3 text-base outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
+              "mt-1.5 h-12 w-full clay-field px-3 text-base outline-none",
               showError && "border-destructive"
             )}
           />

@@ -14,7 +14,7 @@ import {
   type PriceFilter,
 } from "@/lib/course-filters";
 import { cn } from "@/lib/utils";
-import { outlineButton, outlineButtonLg } from "@/components/common/buttons";
+import { chipOff, chipOn, outlineButton, outlineButtonLg } from "@/components/common/buttons";
 import { EmptyState } from "@/components/common/empty-state";
 
 type Labels = {
@@ -112,10 +112,10 @@ export function CourseList({ courses, grades, pageSize, showCount, showShare, la
                   aria-pressed={isActive}
                   onClick={() => setFilters(option.slug, price)}
                   className={cn(
-                    "h-11 shrink-0 rounded-full border-[1.5px] px-[18px] text-base whitespace-nowrap transition-colors lg:px-5",
+                    "h-11 shrink-0 rounded-full px-[18px] text-base whitespace-nowrap transition-colors lg:px-5",
                     isActive
-                      ? "border-primary bg-primary font-semibold text-primary-foreground"
-                      : "border-input bg-card hover:border-primary hover:text-primary"
+                      ? chipOn
+                      : chipOff
                   )}
                 >
                   {option.name}
@@ -142,10 +142,10 @@ export function CourseList({ courses, grades, pageSize, showCount, showShare, la
                   aria-pressed={isActive}
                   onClick={() => setFilters(grade, key)}
                   className={cn(
-                    "h-11 rounded-full border px-3.5 text-[15px] transition-colors sm:px-4 lg:px-[18px]",
+                    "h-11 rounded-full px-3.5 text-[15px] transition-colors sm:px-4 lg:px-[18px]",
                     isActive
-                      ? "border-primary bg-primary font-semibold text-primary-foreground"
-                      : "border-input bg-card hover:border-primary hover:text-primary"
+                      ? chipOn
+                      : chipOff
                   )}
                 >
                   {labels.tabs[key]}
@@ -250,7 +250,7 @@ function ShareButton({ label, copiedLabel }: { label: string; copiedLabel: strin
         onClick={share}
         aria-label={label}
         title={label}
-        className="flex size-11 items-center justify-center rounded-full border border-input bg-card text-foreground transition-colors hover:border-primary hover:text-primary"
+        className="flex size-11 items-center justify-center clay-soft rounded-full bg-card text-foreground transition-colors hover:text-primary dark:bg-muted"
       >
         {copied ? (
           <CheckIcon aria-hidden="true" className="size-5 text-primary" />

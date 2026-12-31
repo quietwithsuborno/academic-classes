@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { MentorCard, type MentorCardData } from "@/components/mentor/mentor-card";
 import { routes } from "@/config/site";
+import { chipOff, chipOn } from "@/components/common/buttons";
 import { cn } from "@/lib/utils";
 
 export type MentorListItem = MentorCardData & { subjectSlug: string };
@@ -58,8 +59,8 @@ export function MentorList({
         className={cn(
           "flex h-11 shrink-0 items-center rounded-full border-[1.5px] px-4 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           active
-            ? "border-primary bg-primary text-primary-foreground"
-            : "border-input bg-card hover:border-primary hover:text-primary"
+            ? chipOn
+            : chipOff
         )}
       >
         {name}
@@ -77,7 +78,7 @@ export function MentorList({
         <div
           role="group"
           aria-label={labels.group}
-          className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:mt-5 lg:flex-wrap lg:overflow-visible lg:px-0"
+          className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] lg:mx-0 lg:mt-4 lg:flex-wrap lg:overflow-visible lg:px-0"
         >
           {chip("", labels.all)}
           {subjects.map((item) => chip(item.slug, item.name))}

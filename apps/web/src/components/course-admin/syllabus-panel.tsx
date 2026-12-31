@@ -144,7 +144,7 @@ function SubjectBar({ subject, onChoose, qbClasses }: { subject: SubjectForm | u
     saver.editOutline((form) => ({ ...form, subjects: [...form.subjects, added] }));
     onChoose(added.key);
   };
-  const iconButton = cn("grid size-11 shrink-0 place-items-center rounded-lg border hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40", focusRing);
+  const iconButton = cn("grid size-11 shrink-0 place-items-center clay-soft rounded-full bg-card hover:text-primary dark:bg-muted disabled:cursor-not-allowed disabled:opacity-40", focusRing);
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
@@ -170,7 +170,7 @@ function SubjectBar({ subject, onChoose, qbClasses }: { subject: SubjectForm | u
                 sideOffset={6}
                 collisionPadding={16}
                 aria-label={t("addSubject")}
-                className="z-40 flex max-h-(--radix-popover-content-available-height) w-[300px] flex-col overflow-y-auto rounded-lg border bg-popover p-2 text-popover-foreground shadow-lg outline-none"
+                className="z-40 flex max-h-(--radix-popover-content-available-height) w-[300px] flex-col overflow-y-auto clay-dialog rounded-[22px] bg-popover p-2 text-popover-foreground outline-none"
               >
                 {free.map(({ id, name }) => (
                   <Popover.Close key={id} onClick={() => add(id)} className={cn("min-h-11 rounded-lg px-3 text-left text-[15px] hover:bg-muted", focusRing)}>

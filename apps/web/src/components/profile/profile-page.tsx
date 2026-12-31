@@ -104,7 +104,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
     const { devices, changes } = await getMockProfileDevices(locale);
     side = (
       <section aria-labelledby="profile-devices" className={cn(card, "p-5")}>
-        <h2 id="profile-devices" className="text-lg font-bold">
+        <h2 id="profile-devices" className="text-xl font-bold">
           {t("devices.title")}
         </h2>
         <ul className="mt-2">
@@ -136,7 +136,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
     side = (
       <section aria-labelledby="profile-no-course" className={cn(card, "flex flex-col items-start gap-2 p-5")}>
         <BookOpenIcon aria-hidden="true" className="size-6 text-primary" />
-        <h2 id="profile-no-course" className="text-lg font-bold">
+        <h2 id="profile-no-course" className="text-xl font-bold">
           {t("noCourse.title")}
         </h2>
         <p className="text-[15px] text-muted-foreground">{t("noCourse.text")}</p>

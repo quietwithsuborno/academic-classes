@@ -86,7 +86,7 @@ export function CommentForm({
           setResult(null);
         }}
         // ১৬px: এর কমে iPhone লেখার সময় page নিজে zoom করে
-        className="min-h-16 w-full resize-y rounded-lg border border-input bg-card px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
+        className="min-h-16 w-full resize-y clay-field px-3 py-2.5 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary lg:text-[15px]"
       />
       <div className="flex items-center justify-end gap-2">
         <div className="mr-auto min-w-0 text-[13px]">

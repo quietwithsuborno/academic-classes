@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { focusRing } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing } from "@/components/common/buttons";
 import { fillText } from "@/lib/fill-text";
 import { cn } from "@/lib/utils";
 import { MistakeCard, type MistakeCardLabels, type MistakeItem } from "./mistake-card";
@@ -49,7 +49,7 @@ export function MistakeBook({
         <div
           role="group"
           aria-label={labels.filter}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0"
         >
           {[{ id: "", label: labels.all }, ...subjects].map((item) => (
             <button
@@ -59,7 +59,7 @@ export function MistakeBook({
               onClick={() => setSubject(item.id)}
               className={cn(
                 "flex min-h-11 shrink-0 items-center rounded-full border-[1.5px] px-4 text-[15px] whitespace-nowrap transition-colors motion-reduce:transition-none",
-                subject === item.id ? "border-primary bg-primary font-semibold text-primary-foreground" : "bg-card hover:border-primary",
+                subject === item.id ? chipOn : chipOff,
                 focusRing
               )}
             >

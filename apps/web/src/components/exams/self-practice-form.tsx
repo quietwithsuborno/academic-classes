@@ -264,7 +264,7 @@ export function SelfPracticeForm({
                           onClick={() => setCount(kind, value)}
                           className="group/suggest flex min-h-11 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
                         >
-                          <span className="grid h-8 min-w-11 place-items-center rounded-full border border-input bg-card px-2.5 text-[14px] font-semibold text-muted-foreground transition-colors group-hover/suggest:border-primary group-hover/suggest:text-primary group-aria-pressed/suggest:border-primary group-aria-pressed/suggest:bg-primary group-aria-pressed/suggest:text-primary-foreground">
+                          <span className="grid h-8 min-w-11 place-items-center rounded-full bg-field px-2.5 text-[14px] font-semibold text-muted-foreground shadow-(--clay-shadow-soft) transition-colors group-hover/suggest:text-primary group-aria-pressed/suggest:shadow-(--clay-shadow-fill) group-aria-pressed/suggest:bg-primary group-aria-pressed/suggest:text-primary-foreground">
                             {fillText(labels.suggestion, { count: n(value) })}
                           </span>
                         </button>
@@ -369,7 +369,7 @@ function CountInput({
           }
         }}
         aria-label={label}
-        className="h-11 w-full rounded-md border border-input bg-card pr-6 pl-2 text-center text-[15px] transition-colors hover:border-foreground/30 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary disabled:border-border disabled:bg-muted"
+        className="h-11 w-full clay-field pr-6 pl-2 text-center text-[15px] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-primary disabled:border-border disabled:bg-muted"
       />
       {!disabled && (
         <div className="absolute inset-y-px right-px flex w-6 flex-col overflow-hidden rounded-r-[5px] border-l bg-card opacity-0 transition-opacity group-focus-within/count:opacity-100 group-hover/count:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">

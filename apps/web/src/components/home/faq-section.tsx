@@ -16,10 +16,10 @@ export async function FaqSection() {
 
   return (
     <section aria-labelledby="faq-heading" className="bg-band">
-      <div className="reveal mx-auto max-w-[900px] px-4 py-7 lg:px-6 lg:py-14">
+      <div className="reveal mx-auto max-w-[900px] px-4 py-9 lg:px-6 lg:py-[72px]">
         <h2
           id="faq-heading"
-          className="mb-3.5 text-[22px] font-bold lg:mb-[22px] lg:text-center lg:text-[30px]"
+          className="mb-3.5 text-[26px] leading-tight font-bold lg:mb-[22px] lg:text-center lg:text-[36px]"
         >
           {t("title")}
         </h2>

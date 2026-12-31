@@ -226,13 +226,13 @@ export function QbNibirTalk({
             aria-label={labels.input}
             aria-describedby={`${titleId}-hint`}
             placeholder={labels.placeholder}
-            className="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
+            className="min-h-11 min-w-0 flex-1 clay-field px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
           />
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
             aria-label={labels.attach}
-            className={cn("flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card hover:bg-accent", focusRing)}
+            className={cn("flex size-11 shrink-0 items-center justify-center clay-soft rounded-full bg-card transition-colors hover:text-primary dark:bg-muted", focusRing)}
           >
             <ImageIcon aria-hidden="true" className="size-[18px]" />
           </button>
@@ -243,7 +243,7 @@ export function QbNibirTalk({
               aria-label={labels.voice.mic}
               aria-pressed={listening}
               className={cn(
-                "flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card hover:bg-accent",
+                "flex size-11 shrink-0 items-center justify-center clay-soft rounded-full bg-card transition-colors hover:text-primary dark:bg-muted",
                 listening && "border-primary text-primary",
                 focusRing
               )}

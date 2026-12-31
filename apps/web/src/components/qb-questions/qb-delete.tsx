@@ -66,7 +66,7 @@ export function QbDeleteDialog({
             // সফল হলে focus শিরোনামে যায় (focusAfterQbAction); radix যেন আবার সরিয়ে না নেয়
             if (done) event.preventDefault();
           }}
-          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5 text-card-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-6"
+          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-6"
         >
           <Dialog.Title className="text-lg font-bold">
             {single ? t("titleOne") : t("titleMany", { count: ids.length, countText: n(ids.length) })}

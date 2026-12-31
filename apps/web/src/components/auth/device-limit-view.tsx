@@ -71,7 +71,7 @@ export function DeviceLimitView({
           return (
             <li
               key={device.id}
-              className="flex flex-wrap items-center gap-3 rounded-lg border-[1.5px] border-input p-3.5 dark:border-border"
+              className="flex flex-wrap items-center gap-3 rounded-[18px] bg-accent p-3.5"
             >
               <span className="flex size-[46px] shrink-0 items-center justify-center rounded-lg bg-muted">
                 <Icon aria-hidden="true" className="size-[26px]" strokeWidth={1.7} />

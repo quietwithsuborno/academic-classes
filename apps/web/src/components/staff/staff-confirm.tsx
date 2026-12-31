@@ -35,7 +35,7 @@ export function StaffConfirm({
     <AlertDialog.Root open onOpenChange={(open) => !open && !isPending && onClose()}>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
-        <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto rounded-2xl border bg-card p-5 text-card-foreground outline-none md:p-6">
+        <AlertDialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground outline-none md:p-6">
           <AlertDialog.Title className="text-lg font-bold">{title}</AlertDialog.Title>
           <AlertDialog.Description asChild>
             <div className="flex flex-col gap-2 text-[15px] empty:hidden">{children}</div>

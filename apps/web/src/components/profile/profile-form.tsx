@@ -241,14 +241,14 @@ export function ProfileForm({
         }}
         className="flex flex-col gap-4 clay border bg-card p-4 lg:p-6"
       >
-        <h2 id="profile-form-title" tabIndex={-1} className="text-lg font-bold outline-none">
+        <h2 id="profile-form-title" tabIndex={-1} className="text-xl font-bold outline-none lg:text-[22px]">
           {labels.title}
         </h2>
 
         {showSummary && errorCount > 0 && (
           <p
             role="alert"
-            className="flex items-center gap-2 rounded-lg border-[1.5px] border-destructive px-3.5 py-3 text-[15px] text-destructive"
+            className="flex items-center gap-2 rounded-[18px] border-[1.5px] border-destructive px-3.5 py-3 text-[15px] text-destructive"
           >
             <CircleAlertIcon aria-hidden="true" className="size-5 shrink-0" />
             <span>
@@ -339,7 +339,7 @@ export function ProfileForm({
       <AlertDialog.Root open={leaveTo !== null} onOpenChange={(open) => !open && setLeaveTo(null)}>
         <AlertDialog.Portal>
           <AlertDialog.Overlay className="fixed inset-0 z-[70] bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!" />
-          <AlertDialog.Content className="fixed top-1/2 left-1/2 z-[70] flex w-[calc(100%-32px)] max-w-[440px] -translate-1/2 flex-col gap-3 rounded-2xl border bg-card p-6 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none!">
+          <AlertDialog.Content className="fixed top-1/2 left-1/2 z-[70] flex w-[calc(100%-32px)] max-w-[440px] -translate-1/2 flex-col gap-3 clay-dialog bg-card p-6 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none!">
             <AlertDialog.Title className="text-xl font-bold">{labels.leave.title}</AlertDialog.Title>
             <AlertDialog.Description className="text-[15px] text-muted-foreground">{labels.leave.text}</AlertDialog.Description>
             <div className="mt-2 flex gap-3">

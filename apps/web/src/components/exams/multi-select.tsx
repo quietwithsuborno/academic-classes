@@ -8,7 +8,7 @@ import type { Option } from "./exam-data";
 
 // খোলা অবস্থায় (Radix-এর data-state বা aria-expanded) গোলাপি border আর হালকা ring (D-207)
 export const selectBoxClass =
-  "group/select relative flex min-h-11 w-full flex-wrap items-center gap-1 rounded-lg border border-input bg-card py-[5px] pr-9 pl-2 text-left transition-[border-color,box-shadow] hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-muted disabled:hover:border-input data-[state=open]:border-primary data-[state=open]:ring-3 data-[state=open]:ring-primary/15 aria-expanded:border-primary aria-expanded:ring-3 aria-expanded:ring-primary/15";
+  "group/select relative flex min-h-11 w-full flex-wrap items-center gap-1 clay-field py-[5px] pr-9 pl-2 text-left transition-[border-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-muted data-[state=open]:border-primary data-[state=open]:ring-3 data-[state=open]:ring-primary/15 aria-expanded:border-primary aria-expanded:ring-3 aria-expanded:ring-primary/15";
 
 export const selectChevronClass =
   "absolute top-[13px] right-2.5 size-[18px] text-muted-foreground transition-transform motion-reduce:transition-none group-data-[state=open]/select:rotate-180 group-aria-expanded/select:rotate-180";
@@ -120,7 +120,7 @@ export function MultiSelect({
             // নিচের tab bar-এ ঢাকা না পড়তে
             collisionPadding={{ top: 80, bottom: 90, left: 12, right: 12 }}
             aria-labelledby={`${id}-label`}
-            className="z-50 flex max-h-[min(380px,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) min-w-[240px] flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-[0_12px_32px_rgb(0_0_0/0.16)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none"
+            className="z-50 flex max-h-[min(380px,var(--radix-popover-content-available-height))] w-(--radix-popover-trigger-width) min-w-[240px] flex-col overflow-hidden clay-dialog rounded-[22px] bg-popover text-popover-foreground outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none"
           >
             <ul className="min-h-0 flex-1 overflow-y-auto p-1.5">
               {options.map((option) => {

@@ -57,7 +57,7 @@ export function ReviewStars({ count, label, className }: { count: number; label:
         <StarIcon
           key={index}
           aria-hidden="true"
-          className={cn("size-4", index < count ? "fill-amber-400 text-amber-400" : "fill-transparent text-muted-foreground/40")}
+          className={cn("size-4", index < count ? "fill-star text-star" : "fill-transparent text-muted-foreground/40")}
         />
       ))}
     </span>

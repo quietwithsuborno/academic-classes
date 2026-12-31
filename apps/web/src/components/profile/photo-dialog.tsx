@@ -167,7 +167,7 @@ export function PhotoDialog({
         <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!" />
         <Dialog.Content
           aria-describedby="photo-rule"
-          className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[460px] -translate-1/2 flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6"
+          className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-24px)] w-[calc(100%-20px)] max-w-[460px] -translate-1/2 flex-col gap-4 overflow-y-auto clay-dialog bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6"
         >
           <div className="flex items-center justify-between gap-3">
             <Dialog.Title className="text-xl font-bold">{labels.title}</Dialog.Title>

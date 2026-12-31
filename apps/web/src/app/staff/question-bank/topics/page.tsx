@@ -58,7 +58,7 @@ async function QbTopicsContent({ searchParams }: { searchParams: PageProps<"/sta
           href={key === "types" ? `${routes.qbTopics}?view=types` : routes.qbTopics}
           aria-current={view === key ? "page" : undefined}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] font-semibold hover:bg-muted aria-[current=page]:border-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background",
+            "inline-flex min-h-11 items-center rounded-full bg-card px-4 text-[15px] font-semibold shadow-(--clay-shadow-soft) hover:text-primary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground aria-[current=page]:shadow-(--clay-shadow-fill)",
             focusRing
           )}
         >

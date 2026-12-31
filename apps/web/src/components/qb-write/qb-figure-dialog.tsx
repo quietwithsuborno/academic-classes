@@ -121,7 +121,7 @@ export function QbFigureDialog({
             event.preventDefault();
             start.focus();
           }}
-          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[900px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-2xl border bg-card p-5 text-card-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-6"
+          className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-[900px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto clay-dialog bg-card p-5 text-card-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-6"
         >
           <div className="flex items-center justify-between gap-3">
             <Dialog.Title className="text-lg font-bold">{state?.editing ? labels.editTitle : labels.title}</Dialog.Title>
@@ -261,7 +261,7 @@ function FigurePanel({
       aria-pressed={mode === value}
       onClick={() => chooseMode(value)}
       className={cn(
-        "min-h-11 rounded-full border-[1.5px] px-4 text-[15px] font-medium whitespace-nowrap hover:bg-accent aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:font-bold aria-pressed:text-primary-foreground",
+        "min-h-11 rounded-full bg-field px-4 text-[15px] font-medium whitespace-nowrap shadow-(--clay-shadow-soft) hover:text-primary aria-pressed:bg-primary aria-pressed:font-bold aria-pressed:shadow-(--clay-shadow-fill) aria-pressed:text-primary-foreground",
         focusRing
       )}
     >
@@ -406,7 +406,7 @@ function FigurePanel({
           maxLength={QB_FIGURE_ALT_MAX}
           onChange={(event) => setAlt(event.target.value)}
           placeholder={l.altPlaceholder}
-          className={cn("h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-[15px]", focusRing)}
+          className={cn("h-11 w-full min-w-0 clay-field px-3 text-[15px]", focusRing)}
         />
         {s.showFigureNote && <p className="text-sm text-muted-foreground">{l.note}</p>}
       </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckIcon, CircleCheckIcon, ClockIcon, FlagIcon, Undo2Icon } from "lucide-react";
-import { focusRing } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing } from "@/components/common/buttons";
 import { EmptyState } from "@/components/common/empty-state";
 import { QbRow, QbRows } from "@/components/question-bank/qb-rows";
 import { QbReportItem, type QbReportItemLabels } from "@/components/qb-reports/qb-report-item";
@@ -352,7 +352,7 @@ async function QbReportsContent({ searchParams }: { searchParams: PageProps<"/st
                     aria-current={on ? "page" : undefined}
                     className={cn(
                       "inline-flex min-h-11 items-center rounded-full border px-4 text-[15px] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none",
-                      on ? "border-foreground bg-foreground text-background" : "bg-card hover:border-primary",
+                      on ? chipOn : chipOff,
                       focusRing
                     )}
                   >

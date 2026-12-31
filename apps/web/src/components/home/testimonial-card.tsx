@@ -19,9 +19,12 @@ export type TestimonialCardData = {
 const MAX_STARS = 5;
 
 // একজন শিক্ষার্থীর মতামত (wireframe 01, 02)। চাপার কিছু নেই, তাই server component।
-export function TestimonialCard({ testimonial }: { testimonial: TestimonialCardData }) {
+/** Card-এর নরম রং, ক্রম ধরে */
+const tints = ["bg-tint-pink", "bg-tint-blue", "bg-tint-yellow"];
+
+export function TestimonialCard({ testimonial, index }: { testimonial: TestimonialCardData; index: number }) {
   return (
-    <figure className="flex h-full flex-col gap-2.5 clay border bg-card p-4 text-card-foreground lg:gap-3 lg:p-5">
+    <figure className={cn("flex h-full flex-col gap-3 clay-tint p-5 text-card-foreground lg:p-6", tints[index % tints.length])}>
       {/* পাঁচটা icon screen reader-এ একটা ছবি হিসেবে, একটাই বাক্য পড়ে */}
       <span role="img" aria-label={testimonial.ratingLabel} className="flex gap-0.5">
         {Array.from({ length: MAX_STARS }, (_, index) => (
@@ -31,36 +34,36 @@ export function TestimonialCard({ testimonial }: { testimonial: TestimonialCardD
             className={cn(
               "size-[17px] lg:size-[18px]",
               index < testimonial.rating
-                ? "fill-amber-400 text-amber-400"
-                : "fill-transparent text-muted-foreground/40"
+                ? "fill-star text-star"
+                : "fill-transparent text-muted-foreground/60"
             )}
           />
         ))}
       </span>
 
-      <blockquote className="text-[15px] leading-relaxed lg:text-base">{testimonial.text}</blockquote>
+      <blockquote className="text-base leading-relaxed lg:text-[17px]">{testimonial.text}</blockquote>
 
       <figcaption className="mt-auto flex items-center gap-2.5 pt-1">
         {testimonial.studentAvatarUrl ? (
           <Image
             src={testimonial.studentAvatarUrl}
             alt=""
-            width={40}
-            height={40}
-            className="size-9 shrink-0 rounded-full object-cover lg:size-10"
+            width={44}
+            height={44}
+            className="size-11 shrink-0 rounded-full object-cover"
           />
         ) : (
           <span
             aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-semibold text-secondary-foreground lg:size-10"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card font-bold text-secondary-foreground"
           >
             {getInitial(testimonial.studentName)}
           </span>
         )}
         <span className="flex min-w-0 flex-col">
-          <span className="text-sm font-semibold lg:text-[15px]">{testimonial.studentName}</span>
+          <span className="text-[15px] font-semibold lg:text-base">{testimonial.studentName}</span>
           {testimonial.courseName && (
-            <span className="text-[13px] text-muted-foreground">{testimonial.courseName}</span>
+            <span className="text-sm text-muted-foreground">{testimonial.courseName}</span>
           )}
         </span>
       </figcaption>

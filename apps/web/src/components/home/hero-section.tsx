@@ -72,7 +72,7 @@ export async function HeroSection() {
               {title.after}
             </h1>
             {subtitle && (
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground lg:mt-3 lg:text-[17px]">
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground lg:mt-3 lg:text-lg">
                 {subtitle}
               </p>
             )}
@@ -91,7 +91,7 @@ export async function HeroSection() {
               href={routes.courses}
               className={cn(
                 floatingBase,
-                "col-span-2 flex h-[52px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-[17px] font-semibold text-primary-foreground clay-fill md:col-span-1 lg:col-span-2 lg:h-14"
+                "col-span-2 flex h-[52px] items-center justify-center gap-2 rounded-full bg-primary px-5 text-[17px] font-semibold text-primary-foreground clay-fill md:col-span-1 lg:col-span-2 lg:h-14 lg:text-lg"
               )}
             >
               <PlayIcon aria-hidden="true" className="size-5 fill-current" />

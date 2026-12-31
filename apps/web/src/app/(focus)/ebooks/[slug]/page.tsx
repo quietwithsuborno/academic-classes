@@ -60,7 +60,7 @@ export default async function EbookReaderPage({ params }: Props) {
       <div className="flex min-h-dvh flex-col bg-muted">
         <FocusHeader {...header} titleAs="h1" />
         <main className="flex flex-1 items-start justify-center px-3 py-8 lg:items-center">
-          <section className="flex w-full max-w-[460px] flex-col gap-3 rounded-2xl border bg-card p-5 sm:p-6">
+          <section className="flex w-full max-w-[460px] flex-col gap-3 clay border bg-card p-5 sm:p-6">
             <span className="inline-flex w-fit items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
               <LockIcon aria-hidden="true" className="size-3" />
               {locked.withCourse}

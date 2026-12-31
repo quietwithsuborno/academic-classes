@@ -12,7 +12,7 @@ import { fillTemplate, maskPhones } from "@/lib/live-chat";
 import { currentTime } from "@/lib/schedule-format";
 import type { LiveChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { focusRing } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing } from "@/components/common/buttons";
 
 export type LiveChatLabels = {
   title: string;
@@ -142,7 +142,7 @@ export function LiveChat({
     draft.length >= max - 50 ? fillTemplate(labels.counter, { count: n(draft.length), max: n(max) }) : null;
 
   return (
-    <section aria-label={labels.title} className="flex min-h-0 flex-1 flex-col bg-card">
+    <section aria-label={labels.title} className="flex min-h-0 flex-1 flex-col bg-card [--field:var(--field-in)]">
       <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 border-b px-4">
         <h2 className="text-base font-bold">{labels.title}</h2>
         {(full || hideable) && (
@@ -259,7 +259,7 @@ export function LiveChat({
                           event.preventDefault();
                           inputRef.current?.focus();
                         }}
-                        className="z-[60] min-w-44 rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
+                        className="z-[60] min-w-44 clay-dialog rounded-[22px] bg-popover p-1 text-popover-foreground"
                       >
                         {mine ? (
                           <DropdownMenu.Item
@@ -314,7 +314,7 @@ export function LiveChat({
                     onClick={() => setQuestion((on) => !on)}
                     className={cn(
                       "inline-flex min-h-9 items-center gap-1 rounded-full border px-3 text-sm font-semibold transition-colors motion-reduce:transition-none",
-                      question ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary hover:text-primary",
+                      question ? chipOn : chipOff,
                       focusRing
                     )}
                   >
@@ -348,7 +348,7 @@ export function LiveChat({
                     aria-label={labels.placeholder}
                     enterKeyHint="send"
                     autoComplete="off"
-                    className="h-11 min-w-0 flex-1 rounded-full border bg-card px-4 text-[15px] outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+                    className="h-11 min-w-0 flex-1 clay-field rounded-full px-4 text-[15px] outline-none"
                   />
                   <button
                     type="submit"

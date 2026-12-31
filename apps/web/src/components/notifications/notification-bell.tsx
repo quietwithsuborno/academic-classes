@@ -88,7 +88,7 @@ export function NotificationBell({
           open && "lg:block motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95"
         )}
       >
-        <section aria-label={labels.title} className="overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-lg">
+        <section aria-label={labels.title} className="overflow-hidden clay-dialog rounded-[22px] bg-popover text-popover-foreground">
           <div className="flex items-center justify-between gap-3 border-b px-4 py-2">
             <h2 className="text-base font-bold">{labels.title}</h2>
             {hasUnread && (

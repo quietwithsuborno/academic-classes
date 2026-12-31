@@ -515,7 +515,7 @@ export function QbAiStudio({
   };
 
   // ---------- card ----------
-  const iconButton = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border bg-card hover:bg-muted";
+  const iconButton = "inline-flex size-11 shrink-0 items-center justify-center clay-soft rounded-full bg-card transition-colors hover:text-primary dark:bg-muted";
 
   const editor = (item: QbAiStudioItem) => {
     if (!editing) return null;
@@ -725,7 +725,7 @@ export function QbAiStudio({
                   <DropdownMenu.Content
                     align="end"
                     sideOffset={6}
-                    className="z-50 min-w-52 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
+                    className="z-50 min-w-52 clay-dialog rounded-[22px] bg-popover p-1.5 text-popover-foreground data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!"
                   >
                     {canSendToEditor && (
                       <MenuItem icon={<UserPenIcon aria-hidden="true" className="size-4" />} onSelect={() => setToEditor((set) => toggle(set, item.id, !isEditor))}>

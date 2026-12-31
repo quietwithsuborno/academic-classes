@@ -41,8 +41,8 @@ type Props = {
 };
 
 // Mobile/tablet-এর নিচের ভাসমান tab bar (D-B15, D-B16): দুই পাশে ও নিচে ১২px ফাঁক, ২২px গোল কোণা, নরম ছায়া,
-// ৫৮px উঁচু; iPhone-এর নিচের দাগের জন্য safe area যোগ (D-133)। চালু tab-এর icon-এর পেছনে হালকা pink pill আর
-// গাঢ় লেখা। প্রতিটা tab-এ লেখা থাকে (শুধু icon না)। Tablet-এ ৫৬০px চওড়া, মাঝখানে (D-136)।
+// ৫৮px উঁচু; iPhone-এর নিচের দাগের জন্য safe area যোগ (D-133)। চালু tab ভরা pink, লেখা
+// সাদা। প্রতিটা tab-এ লেখা থাকে (শুধু icon না)। Tablet-এ ৫৬০px চওড়া, মাঝখানে (D-136)।
 // "আরো" চাপলে নিচ থেকে sheet (Radix Dialog: focus ভেতরে, Esc/বাইরে চাপা/নিচে টানলে বন্ধ); bar sheet-এর উপরেই ভাসে।
 export function PortalTabBar({ label, home, tabs, homeworkBadge, more }: Props) {
   // link চাপার সাথে সাথে চালু tab বদলায় (D-196)
@@ -71,7 +71,7 @@ export function PortalTabBar({ label, home, tabs, homeworkBadge, more }: Props) 
           />
         ))}
         <Dialog.Trigger className={tabClass(moreActive)} aria-current={moreActive && !moreOpen ? "page" : undefined}>
-          <TabPill active={moreActive}>
+          <TabPill>
             <EllipsisIcon aria-hidden="true" className="size-[22px]" />
             {homeworkBadge && <TabBadge text={homeworkBadge.text} label={homeworkBadge.label} />}
           </TabPill>
@@ -86,19 +86,16 @@ export function PortalTabBar({ label, home, tabs, homeworkBadge, more }: Props) 
 
 function tabClass(active: boolean) {
   return cn(
-    "flex min-w-0 flex-1 flex-col items-center justify-center gap-px rounded-[18px] text-[11.5px] leading-tight transition-[scale,color] motion-safe:active:scale-90",
+    "flex min-w-0 flex-1 flex-col items-center justify-center gap-px my-1.5 rounded-[18px] text-[11.5px] leading-tight transition-[scale,color] motion-safe:active:scale-90",
     "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
-    active ? "font-bold text-foreground" : "font-medium text-muted-foreground"
+    active ? "clay-fill bg-primary font-bold text-primary-foreground" : "font-medium text-muted-foreground"
   );
 }
 
-function TabPill({ active, children }: { active: boolean; children: React.ReactNode }) {
+function TabPill({ children }: { children: React.ReactNode }) {
   return (
     <span
-      className={cn(
-        "relative flex h-7 w-[52px] items-center justify-center rounded-full transition-colors",
-        active && "bg-secondary text-secondary-foreground"
-      )}
+      className="relative flex h-6 w-[52px] items-center justify-center"
     >
       {children}
     </span>
@@ -118,7 +115,7 @@ function TabLink({
 }) {
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={tabClass(active)}>
-      <TabPill active={active}>
+      <TabPill>
         <PortalIcon name={icon} className="size-[22px]" />
       </TabPill>
       <span className="max-w-full truncate px-0.5">{label}</span>
@@ -184,7 +181,7 @@ function MoreSheet({
       <Dialog.Content
         ref={contentRef}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-16px)] overflow-y-auto rounded-t-2xl bg-card px-4 pb-[calc(92px+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none lg:hidden",
+          "fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-16px)] overflow-y-auto rounded-t-[30px] bg-card px-4 pb-[calc(92px+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none lg:hidden",
           "md:inset-x-auto md:left-1/2 md:w-[600px] md:-translate-x-1/2",
           "duration-200 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom motion-reduce:animate-none!"
         )}

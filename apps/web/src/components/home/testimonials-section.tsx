@@ -26,12 +26,12 @@ export async function TestimonialsSection() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="reveal mx-auto max-w-page px-4 py-7 lg:px-6 lg:py-14"
+      className="reveal mx-auto max-w-page px-4 py-9 lg:px-6 lg:py-[72px]"
     >
-      <h2 id="testimonials-heading" className="mb-1 text-[22px] font-bold lg:mb-1.5 lg:text-[30px]">
+      <h2 id="testimonials-heading" className="mb-1 text-[26px] leading-tight font-bold lg:mb-1.5 lg:text-[36px]">
         {t("title")}
       </h2>
-      <p className="mb-3.5 text-sm text-muted-foreground lg:mb-[22px] lg:text-base">
+      <p className="mb-4 text-base text-muted-foreground lg:mb-[22px]">
         {t("subtitle")}
       </p>
 
@@ -42,9 +42,9 @@ export async function TestimonialsSection() {
       <ul
         tabIndex={0}
         aria-label={t("listLabel")}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:snap-none lg:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-6 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:snap-none lg:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
       >
-        {testimonials.map((testimonial) => {
+        {testimonials.map((testimonial, index) => {
           const courseTitle = courseTitles.get(testimonial.courseSlug);
           return (
             // Mobile-এ card সারির ৮৫% চওড়া (পরেরটার কিনারা দেখা যায়), tablet-এ ~অর্ধেক, desktop-এ grid ঠিক করে
@@ -53,6 +53,7 @@ export async function TestimonialsSection() {
               className="w-[85%] shrink-0 snap-start sm:w-[46%] lg:w-auto"
             >
               <TestimonialCard
+                index={index}
                 testimonial={{
                   id: testimonial.id,
                   rating: testimonial.rating,

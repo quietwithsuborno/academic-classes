@@ -164,7 +164,7 @@ function QbTypeAdd({ text, onClose }: { text: QbTopicText; onClose: () => void }
   const [isPending, startTransition] = useTransition();
   const ty = text.types;
   const field =
-    "min-h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive";
+    "min-h-11 w-full clay-field px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive";
 
   const submit = () => {
     startTransition(async () => {

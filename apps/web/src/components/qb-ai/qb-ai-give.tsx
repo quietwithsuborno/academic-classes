@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition, type DragEvent, type
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangleIcon, FileTextIcon, ImageIcon, ImagePlusIcon, PencilLineIcon, ScanLineIcon, SheetIcon, SmartphoneIcon, SparklesIcon, XIcon } from "lucide-react";
-import { filledButton, focusRing, outlineButton } from "@/components/common/buttons";
+import { chipOff, chipOn, filledButton, focusRing, outlineButton } from "@/components/common/buttons";
 import { QbSelect, QbTick, qbInputClass } from "@/components/qb-papers/qb-paper-fields";
 import { showQbToast } from "@/components/question-bank/qb-toast";
 import type { Locale } from "@/i18n/config";
@@ -297,7 +297,7 @@ export function QbAiGive({
                 onClick={() => setSource(method)}
                 className={cn(
                   "flex min-h-12 items-center justify-center gap-2 rounded-full border px-3 text-[15px] font-semibold transition-colors motion-reduce:transition-none",
-                  on ? "border-primary bg-primary/6 text-primary" : "bg-card hover:border-primary",
+                  on ? chipOn : chipOff,
                   focusRing
                 )}
               >

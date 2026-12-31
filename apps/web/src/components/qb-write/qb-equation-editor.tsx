@@ -217,7 +217,7 @@ export function QbEquationEditor({
                 }
               }}
               placeholder={l.speakExamples[0]}
-              className={cn("h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-[15px]", focusRing)}
+              className={cn("h-11 min-w-0 flex-1 clay-field px-3 text-[15px]", focusRing)}
             />
             <button type="button" onClick={speak} disabled={isPending || !spoken.trim()} className={filledButton}>
               <SendIcon aria-hidden="true" className="size-4" />
@@ -329,7 +329,7 @@ export function QbEquationEditor({
               id="qb-eq-part"
               value={value}
               onChange={(event) => setRow(qbMathSetText(row, active, event.target.value))}
-              className={cn("h-11 rounded-lg border border-input bg-card px-3 font-serif text-base text-foreground", focusRing)}
+              className={cn("h-11 clay-field px-3 font-serif text-base text-foreground", focusRing)}
             />
           </label>
           <div className="flex gap-1">

@@ -8,7 +8,7 @@ import {
   type PriceFilter,
 } from "@/lib/course-filters";
 import { cn } from "@/lib/utils";
-import { outlineButtonLg } from "@/components/common/buttons";
+import { chipOff, chipOn, outlineButtonLg } from "@/components/common/buttons";
 import { CourseCard, type CourseCardData } from "@/components/course/course-card";
 import { useGradeFilter } from "./grade-filter-context";
 import { EmptyState } from "@/components/common/empty-state";
@@ -60,10 +60,10 @@ export function CourseBrowser({ courses, gradeNames, limit, labels }: Props) {
                 aria-pressed={isActive}
                 onClick={() => setPriceFilter(key)}
                 className={cn(
-                  "h-11 rounded-full border px-4 text-[15px] transition-colors lg:px-[18px]",
+                  "h-11 rounded-full px-4 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:px-[22px] lg:text-base",
                   isActive
-                    ? "border-primary bg-primary font-semibold text-primary-foreground"
-                    : "border-input bg-card hover:border-primary hover:text-primary"
+                    ? chipOn
+                    : chipOff
                 )}
               >
                 {labels.tabs[key]}
@@ -129,7 +129,7 @@ export function CourseBrowser({ courses, gradeNames, limit, labels }: Props) {
       {/* বাছাইসহ P-02-তে (L-B04), যেমন /courses?grade=ssc&price=free */}
       <Link
         href={courseListHref(selectedGrade, priceFilter)}
-        className={cn(outlineButtonLg, "mt-4 lg:hidden")}
+        className={cn(outlineButtonLg, "mt-4 w-full lg:hidden")}
       >
         {labels.viewAll}
       </Link>

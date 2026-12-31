@@ -163,7 +163,7 @@ function ChangeNumber({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[480px] -translate-1/2 rounded-2xl border bg-card p-5 text-card-foreground outline-none md:p-6"
+          className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[480px] -translate-1/2 clay-dialog bg-card p-5 text-card-foreground outline-none md:p-6"
         >
           <form
             className="flex flex-col gap-4"

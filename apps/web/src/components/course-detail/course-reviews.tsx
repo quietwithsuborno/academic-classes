@@ -49,7 +49,7 @@ function Stars({ count, label, className }: { count: number; label: string; clas
           aria-hidden="true"
           className={cn(
             "size-3.5",
-            index < count ? "fill-amber-400 text-amber-400" : "fill-transparent text-muted-foreground/40"
+            index < count ? "fill-star text-star" : "fill-transparent text-muted-foreground/40"
           )}
         />
       ))}
@@ -81,7 +81,7 @@ export function CourseReviews({ data, mine }: { data: CourseReviewsData; mine?: 
               <span className="sr-only">{row.label}</span>
               <span aria-hidden="true" className="flex w-6 shrink-0 items-center gap-0.5">
                 {row.stars}
-                <StarIcon className="size-3 fill-amber-400 text-amber-400" />
+                <StarIcon className="size-3 fill-star text-star" />
               </span>
               <span aria-hidden="true" className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                 <span className="block h-full rounded-full bg-primary" style={{ width: `${row.percent}%` }} />

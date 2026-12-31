@@ -21,7 +21,7 @@ const icons: Record<StatKey, LucideIcon> = {
 };
 
 /** Icon-এর পেছনের নরম রং, ক্রম ধরে */
-const tints = ["bg-tint-pink", "bg-tint-violet", "bg-tint-yellow", "bg-tint-blue"];
+const tints = ["bg-tint-violet", "bg-tint-yellow", "bg-tint-blue", "bg-tint-mint"];
 
 /** Desktop-এ যতগুলো সংখ্যা, তত কলাম */
 const columns: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
@@ -57,7 +57,7 @@ export async function StatsSection() {
           return (
             <li
               key={stat.key}
-              className="flex clay border bg-card p-3.5 max-lg:last:odd:col-span-2 lg:items-center lg:gap-3.5 lg:rounded-none lg:border-0 lg:border-r-2 lg:border-border/60 lg:bg-transparent lg:shadow-none lg:p-6 lg:last:border-r-0"
+              className="flex clay border bg-card p-3.5 max-lg:last:odd:col-span-2 lg:items-center lg:gap-3.5 lg:rounded-none lg:border-0 lg:border-r-2 lg:border-border/60 lg:bg-transparent lg:shadow-none lg:px-[26px] lg:py-[22px] lg:last:border-r-0"
             >
               <span
                 aria-hidden="true"

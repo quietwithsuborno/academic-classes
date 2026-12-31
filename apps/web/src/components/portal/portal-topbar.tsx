@@ -70,7 +70,7 @@ export async function PortalTopbar({
         {bell}
         {/* Spec D-B15-এ ছবি চাপলে সরাসরি আমার প্রোফাইল; desktop-এর মতো ছোট menu রাখা হয়েছে
             (আমার প্রোফাইল, লগআউট) — লগআউট "আরো"-তেও আছে (D-139) */}
-        <AccountMenu userId={user.id} name={user.name} labels={accountLabels} profile={profile} />
+        <AccountMenu userId={user.id} name={user.name} mascot={user.mascot} labels={accountLabels} profile={profile} />
       </div>
 
       {/* ---------- Desktop ---------- */}
@@ -86,7 +86,7 @@ export async function PortalTopbar({
         {showLanguageSwitch && <LanguageToggle locale={locale} variant="full" label={th("switchLanguage")} />}
         {display.showThemeSwitch && <ThemeToggle label={th("toggleTheme")} />}
         {bell}
-        <AccountMenu userId={user.id} name={user.name} labels={accountLabels} profile={profile} showName />
+        <AccountMenu userId={user.id} name={user.name} mascot={user.mascot} labels={accountLabels} profile={profile} showName />
       </div>
     </header>
   );

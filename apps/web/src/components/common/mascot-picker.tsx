@@ -53,7 +53,7 @@ export function MascotPicker({
               event.preventDefault();
             }}
             className={cn(
-              "group clay-tint relative cursor-pointer overflow-hidden border-4 transition-[border-color]",
+              "group clay-tint relative cursor-pointer overflow-hidden rounded-[28px] border-4 transition-[border-color]",
               compact ? "h-40" : "h-[168px] sm:h-[190px]",
               tints[mascot],
               chosen ? "border-primary" : "border-transparent hover:border-primary/40",

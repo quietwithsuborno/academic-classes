@@ -135,7 +135,7 @@ export function QbPaperPublish({
       <Dialog.Trigger className={triggerClassName}>{l.open}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(40_40_40/0.45)] backdrop-blur-[4px] data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[min(560px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl border bg-card shadow-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[min(560px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 flex-col clay-dialog bg-card data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none">
           <div className="flex items-center gap-2 border-b py-2 pr-2 pl-5">
             <Dialog.Title className="flex-1 text-lg font-bold">{l.title}</Dialog.Title>
             <Dialog.Close aria-label={l.close} className={cn("flex size-11 items-center justify-center rounded-lg hover:bg-muted", focusRing)}>

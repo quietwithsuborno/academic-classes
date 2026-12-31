@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDownIcon, ChevronUpIcon, FileTextIcon, PrinterIcon, RefreshCwIcon, XIcon } from "lucide-react";
-import { focusRing, outlineButton } from "@/components/common/buttons";
+import { chipOff, chipOn, focusRing, outlineButton } from "@/components/common/buttons";
 import { NibirTarget, type NibirTargetLabels } from "@/components/question-bank/nibir-target";
 import { getNibir, getServerNibir, settleNibirProposal, subscribeNibir } from "@/components/question-bank/nibir-store";
 import { QbRow, QbRows } from "@/components/question-bank/qb-rows";
@@ -447,7 +447,7 @@ export function QbPaperBuilder(props: Props) {
                   }}
                   className={cn(
                     "min-h-11 rounded-full border px-4 text-[15px]",
-                    set === value ? "border-foreground bg-foreground font-semibold text-background" : "bg-card hover:bg-muted",
+                    set === value ? chipOn : chipOff,
                     focusRing
                   )}
                 >

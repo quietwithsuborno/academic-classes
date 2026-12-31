@@ -30,22 +30,22 @@ export function TodayTasks({
   const allDone = tasks.every((task) => task.done);
   return (
     <section aria-labelledby="today-title" className={cn("flex flex-col gap-2 lg:gap-3", className)}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="today-title" className="text-[20px] font-bold lg:text-[24px]">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="today-title" className="text-[22px] font-bold lg:text-[24px]">
           {labels.title}
         </h2>
-        <span className="text-[13px] font-semibold text-muted-foreground lg:text-[15px]">{labels.count}</span>
+        <span className="rounded-full bg-card px-3 py-0.5 text-sm font-semibold">{labels.count}</span>
       </div>
-      <div className="overflow-hidden clay border bg-card">
-        <ProgressBar value={progress} label={labels.progress} className="h-1.5 rounded-none" />
-        {allDone && <p className="border-b bg-success/8 px-3.5 py-3 text-[15px] font-semibold text-success md:px-4">{labels.allDone}</p>}
-        <ul className="grid md:grid-cols-2 md:gap-x-4 md:px-1">
+      <div className="flex flex-col gap-3.5 clay-tint bg-tint-mint p-3.5 md:p-[18px]">
+        <ProgressBar value={progress} label={labels.progress} tone="success" className="h-3" />
+        {allDone && <p className="rounded-[18px] bg-card/72 px-3.5 py-3 text-[15px] font-semibold text-success">{labels.allDone}</p>}
+        <ul className="grid gap-2 md:grid-cols-2 md:gap-x-3.5 md:gap-y-2.5">
           {tasks.map((task) => (
-            <li key={task.id} className="min-w-0 border-b last:border-b-0 md:border-b-0">
+            <li key={task.id} className="min-w-0">
               <Link
                 href={task.href}
                 className={cn(
-                  "group flex min-h-[60px] items-center gap-3 rounded-lg px-3.5 py-2 transition-colors hover:bg-accent motion-reduce:transition-none md:px-3",
+                  "group flex min-h-[60px] items-center gap-3 rounded-[18px] bg-card/72 px-3.5 py-2 transition-colors hover:bg-card motion-reduce:transition-none",
                   focusRing,
                   "focus-visible:-outline-offset-2"
                 )}
@@ -53,24 +53,24 @@ export function TodayTasks({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "grid size-7 shrink-0 place-items-center rounded-full border-2",
-                    task.done ? "border-success bg-success text-success-foreground" : "border-input"
+                    "grid size-8 shrink-0 place-items-center rounded-[11px] border-2",
+                    task.done ? "border-success bg-success text-success-foreground" : "border-input bg-card"
                   )}
                 >
-                  {task.done && <CheckIcon className="size-4" strokeWidth={3} />}
+                  {task.done && <CheckIcon className="size-[18px]" strokeWidth={3} />}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className={cn("truncate text-[15px] font-semibold", task.done && "text-muted-foreground line-through")}>
+                  <span className={cn("truncate text-[15px] font-semibold md:text-base", task.done && "text-muted-foreground line-through")}>
                     {task.title}
                   </span>
-                  <span className="truncate text-[13px] text-muted-foreground">{task.meta}</span>
+                  <span className="truncate text-[13px] md:text-sm text-muted-foreground">{task.meta}</span>
                 </span>
                 {task.done ? (
                   <span className="sr-only">{labels.done}</span>
                 ) : (
                   <ChevronRightIcon
                     aria-hidden="true"
-                    className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
                   />
                 )}
               </Link>

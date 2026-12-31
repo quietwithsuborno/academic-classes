@@ -155,7 +155,7 @@ export function AttemptTopBar({
       <Dialog.Root open={exitOpen} onOpenChange={setExitOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/50" />
-          <Dialog.Content className="fixed top-1/2 left-1/2 z-[70] flex w-[calc(100%-32px)] max-w-[440px] -translate-1/2 flex-col gap-3 rounded-2xl border bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6">
+          <Dialog.Content className="fixed top-1/2 left-1/2 z-[70] flex w-[calc(100%-32px)] max-w-[440px] -translate-1/2 flex-col gap-3 clay-dialog bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none! md:p-6">
             <Dialog.Title className="text-lg font-bold">{labels.exitTitle}</Dialog.Title>
             <Dialog.Description className="text-[15px] text-muted-foreground">{labels.exitText}</Dialog.Description>
             <div className="mt-2 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">

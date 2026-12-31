@@ -62,7 +62,7 @@ function NoticeContent({ notice }: { notice: LectureNotice }) {
       <Dialog.Overlay className="fixed inset-0 z-[70] bg-black/50" />
       <Dialog.Content
         aria-describedby={undefined}
-        className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-48px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto rounded-2xl border bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-[26px]"
+        className="fixed top-1/2 left-1/2 z-[70] flex max-h-[calc(100dvh-48px)] w-[calc(100%-32px)] max-w-[480px] -translate-1/2 flex-col gap-3.5 overflow-y-auto clay-dialog bg-card p-5 outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none! md:p-[26px]"
       >
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
           <Icon aria-hidden="true" className="size-6" />

@@ -52,6 +52,7 @@ export async function Header() {
     <AccountMenu
       userId={auth.user.id}
       name={auth.user.name}
+      mascot={auth.user.mascot}
       labels={{ trigger: t("accountMenu", { name: auth.user.name }), logout: t("logout") }}
       payments={payments}
       // D-12: login করা সবার "আমার প্রোফাইল"; কোর্স না থাকলে public page-এ (PF-B09)

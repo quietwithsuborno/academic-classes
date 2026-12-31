@@ -18,12 +18,12 @@ export async function GradesSection() {
   return (
     <section
       aria-labelledby="grades-heading"
-      className="reveal mx-auto max-w-page px-4 pt-8 pb-2 lg:px-6 lg:pt-16 lg:pb-6"
+      className="reveal mx-auto max-w-page px-4 pt-9 pb-2 lg:px-6 lg:pt-[72px] lg:pb-6"
     >
-      <h2 id="grades-heading" className="mb-1 text-[22px] font-bold lg:mb-1.5 lg:text-[30px]">
+      <h2 id="grades-heading" className="mb-1 text-[26px] leading-tight font-bold lg:mb-1.5 lg:text-[36px]">
         {t("title")}
       </h2>
-      <p className="mb-3.5 text-sm text-muted-foreground lg:mb-[22px] lg:text-base">
+      <p className="mb-4 text-base text-muted-foreground lg:mb-[22px]">
         {t("subtitle")}
       </p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-[repeat(auto-fit,minmax(280px,1fr))] lg:gap-5">

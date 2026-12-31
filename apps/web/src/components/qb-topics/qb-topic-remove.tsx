@@ -136,7 +136,7 @@ export function QbTopicRemove({
               setTarget(event.target.value);
               setError(null);
             }}
-            className="min-h-11 w-full rounded-lg border border-input bg-card px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
+            className="min-h-11 w-full clay-field px-3 text-[15px] outline-none focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary aria-invalid:border-destructive"
           >
             <option value="">{r.choose}</option>
             {targets.map((group) => (

@@ -102,14 +102,14 @@ export function BannerSlider({
 
       {/* বিন্দু: শুধু দেখানোর জন্য (wireframe-এ aria-hidden) */}
       {banners.length > 1 && (
-        <div className="flex justify-center gap-1.5" aria-hidden="true">
+        <div className="flex justify-center gap-2" aria-hidden="true">
           {banners.map((banner, index) => (
             <span
               key={banner.id}
               className={cn(
                 // চওড়া হঠাৎ বদলায়, শুধু রং ধীরে (D-39: width animate না)
-                "h-1.5 rounded-full transition-colors motion-reduce:transition-none",
-                index === selected ? "w-[22px] bg-primary" : "w-1.5 bg-foreground/25"
+                "h-[7px] rounded-full transition-colors motion-reduce:transition-none",
+                index === selected ? "w-[22px] bg-primary" : "w-[7px] bg-foreground/25"
               )}
             />
           ))}
