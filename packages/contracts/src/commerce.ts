@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { localizedTextSchema, plainText } from "./text.ts";
+import { digits, localizedTextSchema, mobileNumber, phone, plainText } from "./text.ts";
 
 // Buying a course: the student sends the money by phone, and then tells us how to find it.
 
@@ -12,15 +12,6 @@ export type PaymentProvider = z.infer<typeof paymentProviderSchema>;
 /** Which button of the provider's app the student needs. */
 export const paymentKinds = ["sendMoney", "payment"] as const;
 export type PaymentKind = (typeof paymentKinds)[number];
-
-/** Bangla digits become English ones. Spaces and dashes go away. */
-const digits = z.string().transform((value) =>
-  value
-    .replace(/[০-৯]/g, (digit) => String(digit.charCodeAt(0) - "০".charCodeAt(0)))
-    .replace(/[\s-]/g, ""),
-);
-/** A phone number, also when it is written with +88 in front. */
-const phone = digits.transform((value) => value.replace(/^\+?88(?=01)/, ""));
 
 // ---------- Our own numbers ----------
 
@@ -184,7 +175,7 @@ export const proofRequestSchema = z
     transactionId: plainText(1, 64)
       .refine((value) => /[\p{L}\p{N}]/u.test(value))
       .optional(),
-    senderPhone: phone.pipe(z.string().regex(/^01[3-9]\d{8}$/)).optional(),
+    senderPhone: mobileNumber.optional(),
     /** Of the phone number. Not needed when the whole number is here. */
     lastDigits: digits.pipe(z.string().regex(/^\d{3,4}$/)).optional(),
     /** Which of the shown numbers the money went to. */

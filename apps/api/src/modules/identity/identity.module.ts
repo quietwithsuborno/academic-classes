@@ -14,6 +14,8 @@ import { PendingLogins } from "./pending-logins.js";
 import { RegisteredDevices } from "./registered-devices.js";
 import { SessionController } from "./session.controller.js";
 import { Sessions } from "./sessions.js";
+import { StaffDirectory } from "./staff-directory.js";
+import { StaffMembersController } from "./staff-members.controller.js";
 import { StaffController } from "./staff.controller.js";
 import { UserAdmin } from "./user-admin.js";
 import { UserDirectory } from "./user-directory.js";
@@ -28,6 +30,7 @@ import { UsersController } from "./users.controller.js";
     MascotController,
     SessionController,
     StaffController,
+    StaffMembersController,
     UsersController,
   ],
   providers: [
@@ -41,6 +44,7 @@ import { UsersController } from "./users.controller.js";
     PendingLogins,
     RegisteredDevices,
     Sessions,
+    StaffDirectory,
     UserAdmin,
     UserDirectory,
     { provide: Authenticator, useExisting: Sessions },

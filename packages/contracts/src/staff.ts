@@ -6,13 +6,14 @@ import {
   staffRoleSchema,
   userStatuses,
 } from "./identity.ts";
-import { plainText } from "./text.ts";
+import { localizedTextSchema, mobileNumber, plainText } from "./text.ts";
 
 // What the admin panel needs to manage users and staff.
 
 const time = z.iso.datetime();
 /** Why something was done. Kept in the audit log. */
 const reasonSchema = plainText(3, 500);
+const emailAddress = z.string().trim().toLowerCase().pipe(z.email().max(254));
 
 export const userSummarySchema = z.object({
   id: z.uuid(),
@@ -25,6 +26,60 @@ export const userSummarySchema = z.object({
   lastLoginAt: time,
 });
 export type UserSummary = z.infer<typeof userSummarySchema>;
+
+// ---------- Staff ----------
+
+/** How to reach a staff member. Only Super Admins see it. The number is also the WhatsApp number. */
+const contactFields = { phone: mobileNumber, address: plainText(1, 300).nullable() };
+/** Body of PUT /staff-members/:id/contact. */
+export const staffContactSchema = z.strictObject(contactFields);
+export type StaffContact = z.infer<typeof staffContactSchema>;
+
+/** Empty for someone who became staff before these were asked for. */
+const contactAnswer = { phone: z.string().nullable(), address: z.string().nullable() };
+
+const suspensionSchema = z.object({
+  at: time,
+  /** Empty when a server command did it. */
+  by: z.object({ id: z.uuid(), name: z.string().nullable() }).nullable(),
+  reason: z.string().nullable(),
+});
+
+export const staffMemberSchema = userSummarySchema.extend({
+  staffRole: staffRoleSchema,
+  ...contactAnswer,
+});
+export type StaffMember = z.infer<typeof staffMemberSchema>;
+
+/** Query of GET /staff-members. */
+export const staffSearchSchema = z.object({
+  /** A part of the name, the email address or the phone number. */
+  search: plainText(1, 100).optional(),
+  role: staffRoleSchema.optional(),
+});
+export type StaffSearch = z.infer<typeof staffSearchSchema>;
+
+/** Super Admins first, then by role and name. `more` means: search more precisely. */
+export const staffListSchema = z.object({ staff: z.array(staffMemberSchema), more: z.boolean() });
+export type StaffList = z.infer<typeof staffListSchema>;
+
+/** Query of GET /staff-members/lookup. */
+export const staffLookupQuerySchema = z.object({ email: emailAddress });
+export type StaffLookupQuery = z.infer<typeof staffLookupQuerySchema>;
+
+/** What a Super Admin has to do to give this Gmail address a role. */
+export const staffLookupSchema = z.object({
+  /**
+   * "new": send an invitation. "user": has logged in before, so give the role itself. "staff": has a
+   * role already. "invited": an invitation is open. "suspended": first take the suspension back.
+   */
+  state: z.enum(["new", "user", "staff", "invited", "suspended"]),
+  /** Not empty for "user", "staff" and "suspended". */
+  person: userSummarySchema.extend({ suspension: suspensionSchema.nullable() }).nullable(),
+  /** Not empty for "invited". */
+  invitation: z.object({ id: z.uuid(), role: staffRoleSchema, expiresAt: time }).nullable(),
+});
+export type StaffLookup = z.infer<typeof staffLookupSchema>;
 
 /** Query of GET /users. At least one of the two. */
 export const userSearchSchema = z
@@ -43,6 +98,23 @@ export type UserList = z.infer<typeof userListSchema>;
 /** "default" follows the role. */
 export const permissionSettings = ["default", "on", "off"] as const;
 
+/** Every permission this role can have. */
+const permissionsSchema = z.array(
+  z.object({
+    name: permissionSchema,
+    setting: z.enum(permissionSettings),
+    allowed: z.boolean(),
+  }),
+);
+
+/** Answer of GET /staff-members/:id. */
+export const staffDetailsSchema = staffMemberSchema.extend({
+  permissions: permissionsSchema,
+  /** Empty when the account is not suspended. */
+  suspension: suspensionSchema.nullable(),
+});
+export type StaffDetails = z.infer<typeof staffDetailsSchema>;
+
 /** Answer of GET /users/:id. */
 export const userDetailsSchema = userSummarySchema.extend({
   ...devicesResponseSchema.shape,
@@ -59,14 +131,8 @@ export const userDetailsSchema = userSummarySchema.extend({
       endReason: z.enum(sessionEndReasons).nullable(),
     }),
   ),
-  /** Every permission this role can have. Empty for people who are not staff. */
-  permissions: z.array(
-    z.object({
-      name: permissionSchema,
-      setting: z.enum(permissionSettings),
-      allowed: z.boolean(),
-    }),
-  ),
+  /** Empty for people who are not staff. */
+  permissions: permissionsSchema,
 });
 export type UserDetails = z.infer<typeof userDetailsSchema>;
 
@@ -78,7 +144,11 @@ export const suspensionRequestSchema = z.object({ reason: reasonSchema });
 export type SuspensionRequest = z.infer<typeof suspensionRequestSchema>;
 
 /** Body of PUT /users/:id/staff-role. Empty: no longer staff. */
-export const staffRoleRequestSchema = z.object({ role: staffRoleSchema.nullable() });
+export const staffRoleRequestSchema = z.object({
+  role: staffRoleSchema.nullable(),
+  /** Needed when this makes someone staff. Not allowed otherwise. */
+  contact: staffContactSchema.optional(),
+});
 export type StaffRoleRequest = z.infer<typeof staffRoleRequestSchema>;
 
 export const permissionParamsSchema = z.object({ id: z.uuid(), permission: permissionSchema });
@@ -97,8 +167,9 @@ export type DeviceChangesRequest = z.infer<typeof deviceChangesRequestSchema>;
 
 /** Body of POST /staff-invitations. */
 export const invitationRequestSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+  email: emailAddress,
   role: staffRoleSchema,
+  ...contactFields,
 });
 export type InvitationRequest = z.infer<typeof invitationRequestSchema>;
 
@@ -109,6 +180,7 @@ export const invitationListSchema = z.object({
       id: z.uuid(),
       email: z.string(),
       role: staffRoleSchema,
+      ...contactAnswer,
       createdAt: time,
       expiresAt: time,
       expired: z.boolean(),
@@ -123,6 +195,7 @@ export const auditActions = [
   "staff.invitationAccepted",
   "user.roleChanged",
   "user.permissionChanged",
+  "user.contactChanged",
   "user.suspended",
   "user.unsuspended",
   "user.deviceChangesGranted",
@@ -171,7 +244,7 @@ export const auditLogQuerySchema = z.object({
 });
 export type AuditLogQuery = z.infer<typeof auditLogQuerySchema>;
 
-/** Newest first. */
+/** Newest first. A device that people replace themselves is only in the log of that person. */
 export const auditLogSchema = z.object({
   entries: z.array(
     z.object({
@@ -186,6 +259,11 @@ export const auditLogSchema = z.object({
       details: z.record(z.string(), z.unknown()),
     }),
   ),
+  /**
+   * The names that the ids in these entries have now: the target, and in the details `userId`,
+   * `mentorId`, `gradeId`, and `from` and `to` where they are ids.
+   */
+  names: z.record(z.string(), localizedTextSchema),
   more: z.boolean(),
 });
 export type AuditLog = z.infer<typeof auditLogSchema>;

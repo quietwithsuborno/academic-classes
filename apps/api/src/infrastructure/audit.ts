@@ -2,11 +2,22 @@ import type { AuditAction } from "@academic-classes/contracts/staff";
 import { auditLog, type Transaction } from "@academic-classes/db";
 import { and, eq, gt, sql } from "drizzle-orm";
 
+export type AuditTarget =
+  | "user"
+  | "invitation"
+  | "course"
+  | "grade"
+  | "mentor"
+  | "site"
+  | "paymentNumber"
+  | "order"
+  | "event";
+
 type Entry = {
   /** Empty when a server command did it. */
   actorId: string | null;
   action: AuditAction;
-  target: { type: "user" | "invitation" | "course" | "grade" | "mentor" | "site" | "paymentNumber" | "order" | "event"; id: string };
+  target: { type: AuditTarget; id: string };
   reason?: string;
   /** The values before and after. */
   details: Record<string, unknown>;

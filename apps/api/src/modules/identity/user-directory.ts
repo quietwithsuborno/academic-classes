@@ -1,4 +1,3 @@
-import { canHold, permissions } from "@academic-classes/contracts/identity";
 import type {
   AuditLog,
   AuditLogQuery,
@@ -8,36 +7,18 @@ import type {
 } from "@academic-classes/contracts/staff";
 import { auditLog, type Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
-import { and, desc, eq, ilike, isNull, lt, or } from "drizzle-orm";
+import { and, desc, eq, ilike, isNull, lt, ne, or } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
+import { AuditNames, type NamedThing } from "../../infrastructure/audit-names.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { containing } from "../../infrastructure/search.js";
-import { readAccount } from "./accounts.js";
+import { permissionSettingsOf } from "./permission-settings.js";
+import { peopleByIds } from "./people.js";
 import { RegisteredDevices } from "./registered-devices.js";
-import { devices, sessions, userIdentities, userPermissions, users } from "./schema.js";
+import { devices, sessions, userIdentities, users } from "./schema.js";
+import { currentIdentity, summaryColumns, toText } from "./user-summary.js";
 
 const PAGE_SIZE = 50;
-
-const currentIdentity = and(
-  eq(userIdentities.userId, users.id),
-  isNull(userIdentities.retiredAt),
-);
-const summaryColumns = {
-  id: users.id,
-  name: userIdentities.name,
-  email: userIdentities.email,
-  avatarUrl: userIdentities.pictureUrl,
-  status: users.status,
-  staffRole: users.staffRole,
-  createdAt: users.createdAt,
-  lastLoginAt: userIdentities.lastLoginAt,
-};
-
-const toText = <T extends { createdAt: Date; lastLoginAt: Date }>(row: T) => ({
-  ...row,
-  createdAt: row.createdAt.toISOString(),
-  lastLoginAt: row.lastLoginAt.toISOString(),
-});
 
 /** What an admin can look up. */
 @Injectable()
@@ -45,7 +26,13 @@ export class UserDirectory {
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly devices: RegisteredDevices,
-  ) {}
+    private readonly names: AuditNames,
+  ) {
+    names.add("user", async (db, ids) => {
+      const people = await peopleByIds(db, ids);
+      return new Map([...people].map(([id, { name }]) => [id, { bn: name }]));
+    });
+  }
 
   async search({ search, role }: UserSearch): Promise<UserList> {
     const pattern = search === undefined ? undefined : containing(search);
@@ -74,29 +61,12 @@ export class UserDirectory {
       .where(eq(users.id, userId));
     if (!user) throw new ApiError("NOT_FOUND");
 
-    const [registered, logins, account, exceptions] = await Promise.all([
+    const [registered, logins, permissions] = await Promise.all([
       this.devices.list(userId),
       this.logins(userId),
-      readAccount(this.db, userId),
-      this.db.select().from(userPermissions).where(eq(userPermissions.userId, userId)),
+      permissionSettingsOf(this.db, userId),
     ]);
-    const allowed = new Set(account?.permissions);
-    const role = user.staffRole;
-    const settingOf = (name: string) => {
-      const exception = exceptions.find(({ permission }) => permission === name);
-      if (!exception) return "default";
-      return exception.allowed ? "on" : "off";
-    };
-    return {
-      ...toText(user),
-      ...registered,
-      logins,
-      permissions: role
-        ? permissions
-            .filter((name) => canHold(role, name))
-            .map((name) => ({ name, setting: settingOf(name), allowed: allowed.has(name) }))
-        : [],
-    };
+    return { ...toText(user), ...registered, logins, permissions };
   }
 
   private async logins(userId: string): Promise<UserDetails["logins"]> {
@@ -131,14 +101,17 @@ export class UserDirectory {
         and(
           userId ? and(eq(auditLog.targetType, "user"), eq(auditLog.targetId, userId)) : undefined,
           actorId ? eq(auditLog.actorId, actorId) : undefined,
+          // Thousands of students do this, and it is not what staff did.
+          userId ? undefined : ne(auditLog.action, "device.replaced"),
           // The ids are made in order of time.
           before ? lt(auditLog.id, before) : undefined,
         ),
       )
       .orderBy(desc(auditLog.id))
       .limit(PAGE_SIZE + 1);
+    const shown = rows.slice(0, PAGE_SIZE);
     return {
-      entries: rows.slice(0, PAGE_SIZE).map(({ entry, actorName }) => ({
+      entries: shown.map(({ entry, actorName }) => ({
         id: entry.id,
         occurredAt: entry.occurredAt.toISOString(),
         actor: entry.actorId ? { id: entry.actorId, name: actorName } : null,
@@ -148,7 +121,23 @@ export class UserDirectory {
         reason: entry.reason,
         details: entry.details,
       })),
+      names: await this.names.find(this.db, shown.flatMap(({ entry }) => thingsIn(entry))),
       more: rows.length > PAGE_SIZE,
     };
   }
+}
+
+/** Everything in one entry that has a name. What `from` and `to` mean depends on the action. */
+function thingsIn({ action, targetType, targetId, details }: typeof auditLog.$inferSelect) {
+  const { userId, mentorId, gradeId, from, to } = details;
+  const all = [
+    [targetType, targetId],
+    ["user", userId],
+    ["mentor", mentorId],
+    ["grade", gradeId],
+    ...(action === "course.copied" ? [["course", from]] : []),
+    ...(action === "course.classChanged" ? [["grade", from], ["grade", to]] : []),
+  ];
+  return all.filter((thing): thing is [NamedThing["type"], string] => typeof thing[1] === "string")
+    .map(([type, id]) => ({ type, id }));
 }

@@ -2,10 +2,12 @@ import {
   type CourseDetails,
   courseDetailsSchema,
   courseListSchema,
+  coursesOfTeacherSchema,
   courseTeachersSchema,
   newCourseSchema,
   versionSchema,
 } from "@academic-classes/contracts/catalog";
+import { auditLogSchema } from "@academic-classes/contracts/staff";
 import { auditLog, files } from "@academic-classes/db";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -165,6 +167,11 @@ describe("who may do what", () => {
     ["GET", "/staff/courses/ID/teachers", ["manager"]],
     ["PUT", "/staff/courses/ID/teachers/ID", []],
     ["DELETE", "/staff/courses/ID/teachers/ID", []],
+    ["GET", "/staff-members", []],
+    ["GET", "/staff-members/lookup", []],
+    ["GET", "/staff-members/ID", []],
+    ["GET", "/staff-members/ID/courses", []],
+    ["PUT", "/staff-members/ID/contact", []],
     ["GET", "/staff/courses/ID/outline", ["manager", "teacher"]],
     ["PUT", "/staff/courses/ID/outline", ["manager", "teacher"]],
     ["POST", "/staff/courses/ID/apply", ["manager", "teacher"]],
@@ -303,6 +310,41 @@ describe("a Teacher", () => {
     expect((await assign(id, person)).status).toBe(200);
     expect((await person.call("GET", `/staff/courses/${id}`)).status).toBe(200);
     expect(await teachers()).toMatchObject([{ id: person.id, email: person.email }]);
+  });
+
+  it("has a list of the courses that person works on now", async () => {
+    const [kept, dropped, taken] = [await newCourse(), await newCourse(), await newCourse()];
+    const person = await staff.person("teacher");
+    const list = async (id = person.id) => {
+      const { data } = await boss.call("GET", `/staff-members/${id}/courses`);
+      return coursesOfTeacherSchema.parse(data).courses;
+    };
+    expect(await list()).toEqual([]);
+    for (const id of [kept, dropped, taken]) await assign(id, person);
+    expect((await list()).map(({ id }) => id)).toEqual([taken, dropped, kept]);
+    await move(dropped, "discard");
+    await unassign(taken, person);
+    expect(await list()).toMatchObject([{ id: kept, status: "draft", grade: { id: gradeId } }]);
+    // Another role in between ends the assignment.
+    await staff.setRole(person.id, "editor");
+    expect(await list()).toEqual([]);
+    await staff.setRole(person.id, "teacher");
+    expect(await list()).toEqual([]);
+    expect(await list(nobody)).toEqual([]);
+  });
+
+  it("is named in the audit log, and so is the course", async () => {
+    const id = await newCourse();
+    await assign(id, teacher);
+    const { data } = await boss.call("GET", `/audit-log?actorId=${boss.id}`);
+    const { entries, names } = auditLogSchema.parse(data);
+    expect(entries[0]).toMatchObject({ action: "course.teacherAssigned", targetId: id });
+    expect(names[id]).toEqual((await details(id)).title);
+    expect(names[teacher.id]?.bn).toBeTruthy();
+    const made = auditLogSchema.parse(
+      (await boss.call("GET", `/audit-log?actorId=${manager.id}`)).data,
+    );
+    expect(made.names[gradeId]).toEqual(text("hsc"));
   });
 
   it("loses a discarded course and only looks at an archived one", async () => {
@@ -632,6 +674,20 @@ describe("the life of a course", () => {
 });
 
 describe("the list of courses", () => {
+  it("says whether a course is live, and when it first came on the site", async () => {
+    const [draft, published] = [await newCourse(), await publishedCourse()];
+    const layout = { version: 0, layout: 4 };
+    const path = `/staff/courses/${draft}/outline/layout`;
+    expect((await manager.call("PUT", path, layout)).status).toBe(200);
+    const { data } = await manager.call("GET", "/staff/courses");
+    const shown = (id: string) => courseListSchema.parse(data).courses.find((one) => one.id === id);
+    expect(shown(draft)).toMatchObject({ layout: 4, firstPublishedAt: null });
+    // Nobody has made a syllabus for this one.
+    expect(shown(published)?.layout).toBe(1);
+    expect(shown(published)?.firstPublishedAt).toBe((await details(published)).firstPublishedAt);
+    expect(shown(published)?.firstPublishedAt).not.toBeNull();
+  });
+
   it("filters, and searches for exactly what was typed", async () => {
     const find = async (query: string) =>
       courseListSchema

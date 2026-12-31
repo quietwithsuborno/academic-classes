@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { fileSchema } from "./files.ts";
 import { userStatuses } from "./identity.ts";
+import { layoutSchema } from "./learning.ts";
 import {
   localizedText,
   localizedTextSchema,
@@ -75,12 +76,30 @@ export const courseListSchema = z.object({
       /** Empty: nobody has decided yet. 0: free. */
       priceTaka: z.int().nullable(),
       status: courseStatusSchema,
+      /** 1 and 2: recorded. 3: recorded, opens on dates. 4: live. */
+      layout: layoutSchema,
+      /** Empty: never on the site yet. */
+      firstPublishedAt: time.nullable(),
       updatedAt: time,
     }),
   ),
   more: z.boolean(),
 });
 export type CourseList = z.infer<typeof courseListSchema>;
+
+/** Answer of GET /staff-members/:id/courses: where this Teacher works now. */
+export const coursesOfTeacherSchema = z.object({
+  courses: z.array(
+    z.object({
+      id: z.uuid(),
+      title: localizedTextSchema,
+      grade: gradeNameSchema,
+      status: courseStatusSchema,
+      assignedAt: time,
+    }),
+  ),
+});
+export type CoursesOfTeacher = z.infer<typeof coursesOfTeacherSchema>;
 
 const courseTitle = localizedText(150);
 

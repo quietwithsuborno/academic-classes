@@ -64,6 +64,10 @@
       "types": "./dist/staff.d.ts",
       "default": "./dist/staff.js"
     },
+    "./text": {
+      "types": "./dist/text.d.ts",
+      "default": "./dist/text.js"
+    },
     "./youtube": {
       "types": "./dist/youtube.d.ts",
       "default": "./dist/youtube.js"

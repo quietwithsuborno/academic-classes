@@ -15,6 +15,19 @@ export const plainText = (min: number, max: number) =>
     .max(max)
     .refine((value) => !value.includes("\0"));
 
+/** Bangla digits become English ones. Spaces and dashes go away. */
+export const toDigits = (value: string) =>
+  value
+    .replace(/[০-৯]/g, (digit) => String(digit.charCodeAt(0) - "০".charCodeAt(0)))
+    .replace(/[\s-]/g, "");
+/** A phone number of Bangladesh without the +88 in front. */
+export const withoutCountry = (digits: string) => digits.replace(/^\+?88(?=01)/, "");
+
+export const digits = z.string().transform(toDigits);
+/** Still to be checked with a pattern. */
+export const phone = digits.transform(withoutCountry);
+export const mobileNumber = phone.pipe(z.string().regex(/^01[3-9]\d{8}$/));
+
 /** Bangla is required, English is optional: leave it out when there is none. */
 export const localizedText = (max: number) =>
   z.strictObject({ bn: plainText(1, max), en: plainText(1, max).optional() });

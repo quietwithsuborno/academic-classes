@@ -8,8 +8,9 @@ import { DATABASE } from "../../infrastructure/database.module.js";
 import { requireSuperAdmin } from "./admin-rights.js";
 import { endSessions } from "./end-sessions.js";
 import type { GoogleIdentity } from "./google/google-client.js";
-import { cancelInvitations, createInvitation, isOpen } from "./invitation-rows.js";
+import { cancelInvitations, createInvitation, isOpen, noContact } from "./invitation-rows.js";
 import { sessions, staffInvitations, users } from "./schema.js";
+import { saveContact } from "./staff-contacts.js";
 import type { Transaction } from "./transaction.js";
 
 type User = Pick<typeof users.$inferSelect, "id" | "status" | "staffRole">;
@@ -25,6 +26,8 @@ export class Invitations {
         id: staffInvitations.id,
         email: staffInvitations.email,
         role: staffInvitations.role,
+        phone: staffInvitations.phone,
+        address: staffInvitations.address,
         createdAt: staffInvitations.createdAt,
         expiresAt: staffInvitations.expiresAt,
         expired: sql<boolean>`${staffInvitations.expiresAt} <= now()`,
@@ -41,17 +44,21 @@ export class Invitations {
     };
   }
 
-  async invite(actorId: string, { email, role }: InvitationRequest) {
+  async invite(actorId: string, request: InvitationRequest) {
     await this.db.transaction(async (tx) => {
       await requireSuperAdmin(tx, actorId);
       const [open] = await tx
         .select({ id: staffInvitations.id })
         .from(staffInvitations)
         .where(
-          and(isOpen, eq(staffInvitations.email, email), gt(staffInvitations.expiresAt, sql`now()`)),
+          and(
+            isOpen,
+            eq(staffInvitations.email, request.email),
+            gt(staffInvitations.expiresAt, sql`now()`),
+          ),
         );
       if (open) throw new ApiError("INVITATION_EXISTS");
-      await createInvitation(tx, actorId, email, role);
+      await createInvitation(tx, actorId, request);
     });
   }
 
@@ -88,12 +95,16 @@ export async function acceptInvitation<T extends User>(
     .returning();
   if (!accepted) return { user, changed: [] };
 
-  const { id, role: staffRole } = accepted;
+  const { id, role: staffRole, phone, address: home } = accepted;
   const [grant] = await tx
     .update(users)
     .set({ staffRole })
     .where(eq(users.id, user.id))
     .returning({ staffRoleGrant: users.staffRoleGrant });
+  if (phone) {
+    await saveContact(tx, user.id, { phone, address: home });
+    await tx.update(staffInvitations).set(noContact).where(eq(staffInvitations.id, id));
+  }
   await writeAudit(tx, {
     actorId: user.id,
     action: "staff.invitationAccepted",

@@ -1,7 +1,7 @@
-import type { CourseTeachers, Version } from "@academic-classes/contracts/catalog";
+import type { CoursesOfTeacher, CourseTeachers, Version } from "@academic-classes/contracts/catalog";
 import type { Database, Transaction } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, sql } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { writeAudit } from "../../infrastructure/audit.js";
@@ -12,7 +12,7 @@ import { courseAccess, lockCourse } from "./course-access.js";
 import { readLists, saveMentors } from "./course-content.js";
 import { readDrafts, saveForLater } from "./course-drafts.js";
 import { listingOf } from "./course-writer.js";
-import { courses, courseTeachers } from "./schema.js";
+import { courses, courseTeachers, grades } from "./schema.js";
 
 /** Who works on which course. Students never see this. */
 @Injectable()
@@ -36,6 +36,34 @@ export class CourseTeacherAdmin {
         const person = people.find((one) => one.id === userId && one.roleGrant === roleGrant);
         return person ? [{ ...person, assignedAt: assignedAt.toISOString() }] : [];
       }),
+    };
+  }
+
+  /** Where this person works as a Teacher now. Empty for everyone else. */
+  async coursesOf(userId: string): Promise<CoursesOfTeacher> {
+    const [teacher] = await findTeachers(this.db, [userId]);
+    if (!teacher) return { courses: [] };
+    const rows = await this.db
+      .select({
+        id: courses.id,
+        title: courses.title,
+        grade: { id: grades.id, name: grades.name },
+        status: courses.status,
+        assignedAt: courseTeachers.assignedAt,
+      })
+      .from(courseTeachers)
+      .innerJoin(courses, eq(courses.id, courseTeachers.courseId))
+      .innerJoin(grades, eq(grades.id, courses.gradeId))
+      .where(
+        and(
+          eq(courseTeachers.userId, userId),
+          eq(courseTeachers.roleGrant, teacher.roleGrant),
+          ne(courses.status, "discarded"),
+        ),
+      )
+      .orderBy(desc(courseTeachers.assignedAt), desc(courses.id));
+    return {
+      courses: rows.map((row) => ({ ...row, assignedAt: row.assignedAt.toISOString() })),
     };
   }
 

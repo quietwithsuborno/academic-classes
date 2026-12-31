@@ -35,6 +35,8 @@ const time = (name: string) => timestamp(name, { withTimezone: true });
 const oneOf = (column: AnyPgColumn, values: readonly string[]): SQL =>
   sql`${column} in (${sql.raw(values.map((value) => `'${value}'`).join(", "))})`;
 
+const isMobile = (column: AnyPgColumn): SQL => sql`${column} ~ '^01[3-9][0-9]{8}$'`;
+
 const identityProviders = ["google"] as const;
 const deviceRemovedReasons = ["replaced", "admin"] as const;
 // A Super Admin can do everything, so no rows are kept for that role.
@@ -205,6 +207,9 @@ export const staffInvitations = identity.table(
     /** Lower case. */
     email: text().notNull(),
     role: text({ enum: staffRoles }).notNull(),
+    /** Goes to staff_contacts when the person accepts. Empty after that, after a cancellation, and when the server command invited. */
+    phone: text(),
+    address: text(),
     /** Empty when the server command for the first Super Admin created it. */
     invitedBy: uuid("invited_by").references(() => users.id),
     createdAt: time("created_at").notNull().defaultNow(),
@@ -218,6 +223,8 @@ export const staffInvitations = identity.table(
       .on(table.email)
       .where(sql`${table.acceptedAt} is null and ${table.cancelledAt} is null`),
     check("staff_invitations_email_check", sql`${table.email} = lower(${table.email})`),
+    check("staff_invitations_phone_check", isMobile(table.phone)),
+    check("staff_invitations_address_check", sql`length(${table.address}) between 1 and 300`),
     check("staff_invitations_role_check", oneOf(table.role, staffRoles)),
     check(
       "staff_invitations_accepted_check",
@@ -227,6 +234,24 @@ export const staffInvitations = identity.table(
       "staff_invitations_one_end_check",
       sql`${table.acceptedAt} is null or ${table.cancelledAt} is null`,
     ),
+  ],
+);
+
+/** How to reach a staff member. Removed when the person leaves the staff. */
+export const staffContacts = identity.table(
+  "staff_contacts",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id),
+    /** Eleven digits, without +88. */
+    phone: text().notNull(),
+    address: text(),
+    updatedAt: time("updated_at").notNull().defaultNow().$onUpdate(() => sql`now()`),
+  },
+  (table) => [
+    check("staff_contacts_phone_check", isMobile(table.phone)),
+    check("staff_contacts_address_check", sql`length(${table.address}) between 1 and 300`),
   ],
 );
 

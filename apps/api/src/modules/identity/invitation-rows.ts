@@ -1,4 +1,4 @@
-import type { InvitationRequest } from "@academic-classes/contracts/staff";
+import type { InvitationRequest, StaffContact } from "@academic-classes/contracts/staff";
 import type { Database } from "@academic-classes/db";
 import { and, eq, isNull, or, type SQL, sql } from "drizzle-orm";
 import { writeAudit } from "../../infrastructure/audit.js";
@@ -8,11 +8,18 @@ import type { Transaction } from "./transaction.js";
 
 export const isOpen = and(isNull(staffInvitations.acceptedAt), isNull(staffInvitations.cancelledAt));
 
+/** An invitation that is over does not keep how to reach the person. */
+export const noContact = { phone: null, address: null };
+
+/** People are told a date ("before 14 January"), so that whole day in Bangladesh still counts. */
+const endOfLastDay = sql`(date_trunc('day', now() at time zone 'Asia/Dhaka')
+  + make_interval(days => (select ${settings.invitationDays} from ${settings}) + 1)
+  - interval '1 second') at time zone 'Asia/Dhaka'`;
+
 export async function createInvitation(
   tx: Transaction,
   actorId: string | null,
-  email: string,
-  role: InvitationRequest["role"],
+  { email, role, phone, address }: Pick<InvitationRequest, "email" | "role"> & Partial<StaffContact>,
 ) {
   // Only one can be open for an address. An expired one still counts until it is cancelled.
   await cancelInvitations(tx, actorId, eq(staffInvitations.email, email));
@@ -21,8 +28,10 @@ export async function createInvitation(
     .values({
       email,
       role,
+      phone,
+      address,
       invitedBy: actorId,
-      expiresAt: sql`now() + make_interval(days => (select ${settings.invitationDays} from ${settings}))`,
+      expiresAt: endOfLastDay,
     })
     .returning({ id: staffInvitations.id });
   if (!created) throw new Error("The invitation was not created");
@@ -42,7 +51,7 @@ export async function cancelInvitations(
 ): Promise<number> {
   const cancelled = await tx
     .update(staffInvitations)
-    .set({ cancelledAt: sql`now()` })
+    .set({ cancelledAt: sql`now()`, ...noContact })
     .where(and(isOpen, which))
     .returning();
   for (const { id, email, role } of cancelled) {
@@ -78,6 +87,6 @@ export async function inviteSuperAdmin(db: Database, email: string) {
     if (blocked) {
       throw new Error("This account is staff already, or suspended. Use another Gmail address.");
     }
-    await createInvitation(tx, null, email, "superAdmin");
+    await createInvitation(tx, null, { email, role: "superAdmin" });
   });
 }

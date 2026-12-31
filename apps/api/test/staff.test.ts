@@ -6,6 +6,9 @@ import {
   auditLogSchema,
   invitationListSchema,
   userDetailsSchema,
+  staffDetailsSchema,
+  staffListSchema,
+  staffLookupSchema,
   userListSchema,
 } from "@academic-classes/contracts/staff";
 import { auditLog, baseMigrations, createDatabase, runMigrations } from "@academic-classes/db";
@@ -19,6 +22,7 @@ import { IdentityCache } from "../src/modules/identity/identity-cache.js";
 import { identityMigrations, inviteSuperAdmin } from "../src/modules/identity/setup.js";
 import {
   devices,
+  staffContacts,
   staffInvitations,
   userIdentities,
   userPermissions,
@@ -108,13 +112,18 @@ async function read<T extends z.ZodType>(browser: TestBrowser, path: string, sch
   expect(response.status).toBe(200);
   return schema.parse(await response.json()) as z.infer<T>;
 }
-const setRole = (by: { browser: TestBrowser }, id: string, role: Role) =>
-  send(by.browser, "PUT", `/users/${id}/staff-role`, { role });
+/** With the phone number, when that person was not staff yet. */
+async function setRole(by: { browser: TestBrowser }, id: string, role: Role) {
+  const [now] = await db.select().from(users).where(eq(users.id, id));
+  const more = role && !now?.staffRole ? { contact } : {};
+  return send(by.browser, "PUT", `/users/${id}/staff-role`, { role, ...more });
+}
 const suspend = (by: { browser: TestBrowser }, id: string) =>
   send(by.browser, "POST", `/users/${id}/suspend`, { reason: "Shared the account" });
 const invite = (by: { browser: TestBrowser }, email: string, role: Role = "editor") =>
-  send(by.browser, "POST", "/staff-invitations", { email, role });
+  send(by.browser, "POST", "/staff-invitations", { email, role, ...contact });
 
+const contact = { phone: "01712345678", address: null };
 const nobody = "00000000-0000-7000-8000-000000000000";
 
 describe("an invitation", () => {
@@ -473,6 +482,171 @@ describe("looking up users", () => {
     const second = await read(boss.browser, next, auditLogSchema);
     expect(second.entries.map(({ details }) => details)).toEqual([{ count: 1 }, { count: 0 }]);
     expect(second.more).toBe(false);
+    expect(first.names).toEqual({ [student.id]: { bn: student.sub } });
+
+    // Students replacing their own devices would hide what staff did.
+    await db.insert(auditLog).values({
+      actorId: student.id,
+      action: "device.replaced",
+      targetType: "user",
+      targetId: student.id,
+    });
+    const newest = async (query: string) =>
+      (await read(boss.browser, `/audit-log${query}`, auditLogSchema)).entries[0]?.action;
+    expect(await newest("")).toBe("user.suspended");
+    expect(await newest(`?userId=${student.id}`)).toBe("device.replaced");
+  });
+});
+
+describe("how to reach staff", () => {
+  const member = (by: { browser: TestBrowser }, id: string) =>
+    read(by.browser, `/staff-members/${id}`, staffDetailsSchema);
+  const save = (by: { browser: TestBrowser }, id: string, body: object) =>
+    send(by.browser, "PUT", `/staff-members/${id}/contact`, body);
+
+  it("comes with the invitation, and is there after the first login", async () => {
+    const boss = await person("superAdmin");
+    const request = { email: "reach@gmail.com", role: "editor" };
+    const sendIt = (more: object) =>
+      send(boss.browser, "POST", "/staff-invitations", { ...request, ...more });
+    expect(await sendIt({ address: null })).toBe("VALIDATION");
+    expect(await sendIt({ phone: "0171234567", address: null })).toBe("VALIDATION");
+    expect(await sendIt({ phone: "+88 ০১৮১২-৩৪৫৬৭৮", address: " ঢাকা " })).toBe("done");
+    const saved = { phone: "01812345678", address: "ঢাকা" };
+    // The whole last day counts, in the time of Bangladesh.
+    const lastDay = sql<string>`(${staffInvitations.expiresAt} at time zone 'Asia/Dhaka')::text`;
+    const wanted = sql<string>`((now() at time zone 'Asia/Dhaka')::date + 14)::text || ' 23:59:59'`;
+    const [times] = await db
+      .select({ lastDay, wanted })
+      .from(staffInvitations)
+      .where(eq(staffInvitations.email, request.email));
+    expect(times?.lastDay).toBe(times?.wanted);
+    const { invitations } = await read(boss.browser, "/staff-invitations", invitationListSchema);
+    expect(invitations.find(({ email }) => email === request.email)).toMatchObject(saved);
+
+    await new TestBrowser(running.url, google).login("reach");
+    expect(await member(boss, await idOf("reach"))).toMatchObject({ ...saved, staffRole: "editor" });
+
+    // An invitation that is over keeps neither.
+    await invite(boss, "unwanted@gmail.com");
+    const { invitations: open } = await read(boss.browser, "/staff-invitations", invitationListSchema);
+    const unwanted = open.find(({ email }) => email === "unwanted@gmail.com");
+    expect(unwanted?.phone).toBe(contact.phone);
+    await send(boss.browser, "POST", `/staff-invitations/${unwanted?.id}/cancel`);
+    for (const email of [request.email, "unwanted@gmail.com"]) {
+      const rows = await db.select().from(staffInvitations).where(eq(staffInvitations.email, email));
+      expect(rows).toMatchObject([{ phone: null, address: null }]);
+    }
+  });
+
+  it("is needed to become staff, and goes when the person leaves", async () => {
+    const [boss, other] = [await person("superAdmin"), await person()];
+    const role = (body: object) =>
+      send(boss.browser, "PUT", `/users/${other.id}/staff-role`, body);
+    expect(await role({ role: "teacher" })).toBe("VALIDATION");
+    expect((await userRow(other.id)).staffRole).toBeNull();
+    expect(await role({ role: "teacher", contact })).toBe("done");
+    // Changing the role is not the place to change the number.
+    expect(await role({ role: "editor", contact })).toBe("VALIDATION");
+    expect(await role({ role: "editor" })).toBe("done");
+    expect(await member(boss, other.id)).toMatchObject(contact);
+
+    expect(await role({ role: null })).toBe("done");
+    expect(await db.$count(staffContacts, eq(staffContacts.userId, other.id))).toBe(0);
+    expect((await boss.browser.fetch(`/staff-members/${other.id}`)).status).toBe(404);
+  });
+
+  it("can be changed, and the log does not repeat it", async () => {
+    const [boss, editor] = [await person("superAdmin"), await person("editor")];
+    expect(await member(boss, editor.id)).toMatchObject({ phone: null, address: null });
+    expect(await save(boss, editor.id, { phone: "01912345678", address: "খুলনা" })).toBe("done");
+    const entries = () => db.$count(auditLog, eq(auditLog.targetId, editor.id));
+    const before = await entries();
+    expect(await save(boss, editor.id, { phone: "01912345678", address: "খুলনা" })).toBe("done");
+    expect(await entries()).toBe(before);
+    expect(await save(boss, editor.id, { phone: "01912345678", address: null })).toBe("done");
+    expect(await lastAudit(editor.id)).toMatchObject({
+      action: "user.contactChanged",
+      details: { fields: ["address"] },
+    });
+    expect(await member(boss, editor.id)).toMatchObject({ phone: "01912345678", address: null });
+
+    const student = await person();
+    expect(await save(boss, student.id, contact)).toBe("VALIDATION");
+    expect(await save(boss, nobody, contact)).toBe("NOT_FOUND");
+  });
+
+  it("is for Super Admins only, also when someone may look up users", async () => {
+    const sub = await person("subAdmin");
+    await db
+      .insert(userPermissions)
+      .values({ userId: sub.id, permission: "identity.manageUsers", allowed: true });
+    await running.app.get(IdentityCache).forget(accountKey(sub.id));
+    const paths = ["", "/lookup?email=a@gmail.com", `/${sub.id}`];
+    for (const path of paths)
+      expect((await sub.browser.fetch(`/staff-members${path}`)).status).toBe(403);
+    expect(await save(sub, sub.id, contact)).toBe("FORBIDDEN");
+    const details = await sub.browser.fetch(`/users/${sub.id}`);
+    expect(await details.json()).not.toHaveProperty("phone");
+  });
+});
+
+describe("the list of staff", () => {
+  it("has every role in one list, and finds people by phone too", async () => {
+    const boss = await person("superAdmin");
+    const [editor, sub] = [await person("editor"), await person("subAdmin")];
+    const student = await person();
+    await db.insert(staffContacts).values({ userId: editor.id, phone: "01555000111" });
+    const find = async (query: string) =>
+      (await read(boss.browser, `/staff-members?${query}`, staffListSchema)).staff;
+    const all = await find("");
+    const ids = all.map(({ id }) => id);
+    expect(ids).toEqual(expect.arrayContaining([boss.id, editor.id, sub.id]));
+    expect(ids).not.toContain(student.id);
+    const order = ["superAdmin", "subAdmin", "teacher", "editor"];
+    const ranks = all.map(({ staffRole }) => order.indexOf(staffRole));
+    expect(ranks).toEqual([...ranks].sort());
+
+    for (const words of ["01555-000", "+8801555000111", "০১৫৫৫০০০১১১", editor.email])
+      expect((await find(`search=${encodeURIComponent(words)}`)).map(({ id }) => id)).toEqual([
+        editor.id,
+      ]);
+    expect(await find(`role=teacher&search=${encodeURIComponent(editor.email)}`)).toEqual([]);
+  });
+
+  it("says what a Gmail address needs before it can have a role", async () => {
+    const boss = await person("superAdmin");
+    const lookup = (email: string) =>
+      read(
+        boss.browser,
+        `/staff-members/lookup?email=${encodeURIComponent(email)}`,
+        staffLookupSchema,
+      );
+    expect(await lookup("never@gmail.com")).toEqual({ state: "new", person: null, invitation: null });
+    await invite(boss, "waiting@gmail.com", "teacher");
+    expect(await lookup(" Waiting@Gmail.com")).toMatchObject({
+      state: "invited",
+      invitation: { role: "teacher" },
+    });
+    await db
+      .update(staffInvitations)
+      .set({ expiresAt: sql`now() - interval '1 second'` })
+      .where(eq(staffInvitations.email, "waiting@gmail.com"));
+    expect((await lookup("waiting@gmail.com")).state).toBe("new");
+
+    const [student, teacher] = [await person(), await person("teacher")];
+    expect(await lookup(student.email)).toMatchObject({ state: "user", person: { id: student.id } });
+    expect(await lookup(teacher.email)).toMatchObject({
+      state: "staff",
+      person: { staffRole: "teacher", suspension: null },
+    });
+    await suspend(boss, teacher.id);
+    const suspension = { by: { id: boss.id, name: boss.sub }, reason: "Shared the account" };
+    expect(await lookup(teacher.email)).toMatchObject({ state: "suspended", person: { suspension } });
+    expect(
+      await read(boss.browser, `/staff-members/${teacher.id}`, staffDetailsSchema),
+    ).toMatchObject({ status: "suspended", suspension });
+    expect((await boss.browser.fetch("/staff-members/lookup?email=nothing")).status).toBe(400);
   });
 });
 

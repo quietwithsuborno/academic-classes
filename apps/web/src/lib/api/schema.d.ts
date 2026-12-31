@@ -148,6 +148,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/staff-members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaffMembersController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff-members/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaffMembersController_lookup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff-members/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StaffMembersController_details"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff-members/{id}/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["StaffMembersController_setContact"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users": {
         parameters: {
             query?: never;
@@ -684,6 +748,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["PublicCoursesController_course"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff-members/{id}/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TeacherCoursesController_courses"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2055,6 +2135,8 @@ export interface operations {
                             email: string;
                             /** @enum {string} */
                             role: "superAdmin" | "subAdmin" | "teacher" | "editor";
+                            phone: string | null;
+                            address: string | null;
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -2088,6 +2170,8 @@ export interface operations {
                     email: string;
                     /** @enum {string} */
                     role: "superAdmin" | "subAdmin" | "teacher" | "editor";
+                    phone: string;
+                    address: string | null;
                 };
             };
         };
@@ -2174,9 +2258,229 @@ export interface operations {
                                 [key: string]: unknown;
                             };
                         }[];
+                        names: {
+                            [key: string]: {
+                                bn: string;
+                                en?: string;
+                            };
+                        };
                         more: boolean;
                     };
                 };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMembersController_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                role?: "superAdmin" | "subAdmin" | "teacher" | "editor";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        staff: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            email: string;
+                            avatarUrl: string | null;
+                            /** @enum {string} */
+                            status: "active" | "suspended";
+                            /** @enum {string} */
+                            staffRole: "superAdmin" | "subAdmin" | "teacher" | "editor";
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            lastLoginAt: string;
+                            phone: string | null;
+                            address: string | null;
+                        }[];
+                        more: boolean;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMembersController_lookup: {
+        parameters: {
+            query: {
+                email: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        state: "new" | "user" | "staff" | "invited" | "suspended";
+                        person: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            email: string;
+                            avatarUrl: string | null;
+                            /** @enum {string} */
+                            status: "active" | "suspended";
+                            /** @enum {string|null} */
+                            staffRole: "superAdmin" | "subAdmin" | "teacher" | "editor" | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            lastLoginAt: string;
+                            suspension: {
+                                /** Format: date-time */
+                                at: string;
+                                by: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string | null;
+                                } | null;
+                                reason: string | null;
+                            } | null;
+                        } | null;
+                        invitation: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            role: "superAdmin" | "subAdmin" | "teacher" | "editor";
+                            /** Format: date-time */
+                            expiresAt: string;
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMembersController_details: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        email: string;
+                        avatarUrl: string | null;
+                        /** @enum {string} */
+                        status: "active" | "suspended";
+                        /** @enum {string} */
+                        staffRole: "superAdmin" | "subAdmin" | "teacher" | "editor";
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        lastLoginAt: string;
+                        phone: string | null;
+                        address: string | null;
+                        permissions: {
+                            /** @enum {string} */
+                            name: "qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "commerce.verifyPayments" | "identity.manageUsers";
+                            /** @enum {string} */
+                            setting: "default" | "on" | "off";
+                            allowed: boolean;
+                        }[];
+                        suspension: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            reason: string | null;
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StaffMembersController_setContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    phone: string;
+                    address: string | null;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Every error */
             default: {
@@ -2401,6 +2705,10 @@ export interface operations {
                 "application/json": {
                     /** @enum {string|null} */
                     role: "superAdmin" | "subAdmin" | "teacher" | "editor" | null;
+                    contact?: {
+                        phone: string;
+                        address: string | null;
+                    };
                 };
             };
         };
@@ -2942,6 +3250,9 @@ export interface operations {
                             priceTaka: number | null;
                             /** @enum {string} */
                             status: "draft" | "published" | "archived" | "discarded";
+                            layout: 1 | 2 | 3 | 4;
+                            /** Format: date-time */
+                            firstPublishedAt: string | null;
                             /** Format: date-time */
                             updatedAt: string;
                         }[];
@@ -4173,6 +4484,57 @@ export interface operations {
                             showMentors?: boolean;
                             showFaqs?: boolean;
                         };
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    TeacherCoursesController_courses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        courses: {
+                            /** Format: uuid */
+                            id: string;
+                            title: {
+                                bn: string;
+                                en?: string;
+                            };
+                            grade: {
+                                /** Format: uuid */
+                                id: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            };
+                            /** @enum {string} */
+                            status: "draft" | "published" | "archived" | "discarded";
+                            /** Format: date-time */
+                            assignedAt: string;
+                        }[];
                     };
                 };
             };

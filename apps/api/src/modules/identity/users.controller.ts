@@ -76,9 +76,9 @@ export class UsersController {
   async setStaffRole(
     @CurrentUser() actor: SignedInUser,
     @Param(user) { id }: UserParams,
-    @Body({ schema: staffRoleRequestSchema }) { role }: StaffRoleRequest,
+    @Body({ schema: staffRoleRequestSchema }) request: StaffRoleRequest,
   ) {
-    await this.admin.setStaffRole(actor.id, id, role);
+    await this.admin.setStaffRole(actor.id, id, request);
   }
 
   @SuperAdminOnly()

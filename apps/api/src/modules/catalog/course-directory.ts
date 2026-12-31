@@ -13,6 +13,7 @@ import { containing } from "../../infrastructure/search.js";
 import { FileStore } from "../files/index.js";
 import { courseAccess, openCourses } from "./course-access.js";
 import { missingForSite, readLists } from "./course-content.js";
+import { CourseLayoutSource } from "./course-layout-source.js";
 import { readDrafts } from "./course-drafts.js";
 import { courses, grades } from "./schema.js";
 
@@ -24,6 +25,7 @@ export class CourseDirectory {
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly fileStore: FileStore,
+    private readonly layouts: CourseLayoutSource,
   ) {}
 
   async list(user: SignedInUser, query: CourseListQuery): Promise<CourseList> {
@@ -38,6 +40,7 @@ export class CourseDirectory {
         grade: { id: grades.id, name: grades.name },
         priceTaka: courses.priceTaka,
         status: courses.status,
+        firstPublishedAt: courses.firstPublishedAt,
         updatedAt: courses.updatedAt,
       })
       .from(courses)
@@ -60,10 +63,18 @@ export class CourseDirectory {
       )
       .orderBy(desc(courses.id))
       .limit(PAGE_SIZE + 1);
+    const shown = rows.slice(0, PAGE_SIZE);
+    const layouts = await this.layouts.read(
+      this.db,
+      shown.map(({ id }) => id),
+    );
     return {
-      courses: rows
-        .slice(0, PAGE_SIZE)
-        .map((row) => ({ ...row, updatedAt: row.updatedAt.toISOString() })),
+      courses: shown.map((row) => ({
+        ...row,
+        layout: layouts.get(row.id) ?? 1,
+        firstPublishedAt: row.firstPublishedAt?.toISOString() ?? null,
+        updatedAt: row.updatedAt.toISOString(),
+      })),
       more: rows.length > PAGE_SIZE,
     };
   }

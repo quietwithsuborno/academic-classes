@@ -18,3 +18,11 @@ export async function findMentorOfTeacher(db: Pick<Database, "select">, userId: 
     .where(eq(mentors.teacherUserId, userId));
   return mentor?.id;
 }
+
+export async function mentorNames(db: Pick<Database, "select">, ids: string[]) {
+  const rows = await db
+    .select({ id: mentors.id, name: mentors.name })
+    .from(mentors)
+    .where(inArray(mentors.id, ids));
+  return new Map(rows.map(({ id, name }) => [id, name]));
+}

@@ -1,5 +1,10 @@
-import { canHold, type Permission, type StaffRole } from "@academic-classes/contracts/identity";
-import type { DeviceChangesRequest, PermissionRequest } from "@academic-classes/contracts/staff";
+import { canHold, type Permission } from "@academic-classes/contracts/identity";
+import type {
+  DeviceChangesRequest,
+  PermissionRequest,
+  StaffContact,
+  StaffRoleRequest,
+} from "@academic-classes/contracts/staff";
 import type { Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, desc, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
@@ -16,11 +21,13 @@ import {
   rolePermissions,
   sessions,
   settings,
+  staffContacts,
   staffInvitations,
   userIdentities,
   userPermissions,
   users,
 } from "./schema.js";
+import { saveContact } from "./staff-contacts.js";
 import type { Transaction } from "./transaction.js";
 
 const notStaff = () => ApiError.invalid("id");
@@ -59,10 +66,12 @@ export class UserAdmin {
   }
 
   /** The person has to log in again. Extra permissions from the old role do not stay. */
-  async setStaffRole(actorId: string, userId: string, role: StaffRole | null) {
+  async setStaffRole(actorId: string, userId: string, { role, contact }: StaffRoleRequest) {
     await this.change(userId, async (tx) => {
       const superAdmins = await requireSuperAdmin(tx, actorId);
       const user = await this.lockUser(tx, userId);
+      const becomesStaff = role !== null && !user.staffRole;
+      if (becomesStaff !== (contact !== undefined)) throw ApiError.invalid("contact");
       if (user.staffRole === role) return [];
       if (user.staffRole === "superAdmin") this.keepOneSuperAdmin(superAdmins, userId);
 
@@ -72,6 +81,8 @@ export class UserAdmin {
         .where(eq(users.id, userId))
         .returning({ staffRoleGrant: users.staffRoleGrant });
       await tx.delete(userPermissions).where(eq(userPermissions.userId, userId));
+      if (contact) await saveContact(tx, userId, contact);
+      if (role === null) await tx.delete(staffContacts).where(eq(staffContacts.userId, userId));
       await writeAudit(tx, {
         actorId,
         action: "user.roleChanged",
@@ -83,6 +94,23 @@ export class UserAdmin {
       const ended = await endSessions(tx, eq(sessions.userId, userId), "roleChanged");
       if (role === null) await this.keepAllowedDevices(tx, userId);
       return ended;
+    });
+  }
+
+  /** The log says what changed, not the number or the address: nothing is ever removed from it. */
+  async setContact(actorId: string, userId: string, contact: StaffContact) {
+    await this.db.transaction(async (tx) => {
+      await requireSuperAdmin(tx, actorId);
+      const { staffRole } = await this.lockUser(tx, userId);
+      if (!staffRole) throw notStaff();
+      const fields = await saveContact(tx, userId, contact);
+      if (fields.length === 0) return;
+      await writeAudit(tx, {
+        actorId,
+        action: "user.contactChanged",
+        target: { type: "user", id: userId },
+        details: { fields },
+      });
     });
   }
 
