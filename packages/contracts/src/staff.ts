@@ -210,6 +210,7 @@ export const auditActions = [
   "paymentNumber.changed",
   "payment.confirmed",
   "payment.rejected",
+  "correction.made",
   "event.replayed",
 ] as const;
 export type AuditAction = (typeof auditActions)[number];

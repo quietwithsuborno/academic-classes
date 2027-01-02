@@ -164,3 +164,10 @@ export async function workerComesBy() {
   for (const outbox of outboxes)
     while ((await deliverDue(staff.db, outbox, { stuck: fail, retried: fail })) > 0);
 }
+export async function receiptOf({ id }: { id: string }) {
+  const { rows } = await owner.query<{ id: string }>(
+    "select id from commerce.receipts where order_id = $1",
+    [id],
+  );
+  return rows[0]?.id ?? "";
+}

@@ -54,6 +54,12 @@ export const errorCodes = [
   "OWN_ORDER",
   /** Money with this Transaction ID is already written down. */
   "TRANSACTION_ID_TAKEN",
+  /** This person wrote the payment, so someone else has to correct it. */
+  "SECOND_PERSON_NEEDED",
+  /** This payment paid for nothing, or it was found to be wrong before. */
+  "NOT_CORRECTABLE",
+  /** The money does not cover every course of the order it should go to. */
+  "NOT_ENOUGH_MONEY",
   /** This Idempotency-Key belongs to another request. */
   "KEY_REUSED",
   /** Something changed in between. Read it again before trying again. */

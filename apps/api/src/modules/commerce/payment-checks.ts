@@ -3,13 +3,10 @@ import {
   paymentOutcome,
   type RejectRequest,
 } from "@academic-classes/contracts/commerce-staff";
-import {
-  paymentConfirmedSchema,
-  paymentProofRejectedSchema,
-} from "@academic-classes/contracts/events";
+import { paymentProofRejectedSchema } from "@academic-classes/contracts/events";
 import type { Database, Transaction } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
 import { writeAudit } from "../../infrastructure/audit.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
@@ -19,7 +16,6 @@ import { authorize } from "../identity/index.js";
 import { lockOrders, runOperation } from "./operation.js";
 import { orderNumber } from "./order-reader.js";
 import {
-  allocations,
   attemptDecisions,
   attemptState,
   channelStatus,
@@ -29,6 +25,7 @@ import {
   outbox,
   receipts,
 } from "./schema.js";
+import { type OrderToPay, settle } from "./settle.js";
 import { KEY_VERSION, transactionKey } from "./transaction-id.js";
 
 /** The clock of a phone may be ahead of ours. */
@@ -81,7 +78,7 @@ export class PaymentChecks {
           })
           .returning({ id: receipts.id });
         if (!receipt) throw new Error("The receipt was not saved");
-        if (outcome === "settled") await this.settle(tx, key, order, receipt.id);
+        if (outcome === "settled") await settle(tx, key, order, receipt.id);
         else await this.tellRejected(tx, order, attemptId);
         await writeAudit(tx, {
           actorId,
@@ -175,34 +172,6 @@ export class PaymentChecks {
     });
   }
 
-  /** Every course of the order is paid. What is left of the money stays on the receipt. */
-  private async settle(tx: Transaction, key: string, order: LockedOrder, receiptId: string) {
-    await tx.insert(allocations).values(
-      order.items.map(({ id, priceTaka }) => ({
-        receiptId,
-        orderItemId: id,
-        amountTaka: priceTaka,
-        operationId: key,
-      })),
-    );
-    await tx.execute(sql`select commerce.derive_status(${sql.param([order.id])}::uuid[])`);
-    await writeEvent(tx, outbox, {
-      type: "PaymentConfirmed",
-      subjectId: order.id,
-      payload: paymentConfirmedSchema.parse({
-        orderId: order.id,
-        studentId: order.studentId,
-        items: order.items.map(({ id, courseId, endsOn, afterEnd, visibleUntil }) => ({
-          orderItemId: id,
-          courseId,
-          endsOn,
-          afterEnd,
-          visibleUntil,
-        })),
-      }),
-    });
-  }
-
   private async tellRejected(tx: Transaction, order: LockedOrder, attemptId: string) {
     await writeEvent(tx, outbox, {
       type: "PaymentProofRejected",
@@ -216,10 +185,4 @@ export class PaymentChecks {
   }
 }
 
-type LockedOrder = {
-  id: string;
-  no: number;
-  studentId: string;
-  items: (typeof orderItems.$inferSelect)[];
-  totalTaka: number;
-};
+type LockedOrder = OrderToPay & { no: number; totalTaka: number };

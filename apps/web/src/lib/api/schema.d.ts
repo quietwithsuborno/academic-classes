@@ -1780,6 +1780,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/staff/receipts/{id}/corrections/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentCorrectionsController_preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/receipts/{id}/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentCorrectionsController_correct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/payment-numbers": {
         parameters: {
             query?: never;
@@ -1915,7 +1947,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "LECTURE_LOCKED" | "LECTURE_NOT_OPEN" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "BUYING_CLOSED" | "COURSE_NOT_FOR_SALE" | "ALREADY_HAVE_COURSE" | "PRICE_CHANGED" | "TOO_MANY_OPEN_ORDERS" | "ORDER_CLOSED" | "PROOF_PENDING" | "OWN_ORDER" | "TRANSACTION_ID_TAKEN" | "KEY_REUSED" | "STATE_CHANGED" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
+                code: "VALIDATION" | "UNAUTHENTICATED" | "SESSION_REVOKED" | "FORBIDDEN" | "NOT_FOUND" | "DEVICE_CHANGES_USED_UP" | "LOGIN_EXPIRED" | "LAST_SUPER_ADMIN" | "INVITATION_EXISTS" | "VERSION_CONFLICT" | "SLUG_TAKEN" | "NAME_TAKEN" | "COURSE_STATE" | "COURSE_NOT_READY" | "SUBJECTS_UNDECIDED" | "LECTURE_LOCKED" | "LECTURE_NOT_OPEN" | "NEEDS_ADMIN" | "YOUTUBE_NOT_FOUND" | "YOUTUBE_UNAVAILABLE" | "FILE_REJECTED" | "STORAGE_UNAVAILABLE" | "IN_USE" | "BUYING_CLOSED" | "COURSE_NOT_FOR_SALE" | "ALREADY_HAVE_COURSE" | "PRICE_CHANGED" | "TOO_MANY_OPEN_ORDERS" | "ORDER_CLOSED" | "PROOF_PENDING" | "OWN_ORDER" | "TRANSACTION_ID_TAKEN" | "SECOND_PERSON_NEEDED" | "NOT_CORRECTABLE" | "NOT_ENOUGH_MONEY" | "KEY_REUSED" | "STATE_CHANGED" | "PAYLOAD_TOO_LARGE" | "RATE_LIMITED" | "INTERNAL";
                 requestId: string;
                 fields?: {
                     path: string;
@@ -11096,6 +11128,15 @@ export interface operations {
                             }[];
                             /** @enum {string} */
                             outcome: "settled" | "underpaid" | "alreadyOwned";
+                            correction: {
+                                /** @enum {string} */
+                                kind: "moved" | "neverCame";
+                                onOrder: boolean;
+                                firstOrder: string;
+                                /** Format: date-time */
+                                at: string;
+                                by: string;
+                            } | null;
                             amountTaka: number;
                             totalTaka: number;
                             number: {
@@ -11126,6 +11167,134 @@ export interface operations {
                         }[];
                     };
                 };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentCorrectionsController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "moved";
+                    toOrder: string | null;
+                } | {
+                    /** @enum {string} */
+                    kind: "neverCame";
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        from: {
+                            orderNumber: string;
+                            student: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                email: string;
+                            };
+                            courses: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                staysOpen: boolean;
+                            }[];
+                        } | null;
+                        to: {
+                            orderNumber: string;
+                            student: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                email: string;
+                            };
+                            courses: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                            totalTaka: number;
+                            proof: {
+                                transactionId: string | null;
+                                sender: string | null;
+                            } | null;
+                        } | null;
+                        leftTaka: number;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    PaymentCorrectionsController_correct: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "moved";
+                    toOrder: string | null;
+                    fromOrder: string | null;
+                    checked: string;
+                } | {
+                    /** @enum {string} */
+                    kind: "neverCame";
+                    fromOrder: string | null;
+                    checked: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Every error */
             default: {

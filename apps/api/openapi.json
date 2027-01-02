@@ -27768,6 +27768,41 @@
                               "alreadyOwned"
                             ]
                           },
+                          "correction": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "moved",
+                                  "neverCame"
+                                ]
+                              },
+                              "onOrder": {
+                                "type": "boolean"
+                              },
+                              "firstOrder": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                              },
+                              "by": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "onOrder",
+                              "firstOrder",
+                              "at",
+                              "by"
+                            ],
+                            "additionalProperties": false
+                          },
                           "amountTaka": {
                             "type": "integer",
                             "minimum": -9007199254740991,
@@ -27836,6 +27871,7 @@
                           "student",
                           "courses",
                           "outcome",
+                          "correction",
                           "amountTaka",
                           "totalTaka",
                           "number",
@@ -27913,6 +27949,392 @@
         },
         "tags": [
           "PaymentChecks"
+        ]
+      }
+    },
+    "/api/v1/staff/receipts/{id}/corrections/preview": {
+      "post": {
+        "operationId": "PaymentCorrectionsController_preview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "moved"
+                        ]
+                      },
+                      "toOrder": {
+                        "nullable": true,
+                        "type": "string",
+                        "pattern": "^AC-[1-9]\\d{0,14}$"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "toOrder"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "neverCame"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "orderNumber": {
+                          "type": "string"
+                        },
+                        "student": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "courses": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "title": {
+                                "type": "object",
+                                "properties": {
+                                  "bn": {
+                                    "type": "string"
+                                  },
+                                  "en": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "bn"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "staysOpen": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title",
+                              "staysOpen"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "orderNumber",
+                        "student",
+                        "courses"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "to": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "orderNumber": {
+                          "type": "string"
+                        },
+                        "student": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "courses": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "title": {
+                                "type": "object",
+                                "properties": {
+                                  "bn": {
+                                    "type": "string"
+                                  },
+                                  "en": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "bn"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "totalTaka": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "proof": {
+                          "nullable": true,
+                          "type": "object",
+                          "properties": {
+                            "transactionId": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "sender": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "transactionId",
+                            "sender"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "orderNumber",
+                        "student",
+                        "courses",
+                        "totalTaka",
+                        "proof"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "leftTaka": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "leftTaka"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "PaymentCorrections"
+        ]
+      }
+    },
+    "/api/v1/staff/receipts/{id}/corrections": {
+      "post": {
+        "operationId": "PaymentCorrectionsController_correct",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "moved"
+                        ]
+                      },
+                      "toOrder": {
+                        "nullable": true,
+                        "type": "string",
+                        "pattern": "^AC-[1-9]\\d{0,14}$"
+                      },
+                      "fromOrder": {
+                        "nullable": true,
+                        "type": "string",
+                        "pattern": "^AC-[1-9]\\d{0,14}$"
+                      },
+                      "checked": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "toOrder",
+                      "fromOrder",
+                      "checked"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "neverCame"
+                        ]
+                      },
+                      "fromOrder": {
+                        "nullable": true,
+                        "type": "string",
+                        "pattern": "^AC-[1-9]\\d{0,14}$"
+                      },
+                      "checked": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 500
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "fromOrder",
+                      "checked"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Every error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "PaymentCorrections"
         ]
       }
     },
@@ -29159,6 +29581,9 @@
                   "PROOF_PENDING",
                   "OWN_ORDER",
                   "TRANSACTION_ID_TAKEN",
+                  "SECOND_PERSON_NEEDED",
+                  "NOT_CORRECTABLE",
+                  "NOT_ENOUGH_MONEY",
                   "KEY_REUSED",
                   "STATE_CHANGED",
                   "PAYLOAD_TOO_LARGE",

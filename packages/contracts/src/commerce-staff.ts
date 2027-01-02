@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { paymentKinds, paymentProviderSchema } from "./commerce.ts";
+import { type CorrectionKind, correctionKinds } from "./events.ts";
 import { localizedTextSchema, plainText } from "./text.ts";
 
 // Checking payments: the staff look in the app of the provider, and say here what they saw. Answers
@@ -128,7 +129,20 @@ export const paymentListSchema = z.object({
       student: buyerSchema,
       /** `isOpen` is false for the few seconds until the course opens, and when it never does. */
       courses: z.array(orderedCourseSchema.extend({ isOpen: z.boolean() })),
+      /** What the check said. When `correction` is there, that one counts. */
       outcome: z.enum(paymentOutcomes),
+      /** The last one. The order, student and courses are the ones the money is on now. */
+      correction: z
+        .object({
+          kind: z.enum(correctionKinds),
+          /** False: the money is on no order now, and what is shown is the first one. */
+          onOrder: z.boolean(),
+          /** The order it was written down for at first. */
+          firstOrder: z.string(),
+          at: time,
+          by: z.string(),
+        })
+        .nullable(),
       amountTaka: z.int(),
       /** The price of the order. */
       totalTaka: z.int(),
@@ -145,3 +159,65 @@ export const paymentListSchema = z.object({
   courses: z.array(orderedCourseSchema),
 });
 export type PaymentList = z.infer<typeof paymentListSchema>;
+
+// ---------- Correcting a payment ----------
+
+export const receiptParamsSchema = z.object({ id: z.uuid() });
+export type ReceiptParams = z.infer<typeof receiptParamsSchema>;
+
+const orderNumberSchema = z.string().regex(/^AC-[1-9]\d{0,14}$/);
+const moved = z.literal("moved" satisfies CorrectionKind);
+const neverCame = z.literal("neverCame" satisfies CorrectionKind);
+
+/**
+ * Body of POST /staff/receipts/:id/corrections/preview. "moved" is for real money that was written
+ * down for the wrong order. Without `toOrder` it waits until its real buyer is known.
+ */
+export const correctionPreviewRequestSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: moved, toOrder: orderNumberSchema.nullable() }),
+  z.strictObject({ kind: neverCame }),
+]);
+export type CorrectionPreviewRequest = z.infer<typeof correctionPreviewRequestSchema>;
+
+/** What will happen. What is not allowed is refused here already, with the same code. */
+export const correctionPreviewSchema = z.object({
+  /** The order that loses the money. Empty: it is on none now. */
+  from: z
+    .object({
+      orderNumber: z.string(),
+      student: buyerSchema,
+      /** `staysOpen`: this student has the course in another way too. */
+      courses: z.array(orderedCourseSchema.extend({ staysOpen: z.boolean() })),
+    })
+    .nullable(),
+  /** The order that gets it. */
+  to: z
+    .object({
+      orderNumber: z.string(),
+      student: buyerSchema,
+      courses: z.array(orderedCourseSchema),
+      totalTaka: z.int(),
+      /** What this student sent and nobody has checked yet. It is confirmed too. */
+      proof: z
+        .object({ transactionId: z.string().nullable(), sender: z.string().nullable() })
+        .nullable(),
+    })
+    .nullable(),
+  /** What is left on no order. */
+  leftTaka: z.int(),
+});
+export type CorrectionPreview = z.infer<typeof correctionPreviewSchema>;
+
+const seenAndChecked = {
+  /** The order the page showed the money on. When that is no longer true, nothing is done. */
+  fromOrder: orderNumberSchema.nullable(),
+  /** What was looked at to be sure. Only for the staff. */
+  checked: plainText(3, 500),
+};
+
+/** Body of POST /staff/receipts/:id/corrections. */
+export const correctionRequestSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: moved, toOrder: orderNumberSchema.nullable(), ...seenAndChecked }),
+  z.strictObject({ kind: neverCame, ...seenAndChecked }),
+]);
+export type CorrectionRequest = z.infer<typeof correctionRequestSchema>;

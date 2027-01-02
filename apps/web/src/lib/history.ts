@@ -178,6 +178,11 @@ export function describeEntry({ action, actor, targetType, targetId, details }: 
       });
     case "payment.rejected":
       return say("paymentRejected", { order: asString(details.orderNumber) });
+    case "correction.made": {
+      const sums = { order: asString(details.orderNumber), amount: words.price(asNumber(details.amountTaka)) };
+      if (details.kind === "neverCame") return say("paymentNeverCame", sums);
+      return details.toOrder ? say("paymentMoved", { ...sums, to: asString(details.toOrder) }) : say("paymentTakenOff", sums);
+    }
     case "event.replayed":
       return say("eventReplayed");
     case "sampleData.added":

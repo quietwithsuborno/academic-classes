@@ -1,3 +1,4 @@
+import { correctionKinds } from "@academic-classes/contracts/events";
 import { paymentKinds, paymentProviders, rejectCodes } from "@academic-classes/contracts/commerce";
 import { sql } from "drizzle-orm";
 import {
@@ -161,6 +162,37 @@ export const allocations = commerce.table("allocations", {
   amountTaka: integer("amount_taka").notNull(),
   operationId: operationId(),
 });
+/** The staff found that a payment was wrong. Nothing is changed: these rows say what is true. */
+export const corrections = commerce.table("corrections", {
+  id: id(),
+  receiptId: uuid("receipt_id").notNull(),
+  kind: text({ enum: correctionKinds }).notNull(),
+  evidenceRef: text("evidence_ref").notNull(),
+  operationId: operationId(),
+});
+/** This money does not pay for that course any more. */
+export const reversals = commerce.table("reversals", {
+  allocationId: uuid("allocation_id").primaryKey(),
+  receiptId: uuid("receipt_id").notNull(),
+  correctionId: uuid("correction_id").notNull(),
+});
+/** There is no such money. Its Transaction ID is free again. */
+export const voids = commerce.table("voids", {
+  receiptId: uuid("receipt_id").primaryKey(),
+  correctionId: uuid("correction_id").notNull(),
+});
+/** Written by the database itself: where the money of a receipt is now. */
+export const receiptState = commerce.table("receipt_state", {
+  receiptId: uuid("receipt_id").primaryKey(),
+  /** On no order. */
+  unplacedTaka: integer("u").notNull(),
+  /** Pays for courses. */
+  placedTaka: integer("f").notNull(),
+  voided: boolean().notNull(),
+  neverCame: boolean("never_came").notNull(),
+  investigating: boolean().notNull(),
+  provenTaka: integer("proven_taka"),
+});
 /** Written by the database itself. Every Transaction ID that is in use. */
 export const incomingIds = commerce.table("incoming_ids", {
   provider: text({ enum: paymentProviders }).notNull(),
@@ -169,4 +201,8 @@ export const incomingIds = commerce.table("incoming_ids", {
 });
 
 /** What the Worker has to do. Saved together with what it is about. */
-export const outbox = outboxTable(commerce, ["PaymentConfirmed", "PaymentProofRejected"]);
+export const outbox = outboxTable(commerce, [
+  "PaymentConfirmed",
+  "PaymentProofRejected",
+  "ItemAccessRevocationRequested",
+]);

@@ -9,27 +9,45 @@ import type {
 import type { Database, Transaction } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, asc, count, desc, eq, inArray, like, ne, or, type SQL, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { courseOffers } from "../catalog/index.js";
-import { accessTo, itemsWithGrant } from "../enrollment/index.js";
+import { accessTo, itemsStillGranted } from "../enrollment/index.js";
 import { findPeople, peopleByIds } from "../identity/index.js";
 import { orderNumber } from "./order-reader.js";
 import {
+  allocations,
   attemptContacts,
   attemptDecisions,
   attemptState,
   channelStatus,
   channelVersions,
+  corrections,
   incomingIds,
   operations,
   orderItems,
   orders,
   paymentAttempts,
   receipts,
+  reversals,
 } from "./schema.js";
 import { transactionKey } from "./transaction-id.js";
 
 const PAGE_SIZE = 30;
+
+/**
+ * The order of `receipts.orderId` never changes. After a correction the money can be on another.
+ * Few payments are ever corrected, so only for those it is looked up.
+ */
+const orderNow = sql`case when ${receipts.id} in (select c.receipt_id from ${corrections} c)
+  then coalesce(
+    (select i.order_id from ${allocations} a join ${orderItems} i on i.id = a.order_item_id
+     where a.receipt_id = ${receipts.id}
+       and not exists (select from ${reversals} v where v.allocation_id = a.id)
+     limit 1),
+    ${receipts.orderId})
+  else ${receipts.orderId} end`;
+const firstOrders = alias(orders, "first_orders");
 
 /** What the staff see: the proofs that wait, and the money that came. */
 @Injectable()
@@ -101,7 +119,7 @@ export class PaymentLists {
       .select({ no: orders.no })
       .from(incomingIds)
       .innerJoin(receipts, eq(receipts.id, incomingIds.receiptId))
-      .innerJoin(orders, eq(orders.id, receipts.orderId))
+      .innerJoin(orders, eq(orders.id, orderNow))
       .where(and(eq(incomingIds.provider, provider), eq(incomingIds.txnKey, transactionKey(id))));
     return { usedBy: used ? orderNumber(used.no) : null };
   }
@@ -114,6 +132,7 @@ export class PaymentLists {
           orderId: orders.id,
           no: orders.no,
           studentId: orders.studentId,
+          firstNo: firstOrders.no,
           amountTaka: receipts.amountTaka,
           transactionId: receipts.txnRaw,
           receivedAt: receipts.providerTime,
@@ -128,7 +147,8 @@ export class PaymentLists {
           },
         })
         .from(receipts)
-        .innerJoin(orders, eq(orders.id, receipts.orderId))
+        .innerJoin(orders, eq(orders.id, orderNow))
+        .innerJoin(firstOrders, eq(firstOrders.id, receipts.orderId))
         .innerJoin(operations, eq(operations.id, receipts.operationId))
         .innerJoin(channelVersions, eq(channelVersions.id, receipts.channelVersionId))
         .leftJoin(attemptDecisions, eq(attemptDecisions.attemptId, receipts.attemptId))
@@ -155,13 +175,21 @@ export class PaymentLists {
         .limit(PAGE_SIZE + 1);
       const page = rows.slice(0, PAGE_SIZE);
       const orderOf = await readOrders(tx, page);
-      const checkers = await peopleByIds(
+      const corrected = await lastCorrections(
         tx,
-        page.flatMap(({ checkedBy }) => checkedBy ?? []),
+        page.map(({ id }) => id),
       );
+      const people = await peopleByIds(
+        tx,
+        [...page.map(({ checkedBy }) => checkedBy), ...[...corrected.values()].map(({ by }) => by)].flatMap(
+          (id) => id ?? [],
+        ),
+      );
+      const nameOf = (id: string | null) => people.get(id ?? "")?.name ?? "";
       return {
-        payments: page.map(({ orderId, no, studentId, rejectCode, ...row }) => {
+        payments: page.map(({ orderId, no, studentId, firstNo, rejectCode, ...row }) => {
           const { student, items } = orderOf({ orderId, studentId });
+          const correction = corrected.get(row.id);
           return {
             ...row,
             orderNumber: orderNumber(no),
@@ -169,10 +197,19 @@ export class PaymentLists {
             courses: items.map(({ courseId, title, isOpen }) => ({ id: courseId, title, isOpen })),
             outcome:
               rejectCode === "underpaid" || rejectCode === "alreadyOwned" ? rejectCode : "settled",
+            correction: correction
+              ? {
+                  kind: correction.kind,
+                  onOrder: correction.onOrder,
+                  firstOrder: orderNumber(firstNo),
+                  at: correction.at.toISOString(),
+                  by: nameOf(correction.by),
+                }
+              : null,
             totalTaka: totalOf(items),
             receivedAt: row.receivedAt.toISOString(),
             checkedAt: row.checkedAt.toISOString(),
-            checkedBy: checkers.get(row.checkedBy ?? "")?.name ?? "",
+            checkedBy: nameOf(row.checkedBy),
           };
         }),
         more: rows.length > PAGE_SIZE,
@@ -217,6 +254,24 @@ async function countWaiting(tx: Transaction): Promise<number> {
   return row?.waiting ?? 0;
 }
 
+/** The last correction of each of these receipts that has one. */
+async function lastCorrections(tx: Transaction, receiptIds: string[]) {
+  const rows = await tx
+    .selectDistinctOn([corrections.receiptId], {
+      receiptId: corrections.receiptId,
+      kind: corrections.kind,
+      at: operations.at,
+      by: operations.actorId,
+      onOrder: sql<boolean>`exists (select from ${allocations} a where a.receipt_id = ${corrections.receiptId}
+        and not exists (select from ${reversals} v where v.allocation_id = a.id))`,
+    })
+    .from(corrections)
+    .innerJoin(operations, eq(operations.id, corrections.operationId))
+    .where(inArray(corrections.receiptId, receiptIds))
+    .orderBy(corrections.receiptId, desc(operations.at), desc(corrections.id));
+  return new Map(rows.map(({ receiptId, ...row }) => [receiptId, row]));
+}
+
 /** Who bought, and what, for a page of orders. */
 async function readOrders(tx: Transaction, page: { orderId: string; studentId: string }[]) {
   const people = await peopleByIds(
@@ -234,7 +289,7 @@ async function readOrders(tx: Transaction, page: { orderId: string; studentId: s
     )
     .orderBy(orderItems.id);
   const offers = await courseOffers(tx, [...new Set(items.map(({ courseId }) => courseId))]);
-  const open = await itemsWithGrant(
+  const open = await itemsStillGranted(
     tx,
     items.map(({ id }) => id),
   );
@@ -257,9 +312,11 @@ async function readOrders(tx: Transaction, page: { orderId: string; studentId: s
 async function matching(tx: Transaction, search: string): Promise<SQL | undefined> {
   const key = transactionKey(search);
   const no = /^(?:AC)?(\d{1,15})$/.exec(key)?.[1];
+  const found = await findPeople(tx, search);
   return or(
-    inArray(orders.studentId, await findPeople(tx, search)),
-    no ? eq(orders.no, Number(no)) : undefined,
+    inArray(orders.studentId, found),
+    inArray(firstOrders.studentId, found),
+    no ? or(eq(orders.no, Number(no)), eq(firstOrders.no, Number(no))) : undefined,
     // One letter would find everything. Only letters and digits, so nothing means "anything" here.
     /^[A-Z0-9]{4,}$/.test(key) ? like(receipts.txnKey, `${key}%`) : undefined,
   );
@@ -280,7 +337,7 @@ async function paidCourses(tx: Transaction): Promise<PaymentList["courses"]> {
   const rows = await tx
     .selectDistinct({ id: orderItems.courseId })
     .from(orderItems)
-    .innerJoin(receipts, eq(receipts.orderId, orderItems.orderId));
+    .innerJoin(receipts, eq(orderItems.orderId, orderNow));
   const offers = await courseOffers(
     tx,
     rows.map(({ id }) => id),

@@ -1,13 +1,14 @@
 import {
   courseAccessGrantedSchema,
+  type ItemAccessRevocationRequested,
   type PaymentConfirmed,
 } from "@academic-classes/contracts/events";
 import type { Database, Transaction } from "@academic-classes/db";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { writeEvent } from "../../infrastructure/outbox.js";
 import { enrollments, grants, outbox } from "./schema.js";
 
-// The only two ways to get a course. Doing either twice changes nothing.
+// The only two ways to get a course, and the one to lose it. Doing any of them twice changes nothing.
 
 type Terms = Pick<typeof grants.$inferInsert, "endsOn" | "afterEnd" | "visibleUntil">;
 
@@ -31,6 +32,27 @@ export async function grantPurchase(db: Database, { studentId, items }: PaymentC
       });
     });
   }
+}
+
+/** Takes back what was bought with this order item. What the student has in another way stays. */
+export async function revokePurchase(
+  db: Database,
+  { orderItemId, studentId, courseId, reason }: ItemAccessRevocationRequested,
+) {
+  await db.transaction(async (tx) => {
+    const enrollmentId = await enroll(tx, studentId, courseId);
+    const revoked = { revokedAt: sql`now()`, revokeReason: reason };
+    // First this row, then the update. The other way round, a grant that is being saved at this
+    // moment is seen by neither, and the course stays open. The row also keeps a late one out.
+    await tx
+      .insert(grants)
+      .values({ enrollmentId, source: "purchase", orderItemId, wasActive: false, ...revoked })
+      .onConflictDoNothing({ target: grants.orderItemId });
+    await tx
+      .update(grants)
+      .set(revoked)
+      .where(and(eq(grants.orderItemId, orderItemId), isNull(grants.revokedAt)));
+  });
 }
 
 /** For a course that costs nothing. The caller has checked that it does. */

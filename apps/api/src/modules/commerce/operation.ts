@@ -14,7 +14,8 @@ type Operation = {
     | "proof.submit"
     | "paymentNumber.change"
     | "payment.confirm"
-    | "payment.reject";
+    | "payment.reject"
+    | "payment.correct";
   actorId: string;
   /**
    * Everything that was asked. The same key with something else in it is refused. Only a hash is
@@ -42,6 +43,7 @@ const refusals: Record<string, ErrorCode> = {
   order_closed: "ORDER_CLOSED",
   one_awaiting: "PROOF_PENDING",
   own_order: "OWN_ORDER",
+  approval_missing: "SECOND_PERSON_NEEDED",
   incoming_id_once: "TRANSACTION_ID_TAKEN",
   own_transfer_id: "TRANSACTION_ID_TAKEN",
 };
@@ -103,10 +105,18 @@ async function runOnce<T>(tx: Transaction, operation: Operation, steps: Steps<T>
   return steps.again(tx);
 }
 
-/** Locks every order of the operation. Once for each operation, and before reading what depends on it. */
-export async function lockOrders(tx: Transaction, key: string, orderIds: string[]) {
+/**
+ * Locks every order of the operation, and every receipt that is there already. Once for each
+ * operation, and before reading what depends on it.
+ */
+export async function lockOrders(
+  tx: Transaction,
+  key: string,
+  orderIds: string[],
+  receiptIds: string[] = [],
+) {
   await tx.execute(
-    sql`select commerce.lock_rows(${key}, ${sql.param(orderIds)}::uuid[], '{}'::uuid[])`,
+    sql`select commerce.lock_rows(${key}, ${sql.param(orderIds)}::uuid[], ${sql.param(receiptIds)}::uuid[])`,
   );
 }
 

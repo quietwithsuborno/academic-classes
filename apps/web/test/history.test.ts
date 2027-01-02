@@ -65,5 +65,9 @@ describe("the history of staff", () => {
     expect(say(entry("syllabus.removed", { part: "lecture", title: { bn: "ভেক্টর" } }))).toContain("“ভেক্টর” লেকচার");
     expect(say(entry("mentor.changed", { from: null, to: {} }, { targetType: "mentor" }))).toContain("যোগ করেছেন");
     expect(say(entry("payment.confirmed", { orderNumber: "AC-1", amountTaka: 5, outcome: "underpaid" }))).toContain("চালু হয়নি");
+    const correction = { orderNumber: "AC-1", amountTaka: 5 };
+    expect(say(entry("correction.made", { ...correction, kind: "moved", toOrder: "AC-2" }))).toBe("AC-1 অর্ডারের ৳5 পেমেন্ট AC-2 অর্ডারে সরিয়েছেন");
+    expect(say(entry("correction.made", { ...correction, kind: "moved", toOrder: null }))).toContain("সরিয়ে রেখেছেন");
+    expect(say(entry("correction.made", { ...correction, kind: "neverCame", toOrder: null }))).toContain("আসেনি");
   });
 });

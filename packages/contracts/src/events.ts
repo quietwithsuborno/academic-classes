@@ -19,6 +19,24 @@ export const paymentConfirmedSchema = z.strictObject({
 });
 export type PaymentConfirmed = z.infer<typeof paymentConfirmedSchema>;
 
+/** Why a payment was corrected. The correction, this event, the grant and the audit log all say the same word. */
+export const correctionKinds = [
+  /** The money is real, but it was not for this order. */
+  "moved",
+  /** There is no such money. */
+  "neverCame",
+] as const;
+export type CorrectionKind = (typeof correctionKinds)[number];
+
+/** One course of an order that is not paid after all. */
+export const itemAccessRevocationRequestedSchema = z.strictObject({
+  orderItemId: z.uuid(),
+  studentId: z.uuid(),
+  courseId: z.uuid(),
+  reason: z.enum(correctionKinds),
+});
+export type ItemAccessRevocationRequested = z.infer<typeof itemAccessRevocationRequestedSchema>;
+
 export const paymentProofRejectedSchema = z.strictObject({
   attemptId: z.uuid(),
   orderId: z.uuid(),
