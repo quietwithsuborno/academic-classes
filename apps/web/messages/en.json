@@ -5117,7 +5117,18 @@
       "confirm": "{taka} received, open the course",
       "confirmEmpty": "Money received, open the course",
       "confirmLess": "Too little came, tell the student",
-      "confirmOwned": "Already bought, tell the student"
+      "confirmOwned": "Already bought, tell the student",
+      "hasCourse": "The student has this course already.",
+      "otherPaid": "{order} has this course too, and is paid.",
+      "otherWaiting": "{order} has this course too, and waits to be checked."
+    },
+    "doubt": {
+      "title": "Please look once more",
+      "before": "The order was made: {ordered}. You wrote that the money came before that: {came}.",
+      "extra": "The price is {price}, but you wrote {came}. That is {taka} too much.",
+      "fix": "Let me correct it",
+      "open": "All correct, open the course",
+      "tell": "All correct, tell the student"
     },
     "reject": {
       "title": "Money not found",

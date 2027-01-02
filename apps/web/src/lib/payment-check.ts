@@ -20,6 +20,17 @@ export function outcomeOf(taka: number, { totalTaka, ownsAll }: Pick<AttemptList
   return ownsAll ? "alreadyOwned" : "settled";
 }
 
+/**
+ * লেখা তথ্য আমাদের নিজের হিসাবের সাথে না মিললে চাপার পরে একবার জিজ্ঞেস করা হয় (D-329)। এটা শুধু সতর্ক করা,
+ * API এসব তথ্য নেয়। সময়ের ঘরে সেকেন্ড নেই, তাই অর্ডারের সেই মিনিটেরটা আগের ধরা হয় না।
+ */
+export function doubtsOf(
+  { taka, receivedAt }: { taka: number; receivedAt: string },
+  { totalTaka, orderedAt }: Pick<AttemptList["attempts"][number], "totalTaka" | "orderedAt">,
+) {
+  return { isBefore: Date.parse(receivedAt) + 60_000 <= Date.parse(orderedAt), extraTaka: Math.max(0, taka - totalTaka) };
+}
+
 /** তারিখ আর সময়ের দুই ঘর মিলে; অসম্পূর্ণ হলে null */
 export const readMoment = (date: string, time: string) => (date && time ? fromDhakaInput(`${date}T${time}`) : null);
 

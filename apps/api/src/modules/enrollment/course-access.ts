@@ -57,3 +57,15 @@ export async function itemsStillGranted(
     .where(and(inArray(grants.orderItemId, orderItemIds), isNull(grants.revokedAt)));
   return new Set(rows.flatMap(({ id }) => id ?? []));
 }
+
+/** Which of these bought items open their course today. */
+export async function itemsOpenNow(
+  db: Pick<Database, "select">,
+  orderItemIds: string[],
+): Promise<Set<string>> {
+  const rows = await db
+    .select({ id: grants.orderItemId })
+    .from(grants)
+    .where(and(inArray(grants.orderItemId, orderItemIds), holdsNow));
+  return new Set(rows.flatMap(({ id }) => id ?? []));
+}

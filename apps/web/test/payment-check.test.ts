@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isAhead, outcomeOf, readMoment, readTaka } from "@/lib/payment-check";
+import { doubtsOf, isAhead, outcomeOf, readMoment, readTaka } from "@/lib/payment-check";
 
 describe("the amount that staff type", () => {
   it.each([
@@ -25,6 +25,24 @@ describe("what happens to an order when its money is confirmed", () => {
   });
   it("says when the student has them already", () =>
     expect(outcomeOf(1400, { totalTaka: 1400, ownsAll: true })).toBe("alreadyOwned"));
+});
+
+describe("what is asked once more before the press counts", () => {
+  const order = { totalTaka: 1500, orderedAt: "2027-01-02T07:30:40.000Z" };
+  const doubts = (taka: number, receivedAt: string) => doubtsOf({ taka, receivedAt }, order);
+
+  it("is nothing for money that came after the order, for the price or less", () => {
+    expect(doubts(1500, "2027-01-02T07:45:00Z")).toEqual({ isBefore: false, extraTaka: 0 });
+    expect(doubts(900, "2027-01-20T07:45:00Z")).toEqual({ isBefore: false, extraTaka: 0 });
+  });
+  it("is the time, when the money came before the order was made", () =>
+    expect(doubts(1500, "2027-01-01T07:45:00Z")).toEqual({ isBefore: true, extraTaka: 0 }));
+  it("is not the time in the same minute, because staff type no seconds", () => {
+    expect(doubts(1500, "2027-01-02T07:30:00Z").isBefore).toBe(false);
+    expect(doubts(1500, "2027-01-02T07:29:00Z").isBefore).toBe(true);
+  });
+  it("is the amount, when it is above the price", () =>
+    expect(doubts(15000, "2027-01-02T07:45:00Z")).toEqual({ isBefore: false, extraTaka: 13500 }));
 });
 
 describe("when the money came", () => {

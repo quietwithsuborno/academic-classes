@@ -13,7 +13,7 @@ import { alias } from "drizzle-orm/pg-core";
 import type { SignedInUser } from "../../http/authenticator.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { courseOffers } from "../catalog/index.js";
-import { accessTo, itemsStillGranted } from "../enrollment/index.js";
+import { accessTo, itemsOpenNow, itemsStillGranted, itemsWithGrant } from "../enrollment/index.js";
 import { findPeople, peopleByIds } from "../identity/index.js";
 import { correctionRight } from "./correctable.js";
 import { orderNumber } from "./order-reader.js";
@@ -28,6 +28,7 @@ import {
   incomingIds,
   operations,
   orderItems,
+  orderState,
   orders,
   paymentAttempts,
   receipts,
@@ -65,6 +66,7 @@ export class PaymentLists {
           orderId: orders.id,
           no: orders.no,
           studentId: orders.studentId,
+          orderedAt: orders.createdAt,
           sentAt: paymentAttempts.at,
           transactionId: paymentAttempts.claimedTxn,
           sender: attemptContacts.senderPhone,
@@ -89,10 +91,11 @@ export class PaymentLists {
       const page = rows.slice(0, PAGE_SIZE);
       const orderOf = await readOrders(tx, page);
       const attempts: AttemptList["attempts"] = [];
-      for (const { orderId, no, studentId, sentAt, ...row } of page) {
+      for (const { orderId, no, studentId, orderedAt, sentAt, ...row } of page) {
         const { student, items } = orderOf({ orderId, studentId });
         const courseIds = items.map(({ courseId }) => courseId);
         const owned = await accessTo(tx, studentId, courseIds);
+        const others = await otherOrders(tx, { orderId, studentId, courseIds });
         attempts.push({
           ...row,
           orderNumber: orderNumber(no),
@@ -101,8 +104,11 @@ export class PaymentLists {
             id: courseId,
             title,
             priceTaka,
+            isOwned: owned.has(courseId),
+            otherOrder: others.get(courseId) ?? null,
           })),
           totalTaka: totalOf(items),
+          orderedAt: orderedAt.toISOString(),
           sentAt: sentAt.toISOString(),
           isOwn: studentId === actorId,
           ownsAll: courseIds.every((id) => owned.has(id)),
@@ -275,6 +281,49 @@ async function countWaiting(tx: Transaction): Promise<number> {
     .from(attemptState)
     .where(eq(attemptState.status, "awaiting"));
   return row?.waiting ?? 0;
+}
+
+/**
+ * For each of these courses, another order of this student that is paid or has proof that waits. A
+ * paid one comes first, then the newest. Not one whose course has ended: buying it again is fine.
+ */
+async function otherOrders(
+  tx: Transaction,
+  { orderId, studentId, courseIds }: { orderId: string; studentId: string; courseIds: string[] },
+) {
+  const isPaid = sql<boolean>`${orderState.status} = 'settled'`;
+  const rows = await tx
+    .select({ itemId: orderItems.id, courseId: orderItems.courseId, no: orders.no, isPaid })
+    .from(orderItems)
+    .innerJoin(orders, eq(orders.id, orderItems.orderId))
+    .innerJoin(orderState, eq(orderState.orderId, orders.id))
+    .where(
+      and(
+        eq(orders.studentId, studentId),
+        ne(orders.id, orderId),
+        inArray(orderItems.courseId, courseIds),
+        or(
+          isPaid,
+          inArray(
+            orders.id,
+            tx
+              .select({ id: attemptState.orderId })
+              .from(attemptState)
+              .where(eq(attemptState.status, "awaiting")),
+          ),
+        ),
+      ),
+    )
+    .orderBy(asc(isPaid), asc(orders.no));
+  const itemIds = rows.map(({ itemId }) => itemId);
+  const opened = await itemsWithGrant(tx, itemIds);
+  const open = await itemsOpenNow(tx, itemIds);
+  // The last one of a course stays.
+  return new Map(
+    rows
+      .filter(({ itemId }) => !opened.has(itemId) || open.has(itemId))
+      .map(({ courseId, no, isPaid }) => [courseId, { orderNumber: orderNumber(no), isPaid }]),
+  );
 }
 
 /** The last correction of each of these receipts that has one. */

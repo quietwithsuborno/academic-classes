@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { InfoIcon } from "lucide-react";
+import { InfoIcon, TriangleAlertIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { filledButton, outlineButton } from "@/components/common/buttons";
 import { qbInputClass, QbSelect } from "@/components/qb-papers/qb-paper-fields";
+import { StaffConfirm } from "@/components/staff/staff-confirm";
 import { StaffTextField } from "@/components/staff/staff-field";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { api } from "@/lib/api/client";
 import { type Answered, answerTime, ask, type StaffErrorCode } from "@/lib/api/staff-call";
 import { formatPrice } from "@/lib/format";
-import { isAhead, outcomeOf, type PaymentOutcome, readMoment, readTaka } from "@/lib/payment-check";
+import { doubtsOf, isAhead, outcomeOf, type PaymentOutcome, readMoment, readTaka } from "@/lib/payment-check";
 import { PressKeys } from "@/lib/press-keys";
+import { formatRecentMoment } from "@/lib/schedule-format";
 import { cn } from "@/lib/utils";
 import { Facts } from "./payment-list";
 import type { AttemptRow, NumberOption } from "./payment-rows";
@@ -77,6 +79,7 @@ export function PaymentCheckForm({
   const [takenId, setTakenId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState(false);
+  const [doubting, setDoubting] = useState(false);
   const [keys] = useState(() => new PressKeys());
   const [isPending, startTransition] = useTransition();
 
@@ -96,6 +99,12 @@ export function PaymentCheckForm({
           <li key={course.id} className="flex flex-wrap justify-between gap-x-3">
             <span>{course.title}</span>
             <span>{course.price}</span>
+            {course.warning && (
+              <span className="mt-1 flex w-full items-start gap-2 text-sm font-semibold">
+                <TriangleAlertIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <span className="min-w-0">{course.warning}</span>
+              </span>
+            )}
           </li>
         ))}
       </ul>
@@ -137,21 +146,25 @@ export function PaymentCheckForm({
     return t(`errors.${problemOf(answer)}`);
   };
 
-  const confirm = () => {
-    if (taka === null || !outcome || !receivedAt) return;
-    if (isAhead(receivedAt)) return setIsFuture(true);
+  const doubts = taka !== null && receivedAt ? doubtsOf({ taka, receivedAt }, row) : null;
+  const send = async () => {
+    if (taka === null || !outcome || !receivedAt) return null;
     const body = { numberId, amountTaka: taka, transactionId: id, receivedAt, outcome };
-    startTransition(async () => {
-      setError(null);
-      const answer = await ask(
-        api.POST("/api/v1/staff/payment-attempts/{id}/confirm", {
-          params: { path: { id: row.id }, header: { "Idempotency-Key": keys.for(body) } },
-          body,
-          signal: answerTime(),
-        }),
-      );
-      setError(settle(answer, outcome));
-    });
+    const answer = await ask(
+      api.POST("/api/v1/staff/payment-attempts/{id}/confirm", {
+        params: { path: { id: row.id }, header: { "Idempotency-Key": keys.for(body) } },
+        body,
+        signal: answerTime(),
+      }),
+    );
+    return settle(answer, outcome);
+  };
+  const confirm = () => {
+    if (!receivedAt || !doubts) return;
+    if (isAhead(receivedAt)) return setIsFuture(true);
+    setError(null);
+    if (doubts.isBefore || doubts.extraTaka > 0) return setDoubting(true);
+    startTransition(async () => setError(await send()));
   };
   const reject = async (reason: string) => {
     const body = { reason };
@@ -271,6 +284,27 @@ export function PaymentCheckForm({
           </button>
         </div>
       </form>
+      {doubting && taka !== null && receivedAt && doubts && (
+        <StaffConfirm
+          title={t("doubt.title")}
+          confirmLabel={t(outcome === "settled" ? "doubt.open" : "doubt.tell")}
+          cancelLabel={t("doubt.fix")}
+          onConfirm={send}
+          onClose={() => setDoubting(false)}
+        >
+          {doubts.isBefore && (
+            <p>
+              {t("doubt.before", {
+                ordered: formatRecentMoment(row.orderedAt, locale),
+                came: formatRecentMoment(receivedAt, locale),
+              })}
+            </p>
+          )}
+          {doubts.extraTaka > 0 && (
+            <p>{t("doubt.extra", { price: row.price, came: price(taka), taka: price(doubts.extraTaka) })}</p>
+          )}
+        </StaffConfirm>
+      )}
       {rejecting && <RejectDialog row={row} onReject={reject} onClose={() => setRejecting(false)} />}
     </div>
   );

@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { deliverDue, MOST_TRIES, type Outbox } from "../src/infrastructure/outbox.js";
 import { outboxes } from "../src/worker/outboxes.js";
 import { staff, waitForLock } from "./course-app.js";
-import { chemistry, openShop, orderOf, owner, pay, physics, workerComesBy } from "./shop.js";
+import { chemistry, courseFor, openShop, orderOf, owner, pay, physics, workerComesBy } from "./shop.js";
 
 // Runs the built Worker as its own process. "pnpm test" builds it first.
 const built = (path: string) => fileURLToPath(new URL(`../dist/${path}.js`, import.meta.url));
@@ -184,6 +184,40 @@ describe("an event", () => {
     expect((await run()).stdout).toContain("No event is stuck");
     const entries = await staff.db.select().from(auditLog).where(eq(auditLog.targetId, id));
     expect(entries).toMatchObject([{ actorId: null, action: "event.replayed" }]);
+  }, LONG);
+
+  it("opens the other courses of the order while one of them fails", async () => {
+    const who = await staff.person();
+    const biology = await courseFor(900);
+    const { id: order } = await pay(who, [physics, 1500], [biology, 900], [chemistry, 1200]);
+    const open = async () =>
+      (
+        await rows<{ id: string }>(
+          `select e.course_id as id from enrollment.grants g
+           join enrollment.enrollments e on e.id = g.enrollment_id
+           where e.student_id = $1 and g.was_active`,
+          who.id,
+        )
+      ).map(({ id }) => id);
+    await owner.query(
+      `alter table enrollment.enrollments add constraint no_biology
+       check (course_id <> '${biology}') not valid`,
+    );
+    try {
+      await deliverDue(staff.db, commerce, quiet);
+    } finally {
+      await owner.query("alter table enrollment.enrollments drop constraint no_biology");
+    }
+    expect((await open()).sort()).toEqual([physics, chemistry].sort());
+    const event = await eventOf(order);
+    expect(event).toMatchObject({ status: "pending", tries: 1 });
+    expect(event?.last_error).toContain("no_biology");
+
+    await due(event?.id);
+    await workerComesBy();
+    expect((await open()).sort()).toEqual([physics, biology, chemistry].sort());
+    expect(await newsOf(who.id)).toBe(3);
+    expect((await orderOf(who, { id: order })).status).toBe("paid");
   }, LONG);
 
   it("that kills the Worker each time is put aside", async () => {

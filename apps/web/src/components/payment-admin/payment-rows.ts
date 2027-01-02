@@ -13,7 +13,8 @@ export type AttemptRow = {
   id: string;
   name: string;
   orderNumber: string;
-  courses: { id: string; title: string; price: string }[];
+  /** `warning`: আগেই আছে, বা আরেকটা অর্ডারেও আছে (D-330) */
+  courses: { id: string; title: string; price: string; warning: string | null }[];
   totalTaka: number;
   price: string;
   /** সারির এক লাইন ("bKash · 8N7A6B5C4D") */
@@ -22,6 +23,8 @@ export type AttemptRow = {
   gave: string;
   sentTo: string;
   sentAt: string;
+  /** ISO, লেখা সময়ের সাথে মেলাতে */
+  orderedAt: string;
   ago: string;
   /** ঘরগুলোর শুরুর মান */
   sentOn: string;
@@ -46,13 +49,27 @@ export async function buildAttempts({ attempts, more, waiting, numbers }: Attemp
       id: attempt.id,
       name: student.name,
       orderNumber: attempt.orderNumber,
-      courses: attempt.courses.map(({ id, title, priceTaka }) => ({ id, title: localize(title, locale), price: formatPrice(priceTaka, locale) })),
+      courses: attempt.courses.map(({ id, title, priceTaka, isOwned, otherOrder }) => ({
+        id,
+        title: localize(title, locale),
+        price: formatPrice(priceTaka, locale),
+        // নিজের পেমেন্ট নিজে যাচাই করা যায় না, তাই সেখানে সতর্ক করারও কিছু নেই
+        warning: attempt.isOwn
+          ? null
+          : [
+              isOwned && t("check.hasCourse"),
+              otherOrder && t(otherOrder.isPaid ? "check.otherPaid" : "check.otherWaiting", { order: otherOrder.orderNumber }),
+            ]
+              .filter(Boolean)
+              .join(" ") || null,
+      })),
       totalTaka: attempt.totalTaka,
       price: formatPrice(attempt.totalTaka, locale),
       given: [provider, transactionId ?? (sender && sender.length > 4 ? sender : from)].filter(Boolean).join(" · "),
       gave: [transactionId && t("transactionIdIs", { id: transactionId }), from].filter(Boolean).join(", "),
       sentTo: number ? `${provider}, ${number.number}` : t("notSaid"),
       sentAt: fullMoment(sentAt, locale),
+      orderedAt: attempt.orderedAt,
       ago: formatRelativeShort(sentAt, locale),
       sentOn: toDhakaInput(sentAt).slice(0, 10),
       transactionId: transactionId ?? "",

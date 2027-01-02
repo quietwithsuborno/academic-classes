@@ -26,6 +26,7 @@ import {
   press,
   prove,
   setNumber,
+  workerComesBy,
 } from "./shop.js";
 import type { Person } from "./staff-app.js";
 
@@ -343,10 +344,84 @@ describe("the list of proofs", () => {
       totalTaka: 2700,
       transactionId: payment.id,
       sender: "01712345678",
+      orderedAt: payment.order.createdAt,
       isOwn: false,
       ownsAll: false,
     });
   }, 60_000);
+});
+
+describe("a course in the list of proofs", () => {
+  /** What the list says about each course of this proof. */
+  async function courses({ attempt }: Sent) {
+    for (let after = ""; ; ) {
+      const { attempts, more } = await waiting(checker, after);
+      const found = attempts.find(({ id }) => id === attempt);
+      if (found || !more)
+        return found?.courses.map(({ id, isOwned, otherOrder }) => ({ id, isOwned, otherOrder }));
+      after = `?after=${attempts.at(-1)?.id}`;
+    }
+  }
+  const nothing = { isOwned: false, otherOrder: null };
+  /** The last day of everything this student has was two days ago. */
+  const endAccess = ({ id }: Person) =>
+    owner.query(
+      `update enrollment.grants set starts_at = now() - interval '9 days', after_end = 'none',
+         ends_on = (now() at time zone 'Asia/Dhaka')::date - 2
+       where enrollment_id in (select id from enrollment.enrollments where student_id = $1)`,
+      [id],
+    );
+
+  it("is marked when the student has it already, and only that course", async () => {
+    const payment = await sent([[physics, 1500], [chemistry, 1200]]);
+    expect(await courses(payment)).toEqual([
+      { id: physics, ...nothing },
+      { id: chemistry, ...nothing },
+    ]);
+    await give(payment.who, physics);
+    expect(await courses(payment)).toEqual([
+      { id: physics, isOwned: true, otherOrder: null },
+      { id: chemistry, ...nothing },
+    ]);
+  });
+
+  it("names the other order of the same student that waits or is paid", async () => {
+    const first = await sent();
+    const second = await sent([[physics, 1500], [chemistry, 1200]], first.who);
+    const stranger = await sent();
+    const other = (order: Order, isPaid: boolean) => ({
+      id: physics,
+      isOwned: false,
+      otherOrder: { orderNumber: order.number, isPaid },
+    });
+    expect(await courses(first)).toEqual([other(second.order, false)]);
+    expect(await courses(second)).toEqual([
+      other(first.order, false),
+      { id: chemistry, ...nothing },
+    ]);
+    expect(await courses(stranger)).toEqual([{ id: physics, ...nothing }]);
+
+    // Paid, and the Worker has not opened it yet.
+    expect((await confirm(first)).status).toBe(204);
+    expect((await courses(second))?.[0]).toEqual(other(first.order, true));
+    await workerComesBy();
+    expect((await courses(second))?.[0]).toEqual({ ...other(first.order, true), isOwned: true });
+  });
+
+  it("is not marked for an order without proof, a refused one, or a course that has ended", async () => {
+    const refused = await sent();
+    await reject(refused, "কোনো টাকা পাইনি।");
+    await ordered(refused.who, [physics, 1500]);
+    const again = await sent([[physics, 1500], [chemistry, 1200]], refused.who);
+    expect((await courses(again))?.[0]).toEqual({ id: physics, ...nothing });
+
+    const before = await sent();
+    const now = await sent([[physics, 1500], [chemistry, 1200]], before.who);
+    await confirm(before);
+    await workerComesBy();
+    await endAccess(before.who);
+    expect((await courses(now))?.[0]).toEqual({ id: physics, ...nothing });
+  });
 });
 
 describe("the list of payments", () => {

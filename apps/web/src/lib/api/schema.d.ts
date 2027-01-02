@@ -10938,8 +10938,15 @@ export interface operations {
                                     en?: string;
                                 };
                                 priceTaka: number;
+                                isOwned: boolean;
+                                otherOrder: {
+                                    orderNumber: string;
+                                    isPaid: boolean;
+                                } | null;
                             }[];
                             totalTaka: number;
+                            /** Format: date-time */
+                            orderedAt: string;
                             /** Format: date-time */
                             sentAt: string;
                             transactionId: string | null;

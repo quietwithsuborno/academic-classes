@@ -14,11 +14,14 @@ import { enrollments, grants, outbox } from "./schema.js";
 
 type Terms = Pick<typeof grants.$inferInsert, "endsOn" | "afterEnd" | "visibleUntil">;
 
-/** Opens every course of a paid order. */
+/**
+ * Opens every course of a paid order. One by one, so trouble with one course does not hold back the
+ * others. It still fails in the end, and the Worker tries again: what is open already stays as it is.
+ */
 export async function grantPurchase(db: Database, { studentId, items }: PaymentConfirmed) {
+  const failures: unknown[] = [];
   for (const { orderItemId, courseId, ...terms } of items) {
-    // One by one, so trouble with one course does not hold back the others.
-    await db.transaction(async (tx) => {
+    const opening = db.transaction(async (tx) => {
       const enrollmentId = await enroll(tx, studentId, courseId);
       const [grant] = await tx
         .insert(grants)
@@ -33,7 +36,10 @@ export async function grantPurchase(db: Database, { studentId, items }: PaymentC
         payload: courseAccessGrantedSchema.parse({ grantId: grant.id, studentId, courseId }),
       });
     });
+    await opening.catch((error: unknown) => failures.push(error));
   }
+  // The first one says enough. The others show up once it is solved.
+  if (failures.length > 0) throw failures[0];
 }
 
 /**

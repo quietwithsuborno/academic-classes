@@ -38,8 +38,17 @@ export const attemptListSchema = z.object({
       id: z.uuid(),
       orderNumber: z.string(),
       student: buyerSchema,
-      courses: z.array(orderedCourseSchema.extend({ priceTaka: z.int() })),
+      courses: z.array(
+        orderedCourseSchema.extend({
+          priceTaka: z.int(),
+          /** This student can open it now. */
+          isOwned: z.boolean(),
+          /** Another order of this student with this course, paid or with proof that waits. */
+          otherOrder: z.object({ orderNumber: z.string(), isPaid: z.boolean() }).nullable(),
+        }),
+      ),
       totalTaka: z.int(),
+      orderedAt: time,
       sentAt: time,
       transactionId: z.string().nullable(),
       /** The phone number the money came from, or only its last digits. */
