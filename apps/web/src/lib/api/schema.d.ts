@@ -228,22 +228,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/users/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["UsersController_details"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/users/{id}/suspend": {
         parameters: {
             query?: never;
@@ -1860,6 +1844,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyProfileController_read"];
+        put: operations["MyProfileController_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StudentsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StudentsController_details"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StudentsController_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2527,88 +2575,6 @@ export interface operations {
                             lastLoginAt: string;
                         }[];
                         more: boolean;
-                    };
-                };
-            };
-            /** @description Every error */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    UsersController_details: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** Format: uuid */
-                        id: string;
-                        name: string;
-                        email: string;
-                        avatarUrl: string | null;
-                        /** @enum {string} */
-                        status: "active" | "suspended";
-                        /** @enum {string|null} */
-                        staffRole: "superAdmin" | "subAdmin" | "teacher" | "editor" | null;
-                        /** Format: date-time */
-                        createdAt: string;
-                        /** Format: date-time */
-                        lastLoginAt: string;
-                        devices: {
-                            /** Format: uuid */
-                            id: string;
-                            /** @enum {string} */
-                            kind: "phone" | "laptop";
-                            os: string;
-                            browser: string;
-                            /** Format: date-time */
-                            lastUsedAt: string;
-                            current: boolean;
-                        }[];
-                        changes: {
-                            limit: number;
-                            left: number;
-                        } | null;
-                        logins: {
-                            /** Format: uuid */
-                            id: string;
-                            os: string;
-                            browser: string;
-                            /** Format: date-time */
-                            startedAt: string;
-                            /** Format: date-time */
-                            lastUsedAt: string;
-                            /** Format: date-time */
-                            expiresAt: string;
-                            /** Format: date-time */
-                            endedAt: string | null;
-                            /** @enum {string|null} */
-                            endReason: "logout" | "newLogin" | "deviceRemoved" | "roleChanged" | "suspended" | "identityChanged" | null;
-                        }[];
-                        permissions: {
-                            /** @enum {string} */
-                            name: "qb.addQuestion" | "qb.aiImport" | "qb.reports" | "qb.approve" | "qb.deleteQuestion" | "qb.papers" | "qb.topics" | "qb.aiUsage" | "catalog.manageCourses" | "catalog.deleteCourses" | "catalog.editOwnCourse" | "site.edit" | "commerce.verifyPayments" | "identity.manageUsers";
-                            /** @enum {string} */
-                            setting: "default" | "on" | "off";
-                            allowed: boolean;
-                        }[];
                     };
                 };
             };
@@ -11336,6 +11302,304 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyProfileController_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        grade: {
+                            /** Format: uuid */
+                            id: string;
+                            name: {
+                                bn: string;
+                                en?: string;
+                            };
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    MyProfileController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    gradeId: string;
+                };
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StudentsController_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                status?: "active" | "suspended";
+                after?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        students: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            email: string;
+                            avatarUrl: string | null;
+                            /** @enum {string} */
+                            status: "active" | "suspended";
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            lastLoginAt: string;
+                            grade: {
+                                /** Format: uuid */
+                                id: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            } | null;
+                            courses: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            }[];
+                        }[];
+                        next: string | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StudentsController_details: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        email: string;
+                        avatarUrl: string | null;
+                        /** @enum {string} */
+                        status: "active" | "suspended";
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        lastLoginAt: string;
+                        devices: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "phone" | "laptop";
+                            os: string;
+                            browser: string;
+                            /** Format: date-time */
+                            lastUsedAt: string;
+                            current: boolean;
+                        }[];
+                        changes: {
+                            limit: number;
+                            left: number;
+                        } | null;
+                        logins: {
+                            /** Format: uuid */
+                            id: string;
+                            os: string;
+                            browser: string;
+                            /** Format: date-time */
+                            startedAt: string;
+                            /** Format: date-time */
+                            lastUsedAt: string;
+                            /** Format: date-time */
+                            expiresAt: string;
+                            /** Format: date-time */
+                            endedAt: string | null;
+                            /** @enum {string|null} */
+                            endReason: "logout" | "newLogin" | "deviceRemoved" | "roleChanged" | "suspended" | "identityChanged" | null;
+                        }[];
+                        suspension: {
+                            /** Format: date-time */
+                            at: string;
+                            by: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            reason: string | null;
+                        } | null;
+                        study: {
+                            grade: {
+                                /** Format: uuid */
+                                id: string;
+                                name: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                            } | null;
+                            courses: {
+                                /** Format: uuid */
+                                id: string;
+                                title: {
+                                    bn: string;
+                                    en?: string;
+                                };
+                                grade: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: {
+                                        bn: string;
+                                        en?: string;
+                                    };
+                                };
+                                /** Format: date-time */
+                                since: string;
+                                /** Format: date */
+                                lastDay: string | null;
+                                isOpen: boolean;
+                            }[];
+                        } | null;
+                    };
+                };
+            };
+            /** @description Every error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    StudentsController_history: {
+        parameters: {
+            query?: {
+                before?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        entries: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: date-time */
+                            occurredAt: string;
+                            actor: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string | null;
+                            } | null;
+                            /** @enum {string} */
+                            action: "user.suspended" | "user.unsuspended" | "user.deviceChangesGranted" | "device.replaced";
+                            reason: string | null;
+                            details: {
+                                [key: string]: unknown;
+                            };
+                        }[];
+                        more: boolean;
+                    };
+                };
             };
             /** @description Every error */
             default: {

@@ -1,5 +1,5 @@
 import { canHold, permissions } from "@academic-classes/contracts/identity";
-import type { UserDetails } from "@academic-classes/contracts/staff";
+import type { StaffDetails } from "@academic-classes/contracts/staff";
 import type { Database } from "@academic-classes/db";
 import { eq } from "drizzle-orm";
 import { readAccount } from "./accounts.js";
@@ -9,7 +9,7 @@ import { userPermissions } from "./schema.js";
 export async function permissionSettingsOf(
   db: Pick<Database, "select">,
   userId: string,
-): Promise<UserDetails["permissions"]> {
+): Promise<StaffDetails["permissions"]> {
   const [account, exceptions] = await Promise.all([
     readAccount(db, userId),
     db.select().from(userPermissions).where(eq(userPermissions.userId, userId)),

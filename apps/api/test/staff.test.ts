@@ -5,7 +5,6 @@ import { errorResponseSchema } from "@academic-classes/contracts/errors";
 import {
   auditLogSchema,
   invitationListSchema,
-  userDetailsSchema,
   staffDetailsSchema,
   staffListSchema,
   staffLookupSchema,
@@ -16,7 +15,7 @@ import { createTestDatabase, testValkeyUrl } from "@academic-classes/testing";
 import { fakeClient, type FakeGoogle, startFakeGoogle } from "@academic-classes/testing/fake-google";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import type { z } from "zod";
+import { z } from "zod";
 import { accountKey } from "../src/modules/identity/accounts.js";
 import { IdentityCache } from "../src/modules/identity/identity-cache.js";
 import { identityMigrations, inviteSuperAdmin } from "../src/modules/identity/setup.js";
@@ -322,7 +321,7 @@ describe("a permission", () => {
     const [boss, editor] = [await person("superAdmin"), await person("editor")];
     const kept = () => db.$count(userPermissions, eq(userPermissions.userId, editor.id));
     const shown = async () => {
-      const { permissions } = await read(boss.browser, `/users/${editor.id}`, userDetailsSchema);
+      const { permissions } = await read(boss.browser, `/staff-members/${editor.id}`, staffDetailsSchema);
       return permissions.find(({ name }) => name === "qb.reports");
     };
     await permit(boss, editor.id, "qb.reports", "on");
@@ -346,7 +345,7 @@ describe("a permission", () => {
     const boss = await person("superAdmin");
     const money = "commerce.verifyPayments";
     const shown = async (id: string) => {
-      const { permissions } = await read(boss.browser, `/users/${id}`, userDetailsSchema);
+      const { permissions } = await read(boss.browser, `/staff-members/${id}`, staffDetailsSchema);
       return permissions.find(({ name }) => name === money);
     };
     const sub = await person("subAdmin");
@@ -439,23 +438,6 @@ describe("looking up users", () => {
     expect((await find(`role=teacher&search=${email}`)).map(({ id }) => id)).toEqual([teacher.id]);
     expect(await find(`role=editor&search=${email}`)).toEqual([]);
     expect((await boss.browser.fetch("/users?role=student")).status).toBe(400);
-  });
-
-  it("shows devices, logins and extra device changes", async () => {
-    const [boss, student] = [await person("superAdmin"), await person()];
-    await student.browser.logout();
-    const path = `/users/${student.id}/device-changes`;
-    expect(await send(boss.browser, "POST", path, { count: 2, reason: "Lost the phone" })).toBe("done");
-    expect(await read(boss.browser, `/users/${student.id}`, userDetailsSchema)).toMatchObject({
-      email: student.email,
-      status: "active",
-      staffRole: null,
-      permissions: [],
-      devices: [{ os: "Android", browser: "Chrome" }],
-      changes: { limit: 4, left: 4 },
-      logins: [{ os: "Android", endReason: "logout" }],
-    });
-    expect((await boss.browser.fetch(`/users/${nobody}`)).status).toBe(404);
   });
 
   it("shows the audit log, newest first and page by page", async () => {
@@ -586,8 +568,9 @@ describe("how to reach staff", () => {
     for (const path of paths)
       expect((await sub.browser.fetch(`/staff-members${path}`)).status).toBe(403);
     expect(await save(sub, sub.id, contact)).toBe("FORBIDDEN");
-    const details = await sub.browser.fetch(`/users/${sub.id}`);
-    expect(await details.json()).not.toHaveProperty("phone");
+    const { users: found } = await read(sub.browser, `/users?search=${sub.email}`, z.object({ users: z.array(z.looseObject({})) }));
+    expect(found).toHaveLength(1);
+    expect(found[0]).not.toHaveProperty("phone");
   });
 });
 

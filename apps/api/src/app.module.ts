@@ -17,6 +17,7 @@ import { FilesModule } from "./modules/files/index.js";
 import { IdentityModule } from "./modules/identity/index.js";
 import { LearningModule } from "./modules/learning/index.js";
 import { NotificationModule } from "./modules/notification/index.js";
+import { ProfileModule } from "./modules/profile/index.js";
 import { SiteContentModule } from "./modules/site-content/index.js";
 import { QuestionBankModule } from "./question-bank/question-bank.module.js";
 
@@ -42,6 +43,7 @@ export class AppModule {
         EnrollmentModule,
         CommerceModule,
         NotificationModule,
+        ProfileModule,
       ],
     };
   }

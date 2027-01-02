@@ -17,6 +17,7 @@ import { identityMigrations } from "../src/modules/identity/setup.js";
 import { userIdentities, userPermissions, users } from "../src/modules/identity/schema.js";
 import { learningMigrations } from "../src/modules/learning/setup.js";
 import { notificationMigrations } from "../src/modules/notification/setup.js";
+import { profileMigrations } from "../src/modules/profile/setup.js";
 import { siteContentMigrations } from "../src/modules/site-content/setup.js";
 import { startApp, WEB_ORIGIN } from "./start-app.js";
 import { TestBrowser } from "./test-browser.js";
@@ -38,6 +39,7 @@ export async function startStaffApp(settings: Record<string, string> = {}) {
     commerceMigrations,
     enrollmentMigrations,
     notificationMigrations,
+    profileMigrations,
   ]);
   const storage = testStorage();
   await setupStorage(storage, WEB_ORIGIN);

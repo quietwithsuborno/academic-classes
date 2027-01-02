@@ -1,8 +1,6 @@
 import { z } from "zod";
 import {
-  devicesResponseSchema,
   permissionSchema,
-  sessionEndReasons,
   staffRoleSchema,
   userStatuses,
 } from "./identity.ts";
@@ -38,7 +36,8 @@ export type StaffContact = z.infer<typeof staffContactSchema>;
 /** Empty for someone who became staff before these were asked for. */
 const contactAnswer = { phone: z.string().nullable(), address: z.string().nullable() };
 
-const suspensionSchema = z.object({
+/** Who closed an account, and why. */
+export const suspensionSchema = z.object({
   at: time,
   /** Empty when a server command did it. */
   by: z.object({ id: z.uuid(), name: z.string().nullable() }).nullable(),
@@ -115,27 +114,6 @@ export const staffDetailsSchema = staffMemberSchema.extend({
 });
 export type StaffDetails = z.infer<typeof staffDetailsSchema>;
 
-/** Answer of GET /users/:id. */
-export const userDetailsSchema = userSummarySchema.extend({
-  ...devicesResponseSchema.shape,
-  /** The latest logins. */
-  logins: z.array(
-    z.object({
-      id: z.uuid(),
-      os: z.string(),
-      browser: z.string(),
-      startedAt: time,
-      lastUsedAt: time,
-      expiresAt: time,
-      endedAt: time.nullable(),
-      endReason: z.enum(sessionEndReasons).nullable(),
-    }),
-  ),
-  /** Empty for people who are not staff. */
-  permissions: permissionsSchema,
-});
-export type UserDetails = z.infer<typeof userDetailsSchema>;
-
 export const userParamsSchema = z.object({ id: z.uuid() });
 export type UserParams = z.infer<typeof userParamsSchema>;
 
@@ -158,9 +136,12 @@ export type PermissionParams = z.infer<typeof permissionParamsSchema>;
 export const permissionRequestSchema = z.object({ setting: z.enum(permissionSettings) });
 export type PermissionRequest = z.infer<typeof permissionRequestSchema>;
 
-/** Body of POST /users/:id/device-changes: how many more times this person may replace a device. */
+/**
+ * Body of POST /users/:id/device-changes: how many more times this student may replace a device. Not
+ * for staff, who have no limit.
+ */
 export const deviceChangesRequestSchema = z.object({
-  count: z.int().min(1).max(10),
+  count: z.int().min(1).max(3),
   reason: reasonSchema,
 });
 export type DeviceChangesRequest = z.infer<typeof deviceChangesRequestSchema>;
@@ -244,21 +225,21 @@ export const auditLogQuerySchema = z.object({
 });
 export type AuditLogQuery = z.infer<typeof auditLogQuerySchema>;
 
+export const auditEntrySchema = z.object({
+  id: z.uuid(),
+  occurredAt: time,
+  /** Empty when a server command did it. */
+  actor: z.object({ id: z.uuid(), name: z.string().nullable() }).nullable(),
+  action: z.string(),
+  targetType: z.string(),
+  targetId: z.string(),
+  reason: z.string().nullable(),
+  details: z.record(z.string(), z.unknown()),
+});
+
 /** Newest first. A device that people replace themselves is only in the log of that person. */
 export const auditLogSchema = z.object({
-  entries: z.array(
-    z.object({
-      id: z.uuid(),
-      occurredAt: time,
-      /** Empty when a server command did it. */
-      actor: z.object({ id: z.uuid(), name: z.string().nullable() }).nullable(),
-      action: z.string(),
-      targetType: z.string(),
-      targetId: z.string(),
-      reason: z.string().nullable(),
-      details: z.record(z.string(), z.unknown()),
-    }),
-  ),
+  entries: z.array(auditEntrySchema),
   /**
    * The names that the ids in these entries have now: the target, and in the details `userId`,
    * `mentorId`, `gradeId`, and `from` and `to` where they are ids.

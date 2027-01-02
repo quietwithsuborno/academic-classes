@@ -6,16 +6,16 @@ import type {
   StaffSearch,
 } from "@academic-classes/contracts/staff";
 import { toDigits, withoutCountry } from "@academic-classes/contracts/text";
-import { auditLog, type Database } from "@academic-classes/db";
+import type { Database } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, desc, eq, gt, ilike, isNotNull, or, sql } from "drizzle-orm";
 import { ApiError } from "../../http/api-error.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { containing } from "../../infrastructure/search.js";
 import { isOpen } from "./invitation-rows.js";
-import { peopleByIds } from "./people.js";
 import { permissionSettingsOf } from "./permission-settings.js";
 import { staffContacts, staffInvitations, userIdentities, users } from "./schema.js";
+import { suspensionOf } from "./suspensions.js";
 import { currentIdentity, summaryColumns, toText } from "./user-summary.js";
 
 /** Far more than there will be. A search finds the others. */
@@ -52,7 +52,7 @@ export class StaffDirectory {
     if (!person) throw new ApiError("NOT_FOUND");
     const [permissions, suspension] = await Promise.all([
       permissionSettingsOf(this.db, userId),
-      this.suspensionOf(person),
+      suspensionOf(this.db, person),
     ]);
     return { ...person, permissions, suspension };
   }
@@ -67,7 +67,7 @@ export class StaffDirectory {
       .orderBy(desc(isNotNull(users.staffRole)), desc(userIdentities.lastLoginAt), desc(users.id))
       .limit(1);
     if (found) {
-      const person = { ...toText(found), suspension: await this.suspensionOf(found) };
+      const person = { ...toText(found), suspension: await suspensionOf(this.db, found) };
       const role = found.staffRole ? "staff" : "user";
       return {
         state: found.status === "suspended" ? "suspended" : role,
@@ -96,31 +96,6 @@ export class StaffDirectory {
       .from(users)
       .innerJoin(userIdentities, currentIdentity)
       .leftJoin(staffContacts, eq(staffContacts.userId, users.id));
-  }
-
-  /** The audit log is the only place that knows when and why. */
-  private async suspensionOf({ id, status }: { id: string; status: string }) {
-    if (status !== "suspended") return null;
-    const [entry] = await this.db
-      .select()
-      .from(auditLog)
-      .where(
-        and(
-          eq(auditLog.targetType, "user"),
-          eq(auditLog.targetId, id),
-          eq(auditLog.action, "user.suspended"),
-        ),
-      )
-      .orderBy(desc(auditLog.occurredAt), desc(auditLog.id))
-      .limit(1);
-    if (!entry) return null;
-    const { actorId, reason } = entry;
-    const people = await peopleByIds(this.db, actorId ? [actorId] : []);
-    return {
-      at: entry.occurredAt.toISOString(),
-      by: actorId ? { id: actorId, name: people.get(actorId)?.name ?? null } : null,
-      reason,
-    };
   }
 }
 

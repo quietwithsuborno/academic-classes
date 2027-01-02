@@ -9,8 +9,6 @@ import {
   staffRoleRequestSchema,
   type SuspensionRequest,
   suspensionRequestSchema,
-  type UserDetails,
-  userDetailsSchema,
   type UserList,
   userListSchema,
   type UserParams,
@@ -39,13 +37,6 @@ export class UsersController {
   @Get()
   search(@Query({ schema: userSearchSchema }) query: UserSearch): Promise<UserList> {
     return this.directory.search(query);
-  }
-
-  @RequirePermission("identity.manageUsers")
-  @Answers(userDetailsSchema)
-  @Get(":id")
-  details(@Param(user) { id }: UserParams): Promise<UserDetails> {
-    return this.directory.details(id);
   }
 
   @RequirePermission("identity.manageUsers")
@@ -92,7 +83,7 @@ export class UsersController {
     await this.admin.setPermission(actor.id, id, permission, setting);
   }
 
-  @SuperAdminOnly()
+  @RequirePermission("identity.manageUsers")
   @Post(":id/device-changes")
   @HttpCode(204)
   async grantDeviceChanges(

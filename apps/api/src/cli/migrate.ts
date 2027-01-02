@@ -6,6 +6,7 @@ import { enrollmentMigrations } from "../modules/enrollment/setup.js";
 import { identityMigrations } from "../modules/identity/setup.js";
 import { learningMigrations } from "../modules/learning/setup.js";
 import { notificationMigrations } from "../modules/notification/setup.js";
+import { profileMigrations } from "../modules/profile/setup.js";
 import { siteContentMigrations } from "../modules/site-content/setup.js";
 
 const url = process.env.DATABASE_MIGRATION_URL;
@@ -24,5 +25,6 @@ await runMigrations(url, [
   commerceMigrations,
   enrollmentMigrations,
   notificationMigrations,
+  profileMigrations,
 ]);
 console.log("Migrations are up to date.");

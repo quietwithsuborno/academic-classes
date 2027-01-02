@@ -154,14 +154,16 @@ export class UserAdmin {
     });
   }
 
+  /** `actorId` needs "identity.manageUsers". Not for staff: they have no device limit. */
   async grantDeviceChanges(
     actorId: string,
     userId: string,
     { count, reason }: DeviceChangesRequest,
   ) {
     await this.change(userId, async (tx) => {
-      await requireSuperAdmin(tx, actorId);
-      const { deviceChangesExtra: from } = await this.lockUser(tx, userId);
+      await requirePermission(tx, actorId, "identity.manageUsers");
+      const { staffRole, deviceChangesExtra: from } = await this.lockUser(tx, userId);
+      if (staffRole) throw ApiError.invalid("id");
       const to = from + count;
       await tx.update(users).set({ deviceChangesExtra: to }).where(eq(users.id, userId));
       await writeAudit(tx, {

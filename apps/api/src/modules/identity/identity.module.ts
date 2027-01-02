@@ -17,6 +17,7 @@ import { Sessions } from "./sessions.js";
 import { StaffDirectory } from "./staff-directory.js";
 import { StaffMembersController } from "./staff-members.controller.js";
 import { StaffController } from "./staff.controller.js";
+import { StudentAccounts } from "./student-accounts.js";
 import { UserAdmin } from "./user-admin.js";
 import { UserDirectory } from "./user-directory.js";
 import { UsersController } from "./users.controller.js";
@@ -45,10 +46,11 @@ import { UsersController } from "./users.controller.js";
     RegisteredDevices,
     Sessions,
     StaffDirectory,
+    StudentAccounts,
     UserAdmin,
     UserDirectory,
     { provide: Authenticator, useExisting: Sessions },
   ],
-  exports: [Authenticator],
+  exports: [Authenticator, StudentAccounts],
 })
 export class IdentityModule {}

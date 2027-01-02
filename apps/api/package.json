@@ -19,7 +19,8 @@
     "generate:identity": "drizzle-kit generate --config drizzle/identity.config.ts",
     "generate:catalog": "drizzle-kit generate --config drizzle/catalog.config.ts",
     "generate:learning": "drizzle-kit generate --config drizzle/learning.config.ts",
-    "generate:site-content": "drizzle-kit generate --config drizzle/site-content.config.ts"
+    "generate:site-content": "drizzle-kit generate --config drizzle/site-content.config.ts",
+    "generate:profile": "drizzle-kit generate --config drizzle/profile.config.ts"
   },
   "dependencies": {
     "@academic-classes/contracts": "workspace:*",
