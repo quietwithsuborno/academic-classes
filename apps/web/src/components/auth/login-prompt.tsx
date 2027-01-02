@@ -6,11 +6,13 @@ import { Dialog } from "radix-ui";
 import { XIcon } from "lucide-react";
 import { filledButtonLg } from "@/components/common/buttons";
 import { MascotPicker } from "@/components/common/mascot-picker";
-import { finishMascotPrompt } from "@/lib/api/login-actions";
+import { finishLoginPrompt } from "@/lib/api/login-actions";
+import { saveGrade } from "@/lib/save-grade";
 import { saveMascot } from "@/lib/save-mascot";
 import type { Mascot } from "@/lib/types";
 import { focusAccountButton } from "./auth-focus";
 import { takeProfileDeferred } from "./profile-gate";
+import { ChoiceField } from "./profile-prompt";
 
 export type MascotPromptLabels = {
   pick: string;
@@ -22,15 +24,29 @@ export type MascotPromptLabels = {
   close: string;
 };
 
+/** `title`: চরিত্র আর শ্রেণি দুটোই চাইলে শিরোনাম; একটা চাইলে সেটার নিজের লেখাই শিরোনাম */
+type LoginPromptLabels = MascotPromptLabels & { title: string; pickGrade: string };
+
 const OPEN_DELAY_MS = 300;
 
-// Login-এর পরে শুধু চরিত্র বাছার popup (D-304), আসল API-র সাথে: নাম, নম্বর, শ্রেণি রাখার API এখনো নেই (D-302), তাই
-// `ProfilePromptDialog`-এর বাকি ঘর আসে না। না বেছে বন্ধ করা যায়; তখন Dashboard-এ দুজনকেই দেখায়, পরের login-এ আবার আসে।
-export function MascotPromptDialog({ labels }: { labels: MascotPromptLabels }) {
+// Login-এর পরে চরিত্র (D-304) আর শ্রেণি (D-321) বাছার popup, আসল API-র সাথে; যেটা আগেই দেওয়া সেটা আসে না। নাম, নম্বর
+// রাখার API এখনো নেই (D-302), তাই `ProfilePromptDialog`-এর বাকি ঘর নেই। না বেছে বা একটা বেছে বন্ধ করা যায়; বাকিটা
+// পরের login-এ আবার আসে।
+export function LoginPromptDialog({
+  asksMascot,
+  grades,
+  labels,
+}: {
+  asksMascot: boolean;
+  /** বাছার শ্রেণি, `slug`-এ id; ফাঁকা হলে শ্রেণি চাওয়া হয় না */
+  grades: { slug: string; name: string }[];
+  labels: LoginPromptLabels;
+}) {
   const router = useRouter();
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<Mascot | null>(null);
+  const [mascot, setMascot] = useState<Mascot | null>(null);
+  const [grade, setGrade] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [isPending, start] = useTransition();
 
@@ -39,20 +55,27 @@ export function MascotPromptDialog({ labels }: { labels: MascotPromptLabels }) {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const finish = (mascot: Mascot | null) =>
+  const asksGrade = grades.length > 0;
+  const asksBoth = asksMascot && asksGrade;
+
+  const finish = (save: boolean) =>
     start(async () => {
       setFailed(false);
-      if (mascot && !(await saveMascot(mascot, true))) {
-        setFailed(true);
-        return;
+      // একটা সেভ না হলে popup থাকে; আবার চাপলে দুটোই আবার যায়, তাতে ক্ষতি নেই
+      if (save) {
+        const saved = await Promise.all([!mascot || saveMascot(mascot, true), !grade || saveGrade(grade)]);
+        if (!saved.every(Boolean)) {
+          setFailed(true);
+          return;
+        }
       }
       setOpen(false);
-      await finishMascotPrompt();
+      await finishLoginPrompt();
       router.refresh();
     });
 
   return (
-    <Dialog.Root open={open} onOpenChange={(next) => !next && finish(null)}>
+    <Dialog.Root open={open} onOpenChange={(next) => !next && finish(false)}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[4px] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none!" />
         <Dialog.Content
@@ -77,15 +100,27 @@ export function MascotPromptDialog({ labels }: { labels: MascotPromptLabels }) {
           >
             <XIcon aria-hidden="true" className="size-[18px]" />
           </Dialog.Close>
-          <Dialog.Title className="pr-12 text-[22px] leading-snug font-bold">{labels.pick}</Dialog.Title>
+          <Dialog.Title className="pr-12 text-[22px] leading-snug font-bold">
+            {asksBoth ? labels.title : asksGrade ? labels.pickGrade : labels.pick}
+          </Dialog.Title>
           <Dialog.Description className="text-[15px] text-muted-foreground">
-            {labels.hint} {labels.later}
+            {asksMascot && !asksGrade && labels.hint} {labels.later}
           </Dialog.Description>
-          <MascotPicker value={value} onChoose={setValue} label={labels.pick} names={labels.names} />
+          {asksMascot && (
+            <div className="flex flex-col gap-1.5">
+              {asksBoth && (
+                <p className="text-sm font-semibold">
+                  {labels.pick} <span className="block font-normal text-muted-foreground">{labels.hint}</span>
+                </p>
+              )}
+              <MascotPicker value={mascot} onChoose={setMascot} label={labels.pick} names={labels.names} />
+            </div>
+          )}
+          {asksGrade && <ChoiceField label={labels.pickGrade} hideLabel={!asksBoth} options={grades} selected={grade} onChoose={setGrade} />}
           <p role="alert" className="text-sm font-semibold text-destructive empty:hidden">
             {failed && labels.failed}
           </p>
-          <button type="button" disabled={!value || isPending} onClick={() => finish(value)} className={filledButtonLg}>
+          <button type="button" disabled={(!mascot && !grade) || isPending} onClick={() => finish(true)} className={filledButtonLg}>
             {labels.done}
           </button>
         </Dialog.Content>

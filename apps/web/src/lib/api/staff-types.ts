@@ -50,6 +50,12 @@ export type MemberCourse = Answer<"/api/v1/staff-members/{id}/courses">["courses
 export type Invitation = Answer<"/api/v1/staff-invitations">["invitations"][number];
 export type History = Answer<"/api/v1/audit-log">;
 export type HistoryQuery = Query<"/api/v1/audit-log">;
+/** শিক্ষার্থী আর সাধারণ user (G-31) */
+export type StudentList = Answer<"/api/v1/students">;
+export type StudentQuery = Query<"/api/v1/students">;
+/** একজন (G-32); `study` null: কোর্স আর শ্রেণি আনা যায়নি */
+export type StudentDetails = Answer<"/api/v1/students/{id}">;
+export type StudentHistory = Answer<"/api/v1/students/{id}/history">;
 
 type Numbers = "version" | "draftVersion";
 /** একটা কোর্সের দুই ভাগ, যেভাবে save হয়: বর্ণনা (Teacher-ও বদলান) আর বাকিটা (শুধু Admin) */

@@ -25,6 +25,10 @@ import type {
   StaffGrade,
   StaffMentor,
   StaffOutline,
+  StudentDetails,
+  StudentHistory,
+  StudentList,
+  StudentQuery,
   SubjectUsage,
 } from "./staff-types";
 
@@ -45,6 +49,7 @@ export async function requireStaffUser() {
     worksOnCourses: manages || permissions.includes("catalog.editOwnCourse"),
     editsSite: permissions.includes("site.edit"),
     checksPayments: permissions.includes("commerce.verifyPayments"),
+    managesStudents: permissions.includes("identity.manageUsers"),
     /** পেমেন্ট নম্বর আর Staff শুধু এঁর */
     isSuperAdmin: user.staff.role === "superAdmin",
   };
@@ -53,6 +58,7 @@ export async function requireStaffUser() {
 /** Admin-এ ঢুকলে যে page খোলে: তাঁর menu-র প্রথমটা (D-313); কোথাও কাজ না থাকলে null */
 export function adminHome(permissions: readonly string[]) {
   if (permissions.includes("commerce.verifyPayments")) return routes.staffPayments;
+  if (permissions.includes("identity.manageUsers")) return routes.staffStudents;
   if (permissions.includes("catalog.manageCourses") || permissions.includes("catalog.editOwnCourse")) return routes.staffCourses;
   if (permissions.includes("site.edit")) return routes.staffMentors;
   return null;
@@ -66,7 +72,7 @@ export function staffHome({ role, permissions }: { role: string; permissions: re
 /** Admin-এর অংশে যাঁর কিছু না কিছু কাজ আছে; বাকিরা প্রশ্নব্যাংকে */
 export async function requireAdminStaff() {
   const user = await requireStaffUser();
-  if (!user.worksOnCourses && !user.editsSite && !user.checksPayments) redirect(routes.questionBank);
+  if (!user.worksOnCourses && !user.editsSite && !user.checksPayments && !user.managesStudents) redirect(routes.questionBank);
   return user;
 }
 
@@ -79,6 +85,13 @@ function sendHome(user: Awaited<ReturnType<typeof requireStaffUser>>): never {
 export async function requirePaymentChecker() {
   const user = await requireAdminStaff();
   if (!user.checksPayments) sendHome(user);
+  return user;
+}
+
+/** যিনি শিক্ষার্থীর account চালান (D-319) */
+export async function requireStudentManager() {
+  const user = await requireAdminStaff();
+  if (!user.managesStudents) sendHome(user);
   return user;
 }
 
@@ -231,6 +244,32 @@ export const loadPayments = (query: PaymentQuery): Promise<PaymentList | null> =
 
 export const loadPaymentNumbers = (): Promise<PaymentNumber[] | null> =>
   load("our payment numbers", async () => (await (await serverApi()).GET("/api/v1/staff/payment-numbers", { signal: timeLimit() })).data?.numbers);
+
+/** G-31: staff বাদে সবাই, যে শেষে login করেছে সে আগে */
+export const loadStudents = (query: StudentQuery): Promise<StudentList | null> =>
+  load("the students", async () => (await (await serverApi()).GET("/api/v1/students", { params: { query }, signal: timeLimit() })).data);
+
+/** G-32। `missing`: এই id-র কেউ নেই, বা তিনি staff */
+export const loadStudent = cache(async (id: string): Promise<Found<StudentDetails>> => {
+  if (!isId(id)) return { state: "missing" };
+  try {
+    const { data, response } = await (await serverApi()).GET("/api/v1/students/{id}", { params: { path: { id } }, signal: timeLimit() });
+    if (response.status === 404) return { state: "missing" };
+    if (data) return { state: "ok", data };
+    console.error("A student could not be loaded", response.status);
+  } catch (error) {
+    console.error("A student could not be loaded", error);
+  }
+  return { state: "failed" };
+});
+
+/** নতুন আগে; শুধু account আর device-এর ঘটনা */
+export const loadStudentHistory = (id: string, before?: string): Promise<StudentHistory | null> =>
+  load(
+    "the history of a student",
+    async () =>
+      (await (await serverApi()).GET("/api/v1/students/{id}/history", { params: { path: { id }, query: { before } }, signal: timeLimit() })).data,
+  );
 
 /** G-28: সব role এক তালিকায় */
 export const loadMembers = (query: MemberQuery): Promise<MemberList | null> =>

@@ -53,6 +53,8 @@ export const loadLectureVideo = cache((id: string) =>
   ),
 );
 
+export const loadMyProfile = cache(() => load("the profile of a student", (api) => api.GET("/api/v1/me/profile", { signal: timeLimit() })));
+
 export const loadCart = cache(() => load("the cart", (api) => api.GET("/api/v1/me/cart", { signal: timeLimit() })));
 
 export const loadOrders = cache((after?: string) =>

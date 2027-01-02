@@ -3,16 +3,16 @@ import { defaultLocale, isLocale } from "@/i18n/config";
 import { localize } from "@/lib/localized";
 import { getMockGrades, getMockGroups } from "@/lib/mock-data/grades";
 import { getMockProfile } from "@/lib/mock-data/profile";
-import { isMascotPromptPending } from "@/lib/api/mascot-prompt";
-import { MascotPromptDialog } from "./mascot-prompt";
+import { getLoginPrompt } from "@/lib/api/login-prompt";
+import { LoginPromptDialog } from "./login-prompt";
 import { ProfilePromptDialog } from "./profile-prompt";
 
 // A-04 তথ্যের popup (spec 5.5): root layout-এ। শুধু login-এর পরে popup বাকি থাকলে (cookie-র
 // `popupPending`, D-125) client অংশ বসে; login-এর `router.refresh()`-এ এটা নতুন করে হিসাব হয়, তাই
 // login popup বন্ধ হতেই এটা খোলে। শেষ হলে আবার refresh, তখন এখানে null।
 export async function ProfilePromptRoot() {
-  const [record, asksMascot] = await Promise.all([getMockProfile(), isMascotPromptPending()]);
-  if (!record?.popupPending && !asksMascot) return null;
+  const [record, prompt] = await Promise.all([getMockProfile(), getLoginPrompt()]);
+  if (!record?.popupPending && !prompt) return null;
 
   const [t, tm, rawLocale] = await Promise.all([getTranslations("ProfilePrompt"), getTranslations("Mascot"), getLocale()]);
   const mascot = {
@@ -24,8 +24,17 @@ export async function ProfilePromptRoot() {
     failed: tm("failed"),
     close: t("close"),
   };
-  if (!record) return <MascotPromptDialog labels={mascot} />;
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  if (prompt) {
+    return (
+      <LoginPromptDialog
+        asksMascot={prompt.asksMascot}
+        grades={prompt.grades.map((grade) => ({ slug: grade.id, name: localize(grade.name, locale) }))}
+        labels={{ ...mascot, title: t("title"), pickGrade: t("pickGrade") }}
+      />
+    );
+  }
+  if (!record) return null;
   const kinds = ["school", "college", "any"] as const;
 
   return (

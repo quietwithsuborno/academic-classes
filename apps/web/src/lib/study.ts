@@ -1,12 +1,12 @@
 import { connection } from "next/server";
-import { loadMyCourse, loadMyCourses, type MyCourse, type MyCourseDetails } from "./api/me";
+import { loadMyCourse, loadMyCourses, loadMyProfile, type MyCourse, type MyCourseDetails } from "./api/me";
 import type { Loaded } from "./api/public";
 import { usesApi } from "./api/session";
 import { getMockCourseDetail } from "./mock-data/course-details";
 import { getMockCourseLearning } from "./mock-data/course-learning";
 import { getMockEnrolledCourses } from "./mock-data/enrolled-courses";
 import { getMockProfile } from "./mock-data/profile";
-import { getCourses } from "./public-site";
+import { getCourses, getGrades } from "./public-site";
 import type { Course, CourseLearning, LocalizedText } from "./types";
 
 // শিক্ষার্থীর কোর্স আর তার লেকচার: API থাকলে আসল, না থাকলে mock। কতটুকু দেখা হলো, আগের বছরের ক্লাস আর প্র্যাকটিস
@@ -67,10 +67,16 @@ function toStudied(mine: MyCourse, course: Course | undefined): StudiedCourse {
   };
 }
 
-/** শিক্ষার্থীর শ্রেণি: নিজের তথ্য থেকে, না থাকলে তালিকার প্রথম কোর্সেরটা */
+/** শিক্ষার্থীর শ্রেণি: সে নিজে যা দিয়েছে (D-321); না দিলে, বা সেটা এখন site-এ না থাকলে, তালিকার প্রথম কোর্সেরটা */
 export async function getStudentGrade(courses: StudiedCourse[]): Promise<string | null> {
-  const chosen = usesApi() ? null : (await getMockProfile())?.profile.gradeSlug;
+  const chosen = usesApi() ? await getChosenGrade() : (await getMockProfile())?.profile.gradeSlug;
   return chosen ?? courses[0]?.gradeSlug ?? null;
+}
+
+async function getChosenGrade(): Promise<string | undefined> {
+  const [mine, grades] = await Promise.all([loadMyProfile(), getGrades()]);
+  const id = mine.state === "ok" ? mine.data.grade?.id : undefined;
+  return grades?.find((grade) => grade.id === id)?.slug;
 }
 
 export type CourseStudy = { course: { slug: string; title: LocalizedText }; learning: CourseLearning };

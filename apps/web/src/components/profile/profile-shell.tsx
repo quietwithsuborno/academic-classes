@@ -16,6 +16,8 @@ export type ProfileRow = {
   values: string[];
   addLabel?: string;
   empty?: string;
+  /** লেখার জায়গায় বাছার অংশ (শ্রেণি, D-321) */
+  choice?: ReactNode;
 };
 
 type Labels = {
@@ -157,7 +159,9 @@ export function ProfileShell({
                     className="flex flex-col gap-0.5 border-b-2 border-border/50 py-[13px] last:border-b-0 md:grid md:grid-cols-[minmax(0,240px)_minmax(0,1fr)_auto] md:items-center md:gap-4 lg:max-xl:grid-cols-[minmax(0,130px)_minmax(0,1fr)_auto]"
                   >
                     <dt className="text-sm text-muted-foreground md:text-[15px]">{row.label}</dt>
-                    {row.values.length > 0 ? (
+                    {row.choice ? (
+                      <dd className="md:col-span-2">{row.choice}</dd>
+                    ) : row.values.length > 0 ? (
                       <dd className="font-semibold md:col-span-2">
                         {row.values.map((value) => (
                           <span key={value} className="block">

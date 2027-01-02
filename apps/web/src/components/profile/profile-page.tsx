@@ -9,15 +9,17 @@ import { formatNumber, getNumberLocale } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import { getAuth } from "@/lib/auth";
 import { getMockAccount } from "@/lib/mock-data/auth";
+import { loadMyProfile } from "@/lib/api/me";
 import { getSession, usesApi } from "@/lib/api/session";
 import { MAX_DEVICES, getMockProfileDevices } from "@/lib/mock-data/devices";
 import { getMockGrades, getMockGroups } from "@/lib/mock-data/grades";
 import { getMockProfile, mockAccountInfo } from "@/lib/mock-data/profile";
 import { emptyProfile, gradeHasGroups } from "@/lib/profile-validation";
-import { getWhatsappHref } from "@/lib/public-site";
+import { getGrades, getWhatsappHref } from "@/lib/public-site";
 import { getStudiedCourses } from "@/lib/study";
 import type { ProfileField } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { GradeChoice } from "./grade-choice";
 import { MascotCard } from "./mascot-card";
 import { LogoutRow } from "./logout-row";
 import { ProfileShell, type ProfileRow } from "./profile-shell";
@@ -78,7 +80,7 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
     ...(showGroup ? [{ field: "groupSlug" as const, label: tp("group"), value: group && localize(group.name, locale) }] : []),
     { field: "institutionName", label: tp(`institution.${institutionKind}`), value: profile.institutionName },
   ];
-  // শিক্ষার্থীর তথ্য রাখার API এখনো নেই: নাম আসে Google থেকে, বাকি ঘর, ছবি বদলানো আর Student ID দেখানো হয় না
+  // শিক্ষার্থীর তথ্য রাখার API এখনো শুধু শ্রেণির জন্য (D-321): নাম আসে Google থেকে, বাকি ঘর, ছবি বদলানো আর Student ID দেখানো হয় না
   const canEdit = !usesApi();
   const given = fieldRows.filter((row) => row.value).length;
   const total = fieldRows.length;
@@ -90,6 +92,8 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
       values: row.value ? [row.value] : [],
       addLabel: t("info.addLabel", { field: row.label }),
     })),
+    // Staff শিক্ষার্থী না, তাই শ্রেণি নেই
+    ...(usesApi() && !session?.user?.staff ? [await gradeRow(locale)] : []),
     {
       key: "courses",
       label: courseNames.length > 0 ? t("info.courses", { count: n(courseNames.length) }) : t("info.coursesNone"),
@@ -303,4 +307,29 @@ export async function ProfilePage({ place }: { place: "portal" | "public" }) {
       links={links}
     />
   );
+}
+
+/** "শ্রেণি" ঘর (D-321)। এখন site-এ লুকানো এমন শ্রেণি আগে বেছে থাকলে সেটাও থাকে, নাহলে মনে হতো কিছু বাছা নেই। */
+async function gradeRow(locale: Locale): Promise<ProfileRow> {
+  const [t, tp, tm, mine, grades] = await Promise.all([
+    getTranslations("Profile"),
+    getTranslations("ProfilePrompt"),
+    getTranslations("Mascot"),
+    loadMyProfile(),
+    getGrades(),
+  ]);
+  const row = { key: "gradeSlug" as const, label: tp("grade"), values: [] };
+  if (mine.state !== "ok" || !grades) return { ...row, choice: <span className="text-muted-foreground">{t("info.gradeFailed")}</span> };
+  const chosen = mine.data.grade;
+  const shown = chosen && !grades.some(({ id }) => id === chosen.id) ? [...grades, chosen] : grades;
+  return {
+    ...row,
+    choice: (
+      <GradeChoice
+        grades={shown.map(({ id, name }) => ({ slug: id, name: localize(name, locale) }))}
+        initial={chosen?.id ?? null}
+        labels={{ grade: tp("grade"), saved: tm("saved"), failed: tm("failed") }}
+      />
+    ),
+  };
 }

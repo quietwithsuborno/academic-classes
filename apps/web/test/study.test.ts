@@ -1,10 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { lectureStatus } from "@/lib/course-learning";
-import { getCourseStudy } from "@/lib/study";
+import { getCourseStudy, getStudentGrade } from "@/lib/study";
 
-const api = vi.hoisted(() => ({ answer: undefined as unknown }));
-vi.mock("@/lib/api/me", () => ({ loadMyCourse: async () => api.answer, loadMyCourses: async () => api.answer }));
+const api = vi.hoisted(() => ({ answer: undefined as unknown, profile: undefined as unknown }));
+vi.mock("@/lib/api/me", () => ({ loadMyCourse: async () => api.answer, loadMyCourses: async () => api.answer, loadMyProfile: async () => api.profile }));
 vi.mock("@/lib/api/session", () => ({ usesApi: () => true }));
+vi.mock("@/lib/public-site", () => ({ getCourses: async () => [], getGrades: async () => [{ id: "1", slug: "ssc" }, { id: "2", slug: "hsc" }] }));
 vi.mock("@/lib/mock-data/profile", () => ({ getMockProfile: async () => null }));
 
 const NOW = Date.parse("2026-12-29T12:00:00Z");
@@ -50,5 +51,23 @@ describe("the lectures of a course from the API", () => {
   it("are not shown as an empty course when they could not be loaded", async () => {
     api.answer = { state: "failed" };
     expect(await getCourseStudy("math")).toEqual({ state: "failed" });
+  });
+});
+
+describe("the class of a student", () => {
+  const inCourse = [{ gradeSlug: "ssc" }] as Parameters<typeof getStudentGrade>[0];
+
+  it("is the one they chose, whatever their courses are", async () => {
+    api.profile = { state: "ok", data: { grade: { id: "2" } } };
+    expect(await getStudentGrade(inCourse)).toBe("hsc");
+  });
+  it.each([
+    ["none was chosen", { state: "ok", data: { grade: null } }],
+    ["the chosen one is hidden", { state: "ok", data: { grade: { id: "3" } } }],
+    ["it could not be loaded", { state: "failed" }],
+  ])("is that of the first course when %s", async (_, profile) => {
+    api.profile = profile;
+    expect(await getStudentGrade(inCourse)).toBe("ssc");
+    expect(await getStudentGrade([])).toBeNull();
   });
 });

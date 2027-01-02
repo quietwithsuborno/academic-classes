@@ -1,18 +1,18 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { filledButton, outlineButton } from "@/components/common/buttons";
 import { showQbToast } from "@/components/question-bank/qb-toast";
+import { ReasonDialog } from "@/components/staff/reason-dialog";
 import { StaffCard } from "@/components/staff/staff-card";
 import { StaffConfirm } from "@/components/staff/staff-confirm";
-import { StaffTextArea } from "@/components/staff/staff-field";
 import { routes } from "@/config/site";
 import { api } from "@/lib/api/client";
 import { type Answered, answerTime, ask } from "@/lib/api/staff-call";
 import type { MemberDetails } from "@/lib/api/staff-types";
-import { isReason, resultOf } from "@/lib/member-form";
+import { resultOf } from "@/lib/member-form";
 
 /** "[নাম]-এর account" (ST-B14, B15): staff থেকে সরানো আর login বন্ধ দুটো আলাদা কাজ */
 export function MemberAccount({
@@ -78,7 +78,15 @@ export function MemberAccount({
         </StaffConfirm>
       )}
       {open === "suspend" && (
-        <ReasonDialog kind="suspend" name={name} onConfirm={suspend} onClose={close}>
+        <ReasonDialog
+          title={t("suspend.title", { name })}
+          reasonLabel={t("suspend.reason", { name })}
+          whoSees={t("whoSees")}
+          confirmLabel={t("suspend.confirm", { name })}
+          cancelLabel={t("no")}
+          onConfirm={suspend}
+          onClose={close}
+        >
           <p>{t("suspend.text", { name })}</p>
           <p>
             {t("suspend.you")} {staffRole === "superAdmin" && t("invitations")}
@@ -86,43 +94,18 @@ export function MemberAccount({
         </ReasonDialog>
       )}
       {open === "unsuspend" && (
-        <ReasonDialog kind="unsuspend" name={name} onConfirm={unsuspend} onClose={close}>
+        <ReasonDialog
+          title={t("unsuspend.title", { name })}
+          reasonLabel={t("unsuspend.reason", { name })}
+          whoSees={t("whoSees")}
+          confirmLabel={t("unsuspend.confirm", { name })}
+          cancelLabel={t("no")}
+          onConfirm={unsuspend}
+          onClose={close}
+        >
           <p>{t("unsuspend.text", { name, role: roleName(staffRole) })}</p>
         </ReasonDialog>
       )}
     </StaffCard>
-  );
-}
-
-/** কারণ লিখতেই হয়, তার আগে বোতাম বন্ধ */
-function ReasonDialog({
-  kind,
-  name,
-  onConfirm,
-  onClose,
-  children,
-}: {
-  kind: "suspend" | "unsuspend";
-  name: string;
-  onConfirm: (reason: string) => Promise<string | null>;
-  onClose: () => void;
-  children: ReactNode;
-}) {
-  const t = useTranslations("MemberAdmin.account");
-  const ta = useTranslations("Admin");
-  const [reason, setReason] = useState("");
-  const isTooLong = reason.trim().length > 3 && !isReason(reason);
-  return (
-    <StaffConfirm
-      title={t(`${kind}.title`, { name })}
-      confirmLabel={t(`${kind}.confirm`, { name })}
-      cancelLabel={t("no")}
-      canConfirm={isReason(reason)}
-      onConfirm={() => onConfirm(reason.trim())}
-      onClose={onClose}
-    >
-      {children}
-      <StaffTextArea label={t(`${kind}.reason`, { name })} value={reason} onChange={setReason} hint={t("whoSees")} error={isTooLong ? ta("problems.tooLong") : null} rows={3} />
-    </StaffConfirm>
   );
 }

@@ -3,14 +3,14 @@
 import { useTranslations } from "next-intl";
 import { outlineButton } from "@/components/common/buttons";
 import type { HistoryQuery } from "@/lib/api/staff-types";
-import type { HistoryRow } from "./history-rows";
 import { StaffRows } from "@/components/staff/staff-rows";
-import { useHistory } from "./use-history";
+import { type HistoryPart, useHistory } from "@/components/staff/use-history";
+import { historyPart } from "./history-actions";
 
 /** G-30-এর তালিকা (ST-B18): নতুনটা উপরে, শেষে "আরও আগেরগুলো" */
-export function HistoryList({ query, first }: { query: NonNullable<HistoryQuery>; first: { rows: HistoryRow[]; more: boolean } }) {
+export function HistoryList({ query, first }: { query: NonNullable<HistoryQuery>; first: HistoryPart }) {
   const t = useTranslations("MemberAdmin.log");
-  const { rows, more, failed, isPending, showOlder } = useHistory(query, first);
+  const { rows, more, failed, isPending, showOlder } = useHistory(first, (before) => historyPart({ ...query, before }));
   return (
     <div className="flex flex-col items-start gap-4">
       <StaffRows

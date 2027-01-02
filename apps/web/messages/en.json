@@ -283,6 +283,7 @@
   },
   "ProfilePrompt": {
     "title": "Tell us a little about yourself",
+    "pickGrade": "Choose your class",
     "close": "Close",
     "fullName": "Full name",
     "fullNamePlaceholder": "Your full name",
@@ -1053,7 +1054,8 @@
       "addLabel": "Add {field}",
       "courses": "Enrolled courses ({count})",
       "coursesNone": "Enrolled courses",
-      "noCourses": "Not enrolled in any course yet"
+      "noCourses": "Not enrolled in any course yet",
+      "gradeFailed": "Your class could not be loaded. Open the page again shortly."
     },
     "completeness": {
       "title": "Your info: {given} of {total} given",
@@ -3712,6 +3714,7 @@
     "openMenu": "Open the admin menu",
     "nav": {
       "payments": "Payments",
+      "students": "Students",
       "courses": "Courses",
       "grades": "Classes and subjects",
       "mentors": "Mentors",
@@ -4824,6 +4827,7 @@
       "groups": {
         "questionBank": "Question bank",
         "courses": "Courses",
+        "students": "Students",
         "siteAndMoney": "Site and money"
       },
       "names": {
@@ -4849,7 +4853,7 @@
           "verifyPayments": "Check payments"
         },
         "identity": {
-          "manageUsers": "See and suspend student accounts"
+          "manageUsers": "Look after student accounts"
         }
       }
     },
@@ -5165,6 +5169,102 @@
       "transactionId": "Transaction ID",
       "receivedAt": "Money came",
       "checkedBy": "Checked by"
+    }
+  },
+  "StudentAdmin": {
+    "title": "Students",
+    "list": "The list of students",
+    "col": {
+      "name": "Name",
+      "gmail": "Gmail",
+      "grade": "Class",
+      "count": "How many courses",
+      "courses": "Course names",
+      "lastLogin": "Last login"
+    },
+    "closed": "Account closed",
+    "noGrade": "No class given",
+    "enrolled": "{count, plural, =0 {Not in any course} one {In # course} other {In # courses}}",
+    "moreCourses": "{count, number} more",
+    "more": "Show more",
+    "moreFailed": "Could not load the others. Try again.",
+    "everyone": "Show everyone",
+    "none": "{by, select, gmail {Nobody has this Gmail address} other {Nobody has this name}}",
+    "noneClosed": "{by, select, gmail {No closed account has this Gmail address} name {No closed account has this name} other {No account is closed}}",
+    "empty": "No students yet",
+    "emptyText": "Whoever logs in with Google on the site appears here automatically.",
+    "filter": {
+      "search": "Search by name or Gmail",
+      "searchShort": "Name or Gmail",
+      "go": "Search",
+      "account": "Account",
+      "all": "All accounts",
+      "closed": "Account closed"
+    },
+    "back": "All students",
+    "isEnrolled": "Enrolled in a course",
+    "notEnrolled": "Not in any course",
+    "gradeIs": "Class: {grade}",
+    "firstLogin": "First login: {date}",
+    "lastLogin": "Last login: {time}",
+    "off": {
+      "now": "{name} cannot log in now.",
+      "by": "{who, select, you {You} other {{by}}} closed this account on {date}.",
+      "reason": "Reason: {reason}"
+    },
+    "courses": {
+      "title": "Courses of {name}",
+      "payments": "See payments",
+      "none": "{name} is not in any course yet.",
+      "since": "since {date}",
+      "ended": "Ended: {date}",
+      "takenBack": "Taken back"
+    },
+    "devices": {
+      "title": "Devices of {name}",
+      "none": "{name} has no device now.",
+      "left": "{name} can change devices <b>{count, plural, one {# more time} other {# more times}}</b>.",
+      "noneLeft": "<b>{name} cannot change devices any more.</b> All {limit, number} changes are used. To log in on a new phone or laptop, they need another change."
+    },
+    "history": {
+      "title": "History of {name}",
+      "none": "Nothing yet. A change of device, or closing or opening the account, will be written here.",
+      "suspended": "{who, select, you {You} other {{by}}} closed the account of {name}",
+      "unsuspended": "{who, select, you {You} other {{by}}} opened the account of {name} again",
+      "granted": "{who, select, you {You} other {{by}}} gave {name} {count, plural, one {# more device change} other {# more device changes}}",
+      "replaced": "{name} changed a device"
+    },
+    "account": {
+      "title": "Account of {name}",
+      "no": "No, keep it",
+      "whoSees": "Only people who can look after student accounts see this reason. The student does not.",
+      "suspend": {
+        "open": "Close the account",
+        "title": "Close the account of {name}?",
+        "text": "{name} cannot log in until you open the account again. If they are logged in now, they are logged out.",
+        "kept": "Their courses and payments are not deleted.",
+        "reason": "Why are you closing the account of {name}?",
+        "confirm": "Close the account of {name}",
+        "done": "The account of {name} is closed"
+      },
+      "unsuspend": {
+        "open": "Open the account",
+        "title": "Open the account of {name} again?",
+        "text": "{name} can log in again, and has their courses as before.",
+        "reason": "Why are you opening the account of {name}?",
+        "confirm": "Open the account of {name}",
+        "done": "The account of {name} is open"
+      }
+    },
+    "give": {
+      "open": "Give device changes",
+      "title": "Give {name} more device changes?",
+      "howMany": "How many more times can they change devices?",
+      "times": "{count, plural, one {# time} other {# times}}",
+      "reason": "Why are you giving {name} device changes?",
+      "confirm": "Give {count, plural, one {# more change} other {# more changes}}",
+      "done": "{name} got {count, plural, one {# more device change} other {# more device changes}}",
+      "unsure": "No answer came, so it is not known if the change was added. Open the page again and look at the history before you give it again."
     }
   }
 }

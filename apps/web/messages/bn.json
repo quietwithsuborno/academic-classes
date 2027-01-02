@@ -283,6 +283,7 @@
   },
   "ProfilePrompt": {
     "title": "তোমার সম্পর্কে একটু জানাও",
+    "pickGrade": "তোমার শ্রেণি বেছে নাও",
     "close": "বন্ধ করো",
     "fullName": "পূর্ণ নাম",
     "fullNamePlaceholder": "তোমার পূর্ণ নাম",
@@ -1053,7 +1054,8 @@
       "addLabel": "{field} যোগ করো",
       "courses": "ভর্তি হওয়া কোর্স ({count}টি)",
       "coursesNone": "ভর্তি হওয়া কোর্স",
-      "noCourses": "এখনো কোনো কোর্সে ভর্তি হওনি"
+      "noCourses": "এখনো কোনো কোর্সে ভর্তি হওনি",
+      "gradeFailed": "শ্রেণি আনা যায়নি। একটু পরে page-টা আবার খোলো।"
     },
     "completeness": {
       "title": "তোমার তথ্য: {total}টির মধ্যে {given}টি দেওয়া",
@@ -3712,6 +3714,7 @@
     "openMenu": "Admin মেনু খুলুন",
     "nav": {
       "payments": "পেমেন্ট",
+      "students": "শিক্ষার্থী",
       "courses": "কোর্স",
       "grades": "শ্রেণি ও বিষয়",
       "mentors": "মেন্টর",
@@ -4824,6 +4827,7 @@
       "groups": {
         "questionBank": "প্রশ্নব্যাংক",
         "courses": "কোর্স",
+        "students": "শিক্ষার্থী",
         "siteAndMoney": "সাইট ও টাকা"
       },
       "names": {
@@ -4849,7 +4853,7 @@
           "verifyPayments": "পেমেন্ট যাচাই"
         },
         "identity": {
-          "manageUsers": "শিক্ষার্থীর account দেখা ও বন্ধ করা"
+          "manageUsers": "শিক্ষার্থীর account চালানো"
         }
       }
     },
@@ -5165,6 +5169,102 @@
       "transactionId": "Transaction ID",
       "receivedAt": "টাকা এসেছে",
       "checkedBy": "যাচাই করেছেন"
+    }
+  },
+  "StudentAdmin": {
+    "title": "শিক্ষার্থী",
+    "list": "শিক্ষার্থীর তালিকা",
+    "col": {
+      "name": "নাম",
+      "gmail": "Gmail",
+      "grade": "শ্রেণি",
+      "count": "কয়টা কোর্স",
+      "courses": "কোর্সের নাম",
+      "lastLogin": "শেষ login"
+    },
+    "closed": "Account বন্ধ",
+    "noGrade": "শ্রেণি দেওয়া নেই",
+    "enrolled": "{count, plural, =0 {কোর্সে ভর্তি নয়} other {#টা কোর্সে ভর্তি আছে}}",
+    "moreCourses": "আরও {count, number}টা",
+    "more": "আরও দেখুন",
+    "moreFailed": "বাকিদের আনা যায়নি। আবার চাপুন।",
+    "everyone": "সবাইকে দেখুন",
+    "none": "{by, select, gmail {এই Gmail-এর কেউ নেই} other {এই নামের কেউ নেই}}",
+    "noneClosed": "{by, select, gmail {এই Gmail-এর কারও account বন্ধ নেই} name {এই নামের কারও account বন্ধ নেই} other {কারও account বন্ধ নেই}}",
+    "empty": "এখনো কোনো শিক্ষার্থী নেই",
+    "emptyText": "কেউ সাইটে Google দিয়ে login করলে নিজে থেকেই এখানে চলে আসবে।",
+    "filter": {
+      "search": "নাম বা Gmail দিয়ে খুঁজুন",
+      "searchShort": "নাম বা Gmail",
+      "go": "খুঁজুন",
+      "account": "Account",
+      "all": "সব account",
+      "closed": "Account বন্ধ"
+    },
+    "back": "সব শিক্ষার্থী",
+    "isEnrolled": "কোর্সে ভর্তি আছে",
+    "notEnrolled": "কোর্সে ভর্তি নয়",
+    "gradeIs": "শ্রেণি: {grade}",
+    "firstLogin": "প্রথম login: {date}",
+    "lastLogin": "শেষ login: {time}",
+    "off": {
+      "now": "{name} এখন login করতে পারে না।",
+      "by": "{who, select, you {আপনি} other {{by}}} {date} তার account বন্ধ করেছেন।",
+      "reason": "কারণ: {reason}"
+    },
+    "courses": {
+      "title": "{name}-এর কোর্স",
+      "payments": "পেমেন্ট দেখুন",
+      "none": "{name} এখনো কোনো কোর্সে ভর্তি হয়নি।",
+      "since": "{date} থেকে",
+      "ended": "মেয়াদ শেষ: {date}",
+      "takenBack": "কোর্স ফেরত নেওয়া হয়েছে"
+    },
+    "devices": {
+      "title": "{name}-এর device",
+      "none": "{name}-এর কোনো device এখন নেই।",
+      "left": "{name} আরও <b>{count, number} বার</b> device বদলাতে পারবে।",
+      "noneLeft": "<b>{name} আর device বদলাতে পারবে না।</b> {limit, number} বারের সুযোগ শেষ। নতুন ফোন বা ল্যাপটপে login করতে তার আরও সুযোগ লাগবে।"
+    },
+    "history": {
+      "title": "{name}-এর ইতিহাস",
+      "none": "এখনো কিছু নেই। Device বদলালে, বা account বন্ধ কিংবা চালু হলে এখানে লেখা থাকবে।",
+      "suspended": "{who, select, you {আপনি} other {{by}}} {name}-এর account বন্ধ করেছেন",
+      "unsuspended": "{who, select, you {আপনি} other {{by}}} {name}-এর account আবার চালু করেছেন",
+      "granted": "{who, select, you {আপনি} other {{by}}} {name}-কে আরও {count, number} বার device বদলানোর সুযোগ দিয়েছেন",
+      "replaced": "{name} device বদলেছে"
+    },
+    "account": {
+      "title": "{name}-এর account",
+      "no": "না, থাক",
+      "whoSees": "যাঁরা শিক্ষার্থীর account চালাতে পারেন, শুধু তাঁরা এই কারণ দেখবেন। শিক্ষার্থী দেখবে না।",
+      "suspend": {
+        "open": "Account বন্ধ করুন",
+        "title": "{name}-এর account বন্ধ করবেন?",
+        "text": "আপনি আবার চালু না করা পর্যন্ত {name} login করতে পারবে না। সে এখন login করা থাকলে তাকে বের করে দেওয়া হবে।",
+        "kept": "তার কোর্স আর পেমেন্টের হিসাব মুছবে না।",
+        "reason": "{name}-এর account কেন বন্ধ করছেন?",
+        "confirm": "{name}-এর account বন্ধ করুন",
+        "done": "{name}-এর account বন্ধ হয়েছে"
+      },
+      "unsuspend": {
+        "open": "Account চালু করুন",
+        "title": "{name}-এর account চালু করবেন?",
+        "text": "{name} আবার login করতে পারবে, আর তার কোর্স আগের মতোই পাবে।",
+        "reason": "{name}-এর account কেন চালু করছেন?",
+        "confirm": "{name}-এর account চালু করুন",
+        "done": "{name}-এর account চালু হয়েছে"
+      }
+    },
+    "give": {
+      "open": "Device বদলের সুযোগ দিন",
+      "title": "{name}-কে device বদলের সুযোগ দেবেন?",
+      "howMany": "আরও কয়বার device বদলাতে পারবে?",
+      "times": "{count, number} বার",
+      "reason": "{name}-কে কেন সুযোগ দিচ্ছেন?",
+      "confirm": "আরও {count, number} বার সুযোগ দিন",
+      "done": "{name} আরও {count, number} বার device বদলানোর সুযোগ পেয়েছে",
+      "unsure": "উত্তর আসেনি, তাই সুযোগটা যোগ হয়েছে কি না জানা গেল না। আবার দেওয়ার আগে page নতুন করে খুলে ইতিহাস দেখুন।"
     }
   }
 }

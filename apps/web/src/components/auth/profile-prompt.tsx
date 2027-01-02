@@ -13,7 +13,7 @@ import { saveMascot } from "@/lib/save-mascot";
 import type { Mascot, StudentProfile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { focusAccountButton } from "./auth-focus";
-import type { MascotPromptLabels } from "./mascot-prompt";
+import type { MascotPromptLabels } from "./login-prompt";
 import { takeProfileDeferred } from "./profile-gate";
 
 type InstitutionKind = "school" | "college" | "any";
@@ -322,8 +322,11 @@ export function ChoiceField({
   options,
   selected,
   onChoose,
+  hideLabel = false,
 }: {
   label: string;
+  /** পাশে বা শিরোনামে একই লেখা থাকলে: শুধু screen reader পড়ে */
+  hideLabel?: boolean;
   options: { slug: string; name: string }[];
   selected: string | null;
   onChoose: (slug: string) => void;
@@ -331,7 +334,7 @@ export function ChoiceField({
   const labelId = useId();
   return (
     <div className="flex flex-col gap-1.5">
-      <span id={labelId} className="text-sm font-semibold">
+      <span id={labelId} className={hideLabel ? "sr-only" : "text-sm font-semibold"}>
         {label}
       </span>
       <div role="group" aria-labelledby={labelId} className="flex flex-wrap gap-2">

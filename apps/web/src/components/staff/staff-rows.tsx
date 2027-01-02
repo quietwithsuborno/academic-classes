@@ -14,6 +14,8 @@ export type StaffCell = {
   isAction?: boolean;
   /** দুই কলামের মাপে পুরো সারি জুড়ে */
   isWide?: boolean;
+  /** এই সারিতে বলার কিছু নেই: সরু তালিকায় ঘরটাই থাকে না, চওড়াটায় ফাঁকা থাকে */
+  isHidden?: boolean;
 };
 
 /**
@@ -32,15 +34,16 @@ export function StaffRows({ label, grid, rows }: { label: string; grid: string; 
       </div>
       <ul aria-label={label}>
         {rows.map(({ id, href, cells }, index) => {
-          const content = cells.map(({ name, value, needsName, isAction, isWide }) => (
+          const content = cells.map(({ name, value, needsName, isAction, isWide, isHidden }) => (
             <span
               key={name}
               className={cn(
                 "col-start-1 min-w-0 wrap-anywhere @min-[480px]:even:col-start-2 @min-[760px]:col-start-auto @min-[760px]:even:col-start-auto",
+                isHidden && "hidden @min-[760px]:block",
                 isWide && "col-span-2 @min-[480px]:col-span-3 @min-[760px]:col-span-1"
               )}
             >
-              {!isAction && <span className={cn(needsName ? "text-muted-foreground @min-[760px]:sr-only" : "sr-only")}>{name}: </span>}
+              {!isAction && !isHidden && <span className={cn(needsName ? "text-muted-foreground @min-[760px]:sr-only" : "sr-only")}>{name}: </span>}
               {value}
             </span>
           ));

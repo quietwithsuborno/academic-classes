@@ -11,11 +11,12 @@ describe("the switches of one staff member", () => {
     expect([read("default", true), read("default", false), read("on", true), read("off", false)]).toEqual([true, false, false, true]);
   });
 
-  it("offers own courses only to a Teacher, and nothing that has no page yet", () => {
+  it("offers own courses only to a Teacher, and student accounts to everyone", () => {
     const names = (role: "teacher" | "editor") => readSwitches(all, role).map(({ name }) => name);
     expect(names("teacher")).toContain("catalog.editOwnCourse");
     expect(names("editor")).not.toContain("catalog.editOwnCourse");
-    expect(names("teacher")).not.toContain("identity.manageUsers");
+    expect(names("teacher")).toContain("identity.manageUsers");
+    expect(names("editor")).toContain("identity.manageUsers");
   });
 
   it("counts only what was switched on beyond the role", () => {
