@@ -17,7 +17,9 @@
     "accountMenu": "Account menu: {name}",
     "cartCount": "Cart, {count, plural, one {# course} other {# courses}}",
     "myPayments": "My payments",
-    "paymentNews": "New update"
+    "paymentNews": "New update",
+    "language": "Language",
+    "darkMode": "Dark mode"
   },
   "Hero": {
     "sectionLabel": "Introduction",

@@ -14,11 +14,13 @@ type Props = {
   /** full = desktop-এর "বাংলা | EN"; compact = mobile-এ শুধু যে ভাষায় যাবে */
   variant: "full" | "compact";
   label: string;
+  /** থাকলে পুরো চওড়া সারি, বাঁয়ে এই লেখা (staff-এর ☰ menu, D-328) */
+  rowText?: string;
 };
 
 // D-11: mobile-এ যে ভাষায় যাবে সেটা দেখায়; desktop-এ চালু ভাষাটা primary রঙে।
 // Click করলে server action cookie বসায়, তারপর page নতুন ভাষায় আবার render হয়।
-export function LanguageToggle({ locale, variant, label }: Props) {
+export function LanguageToggle({ locale, variant, label, rowText }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const next: Locale = locale === "bn" ? "en" : "bn";
@@ -39,9 +41,11 @@ export function LanguageToggle({ locale, variant, label }: Props) {
       onClick={switchLocale}
       className={cn(
         "h-11 shrink-0",
-        variant === "full" ? "px-3.5 text-[15px]" : "px-2.5 text-sm"
+        variant === "full" ? "px-3.5 text-[15px]" : "px-2.5 text-sm",
+        rowText && "w-full justify-between px-4 text-base"
       )}
     >
+      {rowText}
       {variant === "compact" ? (
         <span lang={next}>{LABELS[next]}</span>
       ) : (

@@ -17,7 +17,9 @@
     "accountMenu": "অ্যাকাউন্টের মেনু: {name}",
     "cartCount": "কার্ট, {countText}টি কোর্স",
     "myPayments": "আমার পেমেন্ট",
-    "paymentNews": "নতুন খবর আছে"
+    "paymentNews": "নতুন খবর আছে",
+    "language": "ভাষা",
+    "darkMode": "ডার্ক মোড"
   },
   "Hero": {
     "sectionLabel": "পরিচিতি",

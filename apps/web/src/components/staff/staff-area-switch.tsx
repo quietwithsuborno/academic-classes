@@ -8,7 +8,7 @@ export type StaffArea = "questionBank" | "admin";
 
 /**
  * Staff-এর দুই অংশের button পাশাপাশি: প্রশ্নব্যাংক, তারপর Admin। যেটায় আছেন সেটা ভরা pink (D-311)।
- * এটাই এক অংশ থেকে অন্যটায় যাওয়ার পথ, তাই mobile-এও সবসময় চোখের সামনে।
+ * এক অংশ থেকে অন্যটায় যাওয়ার পথ: tablet থেকে উপরের বারে, phone-এ ☰ menu-র শুরুতে (D-328)।
  */
 export async function StaffAreaSwitch({ area, adminHref, className }: { area: StaffArea; adminHref: string; className?: string }) {
   const t = await getTranslations("Staff.areas");
