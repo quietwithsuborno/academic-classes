@@ -139,6 +139,21 @@ export async function deliverDue(
   return taken.length;
 }
 
+/** A working Worker needs seconds. After this someone has to look. */
+const LATE_MINUTES = 5;
+
+/**
+ * The events that need someone: put aside, or still waiting after a while, also when no Worker knows
+ * their type. Two conditions for two queries: one query for both would read every old event.
+ */
+export const stuckIn = (table: OutboxTable) => ({
+  putAside: eq(table.status, "quarantined"),
+  late: and(
+    eq(table.status, "pending"),
+    sql`${table.createdAt} < now() - make_interval(mins => ${LATE_MINUTES})`,
+  ),
+});
+
 /** A failed query repeats the values it was sent with. Those stay out of the table. */
 function describe(error: unknown): string {
   if (error instanceof z.ZodError)

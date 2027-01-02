@@ -42,7 +42,7 @@ export async function createApp(module: DynamicModule, env: Env, options?: NestA
   app.useBodyParser("json", { limit: "2mb", type: isSyllabus });
   app.useBodyParser("json");
   // Health checks come from the hosting platform, not from the web app, so they have no version.
-  app.setGlobalPrefix("api/v1", { exclude: ["health/live", "health/ready"] });
+  app.setGlobalPrefix("api/v1", { exclude: ["health/live", "health/ready", "health/work"] });
 
   // Checks request data against the Zod schema given in @Body({ schema }), @Query and @Param.
   app.useGlobalPipes(

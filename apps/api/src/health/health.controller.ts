@@ -24,4 +24,15 @@ export class HealthController {
     if (readiness.status !== "ok") response.status(503);
     return readiness;
   }
+
+  /**
+   * Do paid courses open? A failure here means: tell a person. Not a part of "ready", because the
+   * API can serve requests while the Worker is down.
+   */
+  @Get("work")
+  async work(@Res({ passthrough: true }) response: Response) {
+    const work = await this.health.work();
+    if (work.status !== "ok") response.status(503);
+    return work;
+  }
 }

@@ -1,10 +1,11 @@
 import { createDatabase } from "@academic-classes/db";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, or, sql } from "drizzle-orm";
 import { writeAudit } from "../infrastructure/audit.js";
+import { stuckIn } from "../infrastructure/outbox.js";
 import { outboxes } from "../worker/outboxes.js";
 
-// For when someone paid and the course does not open. Events that failed too often, and trying one
-// again after the reason is gone:
+// For when someone paid and the course does not open. Events that failed too often or wait too long,
+// and trying one that was put aside again after the reason is gone:
 //   pnpm --filter api stuck-events
 //   pnpm --filter api stuck-events <id>
 
@@ -29,14 +30,15 @@ try {
 async function list() {
   let found = 0;
   for (const { module, table } of outboxes) {
-    const events = await db
-      .select()
-      .from(table)
-      .where(eq(table.status, "quarantined"))
-      .orderBy(table.createdAt);
+    const { putAside, late } = stuckIn(table);
+    const events = await db.select().from(table).where(or(putAside, late)).orderBy(table.createdAt);
     found += events.length;
-    for (const { id, type, subjectId, createdAt, lastError } of events)
-      console.log(`${id}  ${module} ${type} of ${subjectId}, ${createdAt.toISOString()}\n  ${lastError}`);
+    for (const { id, type, subjectId, createdAt, status, tries, lastError } of events) {
+      const state = status === "pending" ? `Still waiting, tried ${tries} times. ` : "";
+      console.log(
+        `${id}  ${module} ${type} of ${subjectId}, ${createdAt.toISOString()}\n  ${state}${lastError ?? ""}`,
+      );
+    }
   }
   if (found === 0) console.log("No event is stuck.");
 }
@@ -61,5 +63,5 @@ async function replay(eventId: string) {
     });
     if (type) return console.log(`${type} will be tried again within seconds.`);
   }
-  throw new Error("No stuck event has this id.");
+  throw new Error("No event that was put aside has this id.");
 }

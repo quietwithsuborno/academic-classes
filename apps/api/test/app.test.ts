@@ -52,5 +52,8 @@ describe("while its services are down", () => {
       status: "unavailable",
       checks: { database: "down", valkey: "down" },
     });
+    const work = await fetch(`${running.url}/health/work`);
+    expect(work.status).toBe(503);
+    expect(await work.json()).toEqual({ status: "unavailable" });
   });
 });

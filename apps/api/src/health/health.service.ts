@@ -3,20 +3,26 @@ import { Inject, Injectable, Logger } from "@nestjs/common";
 import { sql } from "drizzle-orm";
 import type { Redis } from "ioredis";
 import { DATABASE } from "../infrastructure/database.module.js";
+import { stuckIn } from "../infrastructure/outbox.js";
 import { VALKEY } from "../infrastructure/valkey.module.js";
+import { outboxes } from "../worker/outboxes.js";
 
 const CHECK_TIMEOUT_MS = 2_000;
 
 type CheckResult = "up" | "down";
 
+type Status = "ok" | "unavailable";
+
 export type Readiness = {
-  status: "ok" | "unavailable";
+  status: Status;
   checks: { database: CheckResult; valkey: CheckResult };
 };
 
 @Injectable()
 export class HealthService {
   private readonly logger = new Logger(HealthService.name);
+
+  private looking: Promise<CheckResult> | undefined;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -30,6 +36,26 @@ export class HealthService {
     ]);
     const ok = database === "up" && valkey === "up";
     return { status: ok ? "ok" : "unavailable", checks: { database, valkey } };
+  }
+
+  /** Anyone can ask, and this reads more than the others, so all who ask at once share one look. */
+  async work(): Promise<{ status: Status }> {
+    this.looking ??= this.check("work", () => this.findStuck()).finally(() => {
+      this.looking = undefined;
+    });
+    return { status: (await this.looking) === "up" ? "ok" : "unavailable" };
+  }
+
+  private async findStuck() {
+    const found: string[] = [];
+    for (const { module, table } of outboxes) {
+      const { putAside, late } = stuckIn(table);
+      const aside = await this.db.$count(table, putAside);
+      const waiting = await this.db.$count(table, late);
+      if (aside + waiting > 0) found.push(`${module}: ${aside} put aside, ${waiting} waiting too long`);
+    }
+    if (found.length > 0)
+      throw new Error(`Events are stuck (${found.join("; ")}). See the command stuck-events`);
   }
 
   /** The reason goes to the log only: the response is public and must not describe our servers. */

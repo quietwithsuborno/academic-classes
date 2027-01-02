@@ -69,6 +69,8 @@ services:
   worker:
     <<: *api
     command: ["node", "--enable-source-maps", "dist/worker.js"]
+    # Nobody visits it, so nobody would notice that it is gone.
+    restart: unless-stopped
     environment:
       DATABASE_URL: postgres://ac_app:local_app@postgres:5432/academic_classes
     depends_on:
