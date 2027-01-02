@@ -181,7 +181,7 @@ export class AccountLogin {
     const { subject, email, emailVerified, name, pictureUrl } = identity;
     await tx
       .update(userIdentities)
-      .set({ email, emailVerified, name, pictureUrl, lastLoginAt: sql`now()` })
+      .set({ email, emailVerified, name, pictureUrl })
       .where(isGoogleAccount(subject));
   }
 
@@ -243,6 +243,11 @@ export class AccountLogin {
       tokenHash: hashToken(sessionToken),
       expiresAt: sql`now() + make_interval(days => ${days})`,
     });
+    // Only here: a login that stops at the device limit is not a login yet.
+    await tx
+      .update(userIdentities)
+      .set({ lastLoginAt: sql`now()` })
+      .where(and(eq(userIdentities.userId, user.id), isNull(userIdentities.retiredAt)));
     return { sessionToken, ended };
   }
 }

@@ -134,6 +134,21 @@ describe("a third device", () => {
     expect(await one.login("replace")).toBe("device-limit");
   });
 
+  it("counts as a login only once it has a place", async () => {
+    await fullAccount("last-login");
+    const lastLogin = async () => {
+      const { id } = await userOf("last-login");
+      const [row] = await db.select().from(userIdentities).where(eq(userIdentities.userId, id));
+      return row?.lastLoginAt.getTime() ?? 0;
+    };
+    const before = await lastLogin();
+    const three = await thirdBrowser("last-login");
+    expect(await lastLogin()).toBe(before);
+
+    expect(await replace(three, (await idsOf(three))[1])).toBe("done");
+    expect(await lastLogin()).toBeGreaterThan(before);
+  });
+
   it("is refused after two changes, until a Super Admin gives another one", async () => {
     await fullAccount("used-up");
     for (let change = 0; change < 2; change++) {
