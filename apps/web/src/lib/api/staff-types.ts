@@ -34,6 +34,9 @@ export type ImagePurpose = Json<paths["/api/v1/staff/files"]["post"]["requestBod
 
 export type AttemptList = Answer<"/api/v1/staff/payment-attempts">;
 export type PaymentList = Answer<"/api/v1/staff/payments">;
+type Corrections = paths["/api/v1/staff/receipts/{id}/corrections/preview"]["post"];
+export type CorrectionPreviewRequest = Corrections["requestBody"]["content"]["application/json"];
+export type CorrectionPreview = Corrections["responses"][200]["content"]["application/json"];
 export type PaymentPeriod = NonNullable<NonNullable<paths["/api/v1/staff/payments"]["get"]["parameters"]["query"]>["period"]>;
 export type PaymentNumber = Answer<"/api/v1/staff/payment-numbers">["numbers"][number];
 export type PaymentProvider = PaymentNumber["provider"];

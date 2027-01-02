@@ -3,7 +3,7 @@ import { fromDhakaInput } from "@/lib/schedule-format";
 
 // G-26-এর চারটা ঘর থেকে API-র কাছে পাঠানোর তথ্য, আর চাপার আগেই কী হবে তা বলা।
 
-const inEnglishDigits = (text: string) => text.replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+export const inEnglishDigits = (text: string) => text.replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
 
 /** "২,৩০০" বা "2300"; পুরো টাকা না হলে null */
 export function readTaka(text: string): number | null {

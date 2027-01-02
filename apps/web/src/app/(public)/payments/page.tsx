@@ -7,11 +7,13 @@ import { getPurchaseContext } from "@/components/purchase/purchase-context";
 import { PurchaseLoginGate, focusRing, purchaseCard, purchaseMain } from "@/components/purchase/purchase-parts";
 import { filledButtonLg, outlineButton, outlineButtonLg } from "@/components/common/buttons";
 import { ReviewWatcher } from "@/components/purchase/order-checker";
+import { ClosedNews } from "@/components/purchase/closed-news";
 import { StatusBadge } from "@/components/purchase/status-badge";
 import { routes, siteConfig } from "@/config/site";
 import { formatDigits } from "@/lib/format";
 import { usesApi } from "@/lib/api/session";
 import { getAuth } from "@/lib/auth";
+import { getUnreadClosed } from "@/lib/notifications";
 import { canSendAgain, getOrders, type StudentOrder } from "@/lib/buying";
 import { LoadFailed } from "@/components/common/load-failed";
 import { formatDayMonth } from "@/lib/schedule-format";
@@ -44,6 +46,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
     );
   }
   const { orders, more } = list.data;
+  const closed = await getUnreadClosed();
 
   const actionOf = (order: StudentOrder) => {
     if (order.status === "paid") return { href: routes.courseLearn(order.items[0].slug), label: t("payments.goClass") };
@@ -57,6 +60,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       {usesApi() && orders.some(({ status }) => status === "reviewing" || status === "activating") && <ReviewWatcher />}
       <div className="mx-auto max-w-[860px]">
         <h1 className="mb-4 text-[22px] font-bold lg:mb-5 lg:text-[30px]">{t("payments.title")}</h1>
+        <ClosedNews news={closed.map(({ id, text }) => ({ id, text: title(text) }))} />
         {orders.length === 0 ? (
           <div className={cn(purchaseCard, "flex flex-col items-center gap-2 px-6 py-14 text-center")}>
             <ReceiptIcon aria-hidden="true" className="size-9 text-muted-foreground" />

@@ -4,7 +4,7 @@ import type { AttemptList, PaymentList } from "@/lib/api/staff-types";
 import { formatPrice } from "@/lib/format";
 import { localize } from "@/lib/localized";
 import type { PaymentOutcome } from "@/lib/payment-check";
-import { formatClock, formatDateTime, formatFullDate, toDhakaInput } from "@/lib/schedule-format";
+import { formatClock, formatDateTime, formatFullDate, formatRecentMoment, toDhakaInput } from "@/lib/schedule-format";
 import { formatRelativeShort } from "@/lib/time-ago";
 
 // G-26 আর G-27-এর সারি, লেখা server-এ তৈরি। নম্বর আর ID ইংরেজি অঙ্কে, provider-এর app-এর সাথে মেলাতে সহজ।
@@ -85,20 +85,28 @@ export type PaymentRow = {
   mark: string | null;
   provider: string;
   checkedAt: string;
+  /** যিনি দেখছেন তিনি ভুল ঠিক করতে পারেন কি না (PC-B02–B04) */
+  canCorrect: PaymentList["payments"][number]["canCorrect"];
+  /** টাকা এখন যে অর্ডারে; কোনোটায় না থাকলে null */
+  fromOrder: string | null;
+  transactionId: string;
   details: [name: string, value: string][][];
 };
 
 export async function buildPayments({ payments }: PaymentList, locale: Locale): Promise<PaymentRow[]> {
   const t = await getTranslations("PaymentAdmin");
   return payments.map((payment): PaymentRow => {
-    const { amountTaka, totalTaka, outcome, number } = payment;
+    const { amountTaka, totalTaka, outcome, number, correction } = payment;
+    /** ঠিক করার পরে টাকা আর কোনো অর্ডারে নেই */
+    const gone = correction && !correction.onOrder ? (correction.kind === "neverCame" ? "never" : "waiting") : null;
+    const movedFrom = correction?.onOrder && correction.firstOrder !== payment.orderNumber ? correction.firstOrder : null;
     const came = formatPrice(amountTaka, locale);
     const taka = formatPrice(Math.abs(amountTaka - totalTaka), locale);
-    const activating = outcome === "settled" && payment.courses.some(({ isOpen }) => !isOpen);
+    const activating = !gone && outcome === "settled" && payment.courses.some(({ isOpen }) => !isOpen);
     const courses = payment.courses.map(({ title }) => localize(title, locale)).join(", ");
     const provider = t(`providers.${number.provider}`);
     const checkedAt = fullMoment(payment.checkedAt, locale);
-    const state = outcome === "underpaid" ? "closed" : outcome === "alreadyOwned" ? "owned" : activating ? "activating" : "open";
+    const state = gone ? "stopped" : outcome === "underpaid" ? "closed" : outcome === "alreadyOwned" ? "owned" : activating ? "activating" : "open";
     return {
       id: payment.id,
       name: payment.student.name,
@@ -107,33 +115,48 @@ export async function buildPayments({ payments }: PaymentList, locale: Locale): 
       received: came,
       outcome,
       activating,
-      mark:
-        outcome === "underpaid"
-          ? t("mark.less", { taka })
-          : outcome === "alreadyOwned"
-            ? t("mark.owned")
-            : activating
-              ? t("mark.activating")
-              : amountTaka > totalTaka
-                ? t("mark.more", { taka })
-                : null,
+      mark: gone
+        ? t(`mark.${gone}`)
+        : movedFrom
+          ? t("mark.moved", { order: movedFrom })
+          : outcome === "underpaid"
+            ? t("mark.less", { taka })
+            : outcome === "alreadyOwned"
+              ? t("mark.owned")
+              : activating
+                ? t("mark.activating")
+                : amountTaka > totalTaka
+                  ? t("mark.more", { taka })
+                  : null,
       provider,
       checkedAt,
+      canCorrect: payment.canCorrect,
+      fromOrder: gone ? null : payment.orderNumber,
+      transactionId: payment.transactionId,
       details: [
         [
-          [t("detail.order"), payment.orderNumber],
+          [t("detail.order"), gone === "waiting" ? t("detail.firstWritten", { order: payment.orderNumber }) : payment.orderNumber],
           [t("detail.course"), courses],
           [t("detail.state"), t(`detail.${state}`)],
           [
             t("detail.received"),
-            amountTaka === totalTaka ? came : t(amountTaka < totalTaka ? "detail.less" : "detail.more", { came, taka }),
+            gone ? t(`detail.${gone}`, { came }) : amountTaka === totalTaka ? came : t(amountTaka < totalTaka ? "detail.less" : "detail.more", { came, taka }),
           ],
         ],
         [
           [t("detail.number"), `${provider} · ${number.number}`],
-          [t("detail.transactionId"), payment.transactionId],
+          [t("detail.transactionId"), gone === "never" ? t("detail.freeId", { id: payment.transactionId }) : payment.transactionId],
           [t("detail.receivedAt"), formatDateTime(payment.receivedAt, locale)],
           [t("detail.checkedBy"), `${payment.checkedBy}, ${checkedAt}`],
+          ...(movedFrom ? [[t("detail.firstOrder"), movedFrom] satisfies [string, string]] : []),
+          ...(correction
+            ? [
+                [
+                  t(gone ? `detail.${gone}By` : "detail.movedBy"),
+                  `${correction.by}, ${formatRecentMoment(correction.at, locale)}`,
+                ] satisfies [string, string],
+              ]
+            : []),
         ],
       ],
     };

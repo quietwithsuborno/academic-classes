@@ -1592,7 +1592,10 @@
       "opened": "Your course is unlocked",
       "openedText": "You can start classes right now",
       "problem": "There's a problem with your payment",
-      "problemText": "See what happened and what to do"
+      "problemText": "See what happened and what to do",
+      "closed": "Your course was closed",
+      "closedText": "We found a mistake in a payment, so {course} was closed. If you have any questions, let us know.",
+      "closedTextShort": "We found a mistake in a payment, so the course was closed. If you have any questions, let us know."
     }
   },
   "Script": {
@@ -5155,7 +5158,10 @@
       "activating": "Course is opening",
       "less": "{taka} missing, course not open",
       "more": "{taka} too much",
-      "owned": "Bought before, nothing new opened"
+      "owned": "Bought before, nothing new opened",
+      "moved": "Moved from {order}",
+      "waiting": "Set aside, buyer not known",
+      "never": "Money never came, cancelled"
     },
     "detail": {
       "order": "Order number",
@@ -5171,7 +5177,82 @@
       "number": "To which number",
       "transactionId": "Transaction ID",
       "receivedAt": "Money came",
-      "checkedBy": "Checked by"
+      "checkedBy": "Checked by",
+      "stopped": "Closed",
+      "firstWritten": "{order} (written down for this first)",
+      "waiting": "{came}, on no order now",
+      "never": "{came} was written down, but never came",
+      "freeId": "{id} (can be used again)",
+      "firstOrder": "Was on",
+      "movedBy": "Moved by",
+      "waitingBy": "Set aside by",
+      "neverBy": "Cancelled by"
+    },
+    "fix": {
+      "open": "This is wrong, correct it",
+      "openWaiting": "Buyer found, put it on the order",
+      "secondPerson": "You checked this yourself. If it is wrong, another Super Admin has to correct it.",
+      "title": "What went wrong?",
+      "titleWaiting": "What happens to this money?",
+      "look": "Look in the app of the provider, then choose.",
+      "legend": "What you see in the app of the provider",
+      "options": {
+        "move": "The money came, but for another order",
+        "moveText": "It will be moved to the right order.",
+        "place": "The buyer is found",
+        "placeText": "It will be put on their order.",
+        "unknown": "The money came, but I do not know whose it is",
+        "unknownText": "It will be set aside. Put it on the order when you find the buyer.",
+        "never": "This money never came",
+        "neverText": "The payment will be cancelled."
+      },
+      "order": {
+        "label": "Which order is the money for?",
+        "looking": "Looking…",
+        "unknown": "There is no order with this number.",
+        "same": "The money is on this order now.",
+        "less": "{order} costs more than {taka}, so this money is not enough.",
+        "closed": "{order} is paid already, or its time is over. Check the number again.",
+        "owned": "The student has the courses of this order already.",
+        "own": "This is your own order, so someone else has to correct it."
+      },
+      "sides": {
+        "closes": "Course will close",
+        "opens": "Course will open",
+        "staysTitle": "Course stays open",
+        "stays": "{course} stays open. {name} has it in another way too.",
+        "told": "They will be told: “We found a mistake in a payment, so {course} was closed. If you have any questions, let us know.”",
+        "toldToo": "They will be told.",
+        "proofId": "The Transaction ID {id} they sent will be marked as right.",
+        "proof": "What they sent will be marked as right."
+      },
+      "left": "{order} costs {price}. The other {taka} goes on no order,",
+      "leftMore": "and stays in the books as money that was too much.",
+      "unknownNote": "{taka} stays in the books, on no order. When the buyer is found, you can put it on their order from this list.",
+      "neverNote": "This cannot be undone.",
+      "neverNoteMore": "If the money is found later, it has to be checked again. The Transaction ID {id} can be used again.",
+      "checked": "What did you look at to be sure?",
+      "checkedHint": "Only kept for the books. The student does not see it.",
+      "lookAgain": "Look again",
+      "submit": {
+        "none": "Choose one first",
+        "move": "Move {taka} to {order}",
+        "moveEmpty": "Move the money",
+        "place": "Put {taka} on {order}",
+        "placeEmpty": "Put the money on the order",
+        "unknown": "Set the money aside",
+        "never": "Money never came, cancel the payment"
+      },
+      "done": {
+        "move": "{taka} was moved to {order}.",
+        "place": "{taka} was put on {order}.",
+        "unknown": "{taka} was set aside.",
+        "never": "The payment was cancelled.",
+        "opens": "The course of {name} is opening.",
+        "closes": "The course of {name} is closing.",
+        "bothTold": "Both will be told."
+      },
+      "changed": "Something changed in between. Please look again."
     }
   },
   "StudentAdmin": {
