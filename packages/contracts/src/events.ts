@@ -34,6 +34,8 @@ export const itemAccessRevocationRequestedSchema = z.strictObject({
   studentId: z.uuid(),
   courseId: z.uuid(),
   reason: z.enum(correctionKinds),
+  /** The same money pays for this course again, in another order of this student. */
+  opensAgain: z.boolean().default(false),
 });
 export type ItemAccessRevocationRequested = z.infer<typeof itemAccessRevocationRequestedSchema>;
 
@@ -50,3 +52,11 @@ export const courseAccessGrantedSchema = z.strictObject({
   courseId: z.uuid(),
 });
 export type CourseAccessGranted = z.infer<typeof courseAccessGrantedSchema>;
+
+/** A course that was open closed because its payment was wrong, and nothing else keeps it open. */
+export const courseAccessRevokedSchema = z.strictObject({
+  grantId: z.uuid(),
+  studentId: z.uuid(),
+  courseId: z.uuid(),
+});
+export type CourseAccessRevoked = z.infer<typeof courseAccessRevokedSchema>;

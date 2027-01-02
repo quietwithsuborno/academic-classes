@@ -17,6 +17,7 @@ import { writeEvent } from "../../infrastructure/outbox.js";
 import { courseOffers } from "../catalog/index.js";
 import { accessTo } from "../enrollment/index.js";
 import { authorizeSuperAdmin, peopleByIds } from "../identity/index.js";
+import { whyNotCorrectable } from "./correctable.js";
 import { lockOrders, runOperation } from "./operation.js";
 import { orderNumber } from "./order-reader.js";
 import {
@@ -104,7 +105,7 @@ export class PaymentCorrections {
         const { from, to, proof, receipt } = correction;
         if ((from && orderNumber(from.no)) !== request.fromOrder) throw new ApiError("STATE_CHANGED");
 
-        await this.takeBack(tx, key, receiptId, request, from);
+        await this.takeBack(tx, key, receiptId, request, { from, to });
         if (to) {
           if (proof)
             await tx
@@ -155,7 +156,7 @@ export class PaymentCorrections {
     key: string,
     receiptId: string,
     { kind, checked }: { kind: CorrectionKind; checked: string },
-    from: PaidOrder | null,
+    { from, to }: { from: PaidOrder | null; to: ReadOrder | null },
   ) {
     const [correction] = await tx
       .insert(corrections)
@@ -177,6 +178,8 @@ export class PaymentCorrections {
             studentId: from.studentId,
             courseId,
             reason: kind,
+            opensAgain:
+              to?.studentId === from.studentId && to.items.some((item) => item.courseId === courseId),
           }),
         });
     }
@@ -204,14 +207,11 @@ async function readCorrection(
   const target = targetOf(request);
   const to = target === null ? null : await readOrder(tx, eq(orders.no, numberIn(target)));
 
-  if ([receipt.firstStudentId, from?.studentId, to?.studentId].includes(actorId))
-    throw new ApiError("OWN_ORDER");
-  const { voided, neverCame, investigating, provenTaka } = receipt;
-  if (voided || neverCame || investigating || provenTaka !== null)
-    throw new ApiError("NOT_CORRECTABLE");
-  // Too little money, or for courses the student had: no course was opened, so nothing was wrong.
-  if (!from && !(await wasCorrected(tx, receiptId))) throw new ApiError("NOT_CORRECTABLE");
-  if (receipt.writtenBy === actorId) throw new ApiError("SECOND_PERSON_NEEDED");
+  const why = whyNotCorrectable(actorId, receipt, {
+    studentIds: [from?.studentId, to?.studentId],
+    openedCourses: from !== null || (await wasCorrected(tx, receiptId)),
+  });
+  if (why) throw new ApiError(why);
 
   const availableTaka = receipt.unplacedTaka + receipt.placedTaka;
   if (request.kind === "neverCame") return { receipt, from, to: null, proof: null, leftTaka: 0 };

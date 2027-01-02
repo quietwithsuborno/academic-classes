@@ -11137,6 +11137,8 @@ export interface operations {
                                 at: string;
                                 by: string;
                             } | null;
+                            /** @enum {string} */
+                            canCorrect: "yes" | "secondPerson" | "no";
                             amountTaka: number;
                             totalTaka: number;
                             number: {
@@ -11422,6 +11424,16 @@ export interface operations {
                             isRead: boolean;
                             /** @enum {string} */
                             kind: "courseOpened";
+                            /** Format: uuid */
+                            courseId: string;
+                        } | {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            isRead: boolean;
+                            /** @enum {string} */
+                            kind: "courseClosed";
                             /** Format: uuid */
                             courseId: string;
                         } | {

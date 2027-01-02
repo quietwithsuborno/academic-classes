@@ -6,15 +6,18 @@ import {
   paymentListSchema,
   transactionIdUseSchema,
 } from "@academic-classes/contracts/commerce-staff";
-import { auditLog } from "@academic-classes/db";
+import { notificationListSchema } from "@academic-classes/contracts/notification";
+import { auditLog, type Database } from "@academic-classes/db";
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { accessTo } from "../src/modules/enrollment/index.js";
+import { revokePurchase } from "../src/modules/enrollment/setup.js";
 import { boss, staff, teacher, waitForLock } from "./course-app.js";
 import {
   activeId,
   chemistry,
   count,
+  courseFor,
   daysPass,
   give,
   itemsOf,
@@ -90,6 +93,16 @@ const found = async (search: string) =>
   paymentListSchema.parse(
     (await boss.call("GET", `/staff/payments?period=all&search=${encodeURIComponent(search)}`)).data,
   ).payments;
+/** What this person may do with the payment, as their own list says. */
+const rightOf = async ({ order }: { order: Order }, by: Person) =>
+  paymentListSchema.parse(
+    (await by.call("GET", `/staff/payments?period=all&search=${order.number}`)).data,
+  ).payments[0]?.canCorrect;
+/** The courses that this student was told were closed. */
+const closedNews = async (who: Person) =>
+  notificationListSchema
+    .parse((await who.call("GET", "/me/notifications")).data)
+    .notifications.flatMap((item) => (item.kind === "courseClosed" ? [item.courseId] : []));
 const usedBy = async (id: string) =>
   transactionIdUseSchema.parse(
     (await boss.call("GET", `/staff/transaction-ids?provider=bkash&id=${id}`)).data,
@@ -426,6 +439,107 @@ describe("the course", () => {
   });
 });
 
+describe("the student whose course closes", () => {
+  /** The Worker comes to the closing before it comes to the opening of this order. */
+  async function closesFirst(order: Order) {
+    for (const wait of ["1 hour", "0 seconds"]) {
+      await owner.query(
+        `update commerce.outbox set next_try_at = now() + $2::interval
+         where type = 'PaymentConfirmed' and subject_id = $1`,
+        [order.id, wait],
+      );
+      await workerComesBy();
+    }
+  }
+
+  it("is told once for each course, also when the events come twice", async () => {
+    const payment = await paid([physics, 1500], [chemistry, 1200]);
+    await workerComesBy();
+    await correct(payment.receipt, neverCame(payment.order));
+    await workerComesBy();
+    expect((await closedNews(payment.who)).sort()).toEqual([physics, chemistry].sort());
+    await owner.query(
+      `update commerce.outbox set status = 'pending', done_at = null, next_try_at = now()
+       where type = 'ItemAccessRevocationRequested' and subject_id = any($1)`,
+      [await itemsOf(payment.order)],
+    );
+    await owner.query(
+      `update enrollment.outbox set status = 'pending', done_at = null, next_try_at = now()
+       where payload->>'studentId' = $1`,
+      [payment.who.id],
+    );
+    await workerComesBy();
+    expect(await closedNews(payment.who)).toHaveLength(2);
+  });
+
+  it("is not told when the course was never open, or is over", async () => {
+    const early = await paid();
+    await correct(early.receipt, neverCame(early.order));
+    await closesFirst(early.order);
+    expect(await opens(early.who, physics)).toBe(false);
+    expect(await closedNews(early.who)).toEqual([]);
+
+    const over = await paid();
+    await workerComesBy();
+    await owner.query(
+      "update enrollment.grants set ends_on = '2020-01-01', after_end = 'none', visible_until = null where order_item_id = any($1)",
+      [await itemsOf(over.order)],
+    );
+    await correct(over.receipt, neverCame(over.order));
+    await workerComesBy();
+    expect(await closedNews(over.who)).toEqual([]);
+  });
+
+  it("is not told when the same money opens it again with another order", async () => {
+    const wrong = await paid([physics, 1500], [chemistry, 1200]);
+    // Made before the first was opened.
+    const order = await ordered(wrong.who, [physics, 1500]);
+    await workerComesBy();
+    expect(await correct(wrong.receipt, moved(wrong.order, order))).toMatchObject({ status: 204 });
+    await closesFirst(order);
+    expect(await opens(wrong.who, physics)).toBe(true);
+    expect(await closedNews(wrong.who)).toEqual([chemistry]);
+  });
+
+  it("is told when two orders with the same course close at the same moment", async () => {
+    const who = await staff.person();
+    // The second has one more course, or its money would open nothing.
+    const orders = [await ordered(who), await ordered(who, [physics, 1500], [chemistry, 1200])];
+    for (const order of orders) {
+      await prove(who, order, { transactionId: order.number });
+      expect(await approve(order, order.number)).toMatchObject({ status: 204 });
+      await workerComesBy();
+    }
+    const { rows } = await owner.query<{ id: string }>(
+      `select g.order_item_id as id from enrollment.grants g
+       join enrollment.enrollments e on e.id = g.enrollment_id
+       where e.student_id = $1 and e.course_id = $2`,
+      [who.id, physics],
+    );
+    expect(rows).toHaveLength(2);
+    const [first = "", last = ""] = rows.map(({ id }) => id);
+    const close = (db: Database, orderItemId: string) =>
+      revokePurchase(db, {
+        orderItemId,
+        studentId: who.id,
+        courseId: physics,
+        reason: "neverCame",
+        opensAgain: false,
+      });
+    let other: Promise<void> | undefined;
+    await staff.db.transaction(async (tx) => {
+      await close(tx as unknown as Database, first);
+      // Starts before the first is saved. It has to wait, or it still sees that one open.
+      other = close(staff.db, last);
+      await Promise.race([other, waitForLock(10_000)]);
+    });
+    await other;
+    await workerComesBy();
+    expect(await opens(who, physics)).toBe(false);
+    expect(await closedNews(who)).toEqual([physics]);
+  });
+});
+
 describe("what is written about it", () => {
   it("says the same word everywhere, and nothing private in the log or the event", async () => {
     for (const kind of ["moved", "neverCame"] as const) {
@@ -487,6 +601,42 @@ describe("what is written about it", () => {
     const gone = await paid();
     await correct(gone.receipt, neverCame(gone.order));
     expect(await found(gone.order.number)).toMatchObject([{ correction: { kind: "neverCame", onOrder: false } }]);
+  });
+});
+
+describe("the list", () => {
+  it("says who may correct a payment", async () => {
+    const payment = await paid();
+    const checker = await staff.person("subAdmin", "commerce.verifyPayments");
+    expect(await rightOf(payment, second)).toBe("yes");
+    expect(await rightOf(payment, boss)).toBe("secondPerson");
+    expect(await rightOf(payment, checker)).toBe("no");
+
+    // Waiting for its buyer, then on another order: still the same people.
+    await correct(payment.receipt, moved(payment.order, null));
+    expect([await rightOf(payment, second), await rightOf(payment, boss)]).toEqual(["yes", "secondPerson"]);
+    const real = await buyer(payment);
+    await correct(payment.receipt, moved(null, real.order));
+    expect([await rightOf(real, second), await rightOf(real, boss)]).toEqual(["yes", "secondPerson"]);
+    await correct(payment.receipt, neverCame(real.order));
+    expect([await rightOf(payment, second), await rightOf(payment, boss)]).toEqual(["no", "no"]);
+  });
+
+  it("says no for the buyer, and for money that opened nothing", async () => {
+    const order = await pay(second, [await courseFor(500), 500]);
+    expect(await rightOf({ order }, second)).toBe("no");
+
+    const who = await staff.person();
+    const little = await ordered(who);
+    await prove(who, little, { transactionId: "LITTLE2" });
+    await press(boss, "POST", `/staff/payment-attempts/${await lastAttempt(little)}/confirm`, {
+      numberId: await activeId("bkash"),
+      amountTaka: 100,
+      transactionId: "LITTLE2",
+      receivedAt: new Date(Date.now() - 60_000).toISOString(),
+      outcome: "underpaid",
+    });
+    expect([await rightOf({ order: little }, second), await rightOf({ order: little }, boss)]).toEqual(["no", "no"]);
   });
 });
 

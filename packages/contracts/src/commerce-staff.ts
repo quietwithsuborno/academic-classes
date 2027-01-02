@@ -120,6 +120,10 @@ export const paymentListQuerySchema = z.object({
 });
 export type PaymentListQuery = z.infer<typeof paymentListQuerySchema>;
 
+/** Whether the one who asks may correct a payment. `secondPerson`: they checked it, so another must. */
+export const correctionRights = ["yes", "secondPerson", "no"] as const;
+export type CorrectionRight = (typeof correctionRights)[number];
+
 /** Money that came, the latest first. Also the money that opened no course. */
 export const paymentListSchema = z.object({
   payments: z.array(
@@ -143,6 +147,7 @@ export const paymentListSchema = z.object({
           by: z.string(),
         })
         .nullable(),
+      canCorrect: z.enum(correctionRights),
       amountTaka: z.int(),
       /** The price of the order. */
       totalTaka: z.int(),

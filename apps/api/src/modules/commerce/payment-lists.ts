@@ -10,10 +10,12 @@ import type { Database, Transaction } from "@academic-classes/db";
 import { Inject, Injectable } from "@nestjs/common";
 import { and, asc, count, desc, eq, inArray, like, ne, or, type SQL, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
+import type { SignedInUser } from "../../http/authenticator.js";
 import { DATABASE } from "../../infrastructure/database.module.js";
 import { courseOffers } from "../catalog/index.js";
 import { accessTo, itemsStillGranted } from "../enrollment/index.js";
 import { findPeople, peopleByIds } from "../identity/index.js";
+import { correctionRight } from "./correctable.js";
 import { orderNumber } from "./order-reader.js";
 import {
   allocations,
@@ -29,6 +31,7 @@ import {
   orders,
   paymentAttempts,
   receipts,
+  receiptState,
   reversals,
 } from "./schema.js";
 import { transactionKey } from "./transaction-id.js";
@@ -124,7 +127,10 @@ export class PaymentLists {
     return { usedBy: used ? orderNumber(used.no) : null };
   }
 
-  payments({ search, courseId, period, after }: PaymentListQuery): Promise<PaymentList> {
+  payments(
+    user: SignedInUser,
+    { search, courseId, period, after }: PaymentListQuery,
+  ): Promise<PaymentList> {
     return this.atOneMoment(async (tx) => {
       const rows = await tx
         .select({
@@ -139,6 +145,15 @@ export class PaymentLists {
           checkedAt: operations.at,
           checkedBy: operations.actorId,
           rejectCode: attemptDecisions.rejectCode,
+          state: {
+            firstStudentId: firstOrders.studentId,
+            writtenBy: operations.actorId,
+            placedTaka: receiptState.placedTaka,
+            voided: receiptState.voided,
+            neverCame: receiptState.neverCame,
+            investigating: receiptState.investigating,
+            provenTaka: receiptState.provenTaka,
+          },
           number: {
             id: channelVersions.id,
             provider: channelVersions.provider,
@@ -149,6 +164,7 @@ export class PaymentLists {
         .from(receipts)
         .innerJoin(orders, eq(orders.id, orderNow))
         .innerJoin(firstOrders, eq(firstOrders.id, receipts.orderId))
+        .innerJoin(receiptState, eq(receiptState.receiptId, receipts.id))
         .innerJoin(operations, eq(operations.id, receipts.operationId))
         .innerJoin(channelVersions, eq(channelVersions.id, receipts.channelVersionId))
         .leftJoin(attemptDecisions, eq(attemptDecisions.attemptId, receipts.attemptId))
@@ -187,7 +203,7 @@ export class PaymentLists {
       );
       const nameOf = (id: string | null) => people.get(id ?? "")?.name ?? "";
       return {
-        payments: page.map(({ orderId, no, studentId, firstNo, rejectCode, ...row }) => {
+        payments: page.map(({ orderId, no, studentId, firstNo, rejectCode, state, ...row }) => {
           const { student, items } = orderOf({ orderId, studentId });
           const correction = corrected.get(row.id);
           return {
@@ -206,6 +222,13 @@ export class PaymentLists {
                   by: nameOf(correction.by),
                 }
               : null,
+            canCorrect:
+              user.staffRole === "superAdmin"
+                ? correctionRight(user.id, state, {
+                    studentIds: [studentId],
+                    openedCourses: state.placedTaka > 0 || correction !== undefined,
+                  })
+                : "no",
             totalTaka: totalOf(items),
             receivedAt: row.receivedAt.toISOString(),
             checkedAt: row.checkedAt.toISOString(),

@@ -63,6 +63,7 @@ describe("a notification", () => {
   it.each<[name: string, expected: string, ...statements: string[]]>([
     ["is made once when its event comes twice", "notifications_source_key", add("courseOpened"), add("courseOpened")],
     ["of another kind may be about the same thing", "ok", add("courseOpened"), add("refundCompleted")],
+    ["can say that a course was closed", "ok", add("courseClosed")],
     ["has a known kind", "notifications_kind_check", add("somethingElse")],
     ["can be marked as read", "ok", add("courseOpened"), "update notification.notifications set read_at = now()"],
   ])("%s", async (_, expected, ...statements) => {

@@ -35,4 +35,4 @@ export const grants = enrollment.table("grants", {
   revokeReason: text("revoke_reason"),
 });
 
-export const outbox = outboxTable(enrollment, ["CourseAccessGranted"]);
+export const outbox = outboxTable(enrollment, ["CourseAccessGranted", "CourseAccessRevoked"]);

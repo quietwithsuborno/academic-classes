@@ -7,6 +7,7 @@ const common = { id: z.uuid(), createdAt: z.iso.datetime(), isRead: z.boolean() 
 /** Only ids: the page knows the names, and nothing personal is kept here. */
 export const notificationContents = {
   courseOpened: z.object({ courseId: z.uuid() }),
+  courseClosed: z.object({ courseId: z.uuid() }),
   proofRejected: z.object({ orderId: z.uuid() }),
 };
 export type NotificationKind = keyof typeof notificationContents;
@@ -19,6 +20,11 @@ const notificationSchema = z.discriminatedUnion("kind", [
     ...common,
     kind: z.literal("courseOpened"),
     ...notificationContents.courseOpened.shape,
+  }),
+  z.object({
+    ...common,
+    kind: z.literal("courseClosed"),
+    ...notificationContents.courseClosed.shape,
   }),
   z.object({
     ...common,

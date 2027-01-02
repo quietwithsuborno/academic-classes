@@ -1,11 +1,13 @@
 import {
   courseAccessGrantedSchema,
+  courseAccessRevokedSchema,
   type ItemAccessRevocationRequested,
   type PaymentConfirmed,
 } from "@academic-classes/contracts/events";
 import type { Database, Transaction } from "@academic-classes/db";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { writeEvent } from "../../infrastructure/outbox.js";
+import { accessTo, inItsTime } from "./course-access.js";
 import { enrollments, grants, outbox } from "./schema.js";
 
 // The only two ways to get a course, and the one to lose it. Doing any of them twice changes nothing.
@@ -34,13 +36,19 @@ export async function grantPurchase(db: Database, { studentId, items }: PaymentC
   }
 }
 
-/** Takes back what was bought with this order item. What the student has in another way stays. */
+/**
+ * Takes back what was bought with this order item. What the student has in another way stays. They
+ * are told only when a course that was open is now closed.
+ */
 export async function revokePurchase(
   db: Database,
-  { orderItemId, studentId, courseId, reason }: ItemAccessRevocationRequested,
+  { orderItemId, studentId, courseId, reason, opensAgain }: ItemAccessRevocationRequested,
 ) {
   await db.transaction(async (tx) => {
     const enrollmentId = await enroll(tx, studentId, courseId);
+    // One by one for the same course. Otherwise two at the same moment each see the other still
+    // open, and nobody tells the student.
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`enrollment.${enrollmentId}`}, 0))`);
     const revoked = { revokedAt: sql`now()`, revokeReason: reason };
     // First this row, then the update. The other way round, a grant that is being saved at this
     // moment is seen by neither, and the course stays open. The row also keeps a late one out.
@@ -48,10 +56,19 @@ export async function revokePurchase(
       .insert(grants)
       .values({ enrollmentId, source: "purchase", orderItemId, wasActive: false, ...revoked })
       .onConflictDoNothing({ target: grants.orderItemId });
-    await tx
+    const [closed] = await tx
       .update(grants)
       .set(revoked)
-      .where(and(eq(grants.orderItemId, orderItemId), isNull(grants.revokedAt)));
+      .where(and(eq(grants.orderItemId, orderItemId), isNull(grants.revokedAt)))
+      .returning({ id: grants.id, wasOpen: inItsTime });
+    // Empty: it was never opened, or it was taken back before.
+    if (!closed?.wasOpen || opensAgain) return;
+    if ((await accessTo(tx, studentId, [courseId])).has(courseId)) return;
+    await writeEvent(tx, outbox, {
+      type: "CourseAccessRevoked",
+      subjectId: closed.id,
+      payload: courseAccessRevokedSchema.parse({ grantId: closed.id, studentId, courseId }),
+    });
   });
 }
 

@@ -44,7 +44,7 @@ export class MyNotifications {
   }
 }
 
-const kinds = ["courseOpened", "proofRejected"] as const satisfies (keyof typeof notificationContents)[];
+const kinds = ["courseOpened", "courseClosed", "proofRejected"] as const satisfies (keyof typeof notificationContents)[];
 
 function toNews({ id, kind, data, createdAt, readAt }: typeof notifications.$inferSelect) {
   const common = { id, createdAt: createdAt.toISOString(), isRead: readAt !== null };

@@ -2,10 +2,12 @@ import type { Database } from "@academic-classes/db";
 import { and, eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
 import { enrollments, grants } from "./schema.js";
 
-/** A condition on the table of grants: this one opens its course now. */
-export const holdsNow = sql`(${grants.wasActive} and ${grants.revokedAt} is null
-  and ${grants.startsAt} <= now()
+/** A condition on the table of grants: today is in the time it is for. */
+export const inItsTime = sql<boolean>`(${grants.startsAt} <= now()
   and (${grants.lastDay} is null or ${grants.lastDay} >= (now() at time zone 'Asia/Dhaka')::date))`;
+
+/** The same, and it opens its course now. */
+export const holdsNow = sql`(${grants.wasActive} and ${grants.revokedAt} is null and ${inItsTime})`;
 
 /**
  * Which of these courses this person can open now. Always from the database, never from a cache.

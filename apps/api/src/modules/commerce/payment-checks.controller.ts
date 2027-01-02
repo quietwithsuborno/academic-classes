@@ -80,8 +80,9 @@ export class PaymentChecksController {
   @Answers(paymentListSchema)
   @Get("payments")
   payments(
+    @CurrentUser() user: SignedInUser,
     @Query({ schema: paymentListQuerySchema }) query: PaymentListQuery,
   ): Promise<PaymentList> {
-    return this.lists.payments(query);
+    return this.lists.payments(user, query);
   }
 }

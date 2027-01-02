@@ -1,5 +1,6 @@
 import {
   courseAccessGrantedSchema,
+  courseAccessRevokedSchema,
   itemAccessRevocationRequestedSchema,
   paymentConfirmedSchema,
   paymentProofRejectedSchema,
@@ -30,6 +31,9 @@ export const outboxes: Outbox[] = [
     consumers: {
       CourseAccessGranted: consumer(courseAccessGrantedSchema, (db, { grantId, studentId, courseId }) =>
         notify(db, studentId, "courseOpened", grantId, { courseId }),
+      ),
+      CourseAccessRevoked: consumer(courseAccessRevokedSchema, (db, { grantId, studentId, courseId }) =>
+        notify(db, studentId, "courseClosed", grantId, { courseId }),
       ),
     },
   },

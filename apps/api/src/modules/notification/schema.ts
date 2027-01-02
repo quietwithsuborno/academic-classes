@@ -8,7 +8,7 @@ export const notification = pgSchema("notification");
 export const notifications = notification.table("notifications", {
   id: uuid().primaryKey().default(sql`uuidv7()`),
   userId: uuid("user_id").notNull(),
-  kind: text({ enum: ["courseOpened", "proofRejected"] }).notNull(),
+  kind: text({ enum: ["courseOpened", "courseClosed", "proofRejected"] }).notNull(),
   /** What it is about. The same news about the same thing comes once. */
   sourceId: uuid("source_id").notNull(),
   data: jsonb().notNull(),
